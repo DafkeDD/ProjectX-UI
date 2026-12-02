@@ -1,0 +1,81 @@
+/**
+ * Tests voor de kleurthema's (paletten): ThemeProvider, PalettePicker, ThemeScript
+ * en de gegenereerde themes.css / tailwind.css.
+ */
+import * as React from "react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { beforeEach, describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { PALETTES, PalettePicker, ThemeProvider, ThemeScript, useTheme } from "../../packages/ui/src";
+
+const styles = join(__dirname, "../../packages/ui/src/styles");
+
+function Huidig() {
+  const { palette } = useTheme();
+  return <output aria-label="palet">{palette}</output>;
+}
+
+describe("paletten in ThemeProvider", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.removeAttribute("data-palette");
+  });
+
+  it("zet standaard data-palette=dafkedd op <html>", () => {
+    render(<ThemeProvider><Huidig /></ThemeProvider>);
+    expect(document.documentElement.getAttribute("data-palette")).toBe("dafkedd");
+    expect(screen.getByLabelText("palet").textContent).toBe("dafkedd");
+  });
+
+  it("respecteert defaultPalette", () => {
+    render(<ThemeProvider defaultPalette="oceaan"><Huidig /></ThemeProvider>);
+    expect(document.documentElement.getAttribute("data-palette")).toBe("oceaan");
+  });
+
+  it("PalettePicker wisselt het thema en onthoudt de keuze", () => {
+    render(<ThemeProvider><PalettePicker /><Huidig /></ThemeProvider>);
+    const roos = screen.getByRole("radio", { name: "Roos" });
+    expect(roos.getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(roos);
+    expect(roos.getAttribute("aria-checked")).toBe("true");
+    expect(document.documentElement.getAttribute("data-palette")).toBe("roos");
+    expect(localStorage.getItem("lui-theme-palette")).toBe("roos");
+  });
+
+  it("leest een bewaard thema terug", () => {
+    localStorage.setItem("lui-theme-palette", "bos");
+    render(<ThemeProvider><Huidig /></ThemeProvider>);
+    expect(screen.getByLabelText("palet").textContent).toBe("bos");
+  });
+
+  it("ThemeScript zet het palet al vóór de eerste paint", () => {
+    const { container } = render(<ThemeScript defaultPalette="neutraal" />);
+    const code = container.querySelector("script")?.innerHTML ?? "";
+    expect(code).toContain("data-palette");
+    expect(code).toContain("neutraal");
+  });
+});
+
+describe("themes.css", () => {
+  const css = readFileSync(join(styles, "themes.css"), "utf8");
+
+  it("heeft voor elk palet een licht-, donker- en systeemblok", () => {
+    for (const { value } of PALETTES) {
+      expect(css).toContain(`[data-palette="${value}"] {`);
+      expect(css).toContain(`[data-theme="dark"][data-palette="${value}"]`);
+      expect(css).toMatch(new RegExp(`prefers-color-scheme: dark\\)[^}]*data-palette="${value}"`));
+    }
+  });
+
+  it("wordt na tokens.css geïmporteerd", () => {
+    const index = readFileSync(join(styles, "index.css"), "utf8");
+    expect(index.indexOf("themes.css")).toBeGreaterThan(index.indexOf("tokens.css"));
+  });
+
+  it("tailwind.css verwijst enkel naar tokens (geen vaste kleuren), zodat utilities het thema volgen", () => {
+    const tw = readFileSync(join(styles, "tailwind.css"), "utf8");
+    expect(tw).toContain("@theme inline");
+    expect(tw.match(/#[0-9a-fA-F]{3,8}\b/g)).toBeNull();
+  });
+});

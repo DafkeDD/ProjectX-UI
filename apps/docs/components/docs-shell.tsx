@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { Badge, Button, Icon, ThemeToggle } from "@dafke/ui";
+import { Badge, Button, Icon, PalettePicker, ThemeToggle } from "@dafke/ui";
 import { Link } from "@/i18n/navigation";
 import { DocsNav } from "./docs-nav";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -28,6 +28,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
           </Link>
           <Badge tone="accent" size="sm">v0.1.0</Badge>
           <span style={{ flex: 1 }} />
+          <PalettePicker size="sm" className="docs-palette" aria-label={t("palette")} />
           <LocaleSwitcher />
           <ThemeToggle size="sm" />
         </header>

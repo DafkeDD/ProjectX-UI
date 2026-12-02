@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "npm run registry && npm run dev -w @dafke/docs",
     "build": "npm run registry && npm run build -w @dafke/docs",
-    "registry": "node scripts/build-registry.mjs",
+    "registry": "node scripts/build-themes.mjs && node scripts/build-registry.mjs",
     "typecheck": "tsc -p packages/ui/tsconfig.json --noEmit && tsc -p apps/docs/tsconfig.json --noEmit && tsc -p tests/tsconfig.json --noEmit",
     "cli": "node packages/cli/bin/dafke-ui.mjs",
     "test": "vitest run",
@@ -17,7 +17,8 @@
     "test:ui": "node scripts/ui-test.mjs --build",
     "version:patch": "node scripts/bump-version.mjs patch",
     "version:minor": "node scripts/bump-version.mjs minor",
-    "version:major": "node scripts/bump-version.mjs major"
+    "version:major": "node scripts/bump-version.mjs major",
+    "themes": "node scripts/build-themes.mjs"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

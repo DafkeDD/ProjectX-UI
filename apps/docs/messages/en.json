@@ -28,7 +28,8 @@
   "shell": {
     "docs": "Documentation",
     "openNav": "Open navigation",
-    "language": "Language"
+    "language": "Language",
+    "palette": "Colour theme"
   },
   "home": {
     "badge": "{count} components · fully custom code",
@@ -152,7 +153,11 @@
     "allTitle": "All tokens",
     "token": "Token",
     "light": "Light",
-    "darkCol": "Dark"
+    "darkCol": "Dark",
+    "themesTitle": "Themes",
+    "themesDesc": "Each theme switches colours, greys, corner radius and font at once, in light and dark. Pick one with data-palette on <html>, or on just part of the page.",
+    "themesActive": "Active",
+    "themesUse": "Use"
   },
   "tokenGroups": {
     "accent": "Accent",

@@ -10493,6 +10493,13 @@
         "default": "\"regular\""
       },
       {
+        "name": "defaultPalette",
+        "required": false,
+        "type": "Palette",
+        "description": "Kleurthema bij de eerste keer laden.",
+        "default": "\"dafkedd\""
+      },
+      {
         "name": "storageKey",
         "required": false,
         "type": "string | null",
@@ -10528,6 +10535,24 @@
         "required": false,
         "type": "Partial<Record<Density, string>>",
         "description": "Eigen labels, standaard Compact / Normaal / Ruim."
+      }
+    ]
+  },
+  "PalettePickerProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "palettes",
+        "required": false,
+        "type": "Array<{ value: Palette; label: string }>",
+        "description": "Welke thema's tonen; standaard alle meegeleverde."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\"",
+        "description": "",
+        "default": "\"md\""
       }
     ]
   },

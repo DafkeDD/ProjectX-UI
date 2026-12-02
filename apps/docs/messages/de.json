@@ -28,7 +28,8 @@
   "shell": {
     "docs": "Dokumentation",
     "openNav": "Navigation öffnen",
-    "language": "Sprache"
+    "language": "Sprache",
+    "palette": "Farbthema"
   },
   "home": {
     "badge": "{count} Komponenten · vollständig eigener Code",
@@ -152,7 +153,11 @@
     "allTitle": "Alle Tokens",
     "token": "Token",
     "light": "Hell",
-    "darkCol": "Dunkel"
+    "darkCol": "Dunkel",
+    "themesTitle": "Themes",
+    "themesDesc": "Jedes Theme ändert Farben, Grautöne, Rundungen und Schrift auf einmal, hell und dunkel. Wähle eines mit data-palette auf <html> oder nur auf einem Teil der Seite.",
+    "themesActive": "Aktiv",
+    "themesUse": "Verwenden"
   },
   "tokenGroups": {
     "accent": "Akzent",

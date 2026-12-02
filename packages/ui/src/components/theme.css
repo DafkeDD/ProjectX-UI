@@ -24,3 +24,17 @@
 .lui-density-btn:focus-visible { outline: none; box-shadow: var(--ring); }
 .lui-density-btn[data-active] { background: var(--surface); color: var(--text); box-shadow: var(--sh-xs); }
 .lui-density-toggle-sm .lui-density-btn { height: 26px; padding: 0 10px; font-size: 12px; }
+
+/* ---------- PalettePicker ---------- */
+.lui-palette-picker { display: inline-flex; align-items: center; gap: 6px; }
+.lui-palette-swatch {
+  width: 22px; height: 22px; padding: 0; border-radius: var(--r-full); cursor: pointer;
+  border: 2px solid var(--surface);
+  background: linear-gradient(135deg, var(--accent) 0 50%, var(--surface-3) 50% 100%);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  transition: box-shadow var(--dur-fast), transform var(--dur-fast) var(--ease-pop);
+}
+.lui-palette-swatch:hover { transform: scale(1.08); }
+.lui-palette-swatch:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--border-strong), var(--ring); }
+.lui-palette-swatch[data-active] { box-shadow: 0 0 0 2px var(--accent); }
+.lui-palette-picker-sm .lui-palette-swatch { width: 18px; height: 18px; }

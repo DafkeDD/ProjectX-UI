@@ -181,6 +181,7 @@ const sharedFiles = [
   "icons/icon.tsx",
   "icons/icons.ts",
   "styles/tokens.css",
+  "styles/themes.css",
   "styles/tailwind.css",
   "styles/base.css",
 ];

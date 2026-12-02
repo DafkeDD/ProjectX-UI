@@ -28,7 +28,8 @@
   "shell": {
     "docs": "Documentatie",
     "openNav": "Navigatie openen",
-    "language": "Taal"
+    "language": "Taal",
+    "palette": "Kleurthema"
   },
   "home": {
     "badge": "{count} componenten · volledig eigen code",
@@ -152,7 +153,11 @@
     "allTitle": "Alle tokens",
     "token": "Token",
     "light": "Licht",
-    "darkCol": "Donker"
+    "darkCol": "Donker",
+    "themesTitle": "Thema's",
+    "themesDesc": "Elk thema zet kleuren, grijstinten, hoeken en lettertype in één keer om, in licht en donker. Kies er één met data-palette op <html>, of alleen op een deel van de pagina.",
+    "themesActive": "Actief",
+    "themesUse": "Gebruiken"
   },
   "tokenGroups": {
     "accent": "Accent",

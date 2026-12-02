@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Alert, Badge, Card, CardContent, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@dafke/ui";
 import { CodeBlock } from "@/components/code-block";
+import { ThemeGallery } from "@/components/theme-gallery";
 import { richTags } from "@/components/rich";
 import { TOKEN_GROUPS, readTokens } from "@/lib/tokens";
 
@@ -24,6 +25,13 @@ export default async function ThemingPage({ params }: { params: Promise<{ locale
       <Alert tone="accent" title={t("sourceTitle")} style={{ marginTop: 22 }}>
         {t.rich("sourceBody", richTags)}
       </Alert>
+
+      <div className="docs-section">
+        <h2 className="docs-section-title">{t("themesTitle")}</h2>
+        <p className="docs-section-desc">{t("themesDesc")}</p>
+        <ThemeGallery />
+        <CodeBlock code={'<html data-palette="oceaan" data-theme="dark">\n\n// of in React:\n<ThemeProvider defaultPalette="oceaan">…</ThemeProvider>\nconst { palette, setPalette } = useTheme();'} />
+      </div>
 
       {TOKEN_GROUPS.map((group) => (
         <div className="docs-section" key={group.key}>

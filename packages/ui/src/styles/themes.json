@@ -1,0 +1,42 @@
+[
+  {
+    "name": "dafkedd",
+    "label": "DafkeDD",
+    "description": "Het originele DafkeDD-design: teal-accent, slate-grijzen, Hanken Grotesk.",
+    "font": "Hanken Grotesk",
+    "accent": "#0d9488",
+    "accentDark": "#2dd4bf"
+  },
+  {
+    "name": "neutraal",
+    "label": "Neutraal",
+    "description": "Sober zwart-wit met zinkgrijs, kleinere hoeken en Inter.",
+    "font": "Inter",
+    "accent": "#18181b",
+    "accentDark": "#fafafa"
+  },
+  {
+    "name": "oceaan",
+    "label": "Oceaan",
+    "description": "Helder blauw op koele grijzen, met Plus Jakarta Sans.",
+    "font": "Plus Jakarta Sans",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa"
+  },
+  {
+    "name": "roos",
+    "label": "Roos",
+    "description": "Warm roze op steengrijs, extra ronde hoeken en Nunito.",
+    "font": "Nunito",
+    "accent": "#e11d48",
+    "accentDark": "#fb7185"
+  },
+  {
+    "name": "bos",
+    "label": "Bos",
+    "description": "Rustig smaragdgroen op steengrijs, met Manrope.",
+    "font": "Manrope",
+    "accent": "#059669",
+    "accentDark": "#34d399"
+  }
+]
