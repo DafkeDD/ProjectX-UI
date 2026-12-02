@@ -16,6 +16,10 @@ test.describe("Dock radiaal", () => {
     await dock.getByRole("button", { name: "Menu sluiten" }).click();
     await expect(dock).toHaveAttribute("data-state", "closed");
     await expect(dock.getByRole("button", { name: "Start" })).toHaveCount(0);
+    // Dicht blijft enkel de middenknop over: de ronde schijf is weg.
+    await expect
+      .poll(() => dock.evaluate((el) => getComputedStyle(el, "::before").opacity))
+      .toBe("0");
     await dock.getByRole("button", { name: "Menu openen" }).click();
     await expect(dock.getByRole("button", { name: "Start" })).toBeVisible();
   });

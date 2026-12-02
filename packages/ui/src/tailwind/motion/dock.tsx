@@ -84,7 +84,7 @@ export const Dock = React.forwardRef<HTMLDivElement, DockProps>(function Dock(
     >
       <motion.div
         ref={ref}
-        className={cn("[--lui-dock-size:42px] flex items-end gap-[8px] py-[8px] px-[10px] border border-solid border-border rounded-lg bg-surface-2 shadow-md w-[max-content]", vertical && !radiaal && "ui-dock-vertical flex-col items-start", radiaal && "ui-dock-radial relative block p-0 [--lui-dock-span:calc(2_*_var(--lui-dock-radius)_+_var(--lui-dock-max)_+_20px)] w-[var(--lui-dock-span)] h-[var(--lui-dock-span)] rounded-full [--lui-dock-inner:calc(var(--lui-dock-radius)_-_var(--lui-dock-size)_/_2_-_10px)] bg-[radial-gradient(circle_closest-side,_var(--surface)_0_var(--lui-dock-inner),_var(--surface-2)_calc(var(--lui-dock-inner)_+_1px))]", className)}
+        className={cn("[--lui-dock-size:42px] flex items-end gap-[8px] py-[8px] px-[10px] border border-solid border-border rounded-lg bg-surface-2 shadow-md w-[max-content]", vertical && !radiaal && "ui-dock-vertical flex-col items-start", radiaal && "ui-dock-radial relative block p-0 [--lui-dock-span:calc(2_*_var(--lui-dock-radius)_+_var(--lui-dock-max)_+_20px)] w-[var(--lui-dock-span)] h-[var(--lui-dock-span)] border-0 rounded-full bg-transparent shadow-none [--lui-dock-inner:calc(var(--lui-dock-radius)_-_var(--lui-dock-size)_/_2_-_10px)] before:content-[''] before:absolute before:inset-0 before:border before:border-solid before:border-border before:rounded-full before:shadow-md before:bg-[radial-gradient(circle_closest-side,_var(--surface)_0_var(--lui-dock-inner),_var(--surface-2)_calc(var(--lui-dock-inner)_+_1px))] before:[transition:transform_var(--dur-slow)_var(--ease-out),_opacity_var(--dur-slow)] data-[state=closed]:before:[transform:scale(.15)] data-[state=closed]:before:opacity-[0] data-[state=closed]:pointer-events-none motion-reduce:before:[transition:none]", className)}
         data-state={radiaal ? (open ? "open" : "closed") : undefined}
         style={{
           ...style,
@@ -113,7 +113,7 @@ export const Dock = React.forwardRef<HTMLDivElement, DockProps>(function Dock(
               );
             })
           : children}
-        {radiaal && center !== undefined && <div className="absolute left-[50%] top-[50%] [transform:translate(-50%,_-50%)] grid place-items-center z-[1]">{center}</div>}
+        {radiaal && center !== undefined && <div className="[.ui-dock-radial[data-state='closed']_&]:pointer-events-auto absolute left-[50%] top-[50%] [transform:translate(-50%,_-50%)] grid place-items-center z-[1]">{center}</div>}
       </motion.div>
     </DockContext.Provider>
   );
