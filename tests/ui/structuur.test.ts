@@ -92,3 +92,16 @@ describe("library-structuur", () => {
     expect(koppen(en)).toBe(koppen(nl));
   });
 });
+
+describe("npm-instellingen van de monorepo", () => {
+  const pkg = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8"));
+
+  it("install-scripts zijn bewust beslist (geen waarschuwing bij npm i)", () => {
+    // @parcel/watcher en @swc/core (via next-intl) leveren kant-en-klare binaries; hun scripts zijn niet nodig.
+    expect(pkg.allowScripts).toMatchObject({ "@parcel/watcher": false, "@swc/core": false });
+  });
+
+  it("postcss is overal minstens 8.5.34 (next bundelt anders een kwetsbare versie)", () => {
+    expect(pkg.overrides?.postcss).toBe("^8.5.34");
+  });
+});
