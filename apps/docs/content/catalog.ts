@@ -1517,7 +1517,10 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Layout",
     files: ["glass.tsx", "glass.css"],
     isNew: true,
-    demos: [{ key: "glass-basic", title: "Glas boven kleur", description: "Het effect komt pas tot zijn recht boven een kleurrijke of fotografische achtergrond.", align: "block", isNew: true }],
+    demos: [
+      { key: "glass-basic", title: "Glas boven kleur", description: "Het effect komt pas tot zijn recht boven een kleurrijke of fotografische achtergrond.", align: "block", isNew: true },
+      { key: "glass-northwind", title: "Northwind CRM-dashboard", description: "Alles samen: IconRail, GlassPanel, Gauge met kleurverloop, FeatureTile, FloatingTabBar en PageTransition. Klik in de rail op Overzicht, Team of Facturen.", align: "block", isNew: true },
+    ],
     props: ["GlassPanelProps"],
     notes: [
       "De achtergrond is het oppervlak van het thema voor 58%, de rest laat door wat erachter zit; in donker en licht werkt hij dus vanzelf.",

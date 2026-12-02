@@ -89,6 +89,7 @@ import FxbuttonBasic from "./fxbutton-basic";
 import GaugeBasic from "./gauge-basic";
 import GaugeGradient from "./gauge-gradient";
 import GlassBasic from "./glass-basic";
+import GlassNorthwind from "./glass-northwind";
 import HovercardBasic from "./hovercard-basic";
 import IconGallery from "./icon-gallery";
 import IconrailBasic from "./iconrail-basic";
@@ -292,6 +293,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "gauge-basic": GaugeBasic,
   "gauge-gradient": GaugeGradient,
   "glass-basic": GlassBasic,
+  "glass-northwind": GlassNorthwind,
   "hovercard-basic": HovercardBasic,
   "icon-gallery": IconGallery,
   "iconrail-basic": IconrailBasic,

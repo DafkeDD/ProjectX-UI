@@ -99,3 +99,29 @@ test.describe("CardCarousel", () => {
     await expect.poll(gekleurd).toBeGreaterThan(200);
   });
 });
+
+test.describe("Northwind CRM-voorbeeld", () => {
+  test("het menu wisselt van pagina en een factuur kan op betaald gezet worden", async ({ page, fouten }) => {
+    void fouten;
+    await page.goto("/docs/componenten/glass-panel");
+    await wachtOpPagina(page);
+    const menu = page.getByRole("navigation", { name: "Northwind-menu" });
+    const demo = page.locator('[data-theme="dark"]').filter({ has: menu }).first();
+    await demo.scrollIntoViewIfNeeded();
+    await expect(demo.getByText("Acme Corp").first()).toBeVisible();
+
+    await menu.getByRole("button", { name: "Team" }).click();
+    await expect(demo.getByText("Ranglijst")).toBeVisible();
+    // De standaardrol staat meteen in de keuzelijst, niet de placeholder.
+    await expect(demo.getByRole("combobox", { name: "Rol" })).toHaveText("Verkoper");
+
+    await menu.getByRole("button", { name: /^Facturen/ }).click();
+    await expect(demo.getByText("Ranglijst")).toHaveCount(0);
+    await demo.getByRole("button", { name: "INV-1040 van Kestrel Robotics tonen" }).click();
+    const rij = demo.getByRole("row").filter({ hasText: "INV-1040" });
+    await expect(rij).toContainText("open");
+    await demo.getByRole("button", { name: "Betaald" }).click();
+    await expect(rij).toContainText("betaald");
+    await expect(demo.getByRole("button", { name: "Betaald" })).toBeDisabled();
+  });
+});
