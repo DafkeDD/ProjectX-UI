@@ -7,7 +7,7 @@ It works like shadcn/ui — same composition, same copy-paste approach — but *
 of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `packages/ui/src`.
 
 ```
-171 components · 4 languages · 6 themes · 3 densities · 0 UI dependencies in the core
+172 components · 4 languages · 6 themes · 3 densities · 0 UI dependencies in the core
 ```
 
 | Category | Count | For |
@@ -15,7 +15,7 @@ of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `pac
 | Basics | 12 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
 | Forms | 20 | Input, Select, Combobox, Toggle, Rating, Fieldset, RichEditor … |
 | Overlays | 11 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
-| Data | 13 | Table, Chart, Stat, Timeline, MessageThread, Carousel, Countdown … |
+| Data | 13 | Table, Chart, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
 | Navigation | 13 | Tabs, Sidebar, BottomNav, Menubar, Fab, Collapsible, FilterPanel … |
 | Dates & scheduling | 8 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
 | Layout | 11 | AppShell, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
@@ -52,7 +52,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 The library
 │  │  └─ src/
-│  │     ├─ components/   148 components (.tsx + .css per component)
+│  │     ├─ components/   149 components (.tsx + .css per component)
 │  │     ├─ motion/       23 components behind @projectx/ui/motion (optional)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positioning, dates
 │  │     ├─ icons/        in-house icon set (one path per glyph)
@@ -264,7 +264,7 @@ Every component page on the docs site has two switches: **React / HTML** and
 **Navigation** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, Fab (+ SpeedDial), FilterPanel
 **Dates & scheduling** — Calendar, DatePicker, DateRangePicker, TimeField, TimeRangeField, PeriodNav
 **Calendar views** — WeekSchedule (time grid), ResourceColumns, Swimlanes, TimeSlotList — one data model
-**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), Progress
+**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), Progress
 **Feedback** — Alert, EmptyState, Indicator, PulseDot, ConfettiBurst
 **Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, Stack/Row/Grid, Theme (+ DensityToggle)
 

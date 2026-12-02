@@ -1596,6 +1596,24 @@ export const COMPONENTS: ComponentEntry[] = [
     notes: ["Niet te verwarren met TimeSlotList: die toont een dag in uren, dit toont gebeurtenissen na elkaar."],
   },
   {
+    slug: "chat",
+    name: "Chat",
+    description: "Berichtenapp: lijst met gesprekken, bellen met vinkjes, typindicator en invoer.",
+    category: "Data",
+    files: ["chat.tsx", "chat.css"],
+    isNew: true,
+    demos: [
+      { key: "chat-basic", title: "Klantgesprekken", description: "Zoeken in gesprekken, verzonden en gelezen, de ander typt en antwoordt.", align: "block", isNew: true },
+      { key: "chat-messenger", title: "Messenger-stijl", description: "look=\"messenger\": groene bellen met staartje, blauwe vinkjes, groepen en een spraakknop.", align: "block", isNew: true },
+    ],
+    props: ["ChatProps", "ConversationListProps", "ConversationItemProps", "ChatHeaderProps", "ChatBubbleProps", "ChatInputProps"],
+    notes: [
+      "Onder 560px breed toont Chat één kolom: zet view op \"list\" of \"conversation\" en geef ChatHeader een onBack.",
+      "De vinkjes hebben een tekst voor schermlezers: Verzonden, Afgeleverd of Gelezen.",
+      "Eigen kleuren? Overschrijf --lui-chat-me, --lui-chat-them, --lui-chat-send en --lui-chat-wall op de Chat.",
+    ],
+  },
+  {
     slug: "message-thread",
     name: "MessageThread",
     description: "Verloop van een gesprek: ticket, interne notities of chat.",

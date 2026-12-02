@@ -36,6 +36,8 @@ import CarouselBasic from "./carousel-basic";
 import CategorybarBasic from "./categorybar-basic";
 import ChartBar from "./chart-bar";
 import ChartDonut from "./chart-donut";
+import ChatBasic from "./chat-basic";
+import ChatMessenger from "./chat-messenger";
 import CheckboxBasic from "./checkbox-basic";
 import ChipBasic from "./chip-basic";
 import CitationsBasic from "./citations-basic";
@@ -240,6 +242,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "categorybar-basic": CategorybarBasic,
   "chart-bar": ChartBar,
   "chart-donut": ChartDonut,
+  "chat-basic": ChatBasic,
+  "chat-messenger": ChatMessenger,
   "checkbox-basic": CheckboxBasic,
   "chip-basic": ChipBasic,
   "citations-basic": CitationsBasic,

@@ -52,6 +52,7 @@ export * from "./components/card-carousel";
 export * from "./components/glass";
 export * from "./components/icon-rail";
 export * from "./components/feature-tile";
+export * from "./components/chat";
 export * from "./components/floating-tab-bar";
 export * from "./components/page-transition";
 export * from "./components/card";

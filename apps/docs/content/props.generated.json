@@ -1788,6 +1788,295 @@
       }
     ]
   },
+  "ChatProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "look",
+        "required": false,
+        "type": "\"default\" | \"messenger\"",
+        "description": "Uitzicht. \"default\" volgt het thema (accentkleur voor eigen berichten), \"messenger\" geeft groene bellen met staartje en een patroon achter het gesprek.",
+        "default": "\"default\""
+      },
+      {
+        "name": "view",
+        "required": false,
+        "type": "\"list\" | \"conversation\"",
+        "description": "Wat een smalle Chat (onder 560px breed) toont: de lijst of het gesprek. Breder staan ze altijd naast elkaar.",
+        "default": "\"list\""
+      }
+    ]
+  },
+  "ConversationListProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": "Het geopende gesprek (controlled)."
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "searchable",
+        "required": false,
+        "type": "boolean",
+        "description": "Zoekveld bovenaan; filtert op naam en voorbeeldtekst."
+      },
+      {
+        "name": "searchPlaceholder",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Gesprekken zoeken…\""
+      },
+      {
+        "name": "emptyMessage",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst wanneer de zoekterm niets oplevert.",
+        "default": "\"Geen gesprekken gevonden.\""
+      },
+      {
+        "name": "heading",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kop boven de lijst, bijvoorbeeld \"Chats\"."
+      }
+    ]
+  },
+  "ConversationItemProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\">",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"search\""
+      },
+      {
+        "name": "avatar",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Avatar-element, bijvoorbeeld <Avatar name=\"…\" status=\"online\" />."
+      },
+      {
+        "name": "preview",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Laatste bericht."
+      },
+      {
+        "name": "time",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "unread",
+        "required": false,
+        "type": "number",
+        "description": "Aantal ongelezen berichten; 0 of leeg toont niets."
+      },
+      {
+        "name": "receipt",
+        "required": false,
+        "type": "ChatReceipt",
+        "description": "Leesstatus van je eigen laatste bericht, als vinkjes voor de voorbeeldtekst."
+      },
+      {
+        "name": "muted",
+        "required": false,
+        "type": "boolean",
+        "description": "Gedempt gesprek: de teller wordt grijs."
+      }
+    ]
+  },
+  "ChatHeaderProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"title\">",
+    "props": [
+      {
+        "name": "avatar",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"search\""
+      },
+      {
+        "name": "status",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Regel onder de naam: \"online\", \"typt…\", \"Acme Corp\".",
+        "default": "\"online\""
+      },
+      {
+        "name": "actions",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Knoppen rechts, bijvoorbeeld bellen en videobellen."
+      },
+      {
+        "name": "onBack",
+        "required": false,
+        "type": "() => void",
+        "description": "Toont een terugknop (handig op een smal scherm)."
+      },
+      {
+        "name": "backLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Terug naar gesprekken\""
+      }
+    ]
+  },
+  "ChatMessagesProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "autoScroll",
+        "required": false,
+        "type": "boolean",
+        "description": "Springt bij nieuwe berichten naar beneden (standaard aan).",
+        "default": "true"
+      }
+    ]
+  },
+  "ChatBubbleProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "from",
+        "required": false,
+        "type": "\"me\" | \"them\"",
+        "description": "\"me\" rechts, \"them\" links.",
+        "default": "\"them\""
+      },
+      {
+        "name": "time",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "receipt",
+        "required": false,
+        "type": "ChatReceipt",
+        "description": "Vinkjes bij je eigen bericht."
+      },
+      {
+        "name": "author",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Naam boven de tekst, voor groepsgesprekken."
+      },
+      {
+        "name": "tail",
+        "required": false,
+        "type": "boolean",
+        "description": "Staartje naar de afzender; zet uit voor het 2e, 3e … bericht na elkaar.",
+        "default": "true"
+      },
+      {
+        "name": "media",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Bijlage of afbeelding boven de tekst."
+      }
+    ]
+  },
+  "ChatInputProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLFormElement>, \"onSubmit\">",
+    "props": [
+      {
+        "name": "onSend",
+        "required": true,
+        "type": "(text: string) => void",
+        "description": "Krijgt de tekst bij Enter of een klik op verzenden."
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Typ een bericht\""
+      },
+      {
+        "name": "start",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Knoppen links in het veld, bijvoorbeeld emoji."
+      },
+      {
+        "name": "end",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Knoppen rechts in het veld, bijvoorbeeld bijlage of camera."
+      },
+      {
+        "name": "onVoice",
+        "required": false,
+        "type": "() => void",
+        "description": "Zonder tekst toont de knop een microfoon en roept hij dit aan."
+      },
+      {
+        "name": "sendLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Versturen\""
+      },
+      {
+        "name": "voiceLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Spraakbericht opnemen\""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
   "CheckboxProps": {
     "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\">",
     "props": [

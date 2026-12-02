@@ -180,6 +180,10 @@
 @keyframes lui-chart-area { from { opacity: 0; transform: scaleY(.4); } to { opacity: .16; transform: none; } }
 @keyframes lui-chart-point { from { transform: scale(0); } to { transform: none; } }
 @keyframes lui-donut-sweep { from { stroke-dashoffset: var(--lui-circ); } to { stroke-dashoffset: 0; } }
+@keyframes lui-chat-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: .4; }
+  30% { transform: translateY(-4px); opacity: .9; }
+}
 @keyframes lui-check-pulse {
   from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
   to { box-shadow: 0 0 0 7px transparent; }
