@@ -4,6 +4,15 @@ import {
   Avatar,
   Badge,
   Button,
+  Chat,
+  ChatAction,
+  ChatBubble,
+  ChatHeader,
+  ChatInput,
+  ChatMessages,
+  ChatPane,
+  ConversationItem,
+  ConversationList,
   FeatureTile,
   FloatingTabBar,
   FloatingTabBarItem,
@@ -27,7 +36,7 @@ import {
   Switch,
 } from "@projectx/ui";
 
-type Pagina = "overzicht" | "team" | "facturen";
+type Pagina = "overzicht" | "berichten" | "team" | "facturen";
 
 const RAIL = [
   { id: "overzicht", label: "Overzicht", icon: "home" },
@@ -61,7 +70,9 @@ export default function Demo() {
         display: "flex",
         gap: 14,
         alignItems: "flex-start",
-        overflow: "hidden",
+        // Op een smal scherm schuift het dashboard horizontaal in plaats van afgeknipt te worden.
+        overflowX: "auto",
+        overflowY: "hidden",
         background:
           "radial-gradient(50% 60% at 8% 90%, color-mix(in srgb, var(--green) 30%, transparent), transparent 70%)," +
           "radial-gradient(45% 55% at 95% 15%, color-mix(in srgb, var(--amber) 28%, transparent), transparent 70%)," +
@@ -77,7 +88,7 @@ export default function Demo() {
             badge={"badge" in item ? item.badge : undefined}
             active={pagina === item.id}
             onClick={() => {
-              if (item.id === "overzicht" || item.id === "team" || item.id === "facturen") setPagina(item.id);
+              if (item.id === "overzicht" || item.id === "berichten" || item.id === "team" || item.id === "facturen") setPagina(item.id);
             }}
           />
         ))}
@@ -86,10 +97,11 @@ export default function Demo() {
         <IconRailItem label="Cloud" icon={<Icon name="cloud" />} />
       </IconRail>
 
-      <GlassPanel padding="md" style={{ flex: 1, minWidth: 0, display: "grid", gap: 14, paddingBottom: 84 }}>
+      <GlassPanel padding="md" style={{ flex: 1, minWidth: 340, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 14, paddingBottom: 84 }}>
         <Bovenbalk />
         <PageTransition pageKey={pagina}>
           {pagina === "overzicht" && <Overzicht />}
+          {pagina === "berichten" && <Berichten />}
           {pagina === "team" && <Team />}
           {pagina === "facturen" && <Facturen />}
         </PageTransition>
@@ -194,7 +206,7 @@ function Paneel({ children, style }: { children: ReactNode; style?: CSSPropertie
 function Overzicht() {
   const [snel, setSnel] = useState("deals");
   return (
-    <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", alignItems: "start" }}>
+    <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 290px), 1fr))", alignItems: "start" }}>
       <div style={{ display: "grid", gap: 14 }}>
         <Paneel>
           <div style={{ ...rij, justifyContent: "space-between" }}>
@@ -286,7 +298,7 @@ function Overzicht() {
           </div>
         </Paneel>
 
-        <div style={{ display: "grid", gap: 14, gridTemplateColumns: "1fr 1fr" }}>
+        <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))" }}>
           <FeatureTile
             title="E-mailreeksen"
             subtitle="Uitgaand"
@@ -306,7 +318,7 @@ function Overzicht() {
           />
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1.3fr", gap: 14 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 110px), 1fr))", gap: 14 }}>
           <FeatureTile size="sm" title="Aan" tone="blue" defaultChecked icon={<Icon name="undo" size={20} />} footer="Auto-opvolging" />
           <FeatureTile size="sm" title="Uit" tone="blue" defaultChecked={false} icon={<Icon name="mic" size={20} />} footer="Opname" />
           <Paneel style={{ position: "relative", minHeight: 130, background: "color-mix(in srgb, var(--bg) 70%, transparent)" }}>
@@ -391,10 +403,157 @@ const TEAM = [
   },
 ] as const;
 
+/* ---------------------------- Berichten ---------------------------- */
+
+interface ChatBericht {
+  id: number;
+  van: "me" | "them";
+  tekst: string;
+  tijd: string;
+}
+
+const CONTACTEN = [
+  {
+    id: "dana",
+    naam: "Dana Whitfield",
+    bedrijf: "Acme Corp",
+    kleur: "var(--violet)",
+    status: "online" as const,
+    tijd: "10:03",
+    ongelezen: 0,
+  },
+  { id: "jonah", naam: "Jonah Kim", bedrijf: "Vela Health", kleur: "var(--blue)", status: "online" as const, tijd: "08:41", ongelezen: 1 },
+  {
+    id: "sara",
+    naam: "Sara Ali",
+    bedrijf: "Kestrel Robotics",
+    kleur: "var(--green)",
+    status: "offline" as const,
+    tijd: "gisteren",
+    ongelezen: 0,
+  },
+  {
+    id: "samir",
+    naam: "Samir Qureshi",
+    bedrijf: "Lumen Studio",
+    kleur: "var(--red)",
+    status: "offline" as const,
+    tijd: "ma",
+    ongelezen: 0,
+  },
+];
+
+const GESPREKKEN: Record<string, ChatBericht[]> = {
+  dana: [
+    { id: 1, van: "them", tekst: "Bedankt voor het herwerkte voorstel, Mira.", tijd: "09:12" },
+    { id: 2, van: "me", tekst: "Graag gedaan. Met een looptijd van 3 jaar komt het op $84k.", tijd: "09:20" },
+    { id: 3, van: "them", tekst: "Kunnen de onboardinguren er nog bij?", tijd: "10:02" },
+    { id: 4, van: "them", tekst: "Dan denk ik dat we deze week kunnen tekenen.", tijd: "10:03" },
+  ],
+  jonah: [{ id: 1, van: "them", tekst: "@Mira kan je bij het aankoopgesprek zijn?", tijd: "08:41" }],
+  sara: [
+    { id: 1, van: "them", tekst: "Ik ben ermee bezig, ik stuur het deze namiddag.", tijd: "gisteren" },
+    { id: 2, van: "me", tekst: "Super, dank je!", tijd: "gisteren" },
+  ],
+  samir: [{ id: 1, van: "me", tekst: "Absoluut. Ik stuur je de prijzen morgen.", tijd: "ma" }],
+};
+
+/* Glas: geen eigen achtergrond, blauwe eigen bellen en doorschijnende bellen van de ander. */
+const GLAS_CHAT = {
+  "--lui-chat-me": "var(--blue)",
+  "--lui-chat-me-text": "white",
+  "--lui-chat-them": "color-mix(in srgb, var(--text) 10%, transparent)",
+  "--lui-chat-send": "var(--blue)",
+  "--lui-chat-wall": "transparent",
+  background: "transparent",
+  border: 0,
+  gap: 14,
+  height: 520,
+} as CSSProperties;
+
+/* Dezelfde glaslook als een Paneel, rechtstreeks op de lijst en het gesprek. */
+const GLAS: CSSProperties = {
+  borderRadius: "var(--r-xl)",
+  background: "color-mix(in srgb, var(--surface) 58%, transparent)",
+  border: "1px solid color-mix(in srgb, var(--text) 10%, transparent)",
+  backdropFilter: "blur(22px) saturate(150%)",
+};
+
+function Berichten() {
+  const [actief, setActief] = useState("dana");
+  const [view, setView] = useState<"list" | "conversation">("conversation");
+  const [gesprekken, setGesprekken] = useState(GESPREKKEN);
+  const contact = CONTACTEN.find((c) => c.id === actief)!;
+  const berichten = gesprekken[actief];
+
+  return (
+    <Chat view={view} style={GLAS_CHAT}>
+      <ConversationList
+        searchable
+        searchPlaceholder="Gesprekken zoeken"
+        value={actief}
+        onValueChange={(waarde) => {
+          setActief(waarde);
+          setView("conversation");
+        }}
+        style={{ ...GLAS, flexBasis: 260 }}
+      >
+        {CONTACTEN.map((c) => {
+          const laatste = gesprekken[c.id][gesprekken[c.id].length - 1];
+          return (
+            <ConversationItem
+              key={c.id}
+              value={c.id}
+              name={c.naam}
+              avatar={<Avatar name={c.naam} color={c.kleur} status={c.status} size={38} />}
+              preview={laatste.van === "me" ? `Jij: ${laatste.tekst}` : laatste.tekst}
+              time={laatste.tijd}
+              unread={c.id === actief ? 0 : c.ongelezen}
+            />
+          );
+        })}
+      </ConversationList>
+      <ChatPane style={{ ...GLAS, overflow: "hidden" }}>
+        <ChatHeader
+          onBack={() => setView("list")}
+          avatar={<Avatar name={contact.naam} color={contact.kleur} status={contact.status} size={36} />}
+          name={contact.naam}
+          status={`${contact.bedrijf} · ${contact.status}`}
+          actions={
+            <>
+              <ChatAction aria-label="Bellen">
+                <Icon name="phone" size={16} />
+              </ChatAction>
+              <ChatAction aria-label="Videobellen">
+                <Icon name="video" size={16} />
+              </ChatAction>
+            </>
+          }
+          style={{ borderBottom: 0 }}
+        />
+        <ChatMessages>
+          {berichten.map((b, i) => (
+            <ChatBubble key={b.id} from={b.van} time={b.tijd} tail={berichten[i - 1]?.van !== b.van}>
+              {b.tekst}
+            </ChatBubble>
+          ))}
+        </ChatMessages>
+        <ChatInput
+          placeholder={`Bericht aan ${contact.naam.split(" ")[0]}…`}
+          style={{ borderTop: 0, background: "transparent" }}
+          onSend={(tekst) =>
+            setGesprekken((alle) => ({ ...alle, [actief]: [...alle[actief], { id: Date.now(), van: "me", tekst, tijd: "nu" }] }))
+          }
+        />
+      </ChatPane>
+    </Chat>
+  );
+}
+
 function Team() {
   return (
     <div style={{ display: "grid", gap: 14 }}>
-      <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+      <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))" }}>
         {TEAM.map((lid) => (
           <Paneel key={lid.naam}>
             <div style={{ ...rij, justifyContent: "space-between" }}>
@@ -430,7 +589,7 @@ function Team() {
           </Paneel>
         ))}
       </div>
-      <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+      <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))" }}>
         <Paneel>
           <div style={titel}>Ranglijst</div>
           <div style={klein}>Quotum dit kwartaal</div>
@@ -506,7 +665,7 @@ function Facturen() {
 
   return (
     <div style={{ display: "grid", gap: 14 }}>
-      <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+      <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))" }}>
         {[
           { label: "Openstaand", waarde: "$70,9k", sub: "5 facturen open", icon: "file", tone: "var(--text-2)" },
           { label: "Te laat", waarde: "$22,6k", sub: "2 over tijd", icon: "alert", tone: "var(--red)" },
@@ -593,7 +752,15 @@ function Facturen() {
                       {status(f)}
                     </Badge>
                   </td>
-                  <td style={{ padding: "9px 8px", textAlign: "right", fontWeight: 600, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
+                  <td
+                    style={{
+                      padding: "9px 8px",
+                      textAlign: "right",
+                      fontWeight: 600,
+                      fontVariantNumeric: "tabular-nums",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {f.bedrag}
                   </td>
                 </tr>

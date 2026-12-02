@@ -17,9 +17,7 @@ test.describe("Dock radiaal", () => {
     await expect(dock).toHaveAttribute("data-state", "closed");
     await expect(dock.getByRole("button", { name: "Start" })).toHaveCount(0);
     // Dicht blijft enkel de middenknop over: de ronde schijf is weg.
-    await expect
-      .poll(() => dock.evaluate((el) => getComputedStyle(el, "::before").opacity))
-      .toBe("0");
+    await expect.poll(() => dock.evaluate((el) => getComputedStyle(el, "::before").opacity)).toBe("0");
     await dock.getByRole("button", { name: "Menu openen" }).click();
     await expect(dock.getByRole("button", { name: "Start" })).toBeVisible();
   });
@@ -47,7 +45,9 @@ test.describe("Zoekvenster", () => {
   });
 
   test("⌘K werkt ook en de knop toont ⌘K op een Mac", async ({ browser }) => {
-    const context = await browser.newContext({ userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36" });
+    const context = await browser.newContext({
+      userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+    });
     const page = await context.newPage();
     await page.addInitScript(() => Object.defineProperty(navigator, "platform", { get: () => "MacIntel" }));
     await page.goto("/docs");
@@ -74,9 +74,7 @@ test.describe("CardCarousel", () => {
     await expect
       .poll(() => buur.evaluate((el) => getComputedStyle(el.lastElementChild!.firstElementChild!).transform))
       .toMatch(/^matrix3d/);
-    await expect
-      .poll(() => buur.evaluate((el) => getComputedStyle(el.firstElementChild!).opacity))
-      .toBe("0");
+    await expect.poll(() => buur.evaluate((el) => getComputedStyle(el.firstElementChild!).opacity)).toBe("0");
     await carrousel.getByRole("button", { name: "Volgende kaart" }).click();
     await expect(carrousel.getByRole("group")).toHaveAccessibleName("Kaart 3 van 4");
   });
@@ -110,6 +108,14 @@ test.describe("Northwind CRM-voorbeeld", () => {
     await demo.scrollIntoViewIfNeeded();
     await expect(demo.getByText("Acme Corp").first()).toBeVisible();
 
+    await menu.getByRole("button", { name: /^Berichten/ }).click();
+    const gesprekken = demo.getByRole("list", { name: "Gesprekken" });
+    await gesprekken.getByRole("listitem", { name: /Jonah Kim/ }).click();
+    await expect(demo.getByRole("log")).toContainText("aankoopgesprek");
+    await demo.getByRole("textbox", { name: "Bericht aan Jonah…" }).fill("Ik ben erbij");
+    await demo.getByRole("button", { name: "Versturen" }).click();
+    await expect(demo.getByRole("log")).toContainText("Ik ben erbij");
+
     await menu.getByRole("button", { name: "Team" }).click();
     await expect(demo.getByText("Ranglijst")).toBeVisible();
     // De standaardrol staat meteen in de keuzelijst, niet de placeholder.
@@ -124,4 +130,50 @@ test.describe("Northwind CRM-voorbeeld", () => {
     await expect(rij).toContainText("betaald");
     await expect(demo.getByRole("button", { name: "Betaald" })).toBeDisabled();
   });
+});
+
+test.describe("Chat", () => {
+  for (const breedte of [1280, 390]) {
+    test(`Messenger-stijl op ${breedte}px: versturen geeft vinkjes die blauw worden, smal is er een terugknop`, async ({
+      page,
+      fouten,
+    }) => {
+      void fouten;
+      await page.setViewportSize({ width: breedte, height: 900 });
+      await page.goto("/docs/componenten/chat");
+      await wachtOpPagina(page);
+      const chat = page.locator('[data-look="messenger"]').first();
+      await chat.scrollIntoViewIfNeeded();
+      const smal = (await chat.boundingBox())!.width <= 560;
+      if (smal) {
+        // Smal: eerst de lijst, na een keuze het gesprek met een terugknop.
+        await expect(chat.getByRole("log")).toBeHidden();
+        await chat.getByRole("listitem", { name: /^Lien/ }).click();
+        await expect(chat.getByRole("list", { name: "Gesprekken" })).toBeHidden();
+        await chat.getByRole("button", { name: "Terug naar gesprekken" }).click();
+        await expect(chat.getByRole("list", { name: "Gesprekken" })).toBeVisible();
+        await chat.getByRole("listitem", { name: /^Familie/ }).click();
+      } else {
+        await expect(chat.getByRole("button", { name: "Terug naar gesprekken" })).toBeHidden();
+      }
+      const veld = chat.getByRole("textbox", { name: "Bericht" });
+      await expect(chat.getByRole("button", { name: "Spraakbericht opnemen" })).toBeVisible();
+      await veld.fill("Tot zondag!");
+      await chat.getByRole("button", { name: "Versturen" }).click();
+      const bel = chat.locator('[data-from="me"]').filter({ hasText: "Tot zondag!" });
+      await expect(bel).toContainText("Verzonden");
+      await expect(bel).toContainText("Gelezen");
+      const kleur = await bel.locator('[data-receipt="read"]').evaluate((el) => getComputedStyle(el).color);
+      const blauw = await chat.evaluate((el) => {
+        const proef = document.createElement("span");
+        proef.style.color = "var(--blue)";
+        el.appendChild(proef);
+        const waarde = getComputedStyle(proef).color;
+        proef.remove();
+        return waarde;
+      });
+      expect(kleur).toBe(blauw);
+      expect(smal).toBe(breedte < 600);
+    });
+  }
 });
