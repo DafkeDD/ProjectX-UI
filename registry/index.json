@@ -1229,7 +1229,7 @@
     {
       "name": "dock",
       "title": "Dock",
-      "description": "Rij iconen die opzwelt onder de muis, zoals de dock van macOS.",
+      "description": "Rij iconen die opzwelt onder de muis, zoals de dock van macOS, of rond als radiaal menu.",
       "category": "Motion",
       "dependencies": [],
       "requires": [

@@ -1104,15 +1104,20 @@ export const COMPONENTS: ComponentEntry[] = [
   {
     slug: "dock",
     name: "Dock",
-    description: "Rij iconen die opzwelt onder de muis, zoals de dock van macOS.",
+    description: "Rij iconen die opzwelt onder de muis, zoals de dock van macOS, of rond als radiaal menu.",
     category: "Motion",
     files: ["../motion/dock.tsx", "../motion/motion.css"],
     requires: ["motion"],
-    demos: [{ key: "dock-basic", title: "Zes iconen", align: "block" }],
+    isUpdated: true,
+    demos: [
+      { key: "dock-basic", title: "Zes iconen", align: "block" },
+      { key: "dock-radial", title: "Radiaal menu", description: "variant=\"radial\": ronde achtergrond, iconen in een cirkel en een knop in het midden die het menu opent en sluit.", align: "block", isNew: true },
+    ],
     props: ["DockProps", "DockItemProps"],
     notes: [
       "De afstand tot de muis stuurt de grootte via een spring per item; distance bepaalt hoe breed het effect uitwaaiert.",
       "Met vertical staat de dock rechtop en meet hij de muis op de y-as.",
+      "Met variant=\"radial\" staan de iconen in een cirkel op een ronde achtergrond; radius, startAngle en center sturen de vorm, open={false} vouwt ze naar het midden.",
       "Bij prefers-reduced-motion blijven de iconen op hun rustige grootte staan.",
     ],
   },

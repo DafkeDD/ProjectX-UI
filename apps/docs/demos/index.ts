@@ -59,6 +59,7 @@ import DensityBasic from "./density-basic";
 import DialogBasic from "./dialog-basic";
 import DialogForm from "./dialog-form";
 import DockBasic from "./dock-basic";
+import DockRadial from "./dock-radial";
 import DownloadbuttonBasic from "./downloadbutton-basic";
 import DrawerBasic from "./drawer-basic";
 import DropdownBasic from "./dropdown-basic";
@@ -252,6 +253,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "dialog-basic": DialogBasic,
   "dialog-form": DialogForm,
   "dock-basic": DockBasic,
+  "dock-radial": DockRadial,
   "downloadbutton-basic": DownloadbuttonBasic,
   "drawer-basic": DrawerBasic,
   "dropdown-basic": DropdownBasic,

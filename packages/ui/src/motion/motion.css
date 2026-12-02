@@ -545,6 +545,34 @@
 }
 .lui-dock-vertical .lui-dock-dot { bottom: auto; left: -5px; top: 50%; transform: translateY(-50%); }
 
+/* Radiaal: ronde achtergrond, iconen op een cirkel rond het midden. */
+.lui-dock-radial {
+  position: relative; display: block; padding: 0;
+  --lui-dock-span: calc(2 * var(--lui-dock-radius) + var(--lui-dock-max) + 20px);
+  width: var(--lui-dock-span); height: var(--lui-dock-span);
+  border-radius: 50%;
+  /* Binnenste schijf (lichter) loopt tot net binnen de iconenring. */
+  --lui-dock-inner: calc(var(--lui-dock-radius) - var(--lui-dock-size) / 2 - 10px);
+  background: radial-gradient(circle closest-side, var(--surface) 0 var(--lui-dock-inner), var(--surface-2) calc(var(--lui-dock-inner) + 1px));
+}
+.lui-dock-radial .lui-dock-slot {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(calc(-50% + var(--lui-dock-x)), calc(-50% + var(--lui-dock-y)));
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow);
+  transition-delay: calc(var(--lui-dock-i, 0) * 25ms);
+}
+.lui-dock-radial[data-state="closed"] .lui-dock-slot {
+  transform: translate(-50%, -50%) scale(.2); opacity: 0; pointer-events: none;
+}
+.lui-dock-radial .lui-dock-item { border-radius: 50%; }
+.lui-dock-center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lui-dock-radial .lui-dock-slot { transition: none; }
+}
+
 /* ---------- AnimatedList ---------- */
 .lui-animlist { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .lui-animlist-item { list-style: none; }

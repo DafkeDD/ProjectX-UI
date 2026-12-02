@@ -25,7 +25,7 @@ const styles = join(root, "packages/ui/src/styles");
 const args = process.argv.slice(2);
 const outIdx = args.indexOf("--out");
 const out = outIdx === -1 ? join(root, ".tmp-compare") : args[outIdx + 1];
-const alleen = args.filter((a, i) => !a.startsWith("--") && i !== outIdx + 1);
+const alleen = args.filter((a, i) => !a.startsWith("--") && (outIdx === -1 || i !== outIdx + 1));
 mkdirSync(out, { recursive: true });
 
 const keys = readdirSync(join(html, "css"))
@@ -59,7 +59,7 @@ const pagina = (css, body) =>
   `<style>*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important;caret-color:transparent!important}</style></head>` +
   `<body style="padding:24px;width:960px"><div id="stage" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center">${body}</div></body></html>`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {});
 const page = await browser.newPage({ viewport: { width: 1010, height: 700 } });
 const resultaten = [];
 for (const k of keys) {

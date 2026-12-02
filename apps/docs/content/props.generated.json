@@ -12762,6 +12762,39 @@
         "required": false,
         "type": "boolean",
         "description": ""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"bar\" | \"radial\"",
+        "description": "\"bar\" (standaard): een rij. \"radial\": de iconen staan in een cirkel op een ronde achtergrond, zoals een radiaal menu.",
+        "default": "\"radial\""
+      },
+      {
+        "name": "radius",
+        "required": false,
+        "type": "number",
+        "description": "Radiaal: straal van de cirkel waarop de iconen staan (px). Standaard berekend uit het aantal."
+      },
+      {
+        "name": "startAngle",
+        "required": false,
+        "type": "number",
+        "description": "Radiaal: hoek van het eerste icoon in graden; -90 = bovenaan, met de klok mee.",
+        "default": "-90"
+      },
+      {
+        "name": "center",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Radiaal: inhoud in het midden, bv. een knop die het menu opent en sluit."
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": "Radiaal: false vouwt de iconen naar het midden (verborgen voor muis en schermlezer).",
+        "default": "true"
       }
     ]
   },
