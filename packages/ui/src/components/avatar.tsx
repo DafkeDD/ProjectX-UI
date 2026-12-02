@@ -19,11 +19,12 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 export function initialsFrom(name: string): string {
-  return name
-    .split(" ")
-    .filter(Boolean)
+  // Enkel woorden die met een letter of cijfer beginnen; Array.from knipt een emoji niet doormidden.
+  const woorden = name.split(" ").filter((part) => /^[\p{L}\p{N}]/u.test(part));
+  if (woorden.length === 0) return Array.from(name.trim())[0] ?? "";
+  return woorden
     .slice(0, 2)
-    .map((part) => part[0])
+    .map((part) => Array.from(part)[0])
     .join("")
     .toUpperCase();
 }
