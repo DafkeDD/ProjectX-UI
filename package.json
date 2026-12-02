@@ -1,16 +1,19 @@
 {
   "name": "customui",
   "private": true,
-  "packageManager": "pnpm@10.28.0",
-  "scripts": {
-    "dev": "node scripts/check-install.mjs && pnpm --filter docs dev",
-    "build": "node scripts/check-install.mjs && pnpm --filter docs build",
-    "start": "pnpm --filter docs start",
-    "registry:build": "pnpm --filter docs registry:build",
-    "typecheck": "node scripts/check-install.mjs && pnpm --filter docs typecheck",
-    "test": "pnpm registry:build && node --test packages/cli/test/*.test.mjs"
-  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "engines": {
     "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/check-install.mjs && npm run dev -w docs",
+    "build": "node scripts/check-install.mjs && npm run build -w docs",
+    "start": "npm run start -w docs",
+    "registry:build": "npm run registry:build -w docs",
+    "typecheck": "node scripts/check-install.mjs && npm run typecheck -w docs",
+    "test": "npm run registry:build && node --test packages/cli/test/*.test.mjs"
   }
 }

@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm registry:build && next dev",
-    "build": "pnpm registry:build && next build",
+    "dev": "npm run registry:build && next dev",
+    "build": "npm run registry:build && next build",
     "start": "next start",
     "registry:build": "node scripts/build-registry.mjs",
     "typecheck": "tsc --noEmit"

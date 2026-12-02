@@ -1,5 +1,5 @@
 // Bouwt de registry die de CLI gebruikt (public/r/**) en genereert de plain-CSS demo's.
-// Draai: pnpm registry:build
+// Draai: npm run registry:build
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

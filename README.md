@@ -30,21 +30,21 @@ packages/cli/               `customui` CLI (init, add, list), zonder externe dep
 
 ## Snel starten
 
-Vereist: **Node.js 20+** en **pnpm** (eenmalig aanzetten met `corepack enable`, of `npm install -g pnpm`).
+Vereist: **Node.js 20+** en npm (zit bij Node). Het project gebruikt npm workspaces.
 
 ```bash
-pnpm install      # 1. eerst de dependencies installeren (eenmalig, en na elke update)
-pnpm dev          # 2. docs-site op http://localhost:3000
+npm install       # 1. eerst de dependencies installeren (eenmalig, en na elke update)
+npm run dev       # 2. docs-site op http://localhost:3000
 ```
 
-Krijg je `'next' is not recognized` of `next: command not found`, dan is stap 1 overgeslagen: draai `pnpm install`.
+Krijg je `'next' is not recognized` of `next: command not found`, dan is stap 1 overgeslagen: draai `npm install`.
 
 ## Ontwikkelen
 
 ```bash
-pnpm build        # registry + productiebuild van de docs
-pnpm typecheck
-pnpm test         # CLI-tests (init/add in een tijdelijk project)
+npm run build     # registry + productiebuild van de docs
+npm run typecheck
+npm test          # CLI-tests (init/add in een tijdelijk project)
 ```
 
 ## Gebruiken in ProjectX
