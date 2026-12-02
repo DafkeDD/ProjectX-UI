@@ -7,7 +7,7 @@ It works like shadcn/ui — same composition, same copy-paste approach — but *
 of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `packages/ui/src`.
 
 ```
-165 components · 4 languages · 2 themes · 3 densities · 0 UI dependencies in the core
+166 components · 4 languages · 6 themes · 3 densities · 0 UI dependencies in the core
 ```
 
 | Category | Count | For |
@@ -20,7 +20,7 @@ of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `pac
 | Dates & scheduling | 8 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
 | Layout | 11 | AppShell, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
 | Feedback | 5 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 11 | Optional, behind `@projectx/ui/motion` |
+| Motion | 23 | Dock, CardCarousel (Fold / Dust), NumberFlow … mostly behind the optional `@projectx/ui/motion` |
 
 ---
 
@@ -52,7 +52,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 The library
 │  │  └─ src/
-│  │     ├─ components/   142 components (.tsx + .css per component)
+│  │     ├─ components/   143 components (.tsx + .css per component)
 │  │     ├─ motion/       23 components behind @projectx/ui/motion (optional)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positioning, dates
 │  │     ├─ icons/        in-house icon set (one path per glyph)

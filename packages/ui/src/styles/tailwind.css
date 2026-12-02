@@ -167,6 +167,9 @@
   0%, 100% { rotate: 0deg; } 20% { rotate: -12deg; } 40% { rotate: 10deg; } 60% { rotate: -6deg; } 80% { rotate: 3deg; }
 }
 @keyframes lui-badge-ping { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }
+@property --lui-cc-bend { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --lui-cc-from { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --lui-cc-to { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @keyframes lui-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes lui-chart-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
 @keyframes lui-chart-draw {

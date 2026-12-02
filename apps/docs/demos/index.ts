@@ -30,6 +30,8 @@ import ButtonVariants from "./button-variants";
 import CalendarBasic from "./calendar-basic";
 import CalendarMultiple from "./calendar-multiple";
 import CardBasic from "./card-basic";
+import CardcarouselDust from "./cardcarousel-dust";
+import CardcarouselFold from "./cardcarousel-fold";
 import CarouselBasic from "./carousel-basic";
 import CategorybarBasic from "./categorybar-basic";
 import ChartBar from "./chart-bar";
@@ -225,6 +227,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "calendar-basic": CalendarBasic,
   "calendar-multiple": CalendarMultiple,
   "card-basic": CardBasic,
+  "cardcarousel-dust": CardcarouselDust,
+  "cardcarousel-fold": CardcarouselFold,
   "carousel-basic": CarouselBasic,
   "categorybar-basic": CategorybarBasic,
   "chart-bar": ChartBar,

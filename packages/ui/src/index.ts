@@ -48,6 +48,7 @@ export * from "./components/breadcrumb";
 export * from "./components/button";
 export * from "./components/calendar";
 export * from "./components/carousel";
+export * from "./components/card-carousel";
 export * from "./components/card";
 export * from "./components/category-bar";
 export * from "./components/chart";

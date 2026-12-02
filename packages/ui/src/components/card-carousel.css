@@ -1,0 +1,146 @@
+/* ============================ CardCarousel ============================ */
+/* Geregistreerd, zodat de buiging (Fold) en de kleuren (Dust) kunnen animeren en uitgelezen worden. */
+@property --lui-cc-bend { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --lui-cc-from { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --lui-cc-to { syntax: "<color>"; inherits: true; initial-value: transparent; }
+
+.lui-cc { position: relative; width: 100%; min-width: 0; }
+
+.lui-cc-stage {
+  position: relative; display: grid; place-items: center;
+  padding: 28px 0 40px; margin-bottom: -22px; overflow: hidden;
+  perspective: 1100px;
+  touch-action: pan-y; user-select: none; outline: none;
+  border-radius: var(--r-xl);
+}
+.lui-cc-stage:focus-visible { box-shadow: var(--ring); }
+
+.lui-cc-slide {
+  grid-area: 1 / 1; position: relative;
+  width: var(--lui-cc-w); max-width: 74%;
+  transform-style: preserve-3d;
+  transform: translateX(calc(var(--lui-cc-o) * 78%)) scale(calc(1 - var(--lui-cc-abs) * .16));
+  opacity: calc(1 - var(--lui-cc-abs) * .3);
+  transition:
+    transform 650ms var(--ease-out),
+    opacity 650ms var(--ease-out),
+    --lui-cc-bend 650ms var(--ease-out);
+  cursor: pointer;
+}
+.lui-cc-slide[data-active] { cursor: auto; }
+.lui-cc-slide[data-hidden] { opacity: 0; pointer-events: none; }
+.lui-cc-slide[data-jump] { transition: opacity 650ms var(--ease-out); }
+
+.lui-cc-face { position: relative; }
+.lui-cc-item { display: block; }
+
+/* ---------- Fold: buren buigen naar achteren als een gebogen blad ---------- */
+.lui-cc-fold .lui-cc-slide {
+  transform:
+    translateX(calc(var(--lui-cc-o) * 70%))
+    translateZ(calc(var(--lui-cc-abs) * -60px))
+    rotateY(calc(var(--lui-cc-o) * -20deg));
+}
+/* Opacity op een 3D-houder maakt hem plat: in Fold dimmen de buren met brightness,
+   en wordt alleen op de bladeren (face, strook) doorzichtigheid gezet. */
+.lui-cc-fold .lui-cc-slide { opacity: 1; }
+.lui-cc-fold .lui-cc-slide[data-hidden] { visibility: hidden; }
+/* Zodra de kaart buigt, nemen de stroken het over van de echte kaart. */
+.lui-cc-fold .lui-cc-face { opacity: clamp(0, calc(1 - var(--lui-cc-bend) * 40), 1); }
+.lui-cc-strips {
+  position: absolute; inset: 0; pointer-events: none;
+  transform-style: preserve-3d;
+}
+/* Elke strook ligt op een cilinder: hoek θ = u·Θ, met Θ de buiging (in radialen).
+   Zo sluiten de stroken naadloos aan, hoe ver de kaart ook buigt.
+   100cqw is de breedte van de kaart (de slide is een container). */
+.lui-cc-fold .lui-cc-slide { container-type: inline-size; }
+.lui-cc-strip {
+  position: absolute; top: 0; bottom: 0;
+  /* 1/12 van de kaart (FOLD_STROKEN), aan elke kant een pixel breder: zo blijft er nooit een naad. */
+  left: calc(var(--lui-cc-s) * 100cqw / 12 - 1px);
+  width: calc(100cqw / 12 + 2px); overflow: hidden;
+  --lui-cc-t: max(calc(var(--lui-cc-bend) * .8), .0001);
+  opacity: clamp(0, calc(var(--lui-cc-bend) * 40), 1);
+  transform:
+    translateX(calc((sin(calc(var(--lui-cc-u) * var(--lui-cc-t) * 1rad)) / (2 * var(--lui-cc-t)) - var(--lui-cc-u) / 2) * 100cqw))
+    translateZ(calc((cos(calc(var(--lui-cc-u) * var(--lui-cc-t) * 1rad)) - 1) / (2 * var(--lui-cc-t)) * 100cqw))
+    rotateY(calc(var(--lui-cc-u) * var(--lui-cc-t) * 1rad));
+  /* Verder naar achteren = iets donkerder, zodat de bocht leesbaar is. */
+  filter: brightness(calc(1 - var(--lui-cc-bend) * (.14 + (1 - var(--lui-cc-depth)) * .14)));
+}
+
+/* De volledige kaart, zo verschoven dat precies deze strook zichtbaar is. */
+.lui-cc-strip-inner { width: 100cqw; margin-left: calc(1px - var(--lui-cc-s) * 100cqw / 12); }
+
+/* ---------- Dust: de kaart valt uiteen in deeltjes ---------- */
+.lui-cc-dust .lui-cc-slide { --lui-cc-dust: 1; }
+.lui-cc-dust .lui-cc-slide[data-active] { --lui-cc-dust: 0; }
+.lui-cc-dust .lui-cc-face {
+  mask-image: linear-gradient(90deg, transparent calc(var(--lui-cc-dust) * 125% - 25%), black calc(var(--lui-cc-dust) * 125%));
+}
+.lui-cc-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  /* Onder de kaarten: de deeltjes vallen nooit over de actieve kaart. */
+  pointer-events: none; z-index: 5;
+}
+
+/* ---------- Bediening ---------- */
+.lui-cc-controls {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-top: 10px;
+}
+.lui-cc-dots { display: flex; align-items: center; gap: 7px; }
+.lui-cc-dot {
+  width: 7px; height: 7px; padding: 0; border: none; cursor: pointer;
+  border-radius: var(--r-full); background: var(--border-strong);
+  transition: width var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.lui-cc-dot:hover { background: var(--text-3); }
+.lui-cc-dot[data-active] { width: 18px; background: var(--accent); }
+.lui-cc-dot:focus-visible { outline: none; box-shadow: var(--ring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-cc-slide, .lui-cc-slide[data-jump] { transition: opacity var(--dur) var(--ease); }
+  .lui-cc-fold .lui-cc-slide { transform: translateX(calc(var(--lui-cc-o) * 70%)) scale(.9); }
+  .lui-cc-fold .lui-cc-face { opacity: 1; }
+  .lui-cc-strips { display: none; }
+}
+
+/* ============================ GradientCard ============================ */
+.lui-gc {
+  --lui-cc-from: var(--accent);
+  --lui-cc-to: color-mix(in srgb, var(--accent) 55%, var(--violet));
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  aspect-ratio: 4 / 5; padding: 20px 20px 18px;
+  border-radius: var(--r-2xl); overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, white 24%, transparent), transparent 60%),
+    linear-gradient(155deg, var(--lui-cc-from), var(--lui-cc-to));
+  box-shadow: var(--sh-lg);
+}
+.lui-gc-amber { --lui-cc-from: color-mix(in srgb, var(--amber) 85%, white); --lui-cc-to: color-mix(in srgb, var(--red) 70%, var(--amber)); }
+.lui-gc-blue { --lui-cc-from: color-mix(in srgb, var(--blue) 70%, white); --lui-cc-to: color-mix(in srgb, var(--blue) 75%, var(--violet)); }
+.lui-gc-green { --lui-cc-from: color-mix(in srgb, var(--green) 75%, white); --lui-cc-to: color-mix(in srgb, var(--green) 60%, var(--blue)); }
+.lui-gc-violet { --lui-cc-from: color-mix(in srgb, var(--violet) 70%, white); --lui-cc-to: color-mix(in srgb, var(--violet) 70%, var(--blue)); }
+.lui-gc-red { --lui-cc-from: color-mix(in srgb, var(--red) 65%, white); --lui-cc-to: color-mix(in srgb, var(--red) 75%, var(--violet)); }
+
+.lui-gc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.lui-gc-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lui-gc-label { font-size: var(--fs-md); font-weight: 650; letter-spacing: -.01em; }
+.lui-gc-sublabel { font-size: var(--fs-sm); opacity: .8; }
+.lui-gc-icon {
+  display: grid; place-items: center; flex: none;
+  width: 34px; height: 34px; border-radius: var(--r-full);
+  background: color-mix(in srgb, white 22%, transparent);
+}
+.lui-gc-chart { flex: 1; min-height: 0; display: flex; align-items: flex-end; }
+.lui-gc-chart svg { width: 100%; height: auto; max-height: 100%; display: block; }
+.lui-gc-value {
+  display: flex; align-items: baseline; gap: 4px;
+  font-size: 52px; font-weight: 700; letter-spacing: -.04em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.lui-gc-unit { font-size: 20px; font-weight: 600; letter-spacing: 0; opacity: .85; }
+.lui-gc-footer { font-size: var(--fs-sm); opacity: .85; }

@@ -7,7 +7,7 @@ Werkt zoals shadcn/ui — dezelfde compositie, dezelfde copy-paste-aanpak — ma
 code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/src`.
 
 ```
-165 componenten · 4 talen · 2 thema's · 3 dichtheden · 0 UI-dependencies in de kern
+166 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
 ```
 
 | Categorie | Aantal | Waarvoor |
@@ -20,7 +20,7 @@ code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/
 | Datum & planning | 8 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
 | Layout | 11 | AppShell, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
 | Feedback | 5 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 11 | Optioneel, achter `@projectx/ui/motion` |
+| Motion | 23 | Dock, CardCarousel (Fold / Dust), NumberFlow … meestal achter het optionele `@projectx/ui/motion` |
 
 ---
 
@@ -52,7 +52,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 De library
 │  │  └─ src/
-│  │     ├─ components/   142 componenten (.tsx + .css per component)
+│  │     ├─ components/   143 componenten (.tsx + .css per component)
 │  │     ├─ motion/       23 componenten achter @projectx/ui/motion (optioneel)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positionering, datums
 │  │     ├─ icons/        eigen icon set (één path per glyph)

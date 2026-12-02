@@ -60,3 +60,42 @@ test.describe("Zoekvenster", () => {
     await context.close();
   });
 });
+
+test.describe("CardCarousel", () => {
+  test("Fold: de buren buigen echt in 3D en de knop wisselt van kaart", async ({ page, fouten }) => {
+    void fouten;
+    await page.goto("/docs/componenten/card-carousel");
+    await wachtOpPagina(page);
+    const carrousel = page.locator('[data-effect="fold"]').first();
+    await carrousel.scrollIntoViewIfNeeded();
+    await expect(carrousel.getByRole("group")).toHaveAccessibleName("Kaart 2 van 4");
+    // Een buurkaart: de buitenste strook staat gedraaid en naar achteren, de kaart zelf is onzichtbaar.
+    const buur = carrousel.locator("[data-lui-cc-slide]").first();
+    await expect
+      .poll(() => buur.evaluate((el) => getComputedStyle(el.lastElementChild!.firstElementChild!).transform))
+      .toMatch(/^matrix3d/);
+    await expect
+      .poll(() => buur.evaluate((el) => getComputedStyle(el.firstElementChild!).opacity))
+      .toBe("0");
+    await carrousel.getByRole("button", { name: "Volgende kaart" }).click();
+    await expect(carrousel.getByRole("group")).toHaveAccessibleName("Kaart 3 van 4");
+  });
+
+  test("Dust: na een wissel tekent het canvas gekleurde deeltjes", async ({ page, fouten }) => {
+    void fouten;
+    await page.goto("/docs/componenten/card-carousel");
+    await wachtOpPagina(page);
+    const carrousel = page.locator('[data-effect="dust"]').first();
+    await carrousel.scrollIntoViewIfNeeded();
+    await carrousel.getByRole("button", { name: "Volgende kaart" }).click();
+    await expect(carrousel.getByRole("group")).toHaveAccessibleName("Kaart 4 van 4");
+    const gekleurd = () =>
+      carrousel.locator("canvas").evaluate((c: HTMLCanvasElement) => {
+        const data = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+        let n = 0;
+        for (let i = 3; i < data.length; i += 4) if (data[i] > 0) n += 1;
+        return n;
+      });
+    await expect.poll(gekleurd).toBeGreaterThan(200);
+  });
+});

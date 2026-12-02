@@ -1286,6 +1286,130 @@
       }
     ]
   },
+  "GradientCardProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "tone",
+        "required": false,
+        "type": "GradientCardTone",
+        "description": "Kleurverloop van de kaart; gebouwd uit de thematokens.",
+        "default": "\"accent\""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine titel bovenaan, bv. \"Coffee roast\"."
+      },
+      {
+        "name": "sublabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Regel onder de titel, bv. \"Batch 27\"."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Icoon rechtsboven."
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Het grote getal."
+      },
+      {
+        "name": "unit",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Eenheid naast het getal, bv. \"°C\"."
+      },
+      {
+        "name": "footer",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Regel onderaan, bv. \"Eerste kraak over 1:40\"."
+      }
+    ]
+  },
+  "CardCarouselProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "effect",
+        "required": false,
+        "type": "CardCarouselEffect",
+        "description": "Overgang tussen de kaarten: - `slide` schuift en verkleint de buren; - `fold` buigt de buren in 3D naar achteren; - `dust` laat de kaart uiteenvallen in gekleurde deeltjes, de buren zijn wolkjes.",
+        "default": "\"slide\""
+      },
+      {
+        "name": "index",
+        "required": false,
+        "type": "number",
+        "description": "Actieve kaart (gecontroleerd)."
+      },
+      {
+        "name": "defaultIndex",
+        "required": false,
+        "type": "number",
+        "description": "Actieve kaart bij de start (ongecontroleerd).",
+        "default": "0"
+      },
+      {
+        "name": "onIndexChange",
+        "required": false,
+        "type": "(index: number) => void",
+        "description": ""
+      },
+      {
+        "name": "loop",
+        "required": false,
+        "type": "boolean",
+        "description": "Na de laatste kaart terug naar de eerste.",
+        "default": "true"
+      },
+      {
+        "name": "controls",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon de knoppen en stippen onder de kaarten.",
+        "default": "true"
+      },
+      {
+        "name": "cardWidth",
+        "required": false,
+        "type": "number | string",
+        "description": "Breedte van één kaart.",
+        "default": "280"
+      },
+      {
+        "name": "previousLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Vorige kaart\""
+      },
+      {
+        "name": "nextLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Volgende kaart\""
+      },
+      {
+        "name": "dotLabel",
+        "required": false,
+        "type": "(nummer: number, totaal: number) => string",
+        "description": "Label per stip; krijgt het nummer en het totaal."
+      }
+    ]
+  },
+  "CardCarouselItemProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": []
+  },
   "CardProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [

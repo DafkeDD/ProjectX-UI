@@ -1486,6 +1486,26 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "card-carousel",
+    name: "CardCarousel",
+    description: "Grote kleurverloopkaarten naast elkaar, met een Fold- of Dust-overgang.",
+    category: "Motion",
+    files: ["card-carousel.tsx", "card-carousel.css"],
+    dependsOn: ["button"],
+    isNew: true,
+    demos: [
+      { key: "cardcarousel-fold", title: "Fold", description: "De buren buigen in 3D naar achteren, als een gebogen blad.", align: "block", isNew: true },
+      { key: "cardcarousel-dust", title: "Dust", description: "De kaart valt uiteen in gekleurde deeltjes; de buren zijn wolkjes stof.", align: "block", isNew: true },
+    ],
+    props: ["CardCarouselProps", "GradientCardProps"],
+    notes: [
+      "Bedienen kan met de knoppen, de stippen, de pijltjestoetsen, vegen of een klik op een buurkaart.",
+      "effect=\"slide\" (standaard) schuift en verkleint; \"fold\" buigt de buren met acht verticale stroken; \"dust\" tekent deeltjes op een canvas dat alleen loopt zolang het in beeld is.",
+      "GradientCard haalt zijn kleurverloop uit de thematokens (tone amber, blue, green, violet, red of accent); de deeltjes van Dust nemen die kleuren over.",
+      "Geen extra packages: alles is CSS, een canvas en een paar regels JavaScript. Bij prefers-reduced-motion valt alles terug op een rustige overgang zonder deeltjes.",
+    ],
+  },
+  {
     slug: "timeline",
     name: "Timeline",
     description: "Verticale lijn met gebeurtenissen: audit-log, dossierverloop, statuswissels.",
