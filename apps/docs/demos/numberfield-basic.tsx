@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Field, NumberField, Stack } from "@dafke/ui";
+import { Field, NumberField, Stack } from "@projectx/ui";
 
 export default function Demo() {
   const [aantal, setAantal] = useState<number | null>(3);

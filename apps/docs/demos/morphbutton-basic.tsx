@@ -1,6 +1,6 @@
 "use client";
-import { Row, Stack, Text } from "@dafke/ui";
-import { MorphButton } from "@dafke/ui/motion";
+import { Row, Stack, Text } from "@projectx/ui";
+import { MorphButton } from "@projectx/ui/motion";
 
 const wacht = (ms: number) => new Promise<void>((klaar) => window.setTimeout(klaar, ms));
 

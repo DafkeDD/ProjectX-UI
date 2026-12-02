@@ -1,5 +1,5 @@
 "use client";
-import { Button, Icon, SkipLink, Stack, Text, VisuallyHidden } from "@dafke/ui";
+import { Button, Icon, SkipLink, Stack, Text, VisuallyHidden } from "@projectx/ui";
 
 export default function Demo() {
   return (

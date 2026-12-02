@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Card, CardContent, Chip, Composer, Icon } from "@dafke/ui";
+import { Card, CardContent, Chip, Composer, Icon } from "@projectx/ui";
 
 export default function Demo() {
   const [regels, setRegels] = useState<string[]>([]);

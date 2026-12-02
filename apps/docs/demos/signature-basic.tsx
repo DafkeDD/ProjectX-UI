@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Button, Icon, Signature, Stack, Text, type SignatureHandle } from "@dafke/ui";
+import { Button, Icon, Signature, Stack, Text, type SignatureHandle } from "@projectx/ui";
 
 export default function Demo() {
   const pad = useRef<SignatureHandle>(null);

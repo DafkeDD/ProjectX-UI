@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Badge, Icon, Text, Tree, TreeItem } from "@dafke/ui";
+import { Badge, Icon, Text, Tree, TreeItem } from "@projectx/ui";
 
 export default function Demo() {
   const [gekozen, setGekozen] = useState("packages/ui/src/components/button.tsx");

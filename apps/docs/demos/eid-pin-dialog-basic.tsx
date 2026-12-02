@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, EidPinDialog } from "@dafke/ui";
+import { Button, EidPinDialog } from "@projectx/ui";
 
 type Status = "idle" | "signing" | "done" | "error";
 

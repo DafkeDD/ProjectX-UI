@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Field, Input, QrCode, Segmented } from "@dafke/ui";
+import { Field, Input, QrCode, Segmented } from "@projectx/ui";
 
 export default function Demo() {
   const [waarde, setWaarde] = useState("https://dafke.ui/docs/componenten/qr-code");

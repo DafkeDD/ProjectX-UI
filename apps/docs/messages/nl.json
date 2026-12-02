@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Dafke UI",
-    "description": "Een volledig eigen React component library op basis van het Dafke UI-design. Geen shadcn, geen Radix, geen externe UI-dependencies."
+    "title": "ProjectX UI",
+    "description": "Een volledig eigen React component library op basis van het ProjectX UI-design. Geen shadcn, geen Radix, geen externe UI-dependencies."
   },
   "nav": {
     "subtitle": "Design system",
@@ -34,7 +34,7 @@
   "home": {
     "badge": "{count} componenten · volledig eigen code",
     "titleLine1": "Je eigen component library,",
-    "titleLine2": "gebouwd op het Dafke UI-design.",
+    "titleLine2": "gebouwd op het ProjectX UI-design.",
     "intro": "Werkt zoals shadcn — dezelfde compositie, dezelfde copy-paste-aanpak — maar zonder één regel code van shadcn, Radix of welke UI-library dan ook. Alles staat in jouw repo.",
     "ctaComponents": "Bekijk de componenten",
     "ctaInstall": "Installatie",
@@ -47,11 +47,11 @@
       },
       "tokens": {
         "title": "Alle kleuren uit één bron",
-        "text": "Elke kleur, radius en schaduw komt uit het Dafke UI-design. Componenten gebruiken uitsluitend tokens, nooit een hardcoded hex."
+        "text": "Elke kleur, radius en schaduw komt uit het ProjectX UI-design. Componenten gebruiken uitsluitend tokens, nooit een hardcoded hex."
       },
       "copyPaste": {
         "title": "Copy-paste, jouw code",
-        "text": "Zoals shadcn: `npx dafke-ui add button` kopieert de bron in je project. Je bezit de componenten en past ze aan wanneer je wil."
+        "text": "Zoals shadcn: `npx projectx-ui add button` kopieert de bron in je project. Je bezit de componenten en past ze aan wanneer je wil."
       },
       "theme": {
         "title": "Licht én donker",
@@ -81,7 +81,7 @@
   },
   "intro": {
     "badge": "Introductie",
-    "lead": "Een eigen React component library, opgebouwd uit het Dafke UI-design. De API voelt aan als shadcn — compositie met sub-componenten, <code>asChild</code>, controlled én uncontrolled — maar er zit geen enkele regel externe UI-code in. Geen shadcn, geen Radix, geen Headless UI, geen cva, geen clsx: alles staat in <code>packages/ui/src</code>.",
+    "lead": "Een eigen React component library, opgebouwd uit het ProjectX UI-design. De API voelt aan als shadcn — compositie met sub-componenten, <code>asChild</code>, controlled én uncontrolled — maar er zit geen enkele regel externe UI-code in. Geen shadcn, geen Radix, geen Headless UI, geen cva, geen clsx: alles staat in <code>packages/ui/src</code>.",
     "buildTitle": "Opbouw",
     "buildBadge": "{done}/{total} stappen",
     "buildDesc": "De library groeit stap voor stap. Elke stap voegt componenten én hun docs toe.",
@@ -95,7 +95,7 @@
     "getA11y": "Toegankelijk",
     "getA11yText": "ARIA-rollen, toetsenbordnavigatie en zichtbare focus op elk interactief component.",
     "rulesTitle": "Regels van dit design system",
-    "rule1Title": "Alle kleuren komen uit het Dafke UI-design",
+    "rule1Title": "Alle kleuren komen uit het ProjectX UI-design",
     "rule1Body": "Componenten gebruiken uitsluitend CSS-variabelen (<code>var(--accent)</code>, <code>var(--surface)</code>, …). Wil je herkleuren? Pas <code>tokens.css</code> aan en de hele library volgt.",
     "rule2Title": "Eén klassenprefix",
     "rule2Body": "Elke klasse begint met <code>lui-</code>, dus niets botst met bestaande CSS in je projecten.",
@@ -107,7 +107,7 @@
   "install": {
     "badge": "Aan de slag",
     "title": "Installatie",
-    "lead": "Dafke UI werkt in elk React-project met een bundler (Next.js, Vite, Remix). Je hebt twee manieren: componenten kopiëren met de CLI, of de monorepo rechtstreeks gebruiken.",
+    "lead": "ProjectX UI werkt in elk React-project met een bundler (Next.js, Vite, Remix). Je hebt twee manieren: componenten kopiëren met de CLI, of de monorepo rechtstreeks gebruiken.",
     "s1Title": "1 · De monorepo lokaal draaien",
     "s1Text": "Dit is de documentatiesite die je nu bekijkt, met alle bronbestanden ernaast.",
     "s1Structure": "Structuur: <code>packages/ui</code> (de library), <code>packages/cli</code> (de add-CLI), <code>apps/docs</code> (deze site) en <code>registry/</code> (gegenereerde JSON).",
@@ -116,11 +116,11 @@
     "stepAdd": "component kopiëren",
     "stepImport": "importeren",
     "stepImportDesc": "css + component",
-    "s2Init": "<code>init</code> maakt <code>dafke-ui.json</code> aan met je paden en kopieert de gedeelde bestanden (tokens, base-CSS, <code>cn()</code>, <code>variants()</code>, Slot, Portal, hooks en de icon set).",
+    "s2Init": "<code>init</code> maakt <code>projectx-ui.json</code> aan met je paden en kopieert de gedeelde bestanden (tokens, base-CSS, <code>cn()</code>, <code>variants()</code>, Slot, Portal, hooks en de icon set).",
     "npmTitle": "Nog niet op npm?",
-    "npmBody": "Koppel de CLI dan eenmalig vanuit deze monorepo met <code>cd packages/cli && npm link</code>. Daarna werkt <code>dafke-ui init</code> in elk project op je machine, en vindt de CLI de registry vanzelf. Of geef een pad of URL mee met <code>--registry</code>, bijvoorbeeld de raw-URL van <code>registry/index.json</code> op GitHub.",
+    "npmBody": "Koppel de CLI dan eenmalig vanuit deze monorepo met <code>cd packages/cli && npm link</code>. Daarna werkt <code>projectx-ui init</code> in elk project op je machine, en vindt de CLI de registry vanzelf. Of geef een pad of URL mee met <code>--registry</code>, bijvoorbeeld de raw-URL van <code>registry/index.json</code> op GitHub.",
     "s2Index": "De CLI houdt ook <code>components/ui/index.ts</code> bij, zodat je alles importeert via <code>@/components/ui</code>. Interne hulpbestanden (<code>cn</code>, <code>hooks</code>, <code>anchor</code> …) staan er bewust niet in; die importeer je rechtstreeks, bv. <code>@/components/ui/cn</code>.",
-    "s2Update": "<code>update</code> haalt de nieuwste versie van alles wat al in je project staat en installeert meteen de componenten die intussen aan de registry zijn toegevoegd. Bestanden die je zelf aangepast hebt blijven staan — die worden overgeslagen tenzij je <code>--force</code> meegeeft. Bekijk vooraf wat er zou gebeuren met <code>--dry-run</code>, of blijf bij wat je al hebt met <code>--only-installed</code>. Daarvoor houdt de CLI <code>dafke-ui.lock.json</code> bij; commit dat bestand mee.",
+    "s2Update": "<code>update</code> haalt de nieuwste versie van alles wat al in je project staat en installeert meteen de componenten die intussen aan de registry zijn toegevoegd. Bestanden die je zelf aangepast hebt blijven staan — die worden overgeslagen tenzij je <code>--force</code> meegeeft. Bekijk vooraf wat er zou gebeuren met <code>--dry-run</code>, of blijf bij wat je al hebt met <code>--only-installed</code>. Daarvoor houdt de CLI <code>projectx-ui.lock.json</code> bij; commit dat bestand mee.",
     "s3Title": "3 · CSS inladen",
     "s3Text": "Importeer één stylesheet in je globale CSS. De volgorde maakt niet uit; alles werkt met cascade-vrije klassen.",
     "twTitle": "Tailwind is niet verplicht",
@@ -139,7 +139,7 @@
     "badge": "Fundament",
     "title": "Thema & tokens",
     "lead": "Elke kleur in deze library komt uit één bestand: <code>tokens.css</code>. Componenten schrijven nooit een hex-waarde — ze gebruiken alleen variabelen. Pas een token aan en de volledige UI verandert mee, in licht én donker.",
-    "sourceTitle": "Bron: het Dafke UI-design",
+    "sourceTitle": "Bron: het ProjectX UI-design",
     "sourceBody": "De waarden hieronder zijn exact overgenomen uit het admin-paneel-design. Wil je een tweede merk ondersteunen? Kopieer het <code>:root</code>-blok en overschrijf het onder een eigen selector, bijvoorbeeld <code>[data-brand=\"klant-x\"]</code>.",
     "dark": "donker",
     "radiusTitle": "Radius & schaduw",
@@ -161,7 +161,7 @@
   },
   "tokenGroups": {
     "accent": "Accent",
-    "accentDesc": "De teal-accentkleur van het Dafke UI-design en zijn tinten.",
+    "accentDesc": "De teal-accentkleur van het ProjectX UI-design en zijn tinten.",
     "surfaces": "Oppervlakken",
     "surfacesDesc": "Achtergronden, kaarten en randen.",
     "text": "Tekst",
@@ -182,6 +182,6 @@
     "installReactCss": "Kopieert {files} naar je project, met hun afhankelijkheden.",
     "installReactTailwind": "Kopieert de Tailwind-versie van {name} naar je project.",
     "installHtmlCss": "Laad de stylesheet en kopieer de HTML uit de voorbeelden hieronder.",
-    "installHtmlTailwind": "Voeg de DafkeDD UI-tokens toe aan je Tailwind v4-CSS en kopieer de HTML uit de voorbeelden hieronder."
+    "installHtmlTailwind": "Voeg de ProjectX UI-tokens toe aan je Tailwind v4-CSS en kopieer de HTML uit de voorbeelden hieronder."
   }
 }

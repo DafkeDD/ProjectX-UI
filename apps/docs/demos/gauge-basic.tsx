@@ -1,5 +1,5 @@
 "use client";
-import { Gauge, Row } from "@dafke/ui";
+import { Gauge, Row } from "@projectx/ui";
 
 export default function Demo() {
   return (

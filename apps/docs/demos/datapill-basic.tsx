@@ -1,5 +1,5 @@
 "use client";
-import { Card, CardContent, DataPill, Icon, SectionHeader } from "@dafke/ui";
+import { Card, CardContent, DataPill, Icon, SectionHeader } from "@projectx/ui";
 
 export default function Demo() {
   return (

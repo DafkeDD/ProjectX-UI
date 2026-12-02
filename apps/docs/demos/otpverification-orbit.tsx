@@ -1,6 +1,6 @@
 "use client";
-import { Icon } from "@dafke/ui";
-import { OtpVerification } from "@dafke/ui/motion";
+import { Icon } from "@projectx/ui";
+import { OtpVerification } from "@projectx/ui/motion";
 
 export default function Demo() {
   return (

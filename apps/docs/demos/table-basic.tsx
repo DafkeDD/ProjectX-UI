@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import {
   Avatar, Badge, Button, Icon, Input, Pagination, Table, TableBody, TableCell, TableHead, TableHeader,
   TableRow, TableToolbar,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 const RIJEN = [
   { naam: "ITWORXS BV", contact: "Davey Verhoeven", seats: 24, status: "actief", bedrag: 696 },

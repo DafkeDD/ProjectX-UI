@@ -10,7 +10,7 @@ import {
   Icon,
   Input,
   SsoButton,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 export default function Demo() {
   const [bezig, setBezig] = useState<string | null>(null);

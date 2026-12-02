@@ -1,5 +1,5 @@
 "use client";
-import { Button, Citations, CitationMark, Stack, UsageQuota } from "@dafke/ui";
+import { Button, Citations, CitationMark, Stack, UsageQuota } from "@projectx/ui";
 
 const BRONNEN = [
   {

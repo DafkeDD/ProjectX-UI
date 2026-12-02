@@ -35,7 +35,7 @@ function maakRepo(versie: string) {
   mkdirSync(join(dir, "registry"));
   writeFileSync(
     join(dir, "registry/index.json"),
-    JSON.stringify({ name: "dafke-ui", version: versie, components: [{ name: "button" }] }, null, 2) + "\n"
+    JSON.stringify({ name: "projectx-ui", version: versie, components: [{ name: "button" }] }, null, 2) + "\n"
   );
   return dir;
 }

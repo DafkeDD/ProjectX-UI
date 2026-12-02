@@ -1,5 +1,5 @@
 "use client";
-import { ContributionGraph } from "@dafke/ui";
+import { ContributionGraph } from "@projectx/ui";
 
 /** Vaste pseudotoevallige reeks: dezelfde uitkomst op server en client. */
 const EIND = new Date(2026, 8, 19);

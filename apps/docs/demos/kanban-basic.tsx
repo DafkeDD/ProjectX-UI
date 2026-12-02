@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Avatar, Badge, Button, Icon, Kanban, Text, type KanbanCard } from "@dafke/ui";
+import { Avatar, Badge, Button, Icon, Kanban, Text, type KanbanCard } from "@projectx/ui";
 
 const BEGIN: Record<string, KanbanCard[]> = {
   todo: [

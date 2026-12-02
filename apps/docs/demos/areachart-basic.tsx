@@ -1,5 +1,5 @@
 "use client";
-import { AreaChart, Stack, Text } from "@dafke/ui";
+import { AreaChart, Stack, Text } from "@projectx/ui";
 
 const MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep"];
 

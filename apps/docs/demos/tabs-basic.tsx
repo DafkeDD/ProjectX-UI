@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Icon, Tabs, TabsContent, TabsList, TabsTrigger } from "@dafke/ui";
+import { Badge, Icon, Tabs, TabsContent, TabsList, TabsTrigger } from "@projectx/ui";
 
 export default function Demo() {
   return (

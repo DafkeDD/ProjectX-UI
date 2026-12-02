@@ -1,5 +1,5 @@
 "use client";
-import { Separator } from "@dafke/ui";
+import { Separator } from "@projectx/ui";
 
 export default function Demo() {
   return (

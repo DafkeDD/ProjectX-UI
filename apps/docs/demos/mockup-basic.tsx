@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Icon, MockupBrowser, MockupPhone, MockupWindow, Segmented } from "@dafke/ui";
+import { Badge, Icon, MockupBrowser, MockupPhone, MockupWindow, Segmented } from "@projectx/ui";
 import { useState } from "react";
 
 export default function Demo() {

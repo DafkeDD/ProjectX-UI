@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Button, Icon, useCopyToClipboard } from "@dafke/ui";
+import { Button, Icon, useCopyToClipboard } from "@projectx/ui";
 
 const KEYWORDS = new Set([
   "import", "from", "export", "default", "function", "return", "const", "let", "var", "if", "else",

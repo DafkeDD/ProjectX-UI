@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, EidStatus, type EidPhase } from "@dafke/ui";
+import { Button, EidStatus, type EidPhase } from "@projectx/ui";
 
 // Altijd de nieuwste versie van het eID-programma (GitHub-release van DafkeDD_EID).
 const DOWNLOADS = {

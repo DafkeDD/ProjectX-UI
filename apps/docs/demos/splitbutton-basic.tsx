@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { DropdownMenuItem, DropdownMenuSeparator, Icon, Row, SplitButton, Text } from "@dafke/ui";
+import { DropdownMenuItem, DropdownMenuSeparator, Icon, Row, SplitButton, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [laatste, setLaatste] = useState("—");

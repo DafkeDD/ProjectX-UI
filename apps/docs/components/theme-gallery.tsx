@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { Badge, Button, Input, Progress, Switch, useTheme } from "@dafke/ui";
+import { Badge, Button, Input, Progress, Switch, useTheme } from "@projectx/ui";
 import themes from "../../../packages/ui/src/styles/themes.json";
 
 /** Toont elk thema als mini-voorbeeld; met "Gebruiken" zet je het voor de hele site. */

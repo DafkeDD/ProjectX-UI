@@ -1,5 +1,5 @@
 "use client";
-import { Button, ToastProvider, useToast } from "@dafke/ui";
+import { Button, ToastProvider, useToast } from "@projectx/ui";
 
 function Knoppen() {
   const toast = useToast();

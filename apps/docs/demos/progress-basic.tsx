@@ -1,5 +1,5 @@
 "use client";
-import { Progress, ProgressCircle } from "@dafke/ui";
+import { Progress, ProgressCircle } from "@projectx/ui";
 
 export default function Demo() {
   return (

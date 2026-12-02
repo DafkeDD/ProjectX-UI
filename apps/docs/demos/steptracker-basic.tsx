@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Button, Icon, StepTracker, type StepTrackerStep } from "@dafke/ui";
+import { Button, Icon, StepTracker, type StepTrackerStep } from "@projectx/ui";
 
 const STAPPEN: StepTrackerStep[] = [
   { id: "besteld", title: "Bestelling geplaatst", detail: "Bevestigd", time: "9:14", icon: <Icon name="file" /> },

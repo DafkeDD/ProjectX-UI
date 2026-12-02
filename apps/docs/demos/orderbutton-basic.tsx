@@ -1,5 +1,5 @@
 "use client";
-import { OrderButton } from "@dafke/ui/motion";
+import { OrderButton } from "@projectx/ui/motion";
 
 export default function Demo() {
   return (

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Alert, Badge, Button, Icon } from "@dafke/ui";
+import { Alert, Badge, Button, Icon } from "@projectx/ui";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { COMPONENTS, componentBySlug, entryTag } from "@/content/catalog";
 import { CodeBlock } from "@/components/code-block";
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const component = componentBySlug(slug);
   return {
-    title: component ? `${component.name} — Dafke UI` : "Dafke UI",
+    title: component ? `${component.name} — ProjectX UI` : "ProjectX UI",
     description: component?.description,
   };
 }
@@ -69,7 +69,7 @@ export default async function ComponentPage({
         tailwindSource={hasTailwind ? uiSource(`tailwind/${component.slug}.tsx`) : undefined}
         reactCss={
           <>
-            <CodeBlock standalone code={`npx dafke-ui add ${component.slug}`} />
+            <CodeBlock standalone code={`npx projectx-ui add ${component.slug}`} />
             <p className="docs-p">
               {t("copies")}{" "}
               {component.files.map((file, fileIndex) => (

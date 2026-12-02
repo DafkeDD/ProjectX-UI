@@ -1,5 +1,5 @@
 "use client";
-import { Input, Label } from "@dafke/ui";
+import { Input, Label } from "@projectx/ui";
 
 export default function Demo() {
   return (

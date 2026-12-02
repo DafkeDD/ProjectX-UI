@@ -1,5 +1,5 @@
 "use client";
-import { Button, Icon, Row } from "@dafke/ui";
+import { Button, Icon, Row } from "@projectx/ui";
 
 // Met asChild wordt de knop jouw eigen element — hier een gewone <a>, maar
 // next/link of een router-link werkt net zo. Iconen en spinner komen erin.

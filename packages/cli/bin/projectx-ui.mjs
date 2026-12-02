@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * dafke-ui — kopieert componenten uit de registry naar je project.
+ * projectx-ui — kopieert componenten uit de registry naar je project.
  * Zelfde idee als de shadcn-CLI, volledig zelf geschreven, zonder dependencies.
  *
- *   npx dafke-ui init
- *   npx dafke-ui add button card dialog
- *   npx dafke-ui add --all
- *   npx dafke-ui add button --style tailwind
- *   npx dafke-ui update
- *   npx dafke-ui list
+ *   npx projectx-ui init
+ *   npx projectx-ui add button card dialog
+ *   npx projectx-ui add --all
+ *   npx projectx-ui add button --style tailwind
+ *   npx projectx-ui update
+ *   npx projectx-ui list
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname, basename, relative } from "node:path";
@@ -38,7 +38,7 @@ const fail = (message) => {
   process.exit(1);
 };
 
-const CONFIG_FILE = "dafke-ui.json";
+const CONFIG_FILE = "projectx-ui.json";
 const DEFAULT_CONFIG = {
   componentsDir: "components/ui",
   cssEntry: "components/ui/ui.css",
@@ -49,7 +49,7 @@ const DEFAULT_CONFIG = {
 
 const STYLES = ["css", "tailwind"];
 
-const LOCK_FILE = "dafke-ui.lock.json";
+const LOCK_FILE = "projectx-ui.lock.json";
 
 let registryPath = null;
 
@@ -72,7 +72,7 @@ function readLock() {
 
 function writeLock(lock, registry) {
   const ordered = {
-    name: "dafke-ui",
+    name: "projectx-ui",
     version: registry.version,
     bijgewerkt: new Date().toISOString(),
     shared: lock.shared,
@@ -88,7 +88,7 @@ function writeLock(lock, registry) {
 async function loadRegistry(explicit) {
   const candidates = [
     explicit,
-    process.env.DAFKE_UI_REGISTRY,
+    process.env.PROJECTX_UI_REGISTRY,
     findUp("registry/index.json"),
     join(here, "../registry/index.json"),
     // Ook buiten de monorepo (bv. na `npm link`): de registry naast deze CLI.
@@ -148,7 +148,7 @@ function ensureCssImport(config, cssFileName) {
     writeFileSync(
       entry,
       [
-        "/* Dafke UI — verzamelbestand.",
+        "/* ProjectX UI — verzamelbestand.",
         "   Importeer dit een keer in je globale stylesheet. */",
         line,
         "",
@@ -177,7 +177,7 @@ function ensureIndexExport(config, fileName, sourcePath = fileName) {
   const line = `export * from "./${fileName.replace(/\.tsx?$/, "")}";`;
 
   if (!existsSync(entry)) {
-    writeFileSync(entry, ["/* Dafke UI — bijgehouden door de CLI. */", line, ""].join("\n"));
+    writeFileSync(entry, ["/* ProjectX UI — bijgehouden door de CLI. */", line, ""].join("\n"));
     return;
   }
 
@@ -299,7 +299,7 @@ async function cmdInit(args) {
     log(`En installeer: ${c.teal}npm i tailwind-merge${c.reset}`);
   }
   log();
-  log(`Volgende stap: ${c.teal}npx dafke-ui add button${c.reset}`);
+  log(`Volgende stap: ${c.teal}npx projectx-ui add button${c.reset}`);
 }
 
 async function readComponentPayload(name) {
@@ -318,7 +318,7 @@ async function readComponentPayload(name) {
 async function cmdAdd(args) {
   const registry = await loadRegistry(flag(args, "--registry"));
   const config = readConfig();
-  if (!config) fail(`Geen ${CONFIG_FILE} gevonden. Draai eerst \`npx dafke-ui init\`.`);
+  if (!config) fail(`Geen ${CONFIG_FILE} gevonden. Draai eerst \`npx projectx-ui init\`.`);
 
   const force = args.includes("--force") || args.includes("-f");
   const all = args.includes("--all");
@@ -389,7 +389,7 @@ function meldPackages(components, style = "css") {
 async function cmdUpdate(args) {
   const registry = await loadRegistry(flag(args, "--registry"));
   const config = readConfig();
-  if (!config) fail(`Geen ${CONFIG_FILE} gevonden. Draai eerst \`npx dafke-ui init\`.`);
+  if (!config) fail(`Geen ${CONFIG_FILE} gevonden. Draai eerst \`npx projectx-ui init\`.`);
 
   const force = args.includes("--force") || args.includes("-f");
   const dryRun = args.includes("--dry-run") || args.includes("-n");
@@ -530,7 +530,7 @@ async function cmdList(args) {
   }
 
   log();
-  log(`${c.bold}Dafke UI${c.reset} ${c.dim}v${registry.version} - ${registry.components.length} componenten${c.reset}`);
+  log(`${c.bold}ProjectX UI${c.reset} ${c.dim}v${registry.version} - ${registry.components.length} componenten${c.reset}`);
   for (const [category, items] of groups) {
     log();
     log(`${c.teal}${category}${c.reset}`);
@@ -558,10 +558,10 @@ async function main() {
       return cmdList(args);
     case "--version":
     case "-v":
-      return log(`dafke-ui ${JSON.parse(readFileSync(join(here, "..", "package.json"), "utf8")).version}`);
+      return log(`projectx-ui ${JSON.parse(readFileSync(join(here, "..", "package.json"), "utf8")).version}`);
     default:
       log();
-      log(`${c.bold}dafke-ui${c.reset} — je eigen componenten, in je eigen project.`);
+      log(`${c.bold}projectx-ui${c.reset} — je eigen componenten, in je eigen project.`);
       log();
       log(`  ${c.teal}init${c.reset}                 tokens, basis-CSS en hulpfuncties kopieren`);
       log(`  ${c.teal}add <namen...>${c.reset}       componenten kopieren (met hun afhankelijkheden)`);

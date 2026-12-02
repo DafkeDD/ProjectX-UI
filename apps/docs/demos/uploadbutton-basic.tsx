@@ -1,5 +1,5 @@
 "use client";
-import { UploadButton } from "@dafke/ui/motion";
+import { UploadButton } from "@projectx/ui/motion";
 
 export default function Demo() {
   return (

@@ -1,5 +1,5 @@
 "use client";
-import { Field, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@dafke/ui";
+import { Field, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@projectx/ui";
 
 export default function Demo() {
   return (

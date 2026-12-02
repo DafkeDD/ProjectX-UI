@@ -1,5 +1,5 @@
 "use client";
-import { Avatar, Badge, HoverCard, HoverCardContent, HoverCardTrigger, Icon } from "@dafke/ui";
+import { Avatar, Badge, HoverCard, HoverCardContent, HoverCardTrigger, Icon } from "@projectx/ui";
 
 export default function Demo() {
   return (

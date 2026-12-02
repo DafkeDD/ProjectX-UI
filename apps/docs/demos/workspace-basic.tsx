@@ -2,7 +2,7 @@
 import {
   Badge, Button, Card, CardContent, Checkbox, Icon, ListRow, Progress, RowList,
   SectionHeader, Workspace, WorkspaceMain, WorkspacePanel, WorkspaceRail,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 const STAPPEN = ["Anamnese", "Metingen", "Onderzoek", "Besluit", "Afronden"];
 

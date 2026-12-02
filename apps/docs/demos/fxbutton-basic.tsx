@@ -1,5 +1,5 @@
 "use client";
-import { FxButton, Text, type FxEffect } from "@dafke/ui";
+import { FxButton, Text, type FxEffect } from "@projectx/ui";
 
 const KNOPPEN: Array<{ effect: FxEffect; label: string; hoverLabel?: string; naam: string }> = [
   { effect: "typewriter", label: "Quantum", hoverLabel: "Klaar voor start", naam: "Typemachine" },

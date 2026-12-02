@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Icon, ResizableGroup, ResizableHandle, ResizablePanel } from "@dafke/ui";
+import { Icon, ResizableGroup, ResizableHandle, ResizablePanel } from "@projectx/ui";
 
 export default function Demo() {
   const [verdeling, setVerdeling] = useState([32, 68]);

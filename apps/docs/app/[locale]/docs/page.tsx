@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Alert, Badge, Button, Card, CardContent, Icon } from "@dafke/ui";
+import { Alert, Badge, Button, Card, CardContent, Icon } from "@projectx/ui";
 import { COMPONENTS, componentsByCategory, entryTag } from "@/content/catalog";
 import { DocsTag } from "@/components/docs-tag";
 import { richTags } from "@/components/rich";
@@ -44,7 +44,7 @@ export default async function DocsIntroPage({ params }: { params: Promise<{ loca
   return (
     <div className="docs-body">
       <Badge tone="accent">{t("badge")}</Badge>
-      <h1 className="docs-title" style={{ marginTop: 14 }}>Dafke UI</h1>
+      <h1 className="docs-title" style={{ marginTop: 14 }}>ProjectX UI</h1>
       <p className="docs-lead">{t.rich("lead", richTags)}</p>
 
       <div className="docs-section">

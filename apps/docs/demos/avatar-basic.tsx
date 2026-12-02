@@ -1,5 +1,5 @@
 "use client";
-import { Avatar, AvatarGroup } from "@dafke/ui";
+import { Avatar, AvatarGroup } from "@projectx/ui";
 
 export default function Demo() {
   return (

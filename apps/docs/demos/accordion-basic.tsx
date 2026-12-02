@@ -1,5 +1,5 @@
 "use client";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Icon } from "@dafke/ui";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Icon } from "@projectx/ui";
 
 export default function Demo() {
   return (

@@ -1,6 +1,6 @@
 "use client";
-import { Icon } from "@dafke/ui";
-import { Dock, DockItem } from "@dafke/ui/motion";
+import { Icon } from "@projectx/ui";
+import { Dock, DockItem } from "@projectx/ui/motion";
 
 const ITEMS = [
   { icon: "home", label: "Start", active: true },

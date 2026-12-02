@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Avatar, Badge, Button, DataTable, Icon, type DataTableColumn } from "@dafke/ui";
+import { Avatar, Badge, Button, DataTable, Icon, type DataTableColumn } from "@projectx/ui";
 
 interface Klant {
   id: string;

@@ -1,5 +1,5 @@
 "use client";
-import { BarChart, Card, CardContent, CardHeader, CardTitle, LineChart } from "@dafke/ui";
+import { BarChart, Card, CardContent, CardHeader, CardTitle, LineChart } from "@projectx/ui";
 
 export default function Demo() {
   return (

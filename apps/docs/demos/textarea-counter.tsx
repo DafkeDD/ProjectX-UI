@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Field, Icon, Stack, Text, Textarea } from "@dafke/ui";
+import { Field, Icon, Stack, Text, Textarea } from "@projectx/ui";
 
 function Tool({ name, label }: { name: "heart" | "link" | "image"; label: string }) {
   return (

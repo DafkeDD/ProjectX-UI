@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
   AppShell, Avatar, Badge, Content, Icon, PageHeader, Sidebar, SidebarBrand, SidebarFooter, SidebarItem,
   SidebarNav, SidebarSection, Topbar, TopbarSpacer,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 export default function Demo() {
   const [actief, setActief] = useState("tenants");

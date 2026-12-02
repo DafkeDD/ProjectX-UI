@@ -1,5 +1,5 @@
 "use client";
-import { Button, Card, EmptyState, Icon } from "@dafke/ui";
+import { Button, Card, EmptyState, Icon } from "@projectx/ui";
 
 export default function Demo() {
   return (

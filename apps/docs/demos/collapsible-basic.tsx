@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Badge, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@dafke/ui";
+import { Badge, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@projectx/ui";
 
 export default function Demo() {
   const [open, setOpen] = useState(true);

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Badge, Button, Card, Icon, Input, Stack, Text, Tour } from "@dafke/ui";
+import { Badge, Button, Card, Icon, Input, Stack, Text, Tour } from "@projectx/ui";
 
 export default function Demo() {
   const [open, setOpen] = useState(false);

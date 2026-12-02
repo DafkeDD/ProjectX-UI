@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Avatar, Stack, Text } from "@dafke/ui";
-import { HoldToConfirm, SwipeToDelete } from "@dafke/ui/motion";
+import { Avatar, Stack, Text } from "@projectx/ui";
+import { HoldToConfirm, SwipeToDelete } from "@projectx/ui/motion";
 
 const BEGIN = [
   { id: 1, naam: "Offerte De Vries Bouw", detail: "Verstuurd op 12 september" },

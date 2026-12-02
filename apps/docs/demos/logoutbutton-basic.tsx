@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { LogoutButton, Row, Text } from "@dafke/ui";
+import { LogoutButton, Row, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [teller, setTeller] = useState(0);

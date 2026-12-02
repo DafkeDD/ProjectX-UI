@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Editable, Stack, Text } from "@dafke/ui";
+import { Editable, Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [titel, setTitel] = useState("Kwartaalrapport Q3");

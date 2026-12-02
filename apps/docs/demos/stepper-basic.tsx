@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Stepper } from "@dafke/ui";
+import { Button, Stepper } from "@projectx/ui";
 
 const STAPPEN = [
   { label: "App kiezen", description: "Uit de marketplace" },

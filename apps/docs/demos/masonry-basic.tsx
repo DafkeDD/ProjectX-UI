@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Card, Masonry, Text } from "@dafke/ui";
+import { Badge, Card, Masonry, Text } from "@projectx/ui";
 
 const ITEMS = [
   { titel: "Tokens", hoogte: 96, tekst: "Kleur, ruimte en radius komen uit één bestand.", tone: "accent" as const },

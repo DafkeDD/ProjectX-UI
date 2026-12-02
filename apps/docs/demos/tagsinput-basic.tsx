@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Field, Stack, TagsInput, Text } from "@dafke/ui";
+import { Field, Stack, TagsInput, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [tags, setTags] = useState(["urgent", "nazicht"]);

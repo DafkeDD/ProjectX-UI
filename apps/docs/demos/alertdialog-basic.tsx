@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { AlertDialog, Button, ConfirmProvider, Icon, useConfirm } from "@dafke/ui";
+import { AlertDialog, Button, ConfirmProvider, Icon, useConfirm } from "@projectx/ui";
 
 export default function Demo() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Calendar, Card, CardContent, type DateRange, formatDate, formatDateRange } from "@dafke/ui";
+import { Calendar, Card, CardContent, type DateRange, formatDate, formatDateRange } from "@projectx/ui";
 
 export default function Demo() {
   // Vandaag pas in de browser kiezen: de pagina wordt vooraf gerenderd, en de

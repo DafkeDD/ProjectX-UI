@@ -1,7 +1,7 @@
 "use client";
-import { Code, CodeBlock, Stack, Text } from "@dafke/ui";
+import { Code, CodeBlock, Stack, Text } from "@projectx/ui";
 
-const VOORBEELD = `import { Tree, TreeItem } from "@dafke/ui";
+const VOORBEELD = `import { Tree, TreeItem } from "@projectx/ui";
 
 export function Mappen() {
   // De boom onthoudt zelf welke takken openstaan.
@@ -21,7 +21,7 @@ export default function Demo() {
       <Text variant="small" tone="muted">
         Losse code in een zin schrijf je met <Code>&lt;Code&gt;</Code>, zoals <Code>npm run dev</Code>.
       </Text>
-      <CodeBlock code={"npm install\nnpx dafke-ui add tree"} language="shell" />
+      <CodeBlock code={"npm install\nnpx projectx-ui add tree"} language="shell" />
     </Stack>
   );
 }

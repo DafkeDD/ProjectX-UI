@@ -9,7 +9,7 @@ import {
   Icon,
   Row,
   Text,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 export default function Demo() {
   return (

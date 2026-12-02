@@ -1,5 +1,5 @@
 "use client";
-import { Icon, Sparkline, Stat, StatGrid } from "@dafke/ui";
+import { Icon, Sparkline, Stat, StatGrid } from "@projectx/ui";
 
 export default function Demo() {
   return (

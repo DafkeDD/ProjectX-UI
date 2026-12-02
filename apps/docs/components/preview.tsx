@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { Alert, Icon, Segmented } from "@dafke/ui";
+import { Alert, Icon, Segmented } from "@projectx/ui";
 import { DEMOS } from "../demos";
 import { TW_DEMOS } from "../demos-tw";
 import { CodeBlock } from "./code-block";

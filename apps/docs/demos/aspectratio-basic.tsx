@@ -1,5 +1,5 @@
 "use client";
-import { AspectRatio, Segmented } from "@dafke/ui";
+import { AspectRatio, Segmented } from "@projectx/ui";
 import { useState } from "react";
 
 export default function Demo() {

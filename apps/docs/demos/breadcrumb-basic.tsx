@@ -1,5 +1,5 @@
 "use client";
-import { Breadcrumb, BreadcrumbItem, Icon } from "@dafke/ui";
+import { Breadcrumb, BreadcrumbItem, Icon } from "@projectx/ui";
 
 export default function Demo() {
   return (

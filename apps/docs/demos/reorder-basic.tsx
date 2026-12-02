@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Badge, Icon } from "@dafke/ui";
-import { ReorderList, ReorderListItem } from "@dafke/ui/motion";
+import { Badge, Icon } from "@projectx/ui";
+import { ReorderList, ReorderListItem } from "@projectx/ui/motion";
 
 interface Taak {
   id: string;

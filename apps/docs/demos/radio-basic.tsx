@@ -1,5 +1,5 @@
 "use client";
-import { Radio, RadioGroup } from "@dafke/ui";
+import { Radio, RadioGroup } from "@projectx/ui";
 
 export default function Demo() {
   return (

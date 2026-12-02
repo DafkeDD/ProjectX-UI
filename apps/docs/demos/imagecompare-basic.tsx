@@ -1,5 +1,5 @@
 "use client";
-import { ImageCompare, Stack, Text } from "@dafke/ui";
+import { ImageCompare, Stack, Text } from "@projectx/ui";
 
 /** Twee varianten van dezelfde tekening: licht en donker. */
 function paneel(achtergrond: string, kaart: string, tekst: string, lijn: string) {

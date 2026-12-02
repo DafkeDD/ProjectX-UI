@@ -1,7 +1,7 @@
 "use client";
 import {
   Avatar, Badge, Button, EntityHeader, Icon, Tabs, TabsList, TabsTrigger,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 export default function Demo() {
   return (

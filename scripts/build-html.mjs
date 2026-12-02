@@ -3,8 +3,8 @@
  * statische HTML (renderToStaticMarkup). Zo komt de HTML-code op de docs-site
  * altijd exact overeen met wat het React-component rendert.
  *
- *   plain CSS → demos met @dafke/ui            → apps/docs/content/html/css/<demo>.html
- *   Tailwind  → demos met @dafke/ui/tailwind   → apps/docs/content/html/tailwind/<demo>.html
+ *   plain CSS → demos met @projectx/ui            → apps/docs/content/html/css/<demo>.html
+ *   Tailwind  → demos met @projectx/ui/tailwind   → apps/docs/content/html/tailwind/<demo>.html
  *               (alleen voor componenten die al een Tailwind-versie hebben)
  *
  * Interactie (openen, slepen, toetsenbord) zit in React; de HTML is de opmaak.
@@ -39,7 +39,7 @@ function entrySource(style) {
   const lines = [
     `import * as React from "react";`,
     `import { renderToStaticMarkup } from "react-dom/server";`,
-    `import { ThemeProvider } from "@dafke/ui";`,
+    `import { ThemeProvider } from "@projectx/ui";`,
   ];
   const demoDir = style === "tailwind" ? "demos-tw" : "demos";
   demoKeys.forEach((key, i) => lines.push(`import D${i} from ${JSON.stringify(join(docs, demoDir, key + ".tsx"))};`));
@@ -68,14 +68,14 @@ function exportNames(file) {
 }
 
 /**
- * apps/docs/lib/ui-tailwind.ts (gegenereerd): alles uit @dafke/ui, maar componenten met een
+ * apps/docs/lib/ui-tailwind.ts (gegenereerd): alles uit @projectx/ui, maar componenten met een
  * Tailwind-versie worden expliciet overschreven. Gebruikt door de docs én de HTML-build.
  */
 const twIndexFile = join(docs, "lib/ui-tailwind.ts");
 function writeTailwindIndex() {
   const lines = [
     "/* Automatisch gegenereerd door scripts/build-html.mjs — niet handmatig aanpassen. */",
-    'export * from "@dafke/ui";',
+    'export * from "@projectx/ui";',
   ];
   for (const name of twComponents) {
     const file = join(twDir, name + ".tsx");
@@ -131,8 +131,8 @@ async function bundle(style) {
     logLevel: "error",
     external: ["react", "react-dom", "react/*", "react-dom/*", "motion", "motion/*"],
     alias: {
-      "@dafke/ui/motion": join(uiSrc, "motion/index.ts"),
-      "@dafke/ui": uiIndex,
+      "@projectx/ui/motion": join(uiSrc, "motion/index.ts"),
+      "@projectx/ui": uiIndex,
       "@/lib/ui-tailwind": twIndexFile,
     },
     nodePaths: [join(root, "node_modules")],
@@ -145,15 +145,15 @@ async function pretty(html) {
   return format(html, { parser: "html", printWidth: 100, htmlWhitespaceSensitivity: "ignore" });
 }
 
-/** public/dafke-ui.css: alle tokens, thema's, base en componenten in één bestand (voor plain HTML). */
+/** public/projectx-ui.css: alle tokens, thema's, base en componenten in één bestand (voor plain HTML). */
 function writeCssBundle() {
   const index = readFileSync(join(uiSrc, "styles/index.css"), "utf8");
-  const parts = ["/* DafkeDD UI — alles-in-één stylesheet. Gegenereerd door scripts/build-html.mjs. */"];
+  const parts = ["/* ProjectX UI — alles-in-één stylesheet. Gegenereerd door scripts/build-html.mjs. */"];
   for (const m of index.matchAll(/^@import\s+"(\.[^"]+)";/gm)) {
     parts.push(readFileSync(join(uiSrc, "styles", m[1]), "utf8"));
   }
   mkdirSync(join(docs, "public"), { recursive: true });
-  writeFileSync(join(docs, "public/dafke-ui.css"), parts.join("\n"));
+  writeFileSync(join(docs, "public/projectx-ui.css"), parts.join("\n"));
 }
 writeCssBundle();
 

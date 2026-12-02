@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ButtonGroup, Icon, Toggle, ToggleGroup, ToggleGroupItem } from "@dafke/ui";
+import { ButtonGroup, Icon, Toggle, ToggleGroup, ToggleGroupItem } from "@projectx/ui";
 
 export default function Demo() {
   const [vet, setVet] = useState(true);

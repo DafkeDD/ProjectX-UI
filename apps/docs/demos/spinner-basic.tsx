@@ -1,5 +1,5 @@
 "use client";
-import { Spinner } from "@dafke/ui";
+import { Spinner } from "@projectx/ui";
 
 export default function Demo() {
   return (

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Avatar, Button, Icon, Stack, Text } from "@dafke/ui";
-import { SwipeActions } from "@dafke/ui/motion";
+import { Avatar, Button, Icon, Stack, Text } from "@projectx/ui";
+import { SwipeActions } from "@projectx/ui/motion";
 
 interface Gesprek {
   id: string;

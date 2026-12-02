@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Button, Card, CardContent, Icon, SectionHeader } from "@dafke/ui";
+import { Badge, Button, Card, CardContent, Icon, SectionHeader } from "@projectx/ui";
 
 export default function Demo() {
   return (

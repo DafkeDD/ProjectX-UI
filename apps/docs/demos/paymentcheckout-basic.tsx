@@ -1,5 +1,5 @@
 "use client";
-import { PaymentCheckout } from "@dafke/ui/motion";
+import { PaymentCheckout } from "@projectx/ui/motion";
 
 export default function Demo() {
   return (

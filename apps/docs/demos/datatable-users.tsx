@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   Icon,
   type DataTableColumn,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 interface Gebruiker {
   id: string;

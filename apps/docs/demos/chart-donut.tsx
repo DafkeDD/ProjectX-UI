@@ -1,5 +1,5 @@
 "use client";
-import { Card, CardContent, CardHeader, CardTitle, DonutChart, Sparkline } from "@dafke/ui";
+import { Card, CardContent, CardHeader, CardTitle, DonutChart, Sparkline } from "@projectx/ui";
 
 export default function Demo() {
   return (

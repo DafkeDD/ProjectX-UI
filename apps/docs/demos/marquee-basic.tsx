@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Card, Icon, Marquee, Stack, Text } from "@dafke/ui";
+import { Badge, Card, Icon, Marquee, Stack, Text } from "@projectx/ui";
 
 const LOGOS = ["Antwerpen", "Gent", "Brugge", "Leuven", "Hasselt", "Kortrijk", "Mechelen", "Oostende"];
 

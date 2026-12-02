@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Icon, Timeline, TimelineItem } from "@dafke/ui";
+import { Badge, Icon, Timeline, TimelineItem } from "@projectx/ui";
 
 export default function Demo() {
   return (

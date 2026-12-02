@@ -1,5 +1,5 @@
 "use client";
-import { Field, Input } from "@dafke/ui";
+import { Field, Input } from "@projectx/ui";
 
 export default function Demo() {
   return (

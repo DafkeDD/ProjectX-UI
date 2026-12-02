@@ -58,7 +58,7 @@ jobs:
         if: steps.version.outputs.exists == 'false'
         run: |
           TAG=${{ steps.version.outputs.tag }}
-          tar -czf "dafke-ui-registry-$TAG.tar.gz" registry
+          tar -czf "projectx-ui-registry-$TAG.tar.gz" registry
           cp -r registry packages/cli/registry
           (cd packages/cli && npm pack --pack-destination ../..)
 
@@ -70,7 +70,7 @@ jobs:
           TAG=${{ steps.version.outputs.tag }}
           gh release create "$TAG" \
             --target "$GITHUB_SHA" \
-            --title "DafkeDD UI $TAG" \
+            --title "ProjectX UI $TAG" \
             --generate-notes \
-            dafke-ui-registry-$TAG.tar.gz \
-            dafke-ui-*.tgz
+            projectx-ui-registry-$TAG.tar.gz \
+            projectx-ui-*.tgz

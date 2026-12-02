@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Card, Icon, Stack, StreamingText, Text, Thinking } from "@dafke/ui";
+import { Button, Card, Icon, Stack, StreamingText, Text, Thinking } from "@projectx/ui";
 
 const ANTWOORD =
   "De offerte loopt af op 30 september. Twee posten wijken af van de vorige versie: het uurtarief ging van 78 naar 84 euro, en de post 'nazorg' is nieuw. Wil je dat ik er een korte mail van maak voor de klant?";

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Button, Stack } from "@dafke/ui";
-import { MultiStepLoader } from "@dafke/ui/motion";
+import { Button, Stack } from "@projectx/ui";
+import { MultiStepLoader } from "@projectx/ui/motion";
 
 export default function Demo() {
   const [bezig, setBezig] = useState(false);

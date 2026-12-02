@@ -1,5 +1,5 @@
 "use client";
-import { BarList, Stack, Text } from "@dafke/ui";
+import { BarList, Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   return (

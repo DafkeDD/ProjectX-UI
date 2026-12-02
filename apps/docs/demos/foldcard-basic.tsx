@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Button, FoldCard, Row, Text } from "@dafke/ui";
+import { Badge, Button, FoldCard, Row, Text } from "@projectx/ui";
 
 export default function Demo() {
   return (

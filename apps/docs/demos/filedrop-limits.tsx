@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { FileDrop, FileItem, Stack, Text } from "@dafke/ui";
+import { FileDrop, FileItem, Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [bestanden, setBestanden] = useState<Array<{ name: string; size: number }>>([]);

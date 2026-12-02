@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Badge } from "@dafke/ui";
-import { DeleteButton } from "@dafke/ui/motion";
+import { Badge } from "@projectx/ui";
+import { DeleteButton } from "@projectx/ui/motion";
 
 export default function Demo() {
   const [status, setStatus] = useState("Niets verwijderd.");

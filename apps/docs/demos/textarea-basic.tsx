@@ -1,5 +1,5 @@
 "use client";
-import { Field, Textarea } from "@dafke/ui";
+import { Field, Textarea } from "@projectx/ui";
 
 export default function Demo() {
   return (

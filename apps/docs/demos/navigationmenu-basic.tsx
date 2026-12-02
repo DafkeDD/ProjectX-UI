@@ -5,7 +5,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuSection,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 export default function Demo() {
   return (
@@ -30,7 +30,7 @@ export default function Demo() {
             <NavigationMenuLink
               href="#"
               title="CLI"
-              description="dafke-ui add button"
+              description="projectx-ui add button"
               icon={<Icon name="terminal" size={16} />}
             />
             <NavigationMenuLink

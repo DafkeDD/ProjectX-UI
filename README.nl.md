@@ -1,8 +1,8 @@
-# DafkeDD UI
+# ProjectX UI
 
 **Nederlands** · [English](README.md)
 
-Een volledig eigen React component library, gebouwd op het **DafkeDD UI-design**.
+Een volledig eigen React component library, gebouwd op het **ProjectX UI-design**.
 Werkt zoals shadcn/ui — dezelfde compositie, dezelfde copy-paste-aanpak — maar **zonder één regel
 code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/src`.
 
@@ -20,7 +20,7 @@ code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/
 | Datum & planning | 8 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
 | Layout | 11 | AppShell, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
 | Feedback | 5 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 11 | Optioneel, achter `@dafke/ui/motion` |
+| Motion | 11 | Optioneel, achter `@projectx/ui/motion` |
 
 ---
 
@@ -47,16 +47,16 @@ npm run dev        # documentatiesite op http://localhost:3000 (of 3001, 3002, .
 ## Structuur
 
 ```
-dafke-ui/
+projectx-ui/
 ├─ packages/
 │  ├─ ui/                 De library
 │  │  └─ src/
 │  │     ├─ components/   142 componenten (.tsx + .css per component)
-│  │     ├─ motion/       23 componenten achter @dafke/ui/motion (optioneel)
+│  │     ├─ motion/       23 componenten achter @projectx/ui/motion (optioneel)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positionering, datums
 │  │     ├─ icons/        eigen icon set (één path per glyph)
 │  │     └─ styles/       tokens.css + base.css + index.css
-│  └─ cli/                npx dafke-ui  (init / add / update / list)
+│  └─ cli/                npx projectx-ui  (init / add / update / list)
 ├─ apps/
 │  └─ docs/               De documentatiesite met live previews
 ├─ registry/              Gegenereerd: bron per component voor de CLI
@@ -71,26 +71,26 @@ dafke-ui/
 Zolang de CLI niet op npm staat, koppel je hem eenmalig vanuit deze repo:
 
 ```bash
-cd packages/cli && npm link            # daarna werkt `dafke-ui` overal op je machine
+cd packages/cli && npm link            # daarna werkt `projectx-ui` overal op je machine
 ```
 
 ```bash
-npx dafke-ui init                   # tokens, base-CSS en hulpfuncties
-npx dafke-ui add button card dialog # componenten kopiëren (+ afhankelijkheden)
-npx dafke-ui add --all              # alles in één keer
-npx dafke-ui update                 # alles bijwerken + nieuwe componenten erbij
-npx dafke-ui list                   # overzicht
-npx dafke-ui add button --registry https://raw.githubusercontent.com/DafkeDD/DafkeDD_UI/main/registry/index.json
+npx projectx-ui init                   # tokens, base-CSS en hulpfuncties
+npx projectx-ui add button card dialog # componenten kopiëren (+ afhankelijkheden)
+npx projectx-ui add --all              # alles in één keer
+npx projectx-ui update                 # alles bijwerken + nieuwe componenten erbij
+npx projectx-ui list                   # overzicht
+npx projectx-ui add button --registry https://raw.githubusercontent.com/DafkeDD/DafkeDD_UI/main/registry/index.json
 ```
 
-De CLI schrijft naar `components/ui/` (instelbaar in `dafke-ui.json`), herschrijft de imports naar
+De CLI schrijft naar `components/ui/` (instelbaar in `projectx-ui.json`), herschrijft de imports naar
 één platte map en houdt `components/ui/ui.css` (CSS-imports) en `components/ui/index.ts` (exports) bij. Importeer dat ene
 bestand in je globale stylesheet en je bent klaar.
 
 `update` haalt de nieuwste versie van alles wat al in je project staat, installeert meteen de componenten
 die sinds je laatste update in de registry bijgekomen zijn, en laat bestanden die je zelf aangepast hebt met
 rust — die worden overgeslagen tenzij je `--force` meegeeft. Wat er precies zou gebeuren zie je vooraf met
-`--dry-run`; met `--only-installed` blijf je bij wat je al hebt. De CLI houdt daarvoor `dafke-ui.lock.json`
+`--dry-run`; met `--only-installed` blijf je bij wat je al hebt. De CLI houdt daarvoor `projectx-ui.lock.json`
 bij (welke componenten je hebt + een hash per bestand) — commit dat bestand mee.
 
 ---
@@ -121,7 +121,7 @@ npm i motion            # alleen nodig als je hieruit importeert
 ```
 
 ```tsx
-import { MotionDrawerContent, ReorderList, SendButton } from "@dafke/ui/motion";
+import { MotionDrawerContent, ReorderList, SendButton } from "@projectx/ui/motion";
 ```
 
 | Component | Wat het toevoegt |
@@ -142,10 +142,10 @@ De actieknoppen delen één statusmachine: `useAction` (idle → busy → done o
 met een minimale speelduur zodat een snelle backend de animatie niet afkapt.
 
 `motion` staat in `package.json` als **optionele** peer dependency: importeer je niets uit
-`@dafke/ui/motion`, dan hoef je het niet te installeren en komt het ook niet in je bundel.
+`@projectx/ui/motion`, dan hoef je het niet te installeren en komt het ook niet in je bundel.
 
-De CLI houdt dat onderscheid vast: `npx dafke-ui add --all` slaat deze map over, en
-`npx dafke-ui update` installeert ze niet vanzelf. Je haalt ze er bewust bij met hun naam
+De CLI houdt dat onderscheid vast: `npx projectx-ui add --all` slaat deze map over, en
+`npx projectx-ui update` installeert ze niet vanzelf. Je haalt ze er bewust bij met hun naam
 of met `--with-extras`; daarna vertelt de CLI welk npm-package je nog nodig hebt.
 
 Ze respecteren allemaal `prefers-reduced-motion`: dan vervagen ze in plaats van te bewegen en
@@ -183,7 +183,7 @@ in `content/catalog.ts`) staan nog hardcoded in het Nederlands.
 ## Design tokens
 
 **Alle kleuren komen uit `packages/ui/src/styles/tokens.css`** — exact overgenomen uit het
-DafkeDD UI-design. Componenten schrijven nooit een hex-waarde; ze gebruiken uitsluitend variabelen:
+ProjectX UI-design. Componenten schrijven nooit een hex-waarde; ze gebruiken uitsluitend variabelen:
 
 ```css
 --accent: #0d9488;   --surface: #ffffff;   --text: #0f1729;
@@ -219,7 +219,7 @@ Elke componentpagina op de docs-site heeft twee schakelaars: **React / HTML** en
 - **React + plain CSS** — `packages/ui/src/components/*` (de `.tsx` + `.css`).
 - **React + Tailwind** — `packages/ui/src/tailwind/*`: zelfde API en namen, Tailwind
   v4-klassen, `cn` met tailwind-merge (`tailwind/tw.ts`). Vraagt `styles/tailwind.css`
-  na `@import "tailwindcss"`. Installeren met `npx dafke-ui add button --style tailwind`
+  na `@import "tailwindcss"`. Installeren met `npx projectx-ui add button --style tailwind`
   (of `init --style tailwind`). Nog niet omgezet? Dan valt de CLI terug op plain CSS.
 - **HTML** — gegenereerd door `scripts/build-html.mjs`, dat elke demo naar statische
   markup rendert, in beide stijlen. Interactieve delen (overlays, slepen) vragen eigen JS.
@@ -271,7 +271,7 @@ zichtbare focus, licht + donker.
 - Tailwind v4 draait enkel als CSS-engine (reset + utilities voor je eigen markup) en is niet verplicht.
 - Drag & drop (WeekSchedule) is eigen pointer-code: geen dnd-kit, geen react-beautiful-dnd.
 - `Sidebar` heeft een `tone="inverted"` variant: een donkere rail waarvan alle kleuren met `color-mix`
-  uit de bestaande tokens komen, dus ook die blijft binnen het DafkeDD UI-palet.
+  uit de bestaande tokens komen, dus ook die blijft binnen het ProjectX UI-palet.
 - `Workspace` stapelt op basis van zijn eigen breedte (container query), niet op vensterbreedte.
 - De vier agendaweergaven delen `ScheduleResource` en `ScheduleEvent` uit `lib/schedule.ts`, dus wisselen
   van weergave kost geen omzetting van je data.
@@ -333,8 +333,8 @@ git push
 
 Open daarna een pull request `developer → main` en merge die. De workflow
 `.github/workflows/release.yml` bouwt alles, maakt tag `vX.Y.Z` en een release met
-automatisch gegenereerde release notes, de registry (`dafke-ui-registry-vX.Y.Z.tar.gz`)
-en het CLI-pakket (`dafke-ui-X.Y.Z.tgz`). Bestaat de tag al omdat je vergat de versie
+automatisch gegenereerde release notes, de registry (`projectx-ui-registry-vX.Y.Z.tar.gz`)
+en het CLI-pakket (`projectx-ui-X.Y.Z.tgz`). Bestaat de tag al omdat je vergat de versie
 te verhogen, dan slaat de workflow de release over met een waarschuwing.
 
 Na de release zet je `developer` gelijk met `main` (fast-forward, geen extra merge-commit):

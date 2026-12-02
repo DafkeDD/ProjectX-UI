@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ColorPicker, Row, Stack, Text } from "@dafke/ui";
+import { ColorPicker, Row, Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [kleur, setKleur] = useState("#3b82f6");

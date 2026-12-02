@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Checkbox } from "@dafke/ui";
+import { Checkbox } from "@projectx/ui";
 
 export default function Demo() {
   const [items, setItems] = useState([true, false, false]);

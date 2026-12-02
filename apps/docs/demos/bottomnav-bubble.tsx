@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { BottomNav, BottomNavItem, Icon, Text } from "@dafke/ui";
+import { BottomNav, BottomNavItem, Icon, Text } from "@projectx/ui";
 
 const ITEMS = [
   { id: "home", label: "Start", icon: "home" },

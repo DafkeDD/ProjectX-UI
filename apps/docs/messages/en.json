@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Dafke UI",
-    "description": "A fully custom React component library based on the Dafke UI design. No shadcn, no Radix, no external UI dependencies."
+    "title": "ProjectX UI",
+    "description": "A fully custom React component library based on the ProjectX UI design. No shadcn, no Radix, no external UI dependencies."
   },
   "nav": {
     "subtitle": "Design system",
@@ -34,7 +34,7 @@
   "home": {
     "badge": "{count} components · fully custom code",
     "titleLine1": "Your own component library,",
-    "titleLine2": "built on the Dafke UI design.",
+    "titleLine2": "built on the ProjectX UI design.",
     "intro": "Works like shadcn — same composition, same copy-paste approach — but without a single line of code from shadcn, Radix or any other UI library. Everything lives in your own repo.",
     "ctaComponents": "Browse the components",
     "ctaInstall": "Installation",
@@ -47,11 +47,11 @@
       },
       "tokens": {
         "title": "Every color from one source",
-        "text": "Every color, radius and shadow comes from the Dafke UI design. Components use tokens only, never a hardcoded hex."
+        "text": "Every color, radius and shadow comes from the ProjectX UI design. Components use tokens only, never a hardcoded hex."
       },
       "copyPaste": {
         "title": "Copy-paste, your code",
-        "text": "Just like shadcn: `npx dafke-ui add button` copies the source into your project. You own the components and change them whenever you like."
+        "text": "Just like shadcn: `npx projectx-ui add button` copies the source into your project. You own the components and change them whenever you like."
       },
       "theme": {
         "title": "Light and dark",
@@ -81,7 +81,7 @@
   },
   "intro": {
     "badge": "Introduction",
-    "lead": "A React component library of our own, built from the Dafke UI design. The API feels like shadcn — composition with sub-components, <code>asChild</code>, controlled and uncontrolled — but there is not a single line of external UI code in it. No shadcn, no Radix, no Headless UI, no cva, no clsx: everything lives in <code>packages/ui/src</code>.",
+    "lead": "A React component library of our own, built from the ProjectX UI design. The API feels like shadcn — composition with sub-components, <code>asChild</code>, controlled and uncontrolled — but there is not a single line of external UI code in it. No shadcn, no Radix, no Headless UI, no cva, no clsx: everything lives in <code>packages/ui/src</code>.",
     "buildTitle": "How it grew",
     "buildBadge": "{done}/{total} steps",
     "buildDesc": "The library grows step by step. Each step adds components and their docs.",
@@ -95,7 +95,7 @@
     "getA11y": "Accessible",
     "getA11yText": "ARIA roles, keyboard navigation and visible focus on every interactive component.",
     "rulesTitle": "Rules of this design system",
-    "rule1Title": "Every colour comes from the Dafke UI design",
+    "rule1Title": "Every colour comes from the ProjectX UI design",
     "rule1Body": "Components use CSS variables only (<code>var(--accent)</code>, <code>var(--surface)</code>, …). Want to recolour? Change <code>tokens.css</code> and the whole library follows.",
     "rule2Title": "One class prefix",
     "rule2Body": "Every class starts with <code>lui-</code>, so nothing collides with existing CSS in your projects.",
@@ -107,7 +107,7 @@
   "install": {
     "badge": "Getting started",
     "title": "Installation",
-    "lead": "Dafke UI works in any React project with a bundler (Next.js, Vite, Remix). Two ways: copy components with the CLI, or use the monorepo directly.",
+    "lead": "ProjectX UI works in any React project with a bundler (Next.js, Vite, Remix). Two ways: copy components with the CLI, or use the monorepo directly.",
     "s1Title": "1 · Run the monorepo locally",
     "s1Text": "This is the documentation site you are looking at, with all the source files next to it.",
     "s1Structure": "Structure: <code>packages/ui</code> (the library), <code>packages/cli</code> (the add CLI), <code>apps/docs</code> (this site) and <code>registry/</code> (generated JSON).",
@@ -116,11 +116,11 @@
     "stepAdd": "copy a component",
     "stepImport": "import",
     "stepImportDesc": "css + component",
-    "s2Init": "<code>init</code> creates <code>dafke-ui.json</code> with your paths and copies the shared files (tokens, base CSS, <code>cn()</code>, <code>variants()</code>, Slot, Portal, hooks and the icon set).",
+    "s2Init": "<code>init</code> creates <code>projectx-ui.json</code> with your paths and copies the shared files (tokens, base CSS, <code>cn()</code>, <code>variants()</code>, Slot, Portal, hooks and the icon set).",
     "npmTitle": "Not on npm yet?",
-    "npmBody": "Link the CLI once from this monorepo with <code>cd packages/cli && npm link</code>. After that <code>dafke-ui init</code> works in every project on your machine and the CLI finds the registry by itself. Or pass a path or URL with <code>--registry</code>, for example the raw URL of <code>registry/index.json</code> on GitHub.",
+    "npmBody": "Link the CLI once from this monorepo with <code>cd packages/cli && npm link</code>. After that <code>projectx-ui init</code> works in every project on your machine and the CLI finds the registry by itself. Or pass a path or URL with <code>--registry</code>, for example the raw URL of <code>registry/index.json</code> on GitHub.",
     "s2Index": "The CLI also maintains <code>components/ui/index.ts</code>, so you import everything through <code>@/components/ui</code>. Internal helpers (<code>cn</code>, <code>hooks</code>, <code>anchor</code> …) are deliberately left out; import those directly, e.g. <code>@/components/ui/cn</code>.",
-    "s2Update": "<code>update</code> pulls the latest version of everything already in your project and installs the components that have been added to the registry since. Files you changed yourself stay as they are — they are skipped unless you pass <code>--force</code>. Preview what would happen with <code>--dry-run</code>, or stick to what you have with <code>--only-installed</code>. The CLI keeps <code>dafke-ui.lock.json</code> for this; commit that file.",
+    "s2Update": "<code>update</code> pulls the latest version of everything already in your project and installs the components that have been added to the registry since. Files you changed yourself stay as they are — they are skipped unless you pass <code>--force</code>. Preview what would happen with <code>--dry-run</code>, or stick to what you have with <code>--only-installed</code>. The CLI keeps <code>projectx-ui.lock.json</code> for this; commit that file.",
     "s3Title": "3 · Load the CSS",
     "s3Text": "Import one stylesheet into your global CSS. The order does not matter; everything uses cascade-free classes.",
     "twTitle": "Tailwind is not required",
@@ -139,7 +139,7 @@
     "badge": "Foundation",
     "title": "Theme & tokens",
     "lead": "Every colour in this library comes from one file: <code>tokens.css</code>. Components never write a hex value — they only use variables. Change a token and the whole UI follows, in light and dark.",
-    "sourceTitle": "Source: the Dafke UI design",
+    "sourceTitle": "Source: the ProjectX UI design",
     "sourceBody": "The values below are taken verbatim from the admin panel design. Need a second brand? Copy the <code>:root</code> block and override it under your own selector, for example <code>[data-brand=\"client-x\"]</code>.",
     "dark": "dark",
     "radiusTitle": "Radius & shadow",
@@ -161,7 +161,7 @@
   },
   "tokenGroups": {
     "accent": "Accent",
-    "accentDesc": "The teal accent colour of the Dafke UI design and its tints.",
+    "accentDesc": "The teal accent colour of the ProjectX UI design and its tints.",
     "surfaces": "Surfaces",
     "surfacesDesc": "Backgrounds, cards and borders.",
     "text": "Text",
@@ -182,6 +182,6 @@
     "installReactCss": "Copies {files} into your project, with their dependencies.",
     "installReactTailwind": "Copies the Tailwind version of {name} into your project.",
     "installHtmlCss": "Load the stylesheet and copy the HTML from the examples below.",
-    "installHtmlTailwind": "Add the DafkeDD UI tokens to your Tailwind v4 CSS and copy the HTML from the examples below."
+    "installHtmlTailwind": "Add the ProjectX UI tokens to your Tailwind v4 CSS and copy the HTML from the examples below."
   }
 }

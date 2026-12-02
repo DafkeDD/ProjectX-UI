@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Rating } from "@dafke/ui";
+import { Rating } from "@projectx/ui";
 
 export default function Demo() {
   const [score, setScore] = useState(3.5);

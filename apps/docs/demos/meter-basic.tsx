@@ -1,5 +1,5 @@
 "use client";
-import { Meter, Stack } from "@dafke/ui";
+import { Meter, Stack } from "@projectx/ui";
 
 export default function Demo() {
   return (

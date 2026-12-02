@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { EidReaderPicker } from "@dafke/ui";
+import { EidReaderPicker } from "@projectx/ui";
 
 const readers = [
   { name: "Alcor Micro USB Smart Card Reader 0", cardPresent: true },

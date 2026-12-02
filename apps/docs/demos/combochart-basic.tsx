@@ -1,5 +1,5 @@
 "use client";
-import { ComboChart } from "@dafke/ui";
+import { ComboChart } from "@projectx/ui";
 
 export default function Demo() {
   return (

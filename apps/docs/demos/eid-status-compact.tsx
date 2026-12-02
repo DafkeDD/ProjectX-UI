@@ -1,5 +1,5 @@
 "use client";
-import { EidStatus } from "@dafke/ui";
+import { EidStatus } from "@projectx/ui";
 
 export default function Demo() {
   return (

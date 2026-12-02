@@ -1,5 +1,5 @@
 "use client";
-import { Badge } from "@dafke/ui";
+import { Badge } from "@projectx/ui";
 
 export default function Demo() {
   return (

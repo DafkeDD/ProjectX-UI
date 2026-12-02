@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Button, Icon, Row, Stack, Text } from "@dafke/ui";
-import { NumberFlow } from "@dafke/ui/motion";
+import { Button, Icon, Row, Stack, Text } from "@projectx/ui";
+import { NumberFlow } from "@projectx/ui/motion";
 
 export default function Demo() {
   const [omzet, setOmzet] = useState(128450);

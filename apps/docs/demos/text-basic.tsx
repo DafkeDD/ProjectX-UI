@@ -1,5 +1,5 @@
 "use client";
-import { Stack, Text } from "@dafke/ui";
+import { Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   return (

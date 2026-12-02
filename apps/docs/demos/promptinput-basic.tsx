@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Badge, Kbd, PromptInput, Stack, Text } from "@dafke/ui";
+import { Badge, Kbd, PromptInput, Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [tekst, setTekst] = useState("");

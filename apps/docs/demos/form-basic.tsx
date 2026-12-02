@@ -9,7 +9,7 @@ import {
   Textarea,
   rules,
   useForm,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 export default function Demo() {
   const form = useForm({

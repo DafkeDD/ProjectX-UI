@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ApprovalCard, Stack, ToolCall } from "@dafke/ui";
+import { ApprovalCard, Stack, ToolCall } from "@projectx/ui";
 
 export default function Demo() {
   const [besluit, setBesluit] = useState<"approved" | "denied" | null>(null);

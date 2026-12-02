@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, CookieConsent, Stack, Text, type CookieConsentValue } from "@dafke/ui";
+import { Button, CookieConsent, Stack, Text, type CookieConsentValue } from "@projectx/ui";
 
 export default function Demo() {
   const [open, setOpen] = useState(false);

@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Card, CardContent, Container, Grid, Row, Spacer, Stack, Text } from "@dafke/ui";
+import { Badge, Card, CardContent, Container, Grid, Row, Spacer, Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   return (

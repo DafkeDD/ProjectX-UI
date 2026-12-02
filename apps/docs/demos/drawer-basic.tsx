@@ -2,7 +2,7 @@
 import {
   Button, Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader,
   DrawerTitle, DrawerTrigger,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 type Side = "left" | "right" | "top" | "bottom";
 

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Icon, NavigationMenu, NavigationMenuItem, NavigationMenuLink, Text } from "@dafke/ui";
+import { Icon, NavigationMenu, NavigationMenuItem, NavigationMenuLink, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [actief, setActief] = useState("home");

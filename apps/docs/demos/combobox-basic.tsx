@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Combobox, Field, Icon } from "@dafke/ui";
+import { Combobox, Field, Icon } from "@projectx/ui";
 
 const TENANTS = [
   { value: "itworxs", label: "ITWORXS BV", description: "BE 0123.456.789", group: "Actief", icon: <Icon name="building" size={16} /> },

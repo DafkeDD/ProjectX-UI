@@ -1,7 +1,7 @@
 "use client";
 import {
   Carousel, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious, CarouselTrack,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 const KAARTEN = [
   { titel: "Voorste oogkamer", tekst: "OD — 12/03", kleur: "var(--accent-tint)" },

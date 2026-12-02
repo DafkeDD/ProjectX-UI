@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Badge } from "@dafke/ui";
-import { UploadButton } from "@dafke/ui/motion";
+import { Badge } from "@projectx/ui";
+import { UploadButton } from "@projectx/ui/motion";
 
 /** Met een echte upload: jij bepaalt de voortgang en of het lukt. */
 export default function Demo() {

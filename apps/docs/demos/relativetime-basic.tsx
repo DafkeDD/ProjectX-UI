@@ -1,5 +1,5 @@
 "use client";
-import { DirectionProvider, Input, RelativeTime, Stack, Text } from "@dafke/ui";
+import { DirectionProvider, Input, RelativeTime, Stack, Text } from "@projectx/ui";
 
 const NU = Date.now();
 const MOMENTEN = [

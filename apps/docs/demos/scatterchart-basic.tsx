@@ -1,5 +1,5 @@
 "use client";
-import { ScatterChart } from "@dafke/ui";
+import { ScatterChart } from "@projectx/ui";
 
 export default function Demo() {
   return (

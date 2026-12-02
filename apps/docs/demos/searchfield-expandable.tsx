@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { SearchField, Stack, Text } from "@dafke/ui";
+import { SearchField, Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [gezocht, setGezocht] = useState<string | null>(null);

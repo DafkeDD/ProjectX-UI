@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { Button, Icon, Row, Segmented, Stack, Text } from "@dafke/ui";
-import { NotificationStack, type StackNotification } from "@dafke/ui/motion";
+import { Button, Icon, Row, Segmented, Stack, Text } from "@projectx/ui";
+import { NotificationStack, type StackNotification } from "@projectx/ui/motion";
 
 // Wat er bij elke klik op "Afleveren" binnenkomt, in deze volgorde.
 const WACHTRIJ: Omit<StackNotification, "id">[] = [

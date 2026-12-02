@@ -1,5 +1,5 @@
 "use client";
-import { CategoryBar, Stack, Text } from "@dafke/ui";
+import { CategoryBar, Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   return (

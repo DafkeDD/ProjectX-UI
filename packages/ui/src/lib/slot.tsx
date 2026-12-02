@@ -19,7 +19,7 @@ export const Slot = React.forwardRef<HTMLElement, SlotProps>(function Slot(
   if (!child) {
     if (process.env.NODE_ENV !== "production") {
       console.error(
-        "Dafke UI: een component met asChild verwacht precies één React-element als child " +
+        "ProjectX UI: een component met asChild verwacht precies één React-element als child " +
           "(bv. <a> of <Link>). Tekst, fragmenten of meerdere elementen kunnen niet."
       );
     }

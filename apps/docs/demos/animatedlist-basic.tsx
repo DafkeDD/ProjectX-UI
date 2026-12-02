@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Avatar, Badge, Button, Icon, Row, Text } from "@dafke/ui";
-import { AnimatedList, AnimatedListItem } from "@dafke/ui/motion";
+import { Avatar, Badge, Button, Icon, Row, Text } from "@projectx/ui";
+import { AnimatedList, AnimatedListItem } from "@projectx/ui/motion";
 
 const BRONNEN = [
   { naam: "Annelies Peeters", tekst: "heeft de offerte goedgekeurd", tone: "green" as const },

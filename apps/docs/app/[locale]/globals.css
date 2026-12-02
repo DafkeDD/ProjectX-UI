@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Het volledige Dafke UI design system (tokens + alle componenten). */
+/* Het volledige ProjectX UI design system (tokens + alle componenten). */
 @import "../../../../packages/ui/src/styles/index.css";
 /* Tokens ook als Tailwind-utilities (bg-accent, rounded-lg …). */
 @import "../../../../packages/ui/src/styles/tailwind.css";

@@ -1,5 +1,5 @@
 /**
- * End-to-end tests voor de CLI (packages/cli/bin/dafke-ui.mjs): we draaien hem
+ * End-to-end tests voor de CLI (packages/cli/bin/projectx-ui.mjs): we draaien hem
  * echt, in een tijdelijke map binnen de repo (zodat TypeScript react uit de
  * node_modules van de monorepo vindt), tegen de lokale registry/.
  *
@@ -13,7 +13,7 @@ import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync
 import { join } from "node:path";
 
 const root = join(__dirname, "../..");
-const cli = join(root, "packages/cli/bin/dafke-ui.mjs");
+const cli = join(root, "packages/cli/bin/projectx-ui.mjs");
 // Binnen de repo (zodat TypeScript react uit node_modules vindt), maar in een eigen
 // submap per run: testbestanden draaien parallel en mogen elkaars map niet wissen.
 mkdirSync(join(root, ".tmp-tests"), { recursive: true });
@@ -36,7 +36,7 @@ function run(...args: string[]) {
   const r = spawnSync(process.execPath, [cli, ...args], {
     cwd: dir,
     encoding: "utf8",
-    env: { ...process.env, NO_COLOR: "1", DAFKE_UI_REGISTRY: "" },
+    env: { ...process.env, NO_COLOR: "1", PROJECTX_UI_REGISTRY: "" },
   });
   return { code: r.status, out: `${r.stdout}${r.stderr}` };
 }
@@ -44,11 +44,11 @@ const lees = (pad: string) => readFileSync(join(dir, pad), "utf8");
 const ui = (pad: string) => join(dir, "components/ui", pad);
 const lijst = () => readdirSync(join(dir, "components/ui")).sort();
 
-describe("dafke-ui init", () => {
+describe("projectx-ui init", () => {
   it("schrijft config, gedeelde bestanden en het CSS-verzamelbestand", () => {
     const { code } = run("init", "--yes");
     expect(code).toBe(0);
-    const config = JSON.parse(lees("dafke-ui.json"));
+    const config = JSON.parse(lees("projectx-ui.json"));
     expect(config.componentsDir).toBe("components/ui");
     for (const f of ["tokens.css", "base.css", "cn.ts", "hooks.ts", "ui.css", "index.ts"]) {
       expect(existsSync(ui(f)), f).toBe(true);
@@ -63,7 +63,7 @@ describe("dafke-ui init", () => {
   });
 });
 
-describe("dafke-ui add", () => {
+describe("projectx-ui add", () => {
   it("kopieert een component met zijn afhankelijkheden en houdt index/ui.css/lock bij", () => {
     run("init", "--yes");
     const { code } = run("add", "button", "--yes");
@@ -73,7 +73,7 @@ describe("dafke-ui add", () => {
     expect(existsSync(ui("spinner.tsx"))).toBe(true); // afhankelijkheid
     expect(lees("components/ui/index.ts")).toContain('export * from "./button"');
     expect(lees("components/ui/ui.css")).toContain('@import "./button.css"');
-    expect(JSON.parse(lees("dafke-ui.lock.json")).components.button).toBeTruthy();
+    expect(JSON.parse(lees("projectx-ui.lock.json")).components.button).toBeTruthy();
     // imports zijn herschreven naar één platte map
     expect(lees("components/ui/button.tsx")).not.toMatch(/from "\.\.\//);
   });
@@ -112,11 +112,11 @@ describe("dafke-ui add", () => {
   }, 120_000);
 });
 
-describe("dafke-ui met --style tailwind", () => {
+describe("projectx-ui met --style tailwind", () => {
   it("init --style tailwind bewaart de stijl en legt uit hoe je tailwind.css importeert", () => {
     const { code, out } = run("init", "--yes", "--style", "tailwind");
     expect(code).toBe(0);
-    expect(JSON.parse(lees("dafke-ui.json")).style).toBe("tailwind");
+    expect(JSON.parse(lees("projectx-ui.json")).style).toBe("tailwind");
     expect(existsSync(ui("tailwind.css"))).toBe(true);
     expect(lees("components/ui/ui.css")).not.toContain("tailwind.css");
     expect(out).toContain('@import "./components/ui/tailwind.css"');
@@ -186,7 +186,7 @@ describe("dafke-ui met --style tailwind", () => {
   }, 120_000);
 });
 
-describe("dafke-ui update", () => {
+describe("projectx-ui update", () => {
   it("--dry-run schrijft niets", () => {
     run("init", "--yes");
     run("add", "button", "--yes");

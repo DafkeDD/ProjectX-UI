@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Switch } from "@dafke/ui";
+import { Switch } from "@projectx/ui";
 
 export default function Demo() {
   const [on, setOn] = useState(true);

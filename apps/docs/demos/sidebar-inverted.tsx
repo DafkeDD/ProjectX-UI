@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
   AppShell, Avatar, Badge, Content, Icon, PageHeader, Sidebar, SidebarBrand, SidebarFooter,
   SidebarItem, SidebarNav, SidebarSection, ThemeToggle, Topbar, TopbarSpacer,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 const LOCATIES = [
   { naam: "Zuiderzicht", sub: "Hoofdpraktijk" },
@@ -71,7 +71,7 @@ export default function Demo() {
           <Content style={{ overflowY: "auto" }}>
             <PageHeader
               title="Weekplanning"
-              description="De donkere rail gebruikt tokens die afgeleid zijn van het Dafke UI-accent — geen nieuwe kleuren."
+              description="De donkere rail gebruikt tokens die afgeleid zijn van het ProjectX UI-accent — geen nieuwe kleuren."
             />
           </Content>
         </div>

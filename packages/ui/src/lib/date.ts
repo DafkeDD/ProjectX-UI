@@ -10,7 +10,7 @@ export interface DateRange {
   to?: Date;
 }
 
-/** Standaardtaal van het Dafke UI-design. */
+/** Standaardtaal van het ProjectX UI-design. */
 export const DEFAULT_LOCALE = "nl-BE";
 
 /* ------------------------------------------------------------------ */

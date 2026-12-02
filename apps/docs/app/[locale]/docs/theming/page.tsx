@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Alert, Badge, Card, CardContent, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@dafke/ui";
+import { Alert, Badge, Card, CardContent, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@projectx/ui";
 import { CodeBlock } from "@/components/code-block";
 import { ThemeGallery } from "@/components/theme-gallery";
 import { richTags } from "@/components/rich";

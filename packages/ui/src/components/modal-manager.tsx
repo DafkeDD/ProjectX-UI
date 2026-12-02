@@ -102,7 +102,7 @@ export function ModalProvider<R extends ModalRegistry>({
         const Component = modals[entry.kind] as ModalComponent<Record<string, unknown>> | undefined;
         if (!Component) {
           if (process.env.NODE_ENV !== "production") {
-            console.warn(`[dafke-ui] Onbekende modal: "${entry.kind}"`);
+            console.warn(`[projectx-ui] Onbekende modal: "${entry.kind}"`);
           }
           return null;
         }

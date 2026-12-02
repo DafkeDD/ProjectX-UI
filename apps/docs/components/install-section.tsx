@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { Alert, Icon } from "@dafke/ui";
+import { Alert, Icon } from "@projectx/ui";
 import { CodeBlock } from "./code-block";
 import { useVariant } from "./variant";
 
@@ -27,7 +27,7 @@ export function InstallSection({ slug, name, reactCss, hasTailwind, tailwindSour
   } else if (framework === "react") {
     body = hasTailwind ? (
       <>
-        <CodeBlock standalone code={`npx dafke-ui add ${slug} --style tailwind`} />
+        <CodeBlock standalone code={`npx projectx-ui add ${slug} --style tailwind`} />
         <p className="docs-p">{tv("installReactTailwind", { name })}</p>
         {tailwindSource && (
           <details>
@@ -44,7 +44,7 @@ export function InstallSection({ slug, name, reactCss, hasTailwind, tailwindSour
   } else if (style === "css") {
     body = (
       <>
-        <CodeBlock standalone code={`<link rel="stylesheet" href="/dafke-ui.css" />\n<html data-palette="dafkedd" data-theme="light">`} />
+        <CodeBlock standalone code={`<link rel="stylesheet" href="/projectx-ui.css" />\n<html data-palette="dafkedd" data-theme="light">`} />
         <p className="docs-p">{tv("installHtmlCss")}</p>
       </>
     );

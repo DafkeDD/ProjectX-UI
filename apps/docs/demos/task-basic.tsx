@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Card, CardContent, Chip, ChipGroup, Composer, Icon, TaskItem, TaskList } from "@dafke/ui";
+import { Card, CardContent, Chip, ChipGroup, Composer, Icon, TaskItem, TaskList } from "@projectx/ui";
 
 type Taak = {
   id: number;

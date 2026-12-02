@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Card, CardContent, Icon, KeyValue, KeyValueList, Text } from "@dafke/ui";
+import { Badge, Card, CardContent, Icon, KeyValue, KeyValueList, Text } from "@projectx/ui";
 
 export default function Demo() {
   return (

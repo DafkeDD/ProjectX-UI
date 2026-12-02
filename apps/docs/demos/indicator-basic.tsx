@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Avatar, Button, Icon, Indicator } from "@dafke/ui";
+import { Avatar, Button, Icon, Indicator } from "@projectx/ui";
 
 export default function Demo() {
   const [aantal, setAantal] = useState(3);

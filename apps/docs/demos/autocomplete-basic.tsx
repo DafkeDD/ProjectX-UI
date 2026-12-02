@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Autocomplete, Field, Icon, Stack, Text } from "@dafke/ui";
+import { Autocomplete, Field, Icon, Stack, Text } from "@projectx/ui";
 
 const STEDEN = [
   { value: "Antwerpen", description: "België" },

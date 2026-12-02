@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Badge } from "@dafke/ui";
-import { OtpVerification } from "@dafke/ui/motion";
+import { Badge } from "@projectx/ui";
+import { OtpVerification } from "@projectx/ui/motion";
 
 /** De echte variant: jij controleert de code, een foute code schudt en wist. */
 export default function Demo() {

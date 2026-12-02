@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Field, Input, PhoneInput, Stack, Text, Textarea } from "@dafke/ui";
+import { Field, Input, PhoneInput, Stack, Text, Textarea } from "@projectx/ui";
 
 export default function Demo() {
   const [mail, setMail] = useState("");

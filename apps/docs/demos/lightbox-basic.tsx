@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Lightbox, Text } from "@dafke/ui";
+import { Lightbox, Text } from "@projectx/ui";
 
 /** Zelfgetekende afbeeldingen, zodat de demo geen externe bestanden nodig heeft. */
 function tekening(van: string, naar: string, label: string) {

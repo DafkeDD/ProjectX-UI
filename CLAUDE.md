@@ -1,4 +1,4 @@
-# CLAUDE.md — DafkeDD UI
+# CLAUDE.md — ProjectX UI
 
 Instructies voor Claude (en andere AI-assistenten) die in deze repo werken.
 
@@ -60,9 +60,9 @@ en maakt geen release als er één faalt.
 
 ## Projectstructuur & conventies
 
-- `packages/ui/src` — de library (`@dafke/ui`), nul UI-dependencies in de kern.
+- `packages/ui/src` — de library (`@projectx/ui`), nul UI-dependencies in de kern.
   `motion/` is de enige map die `motion` mag importeren.
-- `packages/cli` — CLI `dafke-ui` (init / add / update / list).
+- `packages/cli` — CLI `projectx-ui` (init / add / update / list).
 - `apps/docs` — Next.js 15 + next-intl docs-site (nl, fr, en, de; `localePrefix: "never"`).
 - `registry/`, `apps/docs/content/props.generated.json`, `apps/docs/demos/index.ts` zijn
   **gegenereerd** — niet met de hand aanpassen.
@@ -75,4 +75,4 @@ en maakt geen release als er één faalt.
 - Taal van code-commentaar en docs: Nederlands.
 - De README bestaat in twee talen: `README.md` (Engels) en `README.nl.md` (Nederlands).
   Pas ze altijd **allebei** aan, met dezelfde hoofdstukken; `tests/ui/structuur.test.ts` bewaakt dat.
-- Productnaam in teksten: **DafkeDD UI**. Packagenamen blijven `@dafke/ui` en `dafke-ui`.
+- Productnaam in teksten: **ProjectX UI**. Packagenamen blijven `@projectx/ui` en `projectx-ui`.

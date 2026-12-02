@@ -1,5 +1,5 @@
 "use client";
-import { Stack, Text, Tracker } from "@dafke/ui";
+import { Stack, Text, Tracker } from "@projectx/ui";
 
 /** Vaste reeks, zodat server en client hetzelfde renderen. */
 const DAGEN = Array.from({ length: 45 }, (_, index) => {

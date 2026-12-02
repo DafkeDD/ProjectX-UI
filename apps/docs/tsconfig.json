@@ -5,9 +5,9 @@
     "plugins": [{ "name": "next" }],
     "paths": {
       "@/*": ["./*"],
-      "@dafke/ui": ["../../packages/ui/src/index.ts"],
-      "@dafke/ui/motion": ["../../packages/ui/src/motion/index.ts"],
-      "@dafke/ui/*": ["../../packages/ui/src/components/*"]
+      "@projectx/ui": ["../../packages/ui/src/index.ts"],
+      "@projectx/ui/motion": ["../../packages/ui/src/motion/index.ts"],
+      "@projectx/ui/*": ["../../packages/ui/src/components/*"]
     },
     "incremental": true
   },

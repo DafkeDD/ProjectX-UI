@@ -1,5 +1,5 @@
 "use client";
-import { AddToCartButton } from "@dafke/ui/motion";
+import { AddToCartButton } from "@projectx/ui/motion";
 
 export default function Demo() {
   return (

@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
   Badge, Button, Icon, PeriodNav, Segmented, WeekSchedule, formatTime,
   type ScheduleChange, type ScheduleEvent, type ScheduleResource,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 const DAGEN: ScheduleResource[] = [
   { key: "ma", label: "ma", sublabel: 16 },

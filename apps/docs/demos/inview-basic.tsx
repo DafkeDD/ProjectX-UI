@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { Card, InView, ScrollProgress, Text } from "@dafke/ui";
+import { Card, InView, ScrollProgress, Text } from "@projectx/ui";
 
 const BLOKKEN = [
   { titel: "Omhoog", animation: "up" as const },

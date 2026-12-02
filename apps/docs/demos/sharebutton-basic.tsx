@@ -1,6 +1,6 @@
 "use client";
-import { Icon } from "@dafke/ui";
-import { ShareButton } from "@dafke/ui/motion";
+import { Icon } from "@projectx/ui";
+import { ShareButton } from "@projectx/ui/motion";
 
 export default function Demo() {
   return (

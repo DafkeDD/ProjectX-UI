@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Fab, Icon, SpeedDial, SpeedDialAction } from "@dafke/ui";
+import { Fab, Icon, SpeedDial, SpeedDialAction } from "@projectx/ui";
 
 export default function Demo() {
   const [laatste, setLaatste] = useState<string>();

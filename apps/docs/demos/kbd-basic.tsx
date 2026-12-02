@@ -1,5 +1,5 @@
 "use client";
-import { Kbd } from "@dafke/ui";
+import { Kbd } from "@projectx/ui";
 
 export default function Demo() {
   return (

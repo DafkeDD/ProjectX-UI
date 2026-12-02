@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { Icon, Segmented } from "@dafke/ui";
+import { Icon, Segmented } from "@projectx/ui";
 
 export type Framework = "react" | "html";
 export type StyleKind = "css" | "tailwind";

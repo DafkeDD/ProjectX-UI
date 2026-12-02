@@ -1,5 +1,5 @@
 "use client";
-import { Card, CardContent, Skeleton } from "@dafke/ui";
+import { Card, CardContent, Skeleton } from "@projectx/ui";
 
 export default function Demo() {
   return (

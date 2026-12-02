@@ -1,7 +1,7 @@
 "use client";
 import {
   Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 export default function Demo() {
   return (

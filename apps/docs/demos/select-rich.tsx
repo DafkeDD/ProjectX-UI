@@ -1,7 +1,7 @@
 "use client";
 import {
   Icon, Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue,
-} from "@dafke/ui";
+} from "@projectx/ui";
 
 export default function Demo() {
   return (

@@ -1,6 +1,6 @@
 "use client";
-import { Row, Stack, Text } from "@dafke/ui";
-import { PublishButton } from "@dafke/ui/motion";
+import { Row, Stack, Text } from "@projectx/ui";
+import { PublishButton } from "@projectx/ui/motion";
 
 export default function Demo() {
   return (

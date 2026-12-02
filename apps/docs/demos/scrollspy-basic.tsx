@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { Scrollspy, Text } from "@dafke/ui";
+import { Scrollspy, Text } from "@projectx/ui";
 
 const SECTIES = [
   { id: "spy-intro", label: "Inleiding" },

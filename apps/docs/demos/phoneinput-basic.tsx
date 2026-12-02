@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Field, PhoneInput, Stack, Text } from "@dafke/ui";
+import { Field, PhoneInput, Stack, Text } from "@projectx/ui";
 
 export default function Demo() {
   const [nummer, setNummer] = useState("+32470123456");

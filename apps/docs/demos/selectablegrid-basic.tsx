@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Icon, SelectableGrid, Text, type SelectableItem } from "@dafke/ui";
+import { Icon, SelectableGrid, Text, type SelectableItem } from "@projectx/ui";
 
 const BEGIN: SelectableItem[] = [
   { id: "1", title: "Documenten", description: "12 items", icon: <Icon name="folder" size={18} />, tone: "blue" },

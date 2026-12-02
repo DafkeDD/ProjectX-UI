@@ -1,5 +1,5 @@
 "use client";
-import { Button, EidCard, type EidCardIdentity } from "@dafke/ui";
+import { Button, EidCard, type EidCardIdentity } from "@projectx/ui";
 
 // Verzonnen gegevens; het rijksregisternummer heeft een geldige controle.
 const identity: EidCardIdentity = {
