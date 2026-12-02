@@ -68,3 +68,14 @@ test("het zoekveld in de navigatie heeft een kruisje dat het veld leegmaakt", as
   await expect(veld).toHaveValue("");
   await expect(page.getByRole("navigation").getByRole("link", { name: /^Button/ })).toBeVisible();
 });
+
+test("de themapagina toont de uitleg over data-palette, niet de sleutel", async ({ page, fouten }) => {
+  void fouten;
+  await page.goto("/docs/theming");
+  await wachtOpPagina(page);
+  const uitleg = page.locator(".docs-section-desc").filter({ hasText: "data-palette" });
+  await expect(uitleg).toContainText("<html>");
+  await expect(page.getByText("themesDesc")).toHaveCount(0);
+  // Ook elders op de pagina geen letterlijke &lt;html&gt;.
+  await expect(page.locator("body")).not.toContainText("&lt;");
+});

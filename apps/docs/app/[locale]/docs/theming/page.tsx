@@ -28,7 +28,7 @@ export default async function ThemingPage({ params }: { params: Promise<{ locale
 
       <div className="docs-section">
         <h2 className="docs-section-title">{t("themesTitle")}</h2>
-        <p className="docs-section-desc">{t("themesDesc")}</p>
+        <p className="docs-section-desc">{t.rich("themesDesc", richTags)}</p>
         <ThemeGallery />
         <CodeBlock code={'<html data-palette="oceaan" data-theme="dark">\n\n// of in React:\n<ThemeProvider defaultPalette="oceaan">…</ThemeProvider>\nconst { palette, setPalette } = useTheme();'} />
       </div>
