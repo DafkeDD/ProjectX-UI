@@ -223,19 +223,55 @@ for (const entry of components) {
   }
 }
 
+/** Het Tailwind-bestand bij een catalogusbestand, of null als het geen eigen versie heeft. */
+function tailwindPath(file) {
+  if (!file.endsWith(".tsx")) return null;
+  if (file.startsWith("../motion/")) return `tailwind/motion/${file.slice("../motion/".length)}`;
+  if (file.startsWith("../")) return null;
+  return `tailwind/${file}`;
+}
+
 /**
- * Tailwind-versie van een component: tailwind/<slug>.tsx + tw.ts (+ lib-bestanden).
+ * Voegt bestanden toe die de Tailwind-bestanden relatief importeren en die geen eigen
+ * component zijn: lib/ en icons/, .ts-hulpjes (qr-encode, use-action) en omgezette
+ * lib-bestanden (tailwind/chart-utils.tsx). Componenten komen via dependsOn.
+ */
+function withTailwindDependencies(files) {
+  const result = [...files];
+  const known = new Set([...sharedFiles, ...result.map((file) => file.path)]);
+  for (let index = 0; index < result.length; index += 1) {
+    const dir = dirname(result[index].path);
+    for (const match of result[index].content.matchAll(/from "(\.\.?\/[^"]+)"/g)) {
+      const base = join(dir, match[1]).split("\\").join("/");
+      const path = [`${base}.ts`, `${base}.tsx`].find((candidate) => existsSync(join(uiSrc, candidate)));
+      if (!path || known.has(path)) continue;
+      const libKopie = path.startsWith("tailwind/") && existsSync(join(uiSrc, "lib", basename(path)));
+      if (!(path.startsWith("lib/") || path.startsWith("icons/") || path.endsWith(".ts") || libKopie)) continue;
+      known.add(path);
+      result.push({ path, content: readFileSync(join(uiSrc, path), "utf8") });
+    }
+  }
+  return result;
+}
+
+/**
+ * Tailwind-versie van een component: per .tsx uit de catalogus de tegenhanger in
+ * tailwind/ (tailwind/motion/ voor de motion-laag), plus tw.ts en wat die importeren.
  * Een component zonder eigen .css (bv. Icon) is in beide stijlen hetzelfde.
- * Geeft undefined als er (nog) geen Tailwind-versie is.
+ * Geeft undefined als een .tsx nog geen Tailwind-versie heeft.
  */
 function tailwindFiles(entry, cssFiles) {
   if (!entry.files.some((file) => file.endsWith(".css"))) return cssFiles;
-  const path = `tailwind/${entry.slug}.tsx`;
-  if (!existsSync(join(uiSrc, path))) return undefined;
-  return withLibDependencies([
-    { path, content: readFileSync(join(uiSrc, path), "utf8") },
-    { path: "tailwind/tw.ts", content: readFileSync(join(uiSrc, "tailwind/tw.ts"), "utf8") },
-  ]);
+  const files = [];
+  for (const file of entry.files) {
+    if (file.endsWith(".css")) continue;
+    const path = tailwindPath(file);
+    if (path === null) { files.push(readSource(file)); continue; }
+    if (!existsSync(join(uiSrc, path))) return undefined;
+    files.push({ path, content: readFileSync(join(uiSrc, path), "utf8") });
+  }
+  files.push({ path: "tailwind/tw.ts", content: readFileSync(join(uiSrc, "tailwind/tw.ts"), "utf8") });
+  return withTailwindDependencies(files);
 }
 
 const payloads = new Map();

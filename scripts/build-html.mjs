@@ -72,20 +72,36 @@ function exportNames(file) {
  * Tailwind-versie worden expliciet overschreven. Gebruikt door de docs én de HTML-build.
  */
 const twIndexFile = join(docs, "lib/ui-tailwind.ts");
-function writeTailwindIndex() {
+const twMotionIndexFile = join(docs, "lib/ui-tailwind-motion.ts");
+const twMotionDir = join(twDir, "motion");
+const twMotion = existsSync(twMotionDir)
+  ? readdirSync(twMotionDir).filter((f) => f.endsWith(".tsx")).map((f) => f.replace(/\.tsx$/, ""))
+  : [];
+
+function writeIndex(file, basis, map, namen) {
   const lines = [
     "/* Automatisch gegenereerd door scripts/build-html.mjs — niet handmatig aanpassen. */",
-    'export * from "@projectx/ui";',
+    `export * from "${basis}";`,
   ];
-  for (const name of twComponents) {
-    const file = join(twDir, name + ".tsx");
-    const { values, types } = exportNames(file);
-    const from = `"../../../packages/ui/src/tailwind/${name}"`;
+  for (const name of namen) {
+    const { values, types } = exportNames(join(map, name + ".tsx"));
+    const rel = map === twDir ? name : `motion/${name}`;
+    const from = `"../../../packages/ui/src/tailwind/${rel}"`;
     if (values.length) lines.push(`export { ${values.join(", ")} } from ${from};`);
     if (types.length) lines.push(`export type { ${types.join(", ")} } from ${from};`);
   }
-  writeFileSync(twIndexFile, lines.join("\n") + "\n");
-  return twIndexFile;
+  writeFileSync(file, lines.join("\n") + "\n");
+}
+function writeTailwindIndex() {
+  writeIndex(twIndexFile, "@projectx/ui", twDir, twComponents);
+  writeIndex(twMotionIndexFile, "@projectx/ui/motion", twMotionDir, twMotion);
+}
+
+/** Losse lui-klassen in een demo (zonder component) → Tailwind-utilities uit de klassenkaart. */
+const klassenKaartPad = join(docs, "content/tailwind-klassen.generated.json");
+const klassenKaart = existsSync(klassenKaartPad) ? JSON.parse(readFileSync(klassenKaartPad, "utf8")) : {};
+function naarUtilities(src, kaart = klassenKaart) {
+  return src.replace(/(?<![\w-])lui-[\w-]+(?![\w-])/g, (k) => kaart[k] ?? k);
 }
 
 /** apps/docs/demos-tw: kopieën van de demo's die de Tailwind-index importeren. */
@@ -94,8 +110,9 @@ function writeTailwindDemos() {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   for (const key of demoKeys) {
-    const src = readFileSync(join(docs, "demos", key + ".tsx"), "utf8").replace(/from "@dafke\/ui"/g, 'from "@/lib/ui-tailwind"');
-    writeFileSync(join(dir, key + ".tsx"), src);
+    const src = readFileSync(join(docs, "demos", key + ".tsx"), "utf8").replace(/^((?:import\b|\}).*)from "@projectx\/ui"/gm, '$1from "@/lib/ui-tailwind"')
+      .replace(/^((?:import\b|\}).*)from "@projectx\/ui\/motion"/gm, '$1from "@/lib/ui-tailwind-motion"');
+    writeFileSync(join(dir, key + ".tsx"), naarUtilities(src));
   }
   const ident = (k) => "D_" + k.replace(/[^a-zA-Z0-9]/g, "_");
   writeFileSync(
@@ -133,6 +150,7 @@ async function bundle(style) {
     alias: {
       "@projectx/ui/motion": join(uiSrc, "motion/index.ts"),
       "@projectx/ui": uiIndex,
+      "@/lib/ui-tailwind-motion": twMotionIndexFile,
       "@/lib/ui-tailwind": twIndexFile,
     },
     nodePaths: [join(root, "node_modules")],
@@ -142,7 +160,7 @@ async function bundle(style) {
 
 /** Maakt de HTML leesbaar met Prettier. */
 async function pretty(html) {
-  return format(html, { parser: "html", printWidth: 100, htmlWhitespaceSensitivity: "ignore" });
+  return format(html, { parser: "html", printWidth: 100, htmlWhitespaceSensitivity: "css" });
 }
 
 /** public/projectx-ui.css: alle tokens, thema's, base en componenten in één bestand (voor plain HTML). */

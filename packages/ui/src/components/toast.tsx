@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { sharedContext } from "../lib/shared-context";
 import { Portal } from "../lib/portal";
 import { Icon, type IconName } from "../icons/icon";
 
@@ -38,7 +39,7 @@ interface Klok {
   remaining: number;
 }
 
-const ToastContext = React.createContext<ToastContextValue | null>(null);
+const ToastContext = sharedContext<ToastContextValue>("toast");
 
 export interface ToastProviderProps {
   children: React.ReactNode;

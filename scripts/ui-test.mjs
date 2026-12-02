@@ -363,6 +363,13 @@ async function testAlles(page, basis) {
     await uit.click();
     check("klik start de wandeling", (await page.evaluate((el) => el.dataset.state, uit)) === "leaving");
 
+    // Geen "Tailwind-versie volgt" meer: ook omgezette, motion- en grafiekcomponenten.
+    for (const slug of ["accordion", "chart", "marquee", "sidebar", "editable", "qr-code"]) {
+      await ga(`/docs/componenten/${slug}`);
+      const tekst = await page.evaluate(() => document.body.innerText);
+      check(`${slug}: Tailwind-versie aanwezig`, !tekst.includes("Tailwind-versie volgt"));
+    }
+
     await kies("html", "tailwind");
     await ga("/docs/componenten/button");
     const html = await page.$(".docs-html-stage button");

@@ -9,7 +9,7 @@
 // @vitest-environment node
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { cpSync, mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(__dirname, "../..");
@@ -144,9 +144,33 @@ describe("projectx-ui met --style tailwind", () => {
     expect(existsSync(ui("tailwind"))).toBe(false); // "tailwind" is geen componentnaam
   });
 
-  it("valt terug op plain CSS als er nog geen Tailwind-versie is", () => {
+  it("elk component in de registry heeft een Tailwind-versie", () => {
+    const index = JSON.parse(readFileSync(join(root, "registry/index.json"), "utf8"));
+    const zonder = index.components.filter((c: { tailwind: boolean }) => !c.tailwind).map((c: { name: string }) => c.name);
+    expect(zonder).toEqual([]);
+  });
+
+  it("accordion en een motion-component komen als Tailwind-versie, zonder .css", () => {
     run("init", "--yes", "--style", "tailwind");
-    const { code, out } = run("add", "accordion", "--yes");
+    const { code, out } = run("add", "accordion", "marquee", "qr-code", "--yes");
+    expect(code).toBe(0);
+    expect(out).not.toContain("nog geen Tailwind-versie");
+    expect(existsSync(ui("accordion.css"))).toBe(false);
+    expect(lees("components/ui/accordion.tsx")).toContain('from "./tw"');
+    expect(lees("components/ui/marquee.tsx")).not.toMatch(/from "\.\.\//); // plat: geen ../tw of ../../icons
+    expect(existsSync(ui("qr-encode.ts"))).toBe(true); // .ts-hulpje van qr-code gaat mee
+  });
+
+  it("valt terug op plain CSS als er nog geen Tailwind-versie is", () => {
+    // Registry-kopie waarin accordion geen Tailwind-versie heeft.
+    const reg = join(dir, "reg");
+    cpSync(join(root, "registry"), reg, { recursive: true });
+    const pad = join(reg, "components/accordion.json");
+    const payload = JSON.parse(readFileSync(pad, "utf8"));
+    delete payload.tailwind;
+    writeFileSync(pad, JSON.stringify(payload));
+    run("init", "--yes", "--style", "tailwind", "--registry", join(reg, "index.json"));
+    const { code, out } = run("add", "accordion", "--yes", "--registry", join(reg, "index.json"));
     expect(code).toBe(0);
     expect(out).toContain("accordion heeft nog geen Tailwind-versie");
     expect(existsSync(ui("accordion.css"))).toBe(true);

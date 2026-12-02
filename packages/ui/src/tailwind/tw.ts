@@ -10,6 +10,8 @@ import { extendTailwindMerge } from "tailwind-merge";
 import { cn as join, type ClassValue } from "../lib/cn";
 
 const merge = extendTailwindMerge({
+  // Onze text-* zetten geen regelhoogte (zie tailwind.css), dus text-sm mag leading-* niet wegnemen.
+  override: { conflictingClassGroups: { "font-size": [] } },
   extend: {
     theme: {
       text: ["xs", "sm", "base", "md", "lg", "xl", "2xl", "3xl"],

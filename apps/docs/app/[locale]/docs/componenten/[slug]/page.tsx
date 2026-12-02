@@ -6,7 +6,7 @@ import { COMPONENTS, componentBySlug, entryTag } from "@/content/catalog";
 import { CodeBlock } from "@/components/code-block";
 import { Preview } from "@/components/preview";
 import { PropsTable } from "@/components/props-table";
-import { demoSource, hasTailwindVersion, htmlSource, uiSource } from "@/lib/source";
+import { demoSource, hasTailwindVersion, htmlSource, tailwindFile, uiSource } from "@/lib/source";
 import { InstallSection } from "@/components/install-section";
 import { VariantSwitch } from "@/components/variant";
 
@@ -66,7 +66,7 @@ export default async function ComponentPage({
         slug={component.slug}
         name={component.name}
         hasTailwind={hasTailwind}
-        tailwindSource={hasTailwind ? uiSource(`tailwind/${component.slug}.tsx`) : undefined}
+        tailwindSource={hasTailwind && sourceFile && tailwindFile(sourceFile) ? uiSource(tailwindFile(sourceFile)!) : undefined}
         reactCss={
           <>
             <CodeBlock standalone code={`npx projectx-ui add ${component.slug}`} />

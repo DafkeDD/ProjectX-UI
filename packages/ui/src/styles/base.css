@@ -3,34 +3,38 @@
    Typografie, body-styling, scrollbars, gedeelde animaties.
    ============================================================ */
 
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+/* Elementregels in @layer base: zo winnen Tailwind-utilities (laag utilities) en
+   de componentklassen er altijd van, ook op <p> en <h1>. */
+@layer base {
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
 
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "ss01", "cv01";
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  button, input, select, textarea { font-family: inherit; }
+  ::selection { background: var(--accent-tint-2); color: var(--text); }
+
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb {
+    background: var(--border-strong); border-radius: var(--r-full);
+    border: 3px solid transparent; background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover { background: var(--text-3); background-clip: content-box; }
+  *::-webkit-scrollbar-track { background: transparent; }
+
+  h1, h2, h3, h4 {
+    margin: 0; font-weight: 650; letter-spacing: -0.02em;
+    line-height: 1.12; color: var(--text);
+  }
+  p { margin: 0; line-height: 1.6; color: var(--text-2); }
 }
-
-button, input, select, textarea { font-family: inherit; }
-::selection { background: var(--accent-tint-2); color: var(--text); }
-
-*::-webkit-scrollbar { width: 10px; height: 10px; }
-*::-webkit-scrollbar-thumb {
-  background: var(--border-strong); border-radius: var(--r-full);
-  border: 3px solid transparent; background-clip: content-box;
-}
-*::-webkit-scrollbar-thumb:hover { background: var(--text-3); background-clip: content-box; }
-*::-webkit-scrollbar-track { background: transparent; }
-
-h1, h2, h3, h4 {
-  margin: 0; font-weight: 650; letter-spacing: -0.02em;
-  line-height: 1.12; color: var(--text);
-}
-p { margin: 0; line-height: 1.6; color: var(--text-2); }
 
 /* ---------- Typografie-helpers ---------- */
 .lui-display { font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }

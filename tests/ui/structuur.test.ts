@@ -42,6 +42,17 @@ describe("library-structuur", () => {
     expect(fout).toEqual([]);
   });
 
+  it("base.css zet de elementregels in @layer base, zodat Tailwind-utilities winnen", () => {
+    const css = lees("styles/base.css").replace(/\/\*[\s\S]*?\*\//g, "");
+    const laag = css.slice(css.indexOf("@layer base {"));
+    expect(css).toContain("@layer base {");
+    for (const selector of ["body {", "::selection", "h1"]) expect(laag).toContain(selector);
+  });
+
+  it("CodeBlock: <code> in het blok erft het mono-lettertype (niet dat van de browser)", () => {
+    expect(lees("components/code-block.css")).toMatch(/\.lui-codeblock-pre code \{[^}]*font-family: inherit/);
+  });
+
   it("componenten gebruiken geen hardgecodeerde hex-kleuren in hun CSS", () => {
     // Puur wit/zwart mag (tekst op foto's, maskers). Uitzonderingen met een reden:
     //  - color-picker: het tintenspectrum is per definitie vaste kleuren

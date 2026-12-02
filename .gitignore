@@ -15,3 +15,5 @@ apps/docs/demos-tw
 apps/docs/lib/ui-tailwind.ts
 apps/docs/content/html
 apps/docs/public/projectx-ui.css
+.tmp-compare
+apps/docs/lib/ui-tailwind-motion.ts

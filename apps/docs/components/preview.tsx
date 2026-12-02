@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Alert, Icon, Segmented } from "@projectx/ui";
 import { DEMOS } from "../demos";
 import { TW_DEMOS } from "../demos-tw";
+import { ToastProvider as TailwindToastProvider } from "@/lib/ui-tailwind";
 import { CodeBlock } from "./code-block";
 import { useVariant } from "./variant";
 
@@ -44,7 +45,16 @@ export function Preview({ demoKey, code, html, hasTailwind = false, align = "cen
       <span style={{ color: "var(--text-3)" }}>{tv("htmlMissing")}</span>
     );
   } else {
-    stage = Demo ? <Demo /> : <span style={{ color: "var(--text-3)" }}>{t("missing", { key: demoKey })}</span>;
+    // Tailwind-demo's krijgen hun eigen ToastProvider, zodat toasts ook in Tailwind-stijl verschijnen.
+    stage = Demo ? (
+      style === "tailwind" ? (
+        <TailwindToastProvider>
+          <Demo />
+        </TailwindToastProvider>
+      ) : (
+        <Demo />
+      )
+    ) : <span style={{ color: "var(--text-3)" }}>{t("missing", { key: demoKey })}</span>;
   }
 
   return (

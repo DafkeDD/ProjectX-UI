@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
 import { cn } from "../lib/cn";
+import { sharedContext } from "../lib/shared-context";
 import { Icon } from "../icons/icon";
 
 export type Theme = "light" | "dark" | "system";
@@ -34,7 +35,7 @@ interface ThemeContextValue {
   setPalette: (palette: Palette) => void;
 }
 
-const ThemeContext = React.createContext<ThemeContextValue | null>(null);
+const ThemeContext = sharedContext<ThemeContextValue>("theme");
 
 export interface ThemeProviderProps {
   children: React.ReactNode;

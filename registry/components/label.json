@@ -14,5 +14,15 @@
       "path": "components/label.css",
       "content": "/* ============================ Label ============================ */\n.lui-label {\n  display: inline-flex; align-items: center; gap: 7px;\n  font-size: 13px; font-weight: 600; color: var(--text);\n  line-height: 1.3;\n}\n.lui-label-required { color: var(--red); }\n"
     }
+  ],
+  "tailwind": [
+    {
+      "path": "tailwind/label.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"./tw\";\n\nexport interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {\n  /** Toont een rood sterretje. */\n  required?: boolean;\n}\n\n/** Label — bijschrift voor een formulierveld. */\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(function Label(\n  { required, className, children, ...rest },\n  ref\n) {\n  return (\n    <label ref={ref} className={cn(\"inline-flex items-center gap-[7px] text-[13px] font-semibold text-text leading-[1.3]\", className)} {...rest}>\n      {children}\n      {required && (\n        <span className=\"text-red\" aria-hidden=\"true\">\n          *\n        </span>\n      )}\n    </label>\n  );\n});\n"
+    },
+    {
+      "path": "tailwind/tw.ts",
+      "content": "/**\n * cn voor de Tailwind-varianten: zelfde API als lib/cn, maar met tailwind-merge,\n * zodat een className van buitenaf de standaardklassen netjes overschrijft\n * (bv. <Button className=\"h-12\"> wint van h-10).\n *\n * tailwind-merge kent onze eigen thema-namen (text-md, text-text-2, rounded-md …)\n * niet vanzelf; die staan hieronder, anders worden ze als conflict gezien.\n */\nimport { extendTailwindMerge } from \"tailwind-merge\";\nimport { cn as join, type ClassValue } from \"../lib/cn\";\n\nconst merge = extendTailwindMerge({\n  // Onze text-* zetten geen regelhoogte (zie tailwind.css), dus text-sm mag leading-* niet wegnemen.\n  override: { conflictingClassGroups: { \"font-size\": [] } },\n  extend: {\n    theme: {\n      text: [\"xs\", \"sm\", \"base\", \"md\", \"lg\", \"xl\", \"2xl\", \"3xl\"],\n      radius: [\"xs\", \"sm\", \"md\", \"lg\", \"xl\", \"2xl\"],\n      shadow: [\"xs\", \"sm\", \"md\", \"lg\", \"xl\", \"ring\", \"ring-red\"],\n      color: [\n        \"accent\", \"accent-hover\", \"accent-active\", \"accent-fg\", \"accent-tint\", \"accent-tint-2\", \"accent-border\",\n        \"bg\", \"surface\", \"surface-2\", \"surface-3\", \"surface-hover\", \"border\", \"border-strong\",\n        \"text\", \"text-2\", \"text-3\", \"text-inv\", \"overlay\",\n        \"green\", \"green-tint\", \"green-border\", \"amber\", \"amber-tint\", \"amber-border\",\n        \"red\", \"red-tint\", \"red-border\", \"blue\", \"blue-tint\", \"blue-border\",\n        \"violet\", \"violet-tint\", \"violet-border\",\n        \"chart-1\", \"chart-2\", \"chart-3\", \"chart-4\", \"chart-5\", \"chart-6\",\n      ],\n    },\n  },\n});\n\nexport type { ClassValue };\n\nexport function cn(...inputs: ClassValue[]): string {\n  return merge(join(...inputs));\n}\n"
+    }
   ]
 }

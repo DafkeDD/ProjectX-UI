@@ -187,11 +187,12 @@ function ensureIndexExport(config, fileName, sourcePath = fileName) {
 }
 
 /** Zet interne imports om naar een platte map met componenten. */
+/**
+ * Alles komt plat in één map, dus elke relatieve import wordt "./naam":
+ * ../lib/cn, ../../icons/icon, ../../motion/use-action, ../tw, ../button …
+ */
 function rewriteImports(content) {
-  return content
-    .replace(/from "\.\.\/lib\/([\w-]+)"/g, 'from "./$1"')
-    .replace(/from "\.\.\/icons\/([\w-]+)"/g, 'from "./$1"')
-    .replace(/from "\.\.\/components\/([\w-]+)"/g, 'from "./$1"');
+  return content.replace(/from "(?:\.\.?\/)+(?:(?:lib|icons|components|motion|tailwind)\/)?([\w-]+)"/g, 'from "./$1"');
 }
 
 function report(status, target) {

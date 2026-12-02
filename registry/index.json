@@ -45,11 +45,11 @@
     },
     {
       "path": "styles/tailwind.css",
-      "content": "/* ------------------------------------------------------------\n   Optioneel — alleen voor projecten met Tailwind v4.\n   Importeer dit NA @import \"tailwindcss\" (en na tokens.css/themes.css).\n\n   Maakt alle design tokens beschikbaar als Tailwind-utilities:\n     bg-surface, bg-accent-tint, text-text-2, border-border-strong,\n     rounded-md (= --r-md), shadow-md (= --sh-md), font-sans, text-base …\n   Door @theme inline volgen de utilities het actieve thema\n   (data-palette) én licht/donker, net als de .lui-* klassen.\n\n   De Tailwind-varianten van de componenten gebruiken deze utilities.\n   ------------------------------------------------------------ */\n@custom-variant dark (&:where([data-theme=\"dark\"], [data-theme=\"dark\"] *));\n/* Hover/active alleen als het element niet uitgeschakeld is: can-hover:bg-… */\n@custom-variant can-hover {\n  @media (hover: hover) {\n    &:hover:not(:disabled):not([aria-disabled=\"true\"]) { @slot; }\n  }\n}\n@custom-variant can-active (&:active:not(:disabled):not([aria-disabled=\"true\"]));\n/* FxButton: hover óf toetsenbordfocus, op de knop zelf én op alles erin. */\n@custom-variant fx-on (&:is(:hover, :focus-visible, [data-slot=\"fx-button\"]:is(:hover, :focus-visible) *));\n/* LogoutButton: de \"zet al een stapje\"-stand bij hover of focus, zolang hij niet vertrokken is. */\n@custom-variant logout-ready (&:is([data-slot=\"logout-button\"][data-state=\"idle\"]:is(:hover, :focus-visible) *));\n\n@theme inline {\n  /* Kleuren */\n  --color-accent: var(--accent);\n  --color-accent-hover: var(--accent-hover);\n  --color-accent-active: var(--accent-active);\n  --color-accent-fg: var(--accent-fg);\n  --color-accent-tint: var(--accent-tint);\n  --color-accent-tint-2: var(--accent-tint-2);\n  --color-accent-border: var(--accent-border);\n  --color-bg: var(--bg);\n  --color-surface: var(--surface);\n  --color-surface-2: var(--surface-2);\n  --color-surface-3: var(--surface-3);\n  --color-surface-hover: var(--surface-hover);\n  --color-border: var(--border);\n  --color-border-strong: var(--border-strong);\n  --color-text: var(--text);\n  --color-text-2: var(--text-2);\n  --color-text-3: var(--text-3);\n  --color-text-inv: var(--text-inv);\n  --color-overlay: var(--overlay);\n  --color-green: var(--green);\n  --color-green-tint: var(--green-tint);\n  --color-green-border: var(--green-border);\n  --color-amber: var(--amber);\n  --color-amber-tint: var(--amber-tint);\n  --color-amber-border: var(--amber-border);\n  --color-red: var(--red);\n  --color-red-tint: var(--red-tint);\n  --color-red-border: var(--red-border);\n  --color-blue: var(--blue);\n  --color-blue-tint: var(--blue-tint);\n  --color-blue-border: var(--blue-border);\n  --color-violet: var(--violet);\n  --color-violet-tint: var(--violet-tint);\n  --color-violet-border: var(--violet-border);\n  --color-chart-1: var(--chart-1);\n  --color-chart-2: var(--chart-2);\n  --color-chart-3: var(--chart-3);\n  --color-chart-4: var(--chart-4);\n  --color-chart-5: var(--chart-5);\n  --color-chart-6: var(--chart-6);\n\n  /* Radius */\n  --radius-xs: var(--r-xs);\n  --radius-sm: var(--r-sm);\n  --radius-md: var(--r-md);\n  --radius-lg: var(--r-lg);\n  --radius-xl: var(--r-xl);\n  --radius-2xl: var(--r-2xl);\n\n  /* Schaduw */\n  --shadow-xs: var(--sh-xs);\n  --shadow-sm: var(--sh-sm);\n  --shadow-md: var(--sh-md);\n  --shadow-lg: var(--sh-lg);\n  --shadow-xl: var(--sh-xl);\n  --shadow-ring: var(--ring);\n  --shadow-ring-red: var(--ring-red);\n\n  /* Typografie */\n  --font-sans: var(--font);\n  --font-mono: var(--mono);\n  --text-xs: var(--fs-xs);\n  --text-sm: var(--fs-sm);\n  --text-base: var(--fs-base);\n  --text-md: var(--fs-md);\n  --text-lg: var(--fs-lg);\n  --text-xl: var(--fs-xl);\n  --text-2xl: var(--fs-2xl);\n  --text-3xl: var(--fs-3xl);\n\n  /* Motion */\n  --ease-standard: var(--ease);\n  --ease-out: var(--ease-out);\n  --ease-pop: var(--ease-pop);\n}\n\n/* Animaties voor de Tailwind-varianten (animate-shimmer, animate-ping-soft …). */\n@theme {\n  --animate-spin-fast: spin .8s linear infinite;\n  --animate-shimmer: lui-shimmer 1.4s infinite;\n  --animate-ping-soft: lui-ping-soft 1.5s cubic-bezier(.2, .9, .3, 1) infinite;\n  --animate-fade-in: lui-fade-in .28s cubic-bezier(.2, .9, .3, 1) both;\n  --animate-pop-in: lui-pop-in .18s cubic-bezier(.2, .9, .3, 1.2) both;\n  --animate-overlay-in: lui-overlay-in .18s cubic-bezier(.4, 0, .2, 1) both;\n  --animate-logout-swing: lui-logout-swing .5s ease-in-out infinite alternate;\n  --animate-logout-swing-reverse: lui-logout-swing .5s ease-in-out infinite alternate-reverse;\n  --animate-logout-swing-fast: lui-logout-swing .22s ease-in-out infinite alternate;\n  --animate-logout-swing-fast-reverse: lui-logout-swing .22s ease-in-out infinite alternate-reverse;\n  --animate-logout-walk: lui-logout-walk calc(var(--lui-logout-dur, 1100ms) * .75) cubic-bezier(.4, 0, .2, 1) forwards;\n  --animate-fx-caret: lui-fx-caret .8s steps(1) infinite;\n  --animate-fx-launch: lui-fx-launch .9s cubic-bezier(.2, .9, .3, 1) both;\n  --animate-fx-spin: lui-fx-spin 1.6s linear infinite;\n  --animate-fx-sheen: lui-fx-sheen .8s cubic-bezier(.2, .9, .3, 1);\n  --animate-fx-warp: lui-fx-warp .9s cubic-bezier(.2, .9, .3, 1) both;\n\n  @keyframes lui-shimmer { to { background-position: -200% 0; } }\n  @keyframes lui-ping-soft { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }\n  @keyframes lui-fade-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }\n  @keyframes lui-pop-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }\n  @keyframes lui-overlay-in { from { opacity: 0; } to { opacity: 1; } }\n}\n\n@keyframes lui-logout-swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }\n@keyframes lui-logout-walk {\n  0% { transform: translateX(0); opacity: 1; }\n  80% { transform: translateX(18px); opacity: 1; }\n  100% { transform: translateX(20px); opacity: 0; }\n}\n@keyframes lui-fx-caret { 50% { opacity: 0; } }\n@keyframes lui-fx-launch {\n  0% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }\n  40% { transform: translate(10px, -30px) rotate(-45deg); opacity: 0; }\n  41% { transform: translate(-8px, 26px) rotate(-45deg); opacity: 0; }\n  100% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }\n}\n@property --lui-fx-angle { syntax: \"<angle>\"; inherits: false; initial-value: 0deg; }\n@keyframes lui-fx-spin { to { --lui-fx-angle: 360deg; } }\n@keyframes lui-fx-sheen { to { transform: translateX(110%); } }\n@keyframes lui-fx-warp {\n  0% { transform: none; filter: none; letter-spacing: normal; }\n  45% { transform: scaleX(1.6) skewX(-14deg); filter: blur(3px); letter-spacing: .3em; opacity: .15; color: var(--lui-fx-a); }\n  55% { transform: scaleX(.4); filter: blur(4px); opacity: 0; }\n  100% { transform: none; filter: none; opacity: 1; color: var(--lui-fx-a); }\n}\n"
+      "content": "/* ------------------------------------------------------------\n   Optioneel — alleen voor projecten met Tailwind v4.\n   Importeer dit NA @import \"tailwindcss\" (en na tokens.css/themes.css).\n\n   Maakt alle design tokens beschikbaar als Tailwind-utilities:\n     bg-surface, bg-accent-tint, text-text-2, border-border-strong,\n     rounded-md (= --r-md), shadow-md (= --sh-md), font-sans, text-base …\n   Door @theme inline volgen de utilities het actieve thema\n   (data-palette) én licht/donker, net als de .lui-* klassen.\n\n   De Tailwind-varianten van de componenten gebruiken deze utilities.\n   ------------------------------------------------------------ */\n@custom-variant dark (&:where([data-theme=\"dark\"], [data-theme=\"dark\"] *));\n/* Hover/active alleen als het element niet uitgeschakeld is: can-hover:bg-… */\n@custom-variant can-hover {\n  @media (hover: hover) {\n    &:hover:not(:disabled):not([aria-disabled=\"true\"]) { @slot; }\n  }\n}\n@custom-variant can-active (&:active:not(:disabled):not([aria-disabled=\"true\"]));\n/* FxButton: hover óf toetsenbordfocus, op de knop zelf én op alles erin. */\n@custom-variant fx-on (&:is(:hover, :focus-visible, [data-slot=\"fx-button\"]:is(:hover, :focus-visible) *));\n/* LogoutButton: de \"zet al een stapje\"-stand bij hover of focus, zolang hij niet vertrokken is. */\n@custom-variant logout-ready (&:is([data-slot=\"logout-button\"][data-state=\"idle\"]:is(:hover, :focus-visible) *));\n\n@theme inline {\n  /* Kleuren */\n  --color-accent: var(--accent);\n  --color-accent-hover: var(--accent-hover);\n  --color-accent-active: var(--accent-active);\n  --color-accent-fg: var(--accent-fg);\n  --color-accent-tint: var(--accent-tint);\n  --color-accent-tint-2: var(--accent-tint-2);\n  --color-accent-border: var(--accent-border);\n  --color-bg: var(--bg);\n  --color-surface: var(--surface);\n  --color-surface-2: var(--surface-2);\n  --color-surface-3: var(--surface-3);\n  --color-surface-hover: var(--surface-hover);\n  --color-border: var(--border);\n  --color-border-strong: var(--border-strong);\n  --color-text: var(--text);\n  --color-text-2: var(--text-2);\n  --color-text-3: var(--text-3);\n  --color-text-inv: var(--text-inv);\n  --color-overlay: var(--overlay);\n  --color-green: var(--green);\n  --color-green-tint: var(--green-tint);\n  --color-green-border: var(--green-border);\n  --color-amber: var(--amber);\n  --color-amber-tint: var(--amber-tint);\n  --color-amber-border: var(--amber-border);\n  --color-red: var(--red);\n  --color-red-tint: var(--red-tint);\n  --color-red-border: var(--red-border);\n  --color-blue: var(--blue);\n  --color-blue-tint: var(--blue-tint);\n  --color-blue-border: var(--blue-border);\n  --color-violet: var(--violet);\n  --color-violet-tint: var(--violet-tint);\n  --color-violet-border: var(--violet-border);\n  --color-chart-1: var(--chart-1);\n  --color-chart-2: var(--chart-2);\n  --color-chart-3: var(--chart-3);\n  --color-chart-4: var(--chart-4);\n  --color-chart-5: var(--chart-5);\n  --color-chart-6: var(--chart-6);\n\n  /* Radius */\n  --radius-xs: var(--r-xs);\n  --radius-sm: var(--r-sm);\n  --radius-md: var(--r-md);\n  --radius-lg: var(--r-lg);\n  --radius-xl: var(--r-xl);\n  --radius-2xl: var(--r-2xl);\n\n  /* Schaduw */\n  --shadow-xs: var(--sh-xs);\n  --shadow-sm: var(--sh-sm);\n  --shadow-md: var(--sh-md);\n  --shadow-lg: var(--sh-lg);\n  --shadow-xl: var(--sh-xl);\n  --shadow-ring: var(--ring);\n  --shadow-ring-red: var(--ring-red);\n\n  /* Typografie */\n  --font-sans: var(--font);\n  --font-mono: var(--mono);\n  /* Standaardmaten van Tailwind weg: onze text-* zetten enkel font-size, geen regelhoogte,\n     net als de plain-CSS-versie. */\n  --text-*: initial;\n  --text-xs: var(--fs-xs);\n  --text-sm: var(--fs-sm);\n  --text-base: var(--fs-base);\n  --text-md: var(--fs-md);\n  --text-lg: var(--fs-lg);\n  --text-xl: var(--fs-xl);\n  --text-2xl: var(--fs-2xl);\n  --text-3xl: var(--fs-3xl);\n\n  /* Motion */\n  --ease-standard: var(--ease);\n  --ease-out: var(--ease-out);\n  --ease-pop: var(--ease-pop);\n}\n\n/* Animaties voor de Tailwind-varianten (animate-shimmer, animate-ping-soft …). */\n@theme {\n  --animate-spin-fast: spin .8s linear infinite;\n  --animate-shimmer: lui-shimmer 1.4s infinite;\n  --animate-ping-soft: lui-ping-soft 1.5s cubic-bezier(.2, .9, .3, 1) infinite;\n  --animate-fade-in: lui-fade-in .28s cubic-bezier(.2, .9, .3, 1) both;\n  --animate-pop-in: lui-pop-in .18s cubic-bezier(.2, .9, .3, 1.2) both;\n  --animate-overlay-in: lui-overlay-in .18s cubic-bezier(.4, 0, .2, 1) both;\n  --animate-logout-swing: lui-logout-swing .5s ease-in-out infinite alternate;\n  --animate-logout-swing-reverse: lui-logout-swing .5s ease-in-out infinite alternate-reverse;\n  --animate-logout-swing-fast: lui-logout-swing .22s ease-in-out infinite alternate;\n  --animate-logout-swing-fast-reverse: lui-logout-swing .22s ease-in-out infinite alternate-reverse;\n  --animate-logout-walk: lui-logout-walk calc(var(--lui-logout-dur, 1100ms) * .75) cubic-bezier(.4, 0, .2, 1) forwards;\n  --animate-fx-caret: lui-fx-caret .8s steps(1) infinite;\n  --animate-fx-launch: lui-fx-launch .9s cubic-bezier(.2, .9, .3, 1) both;\n  --animate-fx-spin: lui-fx-spin 1.6s linear infinite;\n  --animate-fx-sheen: lui-fx-sheen .8s cubic-bezier(.2, .9, .3, 1);\n  --animate-fx-warp: lui-fx-warp .9s cubic-bezier(.2, .9, .3, 1) both;\n\n  @keyframes lui-shimmer { to { background-position: -200% 0; } }\n  @keyframes lui-ping-soft { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }\n  @keyframes lui-fade-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }\n  @keyframes lui-pop-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }\n  @keyframes lui-overlay-in { from { opacity: 0; } to { opacity: 1; } }\n}\n\n@keyframes lui-logout-swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }\n@keyframes lui-logout-walk {\n  0% { transform: translateX(0); opacity: 1; }\n  80% { transform: translateX(18px); opacity: 1; }\n  100% { transform: translateX(20px); opacity: 0; }\n}\n@keyframes lui-fx-caret { 50% { opacity: 0; } }\n@keyframes lui-fx-launch {\n  0% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }\n  40% { transform: translate(10px, -30px) rotate(-45deg); opacity: 0; }\n  41% { transform: translate(-8px, 26px) rotate(-45deg); opacity: 0; }\n  100% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }\n}\n@property --lui-fx-angle { syntax: \"<angle>\"; inherits: false; initial-value: 0deg; }\n@keyframes lui-fx-spin { to { --lui-fx-angle: 360deg; } }\n@keyframes lui-fx-sheen { to { transform: translateX(110%); } }\n@keyframes lui-fx-warp {\n  0% { transform: none; filter: none; letter-spacing: normal; }\n  45% { transform: scaleX(1.6) skewX(-14deg); filter: blur(3px); letter-spacing: .3em; opacity: .15; color: var(--lui-fx-a); }\n  55% { transform: scaleX(.4); filter: blur(4px); opacity: 0; }\n  100% { transform: none; filter: none; opacity: 1; color: var(--lui-fx-a); }\n}\n\n/* ==== Gegenereerd door scripts/css-naar-tailwind.mjs: keyframes van de componenten ==== */\n@keyframes lui-alert-icon-in {\n  from { opacity: 0; transform: scale(.4) rotate(-14deg); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lui-alert-glyph {\n  0% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 60% { transform: rotate(8deg); } 100% { transform: rotate(0); }\n}\n@keyframes lui-alert-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }\n@keyframes lui-alert-icon { from { transform: scale(.3) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }\n@keyframes lui-alert-wiggle {\n  0%, 100% { rotate: 0deg; } 20% { rotate: -12deg; } 40% { rotate: 10deg; } 60% { rotate: -6deg; } 80% { rotate: 3deg; }\n}\n@keyframes lui-badge-ping { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }\n@keyframes lui-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }\n@keyframes lui-chart-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }\n@keyframes lui-chart-draw {\n  from { stroke-dashoffset: 1; opacity: 0; }\n  8% { opacity: 1; }\n  to { stroke-dashoffset: 0; opacity: 1; }\n}\n@keyframes lui-chart-area { from { opacity: 0; transform: scaleY(.4); } to { opacity: .16; transform: none; } }\n@keyframes lui-chart-point { from { transform: scale(0); } to { transform: none; } }\n@keyframes lui-donut-sweep { from { stroke-dashoffset: var(--lui-circ); } to { stroke-dashoffset: 0; } }\n@keyframes lui-check-pulse {\n  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }\n  to { box-shadow: 0 0 0 7px transparent; }\n}\n@keyframes lui-contrib-in { from { transform: scale(.2); opacity: 0; } }\n@keyframes lui-cookies-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }\n@keyframes lui-cookies-in-center {\n  from { opacity: 0; transform: translateY(calc(-50% + 14px)); }\n  to { opacity: 1; transform: translateY(-50%); }\n}\n@keyframes lui-countdown-roll {\n  from { transform: translateY(-70%); opacity: 0; filter: blur(2px); }\n  to { transform: none; opacity: 1; filter: none; }\n}\n@keyframes lui-countdown-blink { 50% { opacity: .35; } }\n@keyframes lui-countdown-flip {\n  from { transform: rotateX(-95deg); opacity: .2; }\n  60% { transform: rotateX(12deg); opacity: 1; }\n  to { transform: none; opacity: 1; }\n}\n@keyframes lui-dialog-in {\n  from { opacity: 0; transform: translateY(8px) scale(.96); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lui-overlay-out { from { opacity: 1; } to { opacity: 0; } }\n@keyframes lui-dialog-out {\n  from { opacity: 1; transform: none; }\n  to { opacity: 0; transform: translateY(6px) scale(.98); }\n}\n@keyframes lui-drawer-right { from { transform: translateX(100%); } to { transform: none; } }\n@keyframes lui-drawer-left { from { transform: translateX(-100%); } to { transform: none; } }\n@keyframes lui-drawer-top { from { transform: translateY(-100%); } to { transform: none; } }\n@keyframes lui-drawer-bottom { from { transform: translateY(100%); } to { transform: none; } }\n@keyframes lui-drawer-right-out { from { transform: none; } to { transform: translateX(100%); } }\n@keyframes lui-drawer-left-out { from { transform: none; } to { transform: translateX(-100%); } }\n@keyframes lui-drawer-top-out { from { transform: none; } to { transform: translateY(-100%); } }\n@keyframes lui-drawer-bottom-out { from { transform: none; } to { transform: translateY(100%); } }\n@keyframes lui-eid-card-in { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }\n@keyframes lui-eid-pin-key { from { transform: rotate(-40deg) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }\n@keyframes lui-eid-status-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }\n@keyframes lui-eid-status-insert {\n  0%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } 60% { transform: translateY(3px); }\n}\n@keyframes lui-empty-halo { 0% { opacity: .0; transform: scale(1); } 40% { opacity: .7; } 100% { opacity: 0; transform: scale(1.35); } }\n@keyframes lui-speeddial-in {\n  from { opacity: 0; transform: translateY(8px) scale(.96); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lui-filedrop-shake {\n  0%, 100% { transform: translateX(0); }\n  25% { transform: translateX(-4px); }\n  75% { transform: translateX(4px); }\n}\n@property --lui-fx-angle { syntax: \"<angle>\"; inherits: false; initial-value: 0deg; }\n@keyframes lui-hovercard-in {\n  from { opacity: 0; transform: translateY(-4px) scale(.985); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lui-indicator-in { from { scale: 0; } to { scale: 1; } }\n@keyframes lui-indicator-count { from { transform: translateY(-60%) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }\n@keyframes lui-indicator-ping { from { transform: scale(1); opacity: .6; } 80%, to { transform: scale(2.1); opacity: 0; } }\n@keyframes lui-lightbox-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes lui-marquee-x {\n  from { transform: translateX(0); }\n  to { transform: translateX(calc(-100% - var(--lui-marquee-gap))); }\n}\n@keyframes lui-marquee-y {\n  from { transform: translateY(0); }\n  to { transform: translateY(calc(-100% - var(--lui-marquee-gap))); }\n}\n@keyframes lui-message-in { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }\n@keyframes lui-otp-shake {\n  0%, 100% { transform: translateX(0); }\n  20% { transform: translateX(-6px); }\n  40% { transform: translateX(6px); }\n  60% { transform: translateX(-4px); }\n  80% { transform: translateX(4px); }\n}\n@keyframes lui-progress-slide {\n  0% { transform: translateX(-100%); }\n  100% { transform: translateX(365%); }\n}\n@keyframes lui-progress-sheen { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }\n@keyframes lui-progress-ring { from { stroke-dashoffset: var(--lui-circ); } }\n@keyframes lui-pulse {\n  0% { opacity: .55; transform: scale(1); }\n  70% { opacity: 0; transform: scale(2.4); }\n  100% { opacity: 0; transform: scale(2.4); }\n}\n@keyframes lui-radar-grow { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }\n@keyframes lui-sf-float {\n  0% { opacity: 0; transform: translateY(6px) scale(.6); }\n  25% { opacity: .55; }\n  70% { opacity: .35; }\n  100% { opacity: 0; transform: translateY(-12px) scale(1); }\n}\n@keyframes lui-sf-panel { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }\n@keyframes lui-sf-fade { from { opacity: 0; } to { opacity: 1; } }\n@keyframes lui-selgrid-bar {\n  from { opacity: 0; transform: translateY(10px) scale(.96); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lui-st-check { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }\n@keyframes lui-st-ring {\n  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--lui-st-accent) 45%, transparent); }\n  to { box-shadow: 0 0 0 9px transparent; }\n}\n@keyframes lui-st-shake {\n  0%, 100% { translate: 0; } 20% { translate: -2px; } 40% { translate: 2px; } 60% { translate: -1.5px; } 80% { translate: 1px; }\n}\n@keyframes lui-st-sub { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }\n@keyframes lui-st-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }\n@keyframes lui-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }\n@keyframes lui-thinking-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }\n@keyframes lui-timeline-line { from { transform: scaleY(0); } }\n@keyframes lui-toast-icon { from { transform: scale(.3) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }\n@keyframes lui-toast-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }\n@keyframes lui-toast-in {\n  from { opacity: 0; transform: translateY(14px) scale(.96); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lui-toast-fade { to { opacity: 0; } }\n@keyframes lui-toast-out {\n  from { opacity: 1; transform: none; max-height: 200px; }\n  to { opacity: 0; transform: translateX(12px) scale(.97); max-height: 0; }\n}\n@keyframes lui-toolcall-spin { to { transform: rotate(360deg); } }\n@keyframes lui-tooltip-in {\n  from { opacity: 0; transform: scale(.94); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lui-tooltip-out {\n  from { opacity: 1; transform: none; }\n  to { opacity: 0; transform: scale(.96); }\n}\n@keyframes lui-tour-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes lui-tracker-in { from { transform: scaleY(.2); opacity: 0; } }\n@keyframes lui-voice-pulse {\n  0% { transform: scale(.95); opacity: .55; }\n  70% { transform: scale(1.25); opacity: 0; }\n  100% { transform: scale(1.25); opacity: 0; }\n}\n@keyframes lui-otpv-caret { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }\n@keyframes lui-loader-spin { to { transform: rotate(360deg); } }\n@keyframes lui-morphbtn-spin { to { transform: rotate(360deg); } }\n@keyframes lui-publish-sky {\n  0% { transform: translateY(-150%); opacity: 0; }\n  20%, 70% { opacity: .5; }\n  100% { transform: translateY(150%); opacity: 0; }\n}\n@keyframes lui-publish-bob { from { translate: 0 1px; } to { translate: 0 -1.5px; } }\n@keyframes lui-liquid-wave { to { transform: translateX(22px); } }\n@keyframes lui-liquid-drop { from { transform: translateY(-12px); } to { transform: translateY(calc(var(--lui-liquid-h) - 8px)); } }\n@keyframes lui-swipeact-tick { 0% { transform: scale(1); } 50% { transform: scale(1.45); } 100% { transform: scale(1.25); } }\n/* ==== Einde gegenereerd ==== */\n"
     },
     {
       "path": "styles/base.css",
-      "content": "/* ============================================================\n   ProjectX UI — Base laag\n   Typografie, body-styling, scrollbars, gedeelde animaties.\n   ============================================================ */\n\n* { box-sizing: border-box; }\nhtml, body { margin: 0; padding: 0; }\n\nbody {\n  font-family: var(--font);\n  background: var(--bg);\n  color: var(--text);\n  -webkit-font-smoothing: antialiased;\n  text-rendering: optimizeLegibility;\n  font-feature-settings: \"ss01\", \"cv01\";\n}\n\nbutton, input, select, textarea { font-family: inherit; }\n::selection { background: var(--accent-tint-2); color: var(--text); }\n\n*::-webkit-scrollbar { width: 10px; height: 10px; }\n*::-webkit-scrollbar-thumb {\n  background: var(--border-strong); border-radius: var(--r-full);\n  border: 3px solid transparent; background-clip: content-box;\n}\n*::-webkit-scrollbar-thumb:hover { background: var(--text-3); background-clip: content-box; }\n*::-webkit-scrollbar-track { background: transparent; }\n\nh1, h2, h3, h4 {\n  margin: 0; font-weight: 650; letter-spacing: -0.02em;\n  line-height: 1.12; color: var(--text);\n}\np { margin: 0; line-height: 1.6; color: var(--text-2); }\n\n/* ---------- Typografie-helpers ---------- */\n.lui-display { font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }\n.lui-h1 { font-size: var(--fs-2xl); font-weight: 650; letter-spacing: -0.02em; }\n.lui-h2 { font-size: var(--fs-xl); font-weight: 650; letter-spacing: -0.02em; }\n.lui-h3 { font-size: var(--fs-lg); font-weight: 650; letter-spacing: -0.02em; }\n.lui-eyebrow {\n  font-size: 12px; font-weight: 650; letter-spacing: .09em;\n  text-transform: uppercase; color: var(--text-3);\n}\n.lui-muted { color: var(--text-2); }\n.lui-subtle { color: var(--text-3); }\n.lui-mono { font-family: var(--mono); font-feature-settings: normal; }\n.lui-lead { font-size: var(--fs-md); color: var(--text-2); line-height: 1.6; }\n\n/* ---------- Gedeelde animaties ---------- */\n@keyframes lui-fade-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }\n@keyframes lui-pop-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }\n@keyframes lui-overlay-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes lui-spin { to { transform: rotate(360deg); } }\n@keyframes lui-shimmer { to { background-position: -200% 0; } }\n@keyframes lui-menu-in {\n  from { opacity: 0; transform: translate(var(--lui-float-x, 0px), var(--lui-float-y, -5px)) scale(.97); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lui-menu-out {\n  from { opacity: 1; transform: none; }\n  to { opacity: 0; transform: translate(var(--lui-float-x, 0px), var(--lui-float-y, -3px)) scale(.98); }\n}\n@keyframes lui-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }\n@keyframes lui-fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }\n@keyframes lui-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }\n@keyframes lui-item-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }\n@keyframes lui-pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }\n@keyframes lui-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }\n@keyframes lui-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }\n@keyframes lui-ring-pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 35%, transparent); } to { box-shadow: 0 0 0 12px transparent; } }\n\n/* ---------- Zwevende lagen: openen vanuit de kant van het anker ---------- */\n:is(.lui-menu, .lui-popover, .lui-hovercard, .lui-select-content, .lui-autocomplete-list, .lui-phone-list, .lui-timefield-list) {\n  transform-origin: top;\n}\n:is(.lui-menu, .lui-popover, .lui-hovercard, .lui-select-content, .lui-autocomplete-list, .lui-phone-list, .lui-timefield-list)[data-side=\"top\"] {\n  --lui-float-y: 5px; transform-origin: bottom;\n}\n:is(.lui-menu, .lui-popover, .lui-hovercard)[data-side=\"left\"] { --lui-float-x: 5px; --lui-float-y: 0px; transform-origin: right; }\n:is(.lui-menu, .lui-popover, .lui-hovercard)[data-side=\"right\"] { --lui-float-x: -5px; --lui-float-y: 0px; transform-origin: left; }\n\n/* Sluiten: kort uitfaden (usePresence houdt de laag zo lang in de DOM). */\n:is(.lui-menu, .lui-popover, .lui-hovercard, .lui-select-content, .lui-autocomplete-list, .lui-phone-list, .lui-timefield-list)[data-state=\"closed\"] {\n  animation: lui-menu-out .13s var(--ease) both;\n  pointer-events: none;\n}\n.lui-tooltip[data-state=\"closed\"] { pointer-events: none; }\n\n/* Items van een menu of keuzelijst schuiven kort na elkaar binnen. */\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(-n + 12) {\n  animation: lui-item-in .22s var(--ease-out) both;\n}\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(2) { animation-delay: 15ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(3) { animation-delay: 30ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(4) { animation-delay: 45ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(5) { animation-delay: 60ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(6) { animation-delay: 75ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(7) { animation-delay: 90ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(8) { animation-delay: 105ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(n + 9) { animation-delay: 120ms; }\n\n.lui-fade-in { animation: lui-fade-in .35s var(--ease) both; }\n.lui-pop-in { animation: lui-pop-in var(--dur-slow) var(--ease-pop) both; }\n\n/* ---------- Focus ---------- */\n.lui-focus-ring:focus-visible { outline: none; box-shadow: var(--ring); }\n\n/* ---------- Screenreader-only ---------- */\n.lui-sr-only {\n  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;\n  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: .001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: .001ms !important;\n  }\n}\n"
+      "content": "/* ============================================================\n   ProjectX UI — Base laag\n   Typografie, body-styling, scrollbars, gedeelde animaties.\n   ============================================================ */\n\n/* Elementregels in @layer base: zo winnen Tailwind-utilities (laag utilities) en\n   de componentklassen er altijd van, ook op <p> en <h1>. */\n@layer base {\n  * { box-sizing: border-box; }\n  html, body { margin: 0; padding: 0; }\n\n  body {\n    font-family: var(--font);\n    background: var(--bg);\n    color: var(--text);\n    -webkit-font-smoothing: antialiased;\n    text-rendering: optimizeLegibility;\n    font-feature-settings: \"ss01\", \"cv01\";\n  }\n\n  button, input, select, textarea { font-family: inherit; }\n  ::selection { background: var(--accent-tint-2); color: var(--text); }\n\n  *::-webkit-scrollbar { width: 10px; height: 10px; }\n  *::-webkit-scrollbar-thumb {\n    background: var(--border-strong); border-radius: var(--r-full);\n    border: 3px solid transparent; background-clip: content-box;\n  }\n  *::-webkit-scrollbar-thumb:hover { background: var(--text-3); background-clip: content-box; }\n  *::-webkit-scrollbar-track { background: transparent; }\n\n  h1, h2, h3, h4 {\n    margin: 0; font-weight: 650; letter-spacing: -0.02em;\n    line-height: 1.12; color: var(--text);\n  }\n  p { margin: 0; line-height: 1.6; color: var(--text-2); }\n}\n\n/* ---------- Typografie-helpers ---------- */\n.lui-display { font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }\n.lui-h1 { font-size: var(--fs-2xl); font-weight: 650; letter-spacing: -0.02em; }\n.lui-h2 { font-size: var(--fs-xl); font-weight: 650; letter-spacing: -0.02em; }\n.lui-h3 { font-size: var(--fs-lg); font-weight: 650; letter-spacing: -0.02em; }\n.lui-eyebrow {\n  font-size: 12px; font-weight: 650; letter-spacing: .09em;\n  text-transform: uppercase; color: var(--text-3);\n}\n.lui-muted { color: var(--text-2); }\n.lui-subtle { color: var(--text-3); }\n.lui-mono { font-family: var(--mono); font-feature-settings: normal; }\n.lui-lead { font-size: var(--fs-md); color: var(--text-2); line-height: 1.6; }\n\n/* ---------- Gedeelde animaties ---------- */\n@keyframes lui-fade-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }\n@keyframes lui-pop-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }\n@keyframes lui-overlay-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes lui-spin { to { transform: rotate(360deg); } }\n@keyframes lui-shimmer { to { background-position: -200% 0; } }\n@keyframes lui-menu-in {\n  from { opacity: 0; transform: translate(var(--lui-float-x, 0px), var(--lui-float-y, -5px)) scale(.97); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lui-menu-out {\n  from { opacity: 1; transform: none; }\n  to { opacity: 0; transform: translate(var(--lui-float-x, 0px), var(--lui-float-y, -3px)) scale(.98); }\n}\n@keyframes lui-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }\n@keyframes lui-fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }\n@keyframes lui-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }\n@keyframes lui-item-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }\n@keyframes lui-pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }\n@keyframes lui-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }\n@keyframes lui-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }\n@keyframes lui-ring-pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 35%, transparent); } to { box-shadow: 0 0 0 12px transparent; } }\n\n/* ---------- Zwevende lagen: openen vanuit de kant van het anker ---------- */\n:is(.lui-menu, .lui-popover, .lui-hovercard, .lui-select-content, .lui-autocomplete-list, .lui-phone-list, .lui-timefield-list) {\n  transform-origin: top;\n}\n:is(.lui-menu, .lui-popover, .lui-hovercard, .lui-select-content, .lui-autocomplete-list, .lui-phone-list, .lui-timefield-list)[data-side=\"top\"] {\n  --lui-float-y: 5px; transform-origin: bottom;\n}\n:is(.lui-menu, .lui-popover, .lui-hovercard)[data-side=\"left\"] { --lui-float-x: 5px; --lui-float-y: 0px; transform-origin: right; }\n:is(.lui-menu, .lui-popover, .lui-hovercard)[data-side=\"right\"] { --lui-float-x: -5px; --lui-float-y: 0px; transform-origin: left; }\n\n/* Sluiten: kort uitfaden (usePresence houdt de laag zo lang in de DOM). */\n:is(.lui-menu, .lui-popover, .lui-hovercard, .lui-select-content, .lui-autocomplete-list, .lui-phone-list, .lui-timefield-list)[data-state=\"closed\"] {\n  animation: lui-menu-out .13s var(--ease) both;\n  pointer-events: none;\n}\n.lui-tooltip[data-state=\"closed\"] { pointer-events: none; }\n\n/* Items van een menu of keuzelijst schuiven kort na elkaar binnen. */\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(-n + 12) {\n  animation: lui-item-in .22s var(--ease-out) both;\n}\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(2) { animation-delay: 15ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(3) { animation-delay: 30ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(4) { animation-delay: 45ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(5) { animation-delay: 60ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(6) { animation-delay: 75ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(7) { animation-delay: 90ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(8) { animation-delay: 105ms; }\n:is(.lui-menu, .lui-select-list, .lui-autocomplete-list, .lui-timefield-list) > :nth-child(n + 9) { animation-delay: 120ms; }\n\n.lui-fade-in { animation: lui-fade-in .35s var(--ease) both; }\n.lui-pop-in { animation: lui-pop-in var(--dur-slow) var(--ease-pop) both; }\n\n/* ---------- Focus ---------- */\n.lui-focus-ring:focus-visible { outline: none; box-shadow: var(--ring); }\n\n/* ---------- Screenreader-only ---------- */\n.lui-sr-only {\n  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;\n  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: .001ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: .001ms !important;\n  }\n}\n"
     }
   ],
   "components": [
@@ -209,7 +209,7 @@
         "components/label.tsx",
         "components/label.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "input",
@@ -224,7 +224,7 @@
         "components/input.tsx",
         "components/input.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "textarea",
@@ -239,7 +239,7 @@
         "components/textarea.tsx",
         "components/textarea.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "field",
@@ -254,7 +254,7 @@
         "components/field.tsx",
         "components/field.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "fieldset",
@@ -267,7 +267,7 @@
         "components/fieldset.tsx",
         "components/fieldset.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "checkbox",
@@ -282,7 +282,7 @@
         "components/checkbox.tsx",
         "components/checkbox.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "radio-group",
@@ -295,7 +295,7 @@
         "components/radio-group.tsx",
         "components/radio-group.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "rating",
@@ -308,7 +308,7 @@
         "components/rating.tsx",
         "components/rating.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "switch",
@@ -321,7 +321,7 @@
         "components/switch.tsx",
         "components/switch.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "toggle",
@@ -334,7 +334,7 @@
         "components/toggle.tsx",
         "components/toggle.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "select",
@@ -347,7 +347,7 @@
         "components/select.tsx",
         "components/select.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "alert",
@@ -360,7 +360,7 @@
         "components/alert.tsx",
         "components/alert.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "empty-state",
@@ -373,7 +373,7 @@
         "components/empty-state.tsx",
         "components/empty-state.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "indicator",
@@ -386,7 +386,7 @@
         "components/indicator.tsx",
         "components/indicator.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "progress",
@@ -400,7 +400,7 @@
         "components/progress.css",
         "lib/count-up.tsx"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "tabs",
@@ -413,7 +413,7 @@
         "components/tabs.tsx",
         "components/tabs.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "segmented",
@@ -426,7 +426,7 @@
         "components/segmented.tsx",
         "components/segmented.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "accordion",
@@ -439,7 +439,7 @@
         "components/accordion.tsx",
         "components/accordion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "collapsible",
@@ -452,7 +452,7 @@
         "components/collapsible.tsx",
         "components/collapsible.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "menubar",
@@ -467,7 +467,7 @@
         "components/menubar.tsx",
         "components/menubar.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "breadcrumb",
@@ -480,7 +480,7 @@
         "components/breadcrumb.tsx",
         "components/breadcrumb.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "pagination",
@@ -493,7 +493,7 @@
         "components/pagination.tsx",
         "components/pagination.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "stepper",
@@ -506,7 +506,7 @@
         "components/stepper.tsx",
         "components/stepper.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "table",
@@ -519,7 +519,7 @@
         "components/table.tsx",
         "components/table.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "dialog",
@@ -534,7 +534,7 @@
         "components/dialog.tsx",
         "components/dialog.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "alert-dialog",
@@ -550,7 +550,7 @@
         "components/alert-dialog.tsx",
         "components/alert-dialog.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "drawer",
@@ -566,7 +566,7 @@
         "components/drawer.tsx",
         "components/drawer.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "popover",
@@ -579,7 +579,7 @@
         "components/popover.tsx",
         "components/popover.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "hover-card",
@@ -592,7 +592,7 @@
         "components/hover-card.tsx",
         "components/hover-card.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "tooltip",
@@ -605,7 +605,7 @@
         "components/tooltip.tsx",
         "components/tooltip.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "dropdown-menu",
@@ -620,7 +620,7 @@
         "components/dropdown-menu.tsx",
         "components/dropdown-menu.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "context-menu",
@@ -635,7 +635,7 @@
         "components/context-menu.tsx",
         "components/context-menu.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "toast",
@@ -646,9 +646,10 @@
       "requires": [],
       "files": [
         "components/toast.tsx",
-        "components/toast.css"
+        "components/toast.css",
+        "lib/shared-context.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "command",
@@ -663,7 +664,7 @@
         "components/command.tsx",
         "components/command.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "combobox",
@@ -678,7 +679,7 @@
         "components/combobox.tsx",
         "components/combobox.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "modal-manager",
@@ -706,7 +707,7 @@
         "components/calendar.css",
         "lib/date.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "date-picker",
@@ -724,7 +725,7 @@
         "components/date-picker.css",
         "lib/date.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "time-field",
@@ -740,7 +741,7 @@
         "components/time-field.css",
         "lib/date.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "period-nav",
@@ -753,7 +754,7 @@
         "components/period-nav.tsx",
         "components/period-nav.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "week-schedule",
@@ -768,7 +769,7 @@
         "lib/date.ts",
         "lib/schedule.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "resource-columns",
@@ -783,7 +784,7 @@
         "lib/schedule.ts",
         "lib/date.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "swimlanes",
@@ -798,7 +799,7 @@
         "lib/schedule.ts",
         "lib/date.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "time-slot-list",
@@ -813,7 +814,7 @@
         "lib/schedule.ts",
         "lib/date.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "stat",
@@ -829,7 +830,7 @@
         "components/stat.css",
         "lib/count-up.tsx"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "data-pill",
@@ -842,7 +843,7 @@
         "components/data-pill.tsx",
         "components/data-pill.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "list-row",
@@ -855,7 +856,7 @@
         "components/list-row.tsx",
         "components/list-row.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "task-item",
@@ -870,7 +871,7 @@
         "components/task-item.tsx",
         "components/task-item.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "chart",
@@ -885,7 +886,7 @@
         "lib/count-up.tsx",
         "lib/chart-utils.tsx"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "area-chart",
@@ -944,7 +945,7 @@
         "components/bar-list.css",
         "lib/chart-utils.tsx"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "category-bar",
@@ -958,7 +959,7 @@
         "components/category-bar.css",
         "lib/chart-utils.tsx"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "tracker",
@@ -973,7 +974,7 @@
         "components/tracker.tsx",
         "components/tracker.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "contribution-graph",
@@ -986,7 +987,7 @@
         "components/contribution-graph.tsx",
         "components/contribution-graph.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "gauge",
@@ -1001,7 +1002,7 @@
         "lib/count-up.tsx",
         "lib/chart-utils.tsx"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "radar-chart",
@@ -1037,7 +1038,7 @@
         "components/data-table.tsx",
         "components/data-table.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "form",
@@ -1052,7 +1053,7 @@
         "components/form.tsx",
         "components/form.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "editable",
@@ -1065,7 +1066,7 @@
         "components/editable.tsx",
         "components/editable.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "kanban",
@@ -1078,7 +1079,7 @@
         "components/kanban.tsx",
         "components/kanban.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "lightbox",
@@ -1091,7 +1092,7 @@
         "components/lightbox.tsx",
         "components/lightbox.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "image-compare",
@@ -1104,7 +1105,7 @@
         "components/image-compare.tsx",
         "components/image-compare.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "masonry",
@@ -1117,7 +1118,7 @@
         "components/masonry.tsx",
         "components/masonry.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "tour",
@@ -1130,7 +1131,7 @@
         "components/tour.tsx",
         "components/tour.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "marquee",
@@ -1143,7 +1144,7 @@
         "components/marquee.tsx",
         "components/marquee.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "in-view",
@@ -1156,7 +1157,7 @@
         "components/in-view.tsx",
         "components/in-view.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "prompt-input",
@@ -1169,7 +1170,7 @@
         "components/prompt-input.tsx",
         "components/prompt-input.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "streaming-text",
@@ -1182,7 +1183,7 @@
         "components/streaming-text.tsx",
         "components/streaming-text.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "tool-call",
@@ -1195,7 +1196,7 @@
         "components/tool-call.tsx",
         "components/tool-call.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "citations",
@@ -1208,7 +1209,7 @@
         "components/citations.tsx",
         "components/citations.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "number-flow",
@@ -1223,7 +1224,7 @@
         "motion/number-flow.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "dock",
@@ -1238,7 +1239,7 @@
         "motion/dock.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "animated-list",
@@ -1253,7 +1254,7 @@
         "motion/animated-list.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "multi-step-loader",
@@ -1268,7 +1269,7 @@
         "motion/multi-step-loader.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "swipe-to-delete",
@@ -1284,7 +1285,7 @@
         "motion/hold-to-confirm.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "phone-input",
@@ -1299,7 +1300,7 @@
         "components/phone-input.tsx",
         "components/phone-input.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "cookie-consent",
@@ -1314,7 +1315,7 @@
         "components/cookie-consent.tsx",
         "components/cookie-consent.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "signature",
@@ -1327,7 +1328,7 @@
         "components/signature.tsx",
         "components/signature.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "relative-time",
@@ -1340,7 +1341,7 @@
         "components/relative-time.tsx",
         "components/relative-time.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "direction",
@@ -1353,7 +1354,7 @@
         "components/direction.tsx",
         "components/direction.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "split-button",
@@ -1369,7 +1370,7 @@
         "components/split-button.tsx",
         "components/split-button.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "search-field",
@@ -1384,7 +1385,7 @@
         "components/search-field.tsx",
         "components/search-field.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "selectable-grid",
@@ -1399,7 +1400,7 @@
         "components/selectable-grid.tsx",
         "components/selectable-grid.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "fold-card",
@@ -1412,7 +1413,7 @@
         "components/fold-card.tsx",
         "components/fold-card.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "download-button",
@@ -1427,7 +1428,7 @@
         "motion/download-button.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "morph-button",
@@ -1443,7 +1444,7 @@
         "motion/use-action.ts",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "notification-stack",
@@ -1458,7 +1459,7 @@
         "motion/notification-stack.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "fx-button",
@@ -1500,7 +1501,7 @@
         "motion/use-action.ts",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "liquid-upload-button",
@@ -1515,7 +1516,7 @@
         "motion/liquid-upload-button.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "step-tracker",
@@ -1528,7 +1529,7 @@
         "components/step-tracker.tsx",
         "components/step-tracker.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "swipe-actions",
@@ -1543,7 +1544,7 @@
         "motion/swipe-actions.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "countdown",
@@ -1556,7 +1557,7 @@
         "components/countdown.tsx",
         "components/countdown.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "carousel",
@@ -1571,7 +1572,7 @@
         "components/carousel.tsx",
         "components/carousel.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "timeline",
@@ -1584,7 +1585,7 @@
         "components/timeline.tsx",
         "components/timeline.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "message-thread",
@@ -1597,7 +1598,7 @@
         "components/message-thread.tsx",
         "components/message-thread.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "qr-code",
@@ -1611,7 +1612,7 @@
         "components/qr-encode.ts",
         "components/qr-code.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "toolbar",
@@ -1624,7 +1625,7 @@
         "components/toolbar.tsx",
         "components/toolbar.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "section-header",
@@ -1637,7 +1638,7 @@
         "components/section-header.tsx",
         "components/section-header.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "entity-header",
@@ -1650,7 +1651,7 @@
         "components/entity-header.tsx",
         "components/entity-header.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "sidebar",
@@ -1665,7 +1666,7 @@
         "components/sidebar.tsx",
         "components/sidebar.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "bottom-nav",
@@ -1678,7 +1679,7 @@
         "components/bottom-nav.tsx",
         "components/bottom-nav.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "fab",
@@ -1693,7 +1694,7 @@
         "components/fab.tsx",
         "components/fab.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "app-shell",
@@ -1706,7 +1707,7 @@
         "components/app-shell.tsx",
         "components/app-shell.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "aspect-ratio",
@@ -1719,7 +1720,7 @@
         "components/aspect-ratio.tsx",
         "components/aspect-ratio.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "workspace",
@@ -1734,7 +1735,7 @@
         "components/workspace.tsx",
         "components/workspace.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "resizable",
@@ -1747,7 +1748,7 @@
         "components/resizable.tsx",
         "components/resizable.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "scroll-area",
@@ -1760,7 +1761,7 @@
         "components/scroll-area.tsx",
         "components/scroll-area.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "mockup",
@@ -1773,7 +1774,7 @@
         "components/mockup.tsx",
         "components/mockup.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "auth-layout",
@@ -1786,7 +1787,7 @@
         "components/auth-layout.tsx",
         "components/auth-layout.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "confetti",
@@ -1799,7 +1800,7 @@
         "components/confetti.tsx",
         "components/confetti.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "slider",
@@ -1812,7 +1813,7 @@
         "components/slider.tsx",
         "components/slider.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "otp-input",
@@ -1825,7 +1826,7 @@
         "components/otp-input.tsx",
         "components/otp-input.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "file-drop",
@@ -1838,7 +1839,7 @@
         "components/file-drop.tsx",
         "components/file-drop.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "swatch-picker",
@@ -1851,7 +1852,7 @@
         "components/swatch-picker.tsx",
         "components/swatch-picker.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "avatar-upload",
@@ -1867,7 +1868,7 @@
         "components/avatar-upload.css",
         "lib/image.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "composer",
@@ -1882,7 +1883,7 @@
         "components/composer.tsx",
         "components/composer.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "rich-editor",
@@ -1895,7 +1896,7 @@
         "components/rich-editor.tsx",
         "components/rich-editor.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "voice-button",
@@ -1909,7 +1910,7 @@
         "components/voice-button.css",
         "lib/use-voice.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "pulse-dot",
@@ -1922,7 +1923,7 @@
         "components/pulse-dot.tsx",
         "components/pulse-dot.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "theme",
@@ -1933,9 +1934,10 @@
       "requires": [],
       "files": [
         "components/theme.tsx",
-        "components/theme.css"
+        "components/theme.css",
+        "lib/shared-context.ts"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "motion-drawer",
@@ -1953,7 +1955,7 @@
         "motion/motion-drawer.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "otp-verification",
@@ -1968,7 +1970,7 @@
         "motion/otp-verification.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "upload-button",
@@ -1983,7 +1985,7 @@
         "motion/upload-button.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "payment-checkout",
@@ -2002,7 +2004,7 @@
         "motion/payment-checkout.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "send-button",
@@ -2018,7 +2020,7 @@
         "motion/use-action.ts",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "order-button",
@@ -2034,7 +2036,7 @@
         "motion/use-action.ts",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "add-to-cart-button",
@@ -2050,7 +2052,7 @@
         "motion/use-action.ts",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "share-button",
@@ -2065,7 +2067,7 @@
         "motion/share-button.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "delete-button",
@@ -2081,7 +2083,7 @@
         "motion/use-action.ts",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "layout",
@@ -2094,7 +2096,7 @@
         "components/layout.tsx",
         "components/layout.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "text",
@@ -2120,7 +2122,7 @@
         "components/key-value.tsx",
         "components/key-value.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "filter-panel",
@@ -2133,7 +2135,7 @@
         "components/filter-panel.tsx",
         "components/filter-panel.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "tree",
@@ -2146,7 +2148,7 @@
         "components/tree.tsx",
         "components/tree.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "number-field",
@@ -2161,7 +2163,7 @@
         "components/number-field.tsx",
         "components/number-field.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "input-group",
@@ -2176,7 +2178,7 @@
         "components/input-group.tsx",
         "components/input-group.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "tags-input",
@@ -2191,7 +2193,7 @@
         "components/tags-input.tsx",
         "components/tags-input.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "code-block",
@@ -2204,7 +2206,7 @@
         "components/code-block.tsx",
         "components/code-block.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "navigation-menu",
@@ -2217,7 +2219,7 @@
         "components/navigation-menu.tsx",
         "components/navigation-menu.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "autocomplete",
@@ -2232,7 +2234,7 @@
         "components/autocomplete.tsx",
         "components/autocomplete.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "color-picker",
@@ -2245,7 +2247,7 @@
         "components/color-picker.tsx",
         "components/color-picker.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "scrollspy",
@@ -2258,7 +2260,7 @@
         "components/scrollspy.tsx",
         "components/scrollspy.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "meter",
@@ -2272,7 +2274,7 @@
         "components/meter.css",
         "lib/count-up.tsx"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "visually-hidden",
@@ -2285,7 +2287,7 @@
         "components/visually-hidden.tsx",
         "components/visually-hidden.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "reorder-list",
@@ -2300,7 +2302,7 @@
         "motion/reorder-list.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "motion-segmented",
@@ -2317,7 +2319,7 @@
         "motion/motion-segmented.tsx",
         "motion/motion.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "eid-status",
@@ -2333,7 +2335,7 @@
         "components/eid-status.tsx",
         "components/eid-status.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "eid-card",
@@ -2349,7 +2351,7 @@
         "components/eid-card.tsx",
         "components/eid-card.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "eid-pin-dialog",
@@ -2367,7 +2369,7 @@
         "components/eid-pin-dialog.tsx",
         "components/eid-pin-dialog.css"
       ],
-      "tailwind": false
+      "tailwind": true
     },
     {
       "name": "eid-reader-picker",
@@ -2383,7 +2385,7 @@
         "components/eid-reader-picker.tsx",
         "components/eid-reader-picker.css"
       ],
-      "tailwind": false
+      "tailwind": true
     }
   ]
 }

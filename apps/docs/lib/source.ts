@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
@@ -33,15 +33,26 @@ export function htmlSource(style: "css" | "tailwind", key: string): string | und
 }
 
 /**
- * Bestaat er een Tailwind-versie van dit component (packages/ui/src/tailwind/<slug>.tsx)?
- * Een component zonder eigen .css (bv. Icon) werkt in beide varianten hetzelfde.
+ * Het Tailwind-bestand bij een bestand uit de catalogus:
+ *   "button.tsx"           → "tailwind/button.tsx"
+ *   "../motion/marquee.tsx" → "tailwind/motion/marquee.tsx"
+ * Iconen, lib-hulpjes en .ts-bestanden hebben geen eigen Tailwind-versie: null.
  */
-export function hasTailwindVersion(slug: string, files: string[] = []): boolean {
-  if (files.length > 0 && !files.some((file) => file.endsWith(".css"))) return true;
-  try {
-    readFileSync(join(process.cwd(), "../../packages/ui/src/tailwind", `${slug}.tsx`));
-    return true;
-  } catch {
-    return false;
-  }
+export function tailwindFile(file: string): string | null {
+  if (!file.endsWith(".tsx")) return null;
+  if (file.startsWith("../motion/")) return `tailwind/motion/${file.slice("../motion/".length)}`;
+  if (file.startsWith("../")) return null;
+  return `tailwind/${file}`;
+}
+
+/**
+ * Bestaat er een Tailwind-versie van dit component? Ja als elk .tsx-bestand uit de
+ * catalogus een tegenhanger in packages/ui/src/tailwind/ heeft. Een component zonder
+ * eigen .css (bv. Icon) werkt in beide varianten hetzelfde.
+ */
+export function hasTailwindVersion(slug: string, files: string[] = [], root = join(process.cwd(), "../../packages/ui/src")): boolean {
+  if (files.length === 0) return existsSync(join(root, "tailwind", `${slug}.tsx`));
+  if (!files.some((file) => file.endsWith(".css"))) return true;
+  const nodig = files.map(tailwindFile).filter((file): file is string => file !== null);
+  return nodig.length > 0 && nodig.every((file) => existsSync(join(root, file)));
 }

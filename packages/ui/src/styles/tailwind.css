@@ -86,6 +86,9 @@
   /* Typografie */
   --font-sans: var(--font);
   --font-mono: var(--mono);
+  /* Standaardmaten van Tailwind weg: onze text-* zetten enkel font-size, geen regelhoogte,
+     net als de plain-CSS-versie. */
+  --text-*: initial;
   --text-xs: var(--fs-xs);
   --text-sm: var(--fs-sm);
   --text-base: var(--fs-base);
@@ -149,3 +152,183 @@
   55% { transform: scaleX(.4); filter: blur(4px); opacity: 0; }
   100% { transform: none; filter: none; opacity: 1; color: var(--lui-fx-a); }
 }
+
+/* ==== Gegenereerd door scripts/css-naar-tailwind.mjs: keyframes van de componenten ==== */
+@keyframes lui-alert-icon-in {
+  from { opacity: 0; transform: scale(.4) rotate(-14deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-alert-glyph {
+  0% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 60% { transform: rotate(8deg); } 100% { transform: rotate(0); }
+}
+@keyframes lui-alert-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes lui-alert-icon { from { transform: scale(.3) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-alert-wiggle {
+  0%, 100% { rotate: 0deg; } 20% { rotate: -12deg; } 40% { rotate: 10deg; } 60% { rotate: -6deg; } 80% { rotate: 3deg; }
+}
+@keyframes lui-badge-ping { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }
+@keyframes lui-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes lui-chart-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
+@keyframes lui-chart-draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes lui-chart-area { from { opacity: 0; transform: scaleY(.4); } to { opacity: .16; transform: none; } }
+@keyframes lui-chart-point { from { transform: scale(0); } to { transform: none; } }
+@keyframes lui-donut-sweep { from { stroke-dashoffset: var(--lui-circ); } to { stroke-dashoffset: 0; } }
+@keyframes lui-check-pulse {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  to { box-shadow: 0 0 0 7px transparent; }
+}
+@keyframes lui-contrib-in { from { transform: scale(.2); opacity: 0; } }
+@keyframes lui-cookies-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes lui-cookies-in-center {
+  from { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+  to { opacity: 1; transform: translateY(-50%); }
+}
+@keyframes lui-countdown-roll {
+  from { transform: translateY(-70%); opacity: 0; filter: blur(2px); }
+  to { transform: none; opacity: 1; filter: none; }
+}
+@keyframes lui-countdown-blink { 50% { opacity: .35; } }
+@keyframes lui-countdown-flip {
+  from { transform: rotateX(-95deg); opacity: .2; }
+  60% { transform: rotateX(12deg); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes lui-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-overlay-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes lui-dialog-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(6px) scale(.98); }
+}
+@keyframes lui-drawer-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes lui-drawer-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes lui-drawer-top { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes lui-drawer-bottom { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes lui-drawer-right-out { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes lui-drawer-left-out { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes lui-drawer-top-out { from { transform: none; } to { transform: translateY(-100%); } }
+@keyframes lui-drawer-bottom-out { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes lui-eid-card-in { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes lui-eid-pin-key { from { transform: rotate(-40deg) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-eid-status-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-eid-status-insert {
+  0%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } 60% { transform: translateY(3px); }
+}
+@keyframes lui-empty-halo { 0% { opacity: .0; transform: scale(1); } 40% { opacity: .7; } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes lui-speeddial-in {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-filedrop-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@property --lui-fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes lui-hovercard-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-indicator-in { from { scale: 0; } to { scale: 1; } }
+@keyframes lui-indicator-count { from { transform: translateY(-60%) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-indicator-ping { from { transform: scale(1); opacity: .6; } 80%, to { transform: scale(2.1); opacity: 0; } }
+@keyframes lui-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--lui-marquee-gap))); }
+}
+@keyframes lui-marquee-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--lui-marquee-gap))); }
+}
+@keyframes lui-message-in { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes lui-otp-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes lui-progress-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(365%); }
+}
+@keyframes lui-progress-sheen { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
+@keyframes lui-progress-ring { from { stroke-dashoffset: var(--lui-circ); } }
+@keyframes lui-pulse {
+  0% { opacity: .55; transform: scale(1); }
+  70% { opacity: 0; transform: scale(2.4); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+@keyframes lui-radar-grow { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-sf-float {
+  0% { opacity: 0; transform: translateY(6px) scale(.6); }
+  25% { opacity: .55; }
+  70% { opacity: .35; }
+  100% { opacity: 0; transform: translateY(-12px) scale(1); }
+}
+@keyframes lui-sf-panel { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes lui-sf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-selgrid-bar {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-st-check { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
+@keyframes lui-st-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--lui-st-accent) 45%, transparent); }
+  to { box-shadow: 0 0 0 9px transparent; }
+}
+@keyframes lui-st-shake {
+  0%, 100% { translate: 0; } 20% { translate: -2px; } 40% { translate: 2px; } 60% { translate: -1.5px; } 80% { translate: 1px; }
+}
+@keyframes lui-st-sub { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@keyframes lui-st-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@keyframes lui-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes lui-thinking-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes lui-timeline-line { from { transform: scaleY(0); } }
+@keyframes lui-toast-icon { from { transform: scale(.3) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-toast-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes lui-toast-in {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-toast-fade { to { opacity: 0; } }
+@keyframes lui-toast-out {
+  from { opacity: 1; transform: none; max-height: 200px; }
+  to { opacity: 0; transform: translateX(12px) scale(.97); max-height: 0; }
+}
+@keyframes lui-toolcall-spin { to { transform: rotate(360deg); } }
+@keyframes lui-tooltip-in {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-tooltip-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(.96); }
+}
+@keyframes lui-tour-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-tracker-in { from { transform: scaleY(.2); opacity: 0; } }
+@keyframes lui-voice-pulse {
+  0% { transform: scale(.95); opacity: .55; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+@keyframes lui-otpv-caret { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes lui-loader-spin { to { transform: rotate(360deg); } }
+@keyframes lui-morphbtn-spin { to { transform: rotate(360deg); } }
+@keyframes lui-publish-sky {
+  0% { transform: translateY(-150%); opacity: 0; }
+  20%, 70% { opacity: .5; }
+  100% { transform: translateY(150%); opacity: 0; }
+}
+@keyframes lui-publish-bob { from { translate: 0 1px; } to { translate: 0 -1.5px; } }
+@keyframes lui-liquid-wave { to { transform: translateX(22px); } }
+@keyframes lui-liquid-drop { from { transform: translateY(-12px); } to { transform: translateY(calc(var(--lui-liquid-h) - 8px)); } }
+@keyframes lui-swipeact-tick { 0% { transform: scale(1); } 50% { transform: scale(1.45); } 100% { transform: scale(1.25); } }
+/* ==== Einde gegenereerd ==== */

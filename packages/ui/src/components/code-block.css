@@ -26,6 +26,7 @@
   font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--text-2);
   tab-size: 2;
 }
+.lui-codeblock-pre code { font-family: inherit; font-size: inherit; }
 .lui-codeblock[data-wrap] .lui-codeblock-pre { overflow-x: visible; }
 .lui-codeblock[data-wrap] .lui-codeblock-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 
