@@ -203,9 +203,9 @@ Donkere modus staat in hetzelfde bestand onder `[data-theme="dark"]`.
 
 ## Thema's
 
-Vijf kleurthema's worden door `scripts/build-themes.mjs` gegenereerd in
+Zes kleurthema's worden door `scripts/build-themes.mjs` gegenereerd in
 `packages/ui/src/styles/themes.css`: **dafkedd** (standaard), **neutraal**, **oceaan**,
-**roos** en **bos**. Elk met een lichte en donkere versie, een eigen lettertype en afronding.
+**roos**, **bos** en **terra** (warm terracotta op `#191919` met warmbruine vlakken `#2e211b`). Elk met een lichte en donkere versie, een eigen lettertype en afronding.
 
 ```html
 <html data-palette="oceaan">          <!-- hele pagina -->

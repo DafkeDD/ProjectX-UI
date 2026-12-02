@@ -10,7 +10,7 @@ export type Theme = "light" | "dark" | "system";
 export type Density = "compact" | "regular" | "comfy";
 
 /** Kleurthema (palet). Zie styles/themes.css; eigen namen mogen ook. */
-export type Palette = "dafkedd" | "neutraal" | "oceaan" | "roos" | "bos" | (string & {});
+export type Palette = "dafkedd" | "neutraal" | "oceaan" | "roos" | "bos" | "terra" | (string & {});
 
 /** De meegeleverde thema's, in volgorde voor een keuzelijst. */
 export const PALETTES: Array<{ value: Palette; label: string }> = [
@@ -19,6 +19,7 @@ export const PALETTES: Array<{ value: Palette; label: string }> = [
   { value: "oceaan", label: "Oceaan" },
   { value: "roos", label: "Roos" },
   { value: "bos", label: "Bos" },
+  { value: "terra", label: "Terra" },
 ];
 
 interface ThemeContextValue {

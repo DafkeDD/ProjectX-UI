@@ -4,7 +4,7 @@
 
    Gebruik:  <html data-palette="oceaan">  (of op een deel van de pagina)
    Licht/donker blijft via data-theme="light|dark" (of het systeem).
-   Beschikbaar: dafkedd, neutraal, oceaan, roos, bos
+   Beschikbaar: dafkedd, neutraal, oceaan, roos, bos, terra
    ============================================================ */
 
 /* ---------- DafkeDD ---------- */
@@ -538,6 +538,115 @@
     --text-2: #a8a29e;
     --text-3: #78716c;
     --text-inv: #0c0a09;
+    --ring: 0 0 0 3.5px color-mix(in srgb, var(--accent) 28%, transparent);
+    --chart-1: var(--accent);
+    --sidebar-ink: color-mix(in srgb, var(--accent-active) 14%, var(--surface));
+    --sidebar-ink-2: color-mix(in srgb, var(--accent-active) 20%, var(--surface-2));
+    --sidebar-ink-border: var(--border);
+    --sidebar-ink-text: var(--text-2);
+    --sidebar-ink-strong: var(--text);
+    --sidebar-ink-dim: var(--text-3);
+    --sidebar-ink-hover: color-mix(in srgb, var(--text) 8%, transparent);
+    --sidebar-ink-active: color-mix(in srgb, var(--accent) 18%, transparent);
+    --sidebar-ink-accent: var(--accent);
+  }
+}
+
+/* ---------- Terra ---------- */
+[data-palette="terra"] {
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 26px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --accent: #c96442;
+  --accent-hover: #b4573a;
+  --accent-active: #9a4a31;
+  --accent-fg: #ffffff;
+  --accent-tint: #f8ede6;
+  --accent-tint-2: #f1dccf;
+  --accent-border: #e6c2ad;
+  --bg: #faf9f5;
+  --bg-grad: linear-gradient(#faf9f5, #faf9f5);
+  --surface: #ffffff;
+  --surface-2: #f5f0e8;
+  --surface-3: #ede5da;
+  --surface-hover: #f2ece3;
+  --border: #e8e0d5;
+  --border-strong: #d6cbbd;
+  --text: #191919;
+  --text-2: #4d4640;
+  --text-3: #8f867d;
+  --text-inv: #ffffff;
+  --ring: 0 0 0 3.5px color-mix(in srgb, var(--accent) 22%, transparent);
+  --chart-1: var(--accent);
+  --sidebar-ink: color-mix(in srgb, var(--accent-active) 20%, var(--text));
+  --sidebar-ink-2: color-mix(in srgb, var(--accent-active) 32%, var(--text));
+  --sidebar-ink-border: color-mix(in srgb, var(--text-inv) 10%, transparent);
+  --sidebar-ink-text: color-mix(in srgb, var(--text-inv) 72%, transparent);
+  --sidebar-ink-strong: var(--text-inv);
+  --sidebar-ink-dim: color-mix(in srgb, var(--text-inv) 48%, transparent);
+  --sidebar-ink-hover: color-mix(in srgb, var(--text-inv) 8%, transparent);
+  --sidebar-ink-active: color-mix(in srgb, var(--accent) 26%, transparent);
+  --sidebar-ink-accent: var(--accent-tint-2);
+}
+[data-theme="dark"][data-palette="terra"],
+[data-theme="dark"] [data-palette="terra"] {
+  --accent: #d97757;
+  --accent-hover: #e38b6d;
+  --accent-active: #eba287;
+  --accent-fg: #191919;
+  --accent-tint: #2e211b;
+  --accent-tint-2: #3d2a20;
+  --accent-border: #5a3a2b;
+  --bg: #191919;
+  --bg-grad: linear-gradient(#191919, #191919);
+  --surface: #1f1e1d;
+  --surface-2: #2e211b;
+  --surface-3: #3a2a22;
+  --surface-hover: #2a201b;
+  --border: #302b27;
+  --border-strong: #45392f;
+  --text: #f0efef;
+  --text-2: #bdb6af;
+  --text-3: #878079;
+  --text-inv: #191919;
+  --ring: 0 0 0 3.5px color-mix(in srgb, var(--accent) 28%, transparent);
+  --chart-1: var(--accent);
+  --sidebar-ink: color-mix(in srgb, var(--accent-active) 14%, var(--surface));
+  --sidebar-ink-2: color-mix(in srgb, var(--accent-active) 20%, var(--surface-2));
+  --sidebar-ink-border: var(--border);
+  --sidebar-ink-text: var(--text-2);
+  --sidebar-ink-strong: var(--text);
+  --sidebar-ink-dim: var(--text-3);
+  --sidebar-ink-hover: color-mix(in srgb, var(--text) 8%, transparent);
+  --sidebar-ink-active: color-mix(in srgb, var(--accent) 18%, transparent);
+  --sidebar-ink-accent: var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"])[data-palette="terra"],
+  :root:not([data-theme="light"]):not([data-theme="dark"]) [data-palette="terra"] {
+    --accent: #d97757;
+    --accent-hover: #e38b6d;
+    --accent-active: #eba287;
+    --accent-fg: #191919;
+    --accent-tint: #2e211b;
+    --accent-tint-2: #3d2a20;
+    --accent-border: #5a3a2b;
+    --bg: #191919;
+    --bg-grad: linear-gradient(#191919, #191919);
+    --surface: #1f1e1d;
+    --surface-2: #2e211b;
+    --surface-3: #3a2a22;
+    --surface-hover: #2a201b;
+    --border: #302b27;
+    --border-strong: #45392f;
+    --text: #f0efef;
+    --text-2: #bdb6af;
+    --text-3: #878079;
+    --text-inv: #191919;
     --ring: 0 0 0 3.5px color-mix(in srgb, var(--accent) 28%, transparent);
     --chart-1: var(--accent);
     --sidebar-ink: color-mix(in srgb, var(--accent-active) 14%, var(--surface));

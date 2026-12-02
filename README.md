@@ -202,9 +202,9 @@ Dark mode lives in the same file under `[data-theme="dark"]`.
 
 ## Themes
 
-Five color themes are generated from `scripts/build-themes.mjs` into
+Six color themes are generated from `scripts/build-themes.mjs` into
 `packages/ui/src/styles/themes.css`: **dafkedd** (default), **neutraal**, **oceaan**,
-**roos** and **bos**. Each has a light and a dark version and its own font and radius.
+**roos**, **bos** and **terra** (warm terracotta on `#191919` with warm brown `#2e211b` surfaces). Each has a light and a dark version and its own font and radius.
 
 ```html
 <html data-palette="oceaan">          <!-- whole page -->

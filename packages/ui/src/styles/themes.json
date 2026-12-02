@@ -38,5 +38,13 @@
     "font": "Manrope",
     "accent": "#059669",
     "accentDark": "#34d399"
+  },
+  {
+    "name": "terra",
+    "label": "Terra",
+    "description": "Warm terracotta op diep antraciet (#191919) met warmbruine vlakken (#2e211b), en Inter.",
+    "font": "Inter",
+    "accent": "#c96442",
+    "accentDark": "#d97757"
   }
 ]

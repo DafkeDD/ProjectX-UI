@@ -44,6 +44,20 @@ const STONE = {
   },
 };
 
+// Terra: donkere pagina #191919 en warmbruin #2e211b (kleur 1 en 2 die Davey aanleverde).
+const TERRA = {
+  light: {
+    bg: "#faf9f5", "bg-grad": "linear-gradient(#faf9f5, #faf9f5)",
+    surface: "#ffffff", "surface-2": "#f5f0e8", "surface-3": "#ede5da", "surface-hover": "#f2ece3",
+    border: "#e8e0d5", "border-strong": "#d6cbbd", text: "#191919", "text-2": "#4d4640", "text-3": "#8f867d", "text-inv": "#ffffff",
+  },
+  dark: {
+    bg: "#191919", "bg-grad": "linear-gradient(#191919, #191919)",
+    surface: "#1f1e1d", "surface-2": "#2e211b", "surface-3": "#3a2a22", "surface-hover": "#2a201b",
+    border: "#302b27", "border-strong": "#45392f", text: "#f0efef", "text-2": "#bdb6af", "text-3": "#878079", "text-inv": "#191919",
+  },
+};
+
 const accent = (l, d) => ({
   light: { accent: l[0], "accent-hover": l[1], "accent-active": l[2], "accent-fg": l[3], "accent-tint": l[4], "accent-tint-2": l[5], "accent-border": l[6] },
   dark: { accent: d[0], "accent-hover": d[1], "accent-active": d[2], "accent-fg": d[3], "accent-tint": d[4], "accent-tint-2": d[5], "accent-border": d[6] },
@@ -111,6 +125,18 @@ export const THEMES = [
     ),
     neutrals: STONE,
     shared: { ...radius(6, 8, 11, 14, 20, 26), ...font("Manrope") },
+  },
+  {
+    name: "terra",
+    label: "Terra",
+    description: "Warm terracotta op diep antraciet (#191919) met warmbruine vlakken (#2e211b), en Inter.",
+    font: "Inter",
+    colors: accent(
+      ["#c96442", "#b4573a", "#9a4a31", "#ffffff", "#f8ede6", "#f1dccf", "#e6c2ad"],
+      ["#d97757", "#e38b6d", "#eba287", "#191919", "#2e211b", "#3d2a20", "#5a3a2b"],
+    ),
+    neutrals: TERRA,
+    shared: { ...radius(6, 8, 12, 16, 20, 26), ...font("Inter") },
   },
 ];
 

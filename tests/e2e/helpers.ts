@@ -10,7 +10,7 @@ export const VARIANTEN: Array<{ framework: Framework; style: Stijl }> = [
   { framework: "html", style: "css" },
   { framework: "html", style: "tailwind" },
 ];
-export const PALETTES = ["dafkedd", "neutraal", "oceaan", "roos", "bos"] as const;
+export const PALETTES = ["dafkedd", "neutraal", "oceaan", "roos", "bos", "terra"] as const;
 
 /**
  * test met een `fouten`-lijst: elke console.error en elke onopgevangen JS-fout op de pagina.

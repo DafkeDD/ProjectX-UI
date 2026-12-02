@@ -96,3 +96,25 @@ describe("ImageCompare", () => {
     expect(fouten.filter((f) => String(f).includes("Unsupported style property"))).toEqual([]);
   });
 });
+
+describe("thema Terra", () => {
+  const css = readFileSync(join(styles, "themes.css"), "utf8");
+  const blok = (selector: string) => {
+    const start = css.indexOf(selector);
+    return css.slice(start, css.indexOf("}", start));
+  };
+
+  it("staat in de lijst en in de PalettePicker", () => {
+    expect(PALETTES.map((p) => p.value)).toContain("terra");
+    render(<ThemeProvider><PalettePicker aria-label="Kleurthema" /></ThemeProvider>);
+    expect(screen.getByRole("radio", { name: "Terra" })).toBeTruthy();
+  });
+
+  it("donker: pagina #191919 en warmbruine vlakken #2e211b (kleur 1 en 2)", () => {
+    const donker = blok('[data-theme="dark"][data-palette="terra"]');
+    expect(donker).toContain("--bg: #191919;");
+    expect(donker).toContain("--surface-2: #2e211b;");
+    expect(donker).toContain("--accent-tint: #2e211b;");
+  });
+});
+
