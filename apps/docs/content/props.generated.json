@@ -5393,6 +5393,18 @@
         "description": "Waardes bij het begin en het einde van de boog tonen."
       },
       {
+        "name": "gradient",
+        "required": false,
+        "type": "boolean | string[]",
+        "description": "Kleurverloop over de boog in plaats van één kleur. true = blauw → groen → amber; of geef zelf kleuren mee, bv. [\"var(--violet)\", \"var(--accent)\"]."
+      },
+      {
+        "name": "knob",
+        "required": false,
+        "type": "boolean",
+        "description": "Rond knopje op het einde van de gevulde boog."
+      },
+      {
         "name": "formatValue",
         "required": false,
         "type": "(value: number) => string",

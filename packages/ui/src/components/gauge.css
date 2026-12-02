@@ -9,6 +9,7 @@
   transition: stroke var(--dur) var(--ease);
 }
 .lui-gauge-target { stroke: var(--text); stroke-width: 2; opacity: .5; }
+.lui-gauge-knob { fill: var(--surface); filter: drop-shadow(0 1px 3px color-mix(in srgb, black 30%, transparent)); }
 
 .lui-gauge-center {
   position: absolute; inset-inline: 0;
@@ -32,4 +33,5 @@
 /* ---------- Mount: de boog tekent zich, het getal telt op ---------- */
 .lui-gauge-fill { stroke-dasharray: 1; animation: lui-draw 1.1s var(--ease-out) .1s both; }
 .lui-gauge-target { animation: lui-overlay-in .3s var(--ease) .9s both; }
+.lui-gauge-knob { animation: lui-overlay-in .3s var(--ease) 1s both; }
 .lui-gauge-center { animation: lui-rise .4s var(--ease-out) .15s both; }

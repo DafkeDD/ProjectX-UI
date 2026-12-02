@@ -875,10 +875,15 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Boog met één waarde in het midden en drempelkleuren.",
     category: "Data",
     files: ["gauge.tsx", "gauge.css"],
-    demos: [{ key: "gauge-basic", title: "Drie meters", align: "block" }],
+    isUpdated: true,
+    demos: [
+      { key: "gauge-basic", title: "Drie meters", align: "block" },
+      { key: "gauge-gradient", title: "Kleurverloop met knop", description: "gradient kleurt de boog van blauw via groen naar amber; knob zet een knopje op het einde.", align: "block", isNew: true },
+    ],
     props: ["GaugeProps", "GaugeThreshold"],
     notes: [
       "sweep bepaalt hoeveel graden de boog beslaat: 180 is een halve cirkel, 220 de klassieke meter.",
+      "gradient geeft de boog een kleurverloop (true, of een eigen lijst kleuren); knob zet een rond knopje op het einde van de waarde.",
       "Dezelfde drempellogica als Meter, zodat een dashboard met beide er consistent uitziet.",
     ],
   },

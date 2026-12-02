@@ -85,6 +85,7 @@ import FoldcardBasic from "./foldcard-basic";
 import FormBasic from "./form-basic";
 import FxbuttonBasic from "./fxbutton-basic";
 import GaugeBasic from "./gauge-basic";
+import GaugeGradient from "./gauge-gradient";
 import HovercardBasic from "./hovercard-basic";
 import IconGallery from "./icon-gallery";
 import ImagecompareBasic from "./imagecompare-basic";
@@ -282,6 +283,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "form-basic": FormBasic,
   "fxbutton-basic": FxbuttonBasic,
   "gauge-basic": GaugeBasic,
+  "gauge-gradient": GaugeGradient,
   "hovercard-basic": HovercardBasic,
   "icon-gallery": IconGallery,
   "imagecompare-basic": ImagecompareBasic,

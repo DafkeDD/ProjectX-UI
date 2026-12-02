@@ -28,6 +28,13 @@ export interface GaugeProps extends React.HTMLAttributes<HTMLDivElement> {
   target?: number;
   /** Waardes bij het begin en het einde van de boog tonen. */
   showBounds?: boolean;
+  /**
+   * Kleurverloop over de boog in plaats van één kleur. true = blauw → groen → amber;
+   * of geef zelf kleuren mee, bv. ["var(--violet)", "var(--accent)"].
+   */
+  gradient?: boolean | string[];
+  /** Rond knopje op het einde van de gevulde boog. */
+  knob?: boolean;
   formatValue?: (value: number) => string;
 }
 
@@ -70,12 +77,16 @@ export const Gauge = React.forwardRef<HTMLDivElement, GaugeProps>(function Gauge
     thresholds,
     target,
     showBounds,
+    gradient,
+    knob,
     formatValue,
     className,
     ...rest
   },
   ref
 ) {
+  const verloopId = `gauge-verloop-${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const kleuren = gradient === true ? ["var(--blue)", "var(--green)", "var(--amber)"] : gradient || null;
   const bereik = max - min || 1;
   const deel = Math.min(Math.max((value - min) / bereik, 0), 1);
 
@@ -110,6 +121,15 @@ export const Gauge = React.forwardRef<HTMLDivElement, GaugeProps>(function Gauge
     <div ref={ref} className={cn("lui-gauge", className)} {...rest}>
       <div className="lui-gauge-figure" style={{ width: size, height: hoogte, paddingBottom: showBounds ? 16 : 0 }}>
         <svg width={size} height={hoogte} viewBox={`0 0 ${size} ${hoogte}`} role="img" aria-hidden="true">
+          {kleuren && (
+            <defs>
+              <linearGradient id={verloopId} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={size} y2={0}>
+                {kleuren.map((kleur, i) => (
+                  <stop key={i} offset={kleuren.length === 1 ? 0 : i / (kleuren.length - 1)} style={{ stopColor: kleur }} />
+                ))}
+              </linearGradient>
+            </defs>
+          )}
           <path
             d={boogPad(cx, cx, straal, start, eind)}
             className="lui-gauge-track"
@@ -120,8 +140,18 @@ export const Gauge = React.forwardRef<HTMLDivElement, GaugeProps>(function Gauge
               d={boogPad(cx, cx, straal, start, start + deel * sweep)}
               className="lui-gauge-fill"
               pathLength={1}
-              stroke={TONEN[gekozen]}
+              stroke={kleuren ? `url(#${verloopId})` : TONEN[gekozen]}
               strokeWidth={thickness}
+            />
+          )}
+          {knob && (
+            <circle
+              cx={opBoog(cx, cx, straal, start + deel * sweep).x}
+              cy={opBoog(cx, cx, straal, start + deel * sweep).y}
+              r={thickness * 0.75 + 2}
+              className="lui-gauge-knob"
+              stroke={kleuren ? kleuren[Math.min(kleuren.length - 1, Math.round(deel * (kleuren.length - 1)))] : TONEN[gekozen]}
+              strokeWidth={Math.max(3, thickness * 0.45)}
             />
           )}
           {doelHoek !== null && (
@@ -136,7 +166,7 @@ export const Gauge = React.forwardRef<HTMLDivElement, GaugeProps>(function Gauge
         </svg>
 
         <div className="lui-gauge-center" style={{ top: cx }}>
-          <span className="lui-gauge-value" style={{ color: TONEN[gekozen] }}>
+          <span className="lui-gauge-value" style={{ color: kleuren ? "var(--text)" : TONEN[gekozen] }}>
             <CountUp value={valueLabel ?? opmaak(value)} />
             {unit}
           </span>

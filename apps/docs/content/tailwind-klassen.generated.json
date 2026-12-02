@@ -655,6 +655,7 @@
  "lui-gauge-center": "absolute [inset-inline:0] [transform:translateY(-38%)] flex flex-col items-center gap-[1px] pointer-events-none [animation:lui-rise_.4s_var(--ease-out)_.15s_both]",
  "lui-gauge-figure": "relative [box-sizing:content-box] [&_svg]:block",
  "lui-gauge-fill": "[fill:none] [stroke-linecap:round] [transition:stroke_var(--dur)_var(--ease)] [stroke-dasharray:1] [animation:lui-draw_1.1s_var(--ease-out)_.1s_both]",
+ "lui-gauge-knob": "fill-surface [filter:drop-shadow(0_1px_3px_color-mix(in_srgb,_black_30%,_transparent))] [animation:lui-overlay-in_.3s_var(--ease)_1s_both]",
  "lui-gauge-label": "text-sm text-text-3",
  "lui-gauge-sr": "absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)]",
  "lui-gauge-target": "stroke-text [stroke-width:2] opacity-[.5] [animation:lui-overlay-in_.3s_var(--ease)_.9s_both]",
