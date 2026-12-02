@@ -69,6 +69,20 @@ test("het zoekveld in de navigatie heeft een kruisje dat het veld leegmaakt", as
   await expect(page.getByRole("navigation").getByRole("link", { name: /^Button/ })).toBeVisible();
 });
 
+test("de startpagina heeft de zoekknop ook bij alle componenten, en Ctrl+K opent maar één venster", async ({ page, fouten }) => {
+  void fouten;
+  await page.goto("/");
+  await wachtOpPagina(page);
+  const knoppen = page.getByRole("button", { name: /Zoek een component of pagina/ });
+  await expect(knoppen).toHaveCount(2);
+  await knoppen.nth(1).click();
+  await expect(page.getByRole("dialog")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("dialog")).toHaveCount(1);
+});
+
 test("de themapagina toont de uitleg over data-palette, niet de sleutel", async ({ page, fouten }) => {
   void fouten;
   await page.goto("/docs/theming");

@@ -7,6 +7,7 @@ import { COMPONENTS, entryTag } from "@/content/catalog";
 import { CodeBlock } from "@/components/code-block";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { DocsTag } from "@/components/docs-tag";
+import { DocsSearch } from "@/components/docs-search";
 
 const FEATURES = [
   { key: "zeroDeps", icon: "shield" as const },
@@ -40,6 +41,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <strong style={{ fontSize: 15, letterSpacing: "-0.02em" }}>ProjectX UI</strong>
         <Badge tone="accent" size="sm">v0.1.0</Badge>
         <span style={{ flex: 1 }} />
+        <DocsSearch />
         <Button variant="ghost" size="sm" asChild>
           <Link href="/docs">{tShell("docs")}</Link>
         </Button>
@@ -96,8 +98,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
 
-        <h2 className="docs-section-title" style={{ marginTop: 56 }}>{t("allTitle")}</h2>
-        <p className="docs-section-desc">{t("allDescription")}</p>
+        <div className="docs-all-head">
+          <div>
+            <h2 className="docs-section-title">{t("allTitle")}</h2>
+            <p className="docs-section-desc">{t("allDescription")}</p>
+          </div>
+          <DocsSearch shortcut={false} className="docs-all-search" />
+        </div>
         <div
           style={{
             display: "grid", gap: 10, marginTop: 20,

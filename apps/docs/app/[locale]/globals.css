@@ -239,3 +239,7 @@ a { color: inherit; }
 }
 .docs-nav-clear:hover { background: var(--surface-3); color: var(--text); }
 .docs-nav-clear:focus-visible { outline: none; box-shadow: var(--ring); }
+
+/* Startpagina: titel van "Alle componenten" met de zoekknop ernaast. */
+.docs-all-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; }
+.docs-all-search { min-width: 260px; }

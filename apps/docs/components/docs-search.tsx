@@ -18,8 +18,10 @@ const PAGINAS = [
 /**
  * Zoekvenster van de docs-site: Ctrl+K (Windows/Linux) of ⌘K (Mac) opent het
  * midden op het scherm. Zoekt in alle pagina's en componenten.
+ * Staat hij twee keer op een pagina, zet dan shortcut={false} op de tweede,
+ * anders openen beide vensters op dezelfde toets.
  */
-export function DocsSearch() {
+export function DocsSearch({ shortcut = true, className }: { shortcut?: boolean; className?: string }) {
   const [open, setOpen] = React.useState(false);
   const router = useRouter();
   const t = useTranslations("search");
@@ -33,8 +35,8 @@ export function DocsSearch() {
 
   return (
     <>
-      <CommandTrigger className="docs-search" placeholder={t("placeholder")} onClick={() => setOpen(true)} />
-      <CommandDialog open={open} onOpenChange={setOpen} aria-label={t("title")}>
+      <CommandTrigger className={className ?? "docs-search"} placeholder={t("placeholder")} onClick={() => setOpen(true)} />
+      <CommandDialog open={open} onOpenChange={setOpen} shortcut={shortcut} aria-label={t("title")}>
         <CommandInput placeholder={t("placeholder")} />
         <CommandList>
           <CommandEmpty>{t("empty")}</CommandEmpty>
