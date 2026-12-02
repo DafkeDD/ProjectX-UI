@@ -45,3 +45,18 @@ jobs:
         run: node scripts/ui-test.mjs
         env:
           CHROME_PATH: /usr/bin/google-chrome
+
+      - name: Playwright (alle docs-pagina's × varianten, thema's, mobiel)
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+        env:
+          CI: "true"
+
+      - name: Playwright-rapport bewaren
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
