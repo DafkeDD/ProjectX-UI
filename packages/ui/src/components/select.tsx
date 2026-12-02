@@ -168,8 +168,14 @@ export const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps
     },
     ref
   ) {
-    const { open, setOpen, triggerRef, contentRef } = useSelect("SelectContent");
+    const { open, setOpen, triggerRef, contentRef, register } = useSelect("SelectContent");
     const [query, setQuery] = React.useState("");
+
+    // Labels al kennen terwijl de lijst dicht is: anders toont SelectValue bij een
+    // defaultValue de placeholder tot iemand de lijst een eerste keer opent.
+    React.useEffect(() => {
+      verzamelLabels(children, register);
+    }, [children, register]);
     const { render: zichtbaar, state: fase } = usePresence(open, contentRef, 160);
     const position = useAnchorPosition(triggerRef, contentRef, zichtbaar, {
       side: "bottom",
@@ -244,6 +250,19 @@ export const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps
     );
   }
 );
+
+/** Loopt door de children (ook groepen en fragmenten) en registreert elk SelectItem-label. */
+function verzamelLabels(children: React.ReactNode, register: (value: string, label: string) => void) {
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement(child)) return;
+    const props = child.props as { children?: React.ReactNode; value?: unknown };
+    if (child.type === SelectItem && typeof props.value === "string") {
+      register(props.value, typeof props.children === "string" ? props.children : String(props.children ?? props.value));
+    } else if (props.children) {
+      verzamelLabels(props.children, register);
+    }
+  });
+}
 
 function filterChildren(children: React.ReactNode, query: string): React.ReactNode {
   if (!query.trim()) return children;
