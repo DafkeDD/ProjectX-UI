@@ -93,6 +93,10 @@ those are skipped unless you pass `--force`. Use `--dry-run` to see beforehand w
 `--only-installed` sticks to what you already have. For this the CLI keeps `projectx-ui.lock.json`
 (which components you have + a hash per file) — commit that file.
 
+`init` also asks whether to install the **Claude skill**. Say yes and `.claude/skills/projectx-ui/SKILL.md`
+is added to your project: Claude Code then knows which components exist, which style your project uses and how to
+use the CLI. `update` keeps the skill current (unless you edit it yourself). To skip the question: `--skill` or `--no-skill`.
+
 ---
 
 ## Animation in the core

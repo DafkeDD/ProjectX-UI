@@ -210,6 +210,56 @@ describe("projectx-ui met --style tailwind", () => {
   }, 120_000);
 });
 
+describe("projectx-ui en de Claude-skill", () => {
+  const skill = () => join(dir, ".claude/skills/projectx-ui/SKILL.md");
+
+  it("init --yes installeert de skill, ingevuld voor dit project", () => {
+    expect(run("init", "--yes", "--style", "tailwind").code).toBe(0);
+    expect(JSON.parse(lees("projectx-ui.json")).skill).toBe(true);
+    const inhoud = readFileSync(skill(), "utf8");
+    expect(inhoud).toMatch(/^---\nname: projectx-ui\n/);
+    expect(inhoud).toContain("**Tailwind v4**");
+    expect(inhoud).toContain("`button` —");
+    expect(inhoud).not.toContain("{{");
+  });
+
+  it("init vraagt of de skill mee moet; nee = geen skill", () => {
+    // Vier vragen met standaardantwoord, dan "n" op de skill-vraag.
+    const r = spawnSync(process.execPath, [cli, "init"], {
+      cwd: dir,
+      encoding: "utf8",
+      input: "\n\n\n\nn\n",
+      env: { ...process.env, NO_COLOR: "1", PROJECTX_UI_REGISTRY: "" },
+    });
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain("Wil je ook de Claude-skill installeren");
+    expect(existsSync(skill())).toBe(false);
+    expect(JSON.parse(lees("projectx-ui.json")).skill).toBe(false);
+    run("update", "--yes");
+    expect(existsSync(skill())).toBe(false); // update respecteert de keuze
+  });
+
+  it("--no-skill slaat de vraag over", () => {
+    run("init", "--yes", "--no-skill");
+    expect(existsSync(skill())).toBe(false);
+  });
+
+  it("update vernieuwt een ongewijzigde skill en laat een aangepaste staan", () => {
+    run("init", "--yes");
+    expect(readFileSync(skill(), "utf8")).toContain("**plain CSS**");
+    // Stijl wisselen in de config: update past de skill aan.
+    const config = JSON.parse(lees("projectx-ui.json"));
+    writeFileSync(join(dir, "projectx-ui.json"), JSON.stringify({ ...config, style: "tailwind" }));
+    run("update", "--yes", "--only-installed");
+    expect(readFileSync(skill(), "utf8")).toContain("**Tailwind v4**");
+    // Zelf aangepast: blijft staan.
+    writeFileSync(skill(), "eigen versie\n");
+    const { out } = run("update", "--yes", "--only-installed");
+    expect(out).toContain("zelf aangepast");
+    expect(readFileSync(skill(), "utf8")).toBe("eigen versie\n");
+  });
+});
+
 describe("projectx-ui update", () => {
   it("--dry-run schrijft niets", () => {
     run("init", "--yes");

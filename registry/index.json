@@ -2387,5 +2387,9 @@
       ],
       "tailwind": true
     }
-  ]
+  ],
+  "skill": {
+    "path": ".claude/skills/projectx-ui/SKILL.md",
+    "content": "---\nname: projectx-ui\ndescription: Gebruik bij UI-werk in dit project: schermen of componenten bouwen met ProjectX UI, componenten toevoegen of bijwerken met de projectx-ui CLI, thema's en conventies.\n---\n\n# ProjectX UI in dit project\n\nDit project gebruikt **ProjectX UI** (v{{version}}), onze eigen component library in shadcn-stijl.\nDe CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.\n\n<!-- Dit bestand is gemaakt door `npx projectx-ui init` en wordt bijgewerkt door `npx projectx-ui update`,\n     zolang je het niet zelf aanpast. Eigen aanpassingen blijven staan (de CLI slaat het dan over). -->\n\n## Instellingen van dit project\n\n| | |\n| --- | --- |\n| Stijl | **{{style}}** |\n| Map met componenten | `{{componentsDir}}` |\n| Importeren | `import { Button, Card } from \"{{importAlias}}\";` |\n\n## Werkwijze\n\n1. Zoek eerst in de lijst hieronder of er al een component is. Bouw niets na dat er al is.\n2. Staat het nog niet in `{{componentsDir}}`? Voeg het toe met de CLI (afhankelijkheden komen mee):\n   ```bash\n   npx projectx-ui add <naam> [<naam> …] --yes\n   ```\n3. Lees de props in `{{componentsDir}}/<naam>.tsx` voor je het gebruikt.\n4. Componenten bijwerken naar de nieuwste versie: `npx projectx-ui update --dry-run`, dan `npx projectx-ui update`.\n   Zelf aangepaste bestanden slaat de CLI over (`--force` overschrijft ze).\n\n## Stijl\n\n{{stijluitleg}}\n\n## Thema's en tokens\n\n- Kleurthema via `data-palette` op `<html>`: `dafkedd` (standaard), `neutraal`, `oceaan`, `roos`, `bos`.\n  Licht/donker via `data-theme`; dichtheid (`compact`, `regular`, `comfy`) via `ThemeProvider`.\n- Gebruik `ThemeProvider` rond de app, `ThemeScript` in `<head>` (geen flits bij het laden) en `ThemeToggle`.\n- Kleuren altijd uit de tokens, nooit hex-waarden: `var(--accent)`, `var(--text-2)`, `var(--border)` …{{tokenvoorbeeld}}\n- Afstanden en radii ook uit de tokens: `var(--r-md)`, `var(--sh-sm)`.\n\n## Beschikbare componenten\n\n{{catalogus}}\n"
+  }
 }

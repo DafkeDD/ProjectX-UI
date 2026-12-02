@@ -312,6 +312,8 @@ writeFileSync(
       style: "dafke",
       shared: sharedFiles.filter((file) => existsSync(join(uiSrc, file))).map((file) => ({ path: file, content: readFileSync(join(uiSrc, file), "utf8") })),
       components: index,
+      // Sjabloon voor de Claude-skill die `init` (op vraag) in het project zet.
+      skill: { path: ".claude/skills/projectx-ui/SKILL.md", content: readFileSync(join(root, "packages/cli/skill/SKILL.md"), "utf8") },
     },
     null,
     2

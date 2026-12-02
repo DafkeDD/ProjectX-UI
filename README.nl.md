@@ -93,6 +93,10 @@ rust — die worden overgeslagen tenzij je `--force` meegeeft. Wat er precies zo
 `--dry-run`; met `--only-installed` blijf je bij wat je al hebt. De CLI houdt daarvoor `projectx-ui.lock.json`
 bij (welke componenten je hebt + een hash per bestand) — commit dat bestand mee.
 
+`init` vraagt ook of de **Claude-skill** mee moet. Zeg je ja, dan komt `.claude/skills/projectx-ui/SKILL.md`
+in je project: Claude Code weet dan welke componenten er zijn, welke stijl je project gebruikt en hoe je de CLI
+gebruikt. `update` houdt de skill bij (tenzij je hem zelf aanpast). Zonder vraag: `--skill` of `--no-skill`.
+
 ---
 
 ## Animatie in de kern

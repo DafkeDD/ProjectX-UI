@@ -60,13 +60,14 @@ const hash = (content) => createHash("sha256").update(content).digest("hex").sli
 
 function readLock() {
   const path = join(cwd, LOCK_FILE);
-  if (!existsSync(path)) return { aanwezig: false, version: null, shared: {}, components: {} };
+  if (!existsSync(path)) return { aanwezig: false, version: null, shared: {}, components: {}, skill: null };
   const lock = JSON.parse(readFileSync(path, "utf8"));
   return {
     aanwezig: true,
     version: lock.version ?? null,
     shared: lock.shared ?? {},
     components: lock.components ?? {},
+    skill: lock.skill ?? null,
   };
 }
 
@@ -76,6 +77,7 @@ function writeLock(lock, registry) {
     version: registry.version,
     bijgewerkt: new Date().toISOString(),
     shared: lock.shared,
+    ...(lock.skill ? { skill: lock.skill } : {}),
     components: Object.fromEntries(Object.keys(lock.components).sort().map((key) => [key, lock.components[key]])),
   };
   writeFileSync(join(cwd, LOCK_FILE), `${JSON.stringify(ordered, null, 2)}
@@ -247,8 +249,90 @@ function bestandenVoor(payload, style, stil = false) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Claude-skill: .claude/skills/projectx-ui/SKILL.md in het project     */
+/* ------------------------------------------------------------------ */
+const SKILL_PATH = ".claude/skills/projectx-ui/SKILL.md";
+
+/** Vult het skill-sjabloon uit de registry in met de instellingen van dit project. */
+function skillInhoud(registry, config) {
+  const tailwind = config.style === "tailwind";
+  const stijluitleg = tailwind
+    ? [
+        "Dit project gebruikt de **Tailwind v4**-versies. In de globale CSS staat, na `@import \"tailwindcss\"`:",
+        "`@import \"./" + config.componentsDir + "/tailwind.css\";`.",
+        "Gebruik `cn` uit `" + config.componentsDir + "/tw.ts` (met tailwind-merge): een `className` van buitenaf",
+        "overschrijft de standaardklassen, bv. `<Button className=\"h-12\">`.",
+        "Nieuwe componenten: `npx projectx-ui add <naam> --yes` (de stijl komt uit `projectx-ui.json`).",
+      ].join("\n")
+    : [
+        "Dit project gebruikt **plain CSS**: elk component heeft een `.css` met klassen die met `lui-` beginnen,",
+        "verzameld in `" + config.cssEntry + "`. Pas de look aan met eigen klassen of tokens, niet in de `lui-`-klassen zelf.",
+      ].join("\n");
+  const tokenvoorbeeld = tailwind ? " In Tailwind: `bg-accent`, `text-text-2`, `border-border`, `rounded-md`, `shadow-sm`." : "";
+  const groepen = new Map();
+  for (const component of registry.components) {
+    const lijst = groepen.get(component.category) ?? [];
+    lijst.push(`- \`${component.name}\` — ${component.description}`);
+    groepen.set(component.category, lijst);
+  }
+  const catalogus = [...groepen].map(([categorie, lijst]) => `### ${categorie}\n\n${lijst.join("\n")}`).join("\n\n");
+  const waarden = {
+    version: registry.version,
+    style: tailwind ? "Tailwind v4" : "plain CSS",
+    componentsDir: config.componentsDir,
+    importAlias: config.importAlias,
+    stijluitleg,
+    tokenvoorbeeld,
+    catalogus,
+  };
+  return registry.skill.content.replace(/\{\{(\w+)\}\}/g, (match, sleutel) => String(waarden[sleutel] ?? match));
+}
+
+/**
+ * Schrijft of vernieuwt de skill. Zelf aangepast (hash wijkt af van de lockfile)? Dan
+ * blijft hij staan, tenzij --force. Geeft de nieuwe hash terug, of de oude als er niets gebeurde.
+ */
+function installeerSkill(registry, config, lock, { force = false, dryRun = false } = {}) {
+  if (!registry.skill) return lock.skill;
+  const target = join(cwd, SKILL_PATH);
+  const content = skillInhoud(registry, config);
+  if (existsSync(target)) {
+    const huidig = readFileSync(target, "utf8");
+    if (huidig === content) return hash(content);
+    if (!force && hash(huidig) !== lock.skill) {
+      warn(`${SKILL_PATH} — zelf aangepast, overgeslagen (gebruik --force om te overschrijven)`);
+      return lock.skill;
+    }
+  }
+  if (!dryRun) {
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, content);
+  }
+  ok(`${SKILL_PATH} ${c.dim}(Claude-skill)${c.reset}`);
+  return hash(content);
+}
+
+/* ------------------------------------------------------------------ */
 /* Commando's                                                          */
 /* ------------------------------------------------------------------ */
+/**
+ * Vragen op de terminal. Leest regels via de async iterator, die ze buffert: zo gaan
+ * antwoorden die al klaarstaan (bv. via een pipe) niet verloren tussen twee vragen.
+ */
+function maakVrager() {
+  const rl = createInterface({ input: process.stdin });
+  const regels = rl[Symbol.asyncIterator]();
+  return {
+    async vraag(question, fallback) {
+      process.stdout.write(`${c.teal}?${c.reset} ${question} ${c.dim}(${fallback})${c.reset} `);
+      const { value, done } = await regels.next();
+      if (!process.stdin.isTTY) process.stdout.write("\n");
+      return (done ? "" : value).trim() || fallback;
+    },
+    sluit: () => rl.close(),
+  };
+}
+
 async function cmdInit(args) {
   const registry = await loadRegistry(flag(args, "--registry"));
   const force = args.includes("--force") || args.includes("-f");
@@ -256,12 +340,8 @@ async function cmdInit(args) {
 
   if (!config || force) {
     const auto = args.includes("--yes") || args.includes("-y");
-    const rl = auto ? null : createInterface({ input: process.stdin, output: process.stdout });
-    const ask = async (question, fallback) => {
-      if (!rl) return fallback;
-      const answer = await rl.question(`${c.teal}?${c.reset} ${question} ${c.dim}(${fallback})${c.reset} `);
-      return answer.trim() || fallback;
-    };
+    const vrager = auto ? null : maakVrager();
+    const ask = async (question, fallback) => (vrager ? vrager.vraag(question, fallback) : fallback);
 
     config = {
       componentsDir: await ask("Waar mogen de componenten komen?", DEFAULT_CONFIG.componentsDir),
@@ -270,11 +350,28 @@ async function cmdInit(args) {
       style: flag(args, "--style") ?? (await ask("Stijl: css of tailwind?", DEFAULT_CONFIG.style)),
     };
     if (!STYLES.includes(config.style)) fail(`Onbekende stijl "${config.style}". Kies uit: ${STYLES.join(", ")}.`);
-    rl?.close();
+    // De Claude-skill: --skill / --no-skill, anders een vraag (met --yes: ja).
+    if (args.includes("--no-skill")) config.skill = false;
+    else if (args.includes("--skill")) config.skill = true;
+    else config.skill = /^(j|ja|y|yes)$/i.test(await ask("Wil je ook de Claude-skill installeren (.claude/skills/projectx-ui)? j/n", "j"));
+    vrager?.sluit();
     writeFileSync(join(cwd, CONFIG_FILE), `${JSON.stringify(config, null, 2)}\n`);
     ok(`${CONFIG_FILE} aangemaakt`);
   } else {
     warn(`${CONFIG_FILE} bestaat al — gebruik --force om opnieuw te configureren.`);
+    // Oudere config zonder skill-keuze: alleen de skill-vraag stellen.
+    if (config.skill === undefined || args.includes("--skill") || args.includes("--no-skill")) {
+      const auto = args.includes("--yes") || args.includes("-y");
+      if (args.includes("--no-skill")) config.skill = false;
+      else if (args.includes("--skill") || auto) config.skill = true;
+      else {
+        const vrager = maakVrager();
+        const antwoord = await vrager.vraag("Wil je ook de Claude-skill installeren (.claude/skills/projectx-ui)? j/n", "j");
+        vrager.sluit();
+        config.skill = /^(j|ja|y|yes)$/i.test(antwoord);
+      }
+      writeFileSync(join(cwd, CONFIG_FILE), `${JSON.stringify(config, null, 2)}\n`);
+    }
   }
 
   const lock = readLock();
@@ -285,6 +382,11 @@ async function cmdInit(args) {
     installFile(config, file, force, (name, digest) => {
       lock.shared[name] = digest;
     });
+  }
+  if (config.skill) {
+    log();
+    log(`${c.bold}Claude-skill${c.reset}`);
+    lock.skill = installeerSkill(registry, config, lock, { force });
   }
   writeLock(lock, registry);
 
@@ -501,6 +603,12 @@ async function cmdUpdate(args) {
     }
   }
 
+  if (config.skill && !args.includes("--no-skill")) {
+    log();
+    log(`${c.bold}Claude-skill${c.reset}`);
+    lock.skill = installeerSkill(registry, config, lock, { force, dryRun });
+  }
+
   for (const name of verdwenen) {
     warn(`${name} staat niet meer in de registry — bestanden blijven staan, verwijder ze zelf als je wil.`);
   }
@@ -571,7 +679,8 @@ async function main() {
       log(`  ${c.teal}update${c.reset}               alles bijwerken + nieuwe componenten erbij`);
       log(`  ${c.teal}list${c.reset}                 toont alle beschikbare componenten`);
       log();
-      log(`${c.dim}Opties: --force  --yes  --dry-run  --only-installed  --with-extras  --style <css|tailwind>  --registry <pad|url>${c.reset}`);
+      log(`${c.dim}Opties: --force  --yes  --dry-run  --only-installed  --with-extras  --style <css|tailwind>  --registry <pad|url>  --skill  --no-skill${c.reset}`);
+      log(`${c.dim}init vraagt of de Claude-skill mee moet (.claude/skills/projectx-ui); update houdt hem bij.${c.reset}`);
       log();
       return undefined;
   }
