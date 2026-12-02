@@ -3,10 +3,14 @@
   "private": true,
   "packageManager": "pnpm@10.28.0",
   "scripts": {
-    "dev": "pnpm --filter docs dev",
-    "build": "pnpm --filter docs build",
+    "dev": "node scripts/check-install.mjs && pnpm --filter docs dev",
+    "build": "node scripts/check-install.mjs && pnpm --filter docs build",
+    "start": "pnpm --filter docs start",
     "registry:build": "pnpm --filter docs registry:build",
-    "typecheck": "pnpm --filter docs typecheck",
+    "typecheck": "node scripts/check-install.mjs && pnpm --filter docs typecheck",
     "test": "pnpm registry:build && node --test packages/cli/test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
