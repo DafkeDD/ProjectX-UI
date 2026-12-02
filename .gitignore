@@ -10,3 +10,8 @@ out
 # knowledge-graph output (graphify)
 graphify-out
 .tmp-tests
+.tmp-html
+apps/docs/demos-tw
+apps/docs/lib/ui-tailwind.ts
+apps/docs/content/html
+apps/docs/public/dafke-ui.css

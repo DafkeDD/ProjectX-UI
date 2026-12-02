@@ -11,6 +11,17 @@
    De Tailwind-varianten van de componenten gebruiken deze utilities.
    ------------------------------------------------------------ */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Hover/active alleen als het element niet uitgeschakeld is: can-hover:bg-… */
+@custom-variant can-hover {
+  @media (hover: hover) {
+    &:hover:not(:disabled):not([aria-disabled="true"]) { @slot; }
+  }
+}
+@custom-variant can-active (&:active:not(:disabled):not([aria-disabled="true"]));
+/* FxButton: hover óf toetsenbordfocus, op de knop zelf én op alles erin. */
+@custom-variant fx-on (&:is(:hover, :focus-visible, [data-slot="fx-button"]:is(:hover, :focus-visible) *));
+/* LogoutButton: de "zet al een stapje"-stand bij hover of focus, zolang hij niet vertrokken is. */
+@custom-variant logout-ready (&:is([data-slot="logout-button"][data-state="idle"]:is(:hover, :focus-visible) *));
 
 @theme inline {
   /* Kleuren */
@@ -88,4 +99,53 @@
   --ease-standard: var(--ease);
   --ease-out: var(--ease-out);
   --ease-pop: var(--ease-pop);
+}
+
+/* Animaties voor de Tailwind-varianten (animate-shimmer, animate-ping-soft …). */
+@theme {
+  --animate-spin-fast: spin .8s linear infinite;
+  --animate-shimmer: lui-shimmer 1.4s infinite;
+  --animate-ping-soft: lui-ping-soft 1.5s cubic-bezier(.2, .9, .3, 1) infinite;
+  --animate-fade-in: lui-fade-in .28s cubic-bezier(.2, .9, .3, 1) both;
+  --animate-pop-in: lui-pop-in .18s cubic-bezier(.2, .9, .3, 1.2) both;
+  --animate-overlay-in: lui-overlay-in .18s cubic-bezier(.4, 0, .2, 1) both;
+  --animate-logout-swing: lui-logout-swing .5s ease-in-out infinite alternate;
+  --animate-logout-swing-reverse: lui-logout-swing .5s ease-in-out infinite alternate-reverse;
+  --animate-logout-swing-fast: lui-logout-swing .22s ease-in-out infinite alternate;
+  --animate-logout-swing-fast-reverse: lui-logout-swing .22s ease-in-out infinite alternate-reverse;
+  --animate-logout-walk: lui-logout-walk calc(var(--lui-logout-dur, 1100ms) * .75) cubic-bezier(.4, 0, .2, 1) forwards;
+  --animate-fx-caret: lui-fx-caret .8s steps(1) infinite;
+  --animate-fx-launch: lui-fx-launch .9s cubic-bezier(.2, .9, .3, 1) both;
+  --animate-fx-spin: lui-fx-spin 1.6s linear infinite;
+  --animate-fx-sheen: lui-fx-sheen .8s cubic-bezier(.2, .9, .3, 1);
+  --animate-fx-warp: lui-fx-warp .9s cubic-bezier(.2, .9, .3, 1) both;
+
+  @keyframes lui-shimmer { to { background-position: -200% 0; } }
+  @keyframes lui-ping-soft { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }
+  @keyframes lui-fade-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  @keyframes lui-pop-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes lui-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+}
+
+@keyframes lui-logout-swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes lui-logout-walk {
+  0% { transform: translateX(0); opacity: 1; }
+  80% { transform: translateX(18px); opacity: 1; }
+  100% { transform: translateX(20px); opacity: 0; }
+}
+@keyframes lui-fx-caret { 50% { opacity: 0; } }
+@keyframes lui-fx-launch {
+  0% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }
+  40% { transform: translate(10px, -30px) rotate(-45deg); opacity: 0; }
+  41% { transform: translate(-8px, 26px) rotate(-45deg); opacity: 0; }
+  100% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }
+}
+@property --lui-fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes lui-fx-spin { to { --lui-fx-angle: 360deg; } }
+@keyframes lui-fx-sheen { to { transform: translateX(110%); } }
+@keyframes lui-fx-warp {
+  0% { transform: none; filter: none; letter-spacing: normal; }
+  45% { transform: scaleX(1.6) skewX(-14deg); filter: blur(3px); letter-spacing: .3em; opacity: .15; color: var(--lui-fx-a); }
+  55% { transform: scaleX(.4); filter: blur(4px); opacity: 0; }
+  100% { transform: none; filter: none; opacity: 1; color: var(--lui-fx-a); }
 }

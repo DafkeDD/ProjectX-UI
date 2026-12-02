@@ -170,5 +170,18 @@
     "statusDesc": "Chaque statut a une couleur, une nuance et une bordure.",
     "dataviz": "Visualisation de données",
     "datavizDesc": "Six séries pour les graphiques, dérivées des mêmes couleurs."
+  },
+  "variant": {
+    "framework": "Framework",
+    "styling": "Style",
+    "plainCss": "CSS simple",
+    "tailwindSoonTitle": "Version Tailwind à venir",
+    "tailwindSoon": "Ce composant n'a pas encore de version Tailwind. Utilisez la version CSS simple en attendant : elle fonctionne aussi dans un projet Tailwind.",
+    "htmlMissing": "Pas de version HTML pour cette démo.",
+    "htmlNote": "HTML statique, rendu directement depuis le composant React. L'ouverture, la fermeture et le clavier sont gérés par la version React.",
+    "installReactCss": "Copie {files} dans votre projet, avec leurs dépendances.",
+    "installReactTailwind": "Copie la version Tailwind de {name} dans votre projet.",
+    "installHtmlCss": "Chargez la feuille de style et copiez le HTML des exemples ci-dessous.",
+    "installHtmlTailwind": "Ajoutez les tokens DafkeDD UI à votre CSS Tailwind v4 et copiez le HTML des exemples ci-dessous."
   }
 }

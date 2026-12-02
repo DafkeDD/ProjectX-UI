@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "npm run registry && npm run dev -w @dafke/docs",
     "build": "npm run registry && npm run build -w @dafke/docs",
-    "registry": "node scripts/build-themes.mjs && node scripts/build-registry.mjs",
+    "registry": "node scripts/build-themes.mjs && node scripts/build-registry.mjs && node scripts/build-html.mjs",
     "typecheck": "tsc -p packages/ui/tsconfig.json --noEmit && tsc -p apps/docs/tsconfig.json --noEmit && tsc -p tests/tsconfig.json --noEmit",
     "cli": "node packages/cli/bin/dafke-ui.mjs",
     "test": "vitest run",
@@ -18,13 +18,15 @@
     "version:patch": "node scripts/bump-version.mjs patch",
     "version:minor": "node scripts/bump-version.mjs minor",
     "version:major": "node scripts/bump-version.mjs major",
-    "themes": "node scripts/build-themes.mjs"
+    "themes": "node scripts/build-themes.mjs",
+    "html": "node scripts/build-html.mjs"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
     "jsdom": "^29.1.1",
+    "prettier": "^3.10.1",
     "puppeteer-core": "^24.43.1",
     "typescript": "^5.7.0",
     "vitest": "^3.2.7"

@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThemeProvider, ThemeScript, ToastProvider } from "@dafke/ui";
 import { routing } from "@/i18n/routing";
+import { VariantProvider } from "@/components/variant";
 import "./globals.css";
 
 export function generateStaticParams() {
@@ -50,7 +51,9 @@ export default async function RootLayout({
       <body>
         <NextIntlClientProvider>
           <ThemeProvider>
-            <ToastProvider>{children}</ToastProvider>
+            <ToastProvider>
+              <VariantProvider>{children}</VariantProvider>
+            </ToastProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

@@ -22,3 +22,26 @@ export function uiSource(relative: string): string {
     return "";
   }
 }
+
+/** Statisch gerenderde HTML van een demo (zie scripts/build-html.mjs). */
+export function htmlSource(style: "css" | "tailwind", key: string): string | undefined {
+  try {
+    return readFileSync(join(process.cwd(), "content/html", style, `${key}.html`), "utf8").trimEnd();
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Bestaat er een Tailwind-versie van dit component (packages/ui/src/tailwind/<slug>.tsx)?
+ * Een component zonder eigen .css (bv. Icon) werkt in beide varianten hetzelfde.
+ */
+export function hasTailwindVersion(slug: string, files: string[] = []): boolean {
+  if (files.length > 0 && !files.some((file) => file.endsWith(".css"))) return true;
+  try {
+    readFileSync(join(process.cwd(), "../../packages/ui/src/tailwind", `${slug}.tsx`));
+    return true;
+  } catch {
+    return false;
+  }
+}

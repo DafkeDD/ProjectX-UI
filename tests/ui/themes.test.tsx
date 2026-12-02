@@ -79,3 +79,20 @@ describe("themes.css", () => {
     expect(tw.match(/#[0-9a-fA-F]{3,8}\b/g)).toBeNull();
   });
 });
+
+describe("ImageCompare", () => {
+  it("zet de scheidingslijn met een geldige style-property (geen React-waarschuwing)", async () => {
+    const { ImageCompare } = await import("../../packages/ui/src");
+    const fouten: unknown[] = [];
+    const origineel = console.error;
+    console.error = (...args: unknown[]) => fouten.push(args);
+    try {
+      const { container } = render(<ImageCompare before="a.png" after="b.png" />);
+      const lijn = container.querySelector(".lui-compare-line") as HTMLElement;
+      expect(lijn.style.insetInlineStart).toBe("50%");
+    } finally {
+      console.error = origineel;
+    }
+    expect(fouten.filter((f) => String(f).includes("Unsupported style property"))).toEqual([]);
+  });
+});

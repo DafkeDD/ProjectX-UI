@@ -87,7 +87,7 @@ export const ImageCompare = React.forwardRef<HTMLDivElement, ImageCompareProps>(
     else setPositie(Math.min(Math.max(positie + actie, 0), 100));
   };
 
-  const richting = vertical ? "inset-block-start" : "inset-inline-start";
+  const richting = vertical ? "insetBlockStart" : "insetInlineStart";
 
   return (
     <div

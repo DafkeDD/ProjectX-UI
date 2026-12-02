@@ -170,5 +170,18 @@
     "statusDesc": "Elke status heeft een kleur, een tint en een rand.",
     "dataviz": "Datavisualisatie",
     "datavizDesc": "Zes reeksen voor grafieken, afgeleid van dezelfde kleuren."
+  },
+  "variant": {
+    "framework": "Framework",
+    "styling": "Styling",
+    "plainCss": "Plain CSS",
+    "tailwindSoonTitle": "Tailwind-versie volgt",
+    "tailwindSoon": "Dit component heeft nog geen Tailwind-versie. Gebruik intussen de plain CSS-versie: die werkt ook in een Tailwind-project.",
+    "htmlMissing": "Geen HTML-versie voor deze demo.",
+    "htmlNote": "Statische HTML, rechtstreeks gerenderd uit het React-component. Openen, sluiten en toetsenbordbediening doet de React-versie.",
+    "installReactCss": "Kopieert {files} naar je project, met hun afhankelijkheden.",
+    "installReactTailwind": "Kopieert de Tailwind-versie van {name} naar je project.",
+    "installHtmlCss": "Laad de stylesheet en kopieer de HTML uit de voorbeelden hieronder.",
+    "installHtmlTailwind": "Voeg de DafkeDD UI-tokens toe aan je Tailwind v4-CSS en kopieer de HTML uit de voorbeelden hieronder."
   }
 }

@@ -223,10 +223,26 @@ for (const entry of components) {
   }
 }
 
+/**
+ * Tailwind-versie van een component: tailwind/<slug>.tsx + tw.ts (+ lib-bestanden).
+ * Een component zonder eigen .css (bv. Icon) is in beide stijlen hetzelfde.
+ * Geeft undefined als er (nog) geen Tailwind-versie is.
+ */
+function tailwindFiles(entry, cssFiles) {
+  if (!entry.files.some((file) => file.endsWith(".css"))) return cssFiles;
+  const path = `tailwind/${entry.slug}.tsx`;
+  if (!existsSync(join(uiSrc, path))) return undefined;
+  return withLibDependencies([
+    { path, content: readFileSync(join(uiSrc, path), "utf8") },
+    { path: "tailwind/tw.ts", content: readFileSync(join(uiSrc, "tailwind/tw.ts"), "utf8") },
+  ]);
+}
+
 const payloads = new Map();
 const index = [];
 for (const entry of components) {
   const files = withLibDependencies(entry.files.map(readSource));
+  const tailwind = tailwindFiles(entry, files);
   payloads.set(entry.slug, files);
   const payload = {
     name: entry.slug,
@@ -236,6 +252,7 @@ for (const entry of components) {
     dependencies: entry.dependsOn,
     requires: entry.requires,
     files,
+    tailwind,
   };
   writeFileSync(join(registryDir, "components", `${entry.slug}.json`), `${JSON.stringify(payload, null, 2)}\n`);
   index.push({
@@ -246,6 +263,7 @@ for (const entry of components) {
     dependencies: entry.dependsOn,
     requires: entry.requires,
     files: files.map((file) => file.path),
+    tailwind: Boolean(tailwind),
   });
 }
 

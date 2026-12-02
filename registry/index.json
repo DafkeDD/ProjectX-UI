@@ -45,7 +45,7 @@
     },
     {
       "path": "styles/tailwind.css",
-      "content": "/* ------------------------------------------------------------\n   Optioneel — alleen voor projecten met Tailwind v4.\n   Importeer dit NA @import \"tailwindcss\" (en na tokens.css/themes.css).\n\n   Maakt alle design tokens beschikbaar als Tailwind-utilities:\n     bg-surface, bg-accent-tint, text-text-2, border-border-strong,\n     rounded-md (= --r-md), shadow-md (= --sh-md), font-sans, text-base …\n   Door @theme inline volgen de utilities het actieve thema\n   (data-palette) én licht/donker, net als de .lui-* klassen.\n\n   De Tailwind-varianten van de componenten gebruiken deze utilities.\n   ------------------------------------------------------------ */\n@custom-variant dark (&:where([data-theme=\"dark\"], [data-theme=\"dark\"] *));\n\n@theme inline {\n  /* Kleuren */\n  --color-accent: var(--accent);\n  --color-accent-hover: var(--accent-hover);\n  --color-accent-active: var(--accent-active);\n  --color-accent-fg: var(--accent-fg);\n  --color-accent-tint: var(--accent-tint);\n  --color-accent-tint-2: var(--accent-tint-2);\n  --color-accent-border: var(--accent-border);\n  --color-bg: var(--bg);\n  --color-surface: var(--surface);\n  --color-surface-2: var(--surface-2);\n  --color-surface-3: var(--surface-3);\n  --color-surface-hover: var(--surface-hover);\n  --color-border: var(--border);\n  --color-border-strong: var(--border-strong);\n  --color-text: var(--text);\n  --color-text-2: var(--text-2);\n  --color-text-3: var(--text-3);\n  --color-text-inv: var(--text-inv);\n  --color-overlay: var(--overlay);\n  --color-green: var(--green);\n  --color-green-tint: var(--green-tint);\n  --color-green-border: var(--green-border);\n  --color-amber: var(--amber);\n  --color-amber-tint: var(--amber-tint);\n  --color-amber-border: var(--amber-border);\n  --color-red: var(--red);\n  --color-red-tint: var(--red-tint);\n  --color-red-border: var(--red-border);\n  --color-blue: var(--blue);\n  --color-blue-tint: var(--blue-tint);\n  --color-blue-border: var(--blue-border);\n  --color-violet: var(--violet);\n  --color-violet-tint: var(--violet-tint);\n  --color-violet-border: var(--violet-border);\n  --color-chart-1: var(--chart-1);\n  --color-chart-2: var(--chart-2);\n  --color-chart-3: var(--chart-3);\n  --color-chart-4: var(--chart-4);\n  --color-chart-5: var(--chart-5);\n  --color-chart-6: var(--chart-6);\n\n  /* Radius */\n  --radius-xs: var(--r-xs);\n  --radius-sm: var(--r-sm);\n  --radius-md: var(--r-md);\n  --radius-lg: var(--r-lg);\n  --radius-xl: var(--r-xl);\n  --radius-2xl: var(--r-2xl);\n\n  /* Schaduw */\n  --shadow-xs: var(--sh-xs);\n  --shadow-sm: var(--sh-sm);\n  --shadow-md: var(--sh-md);\n  --shadow-lg: var(--sh-lg);\n  --shadow-xl: var(--sh-xl);\n  --shadow-ring: var(--ring);\n  --shadow-ring-red: var(--ring-red);\n\n  /* Typografie */\n  --font-sans: var(--font);\n  --font-mono: var(--mono);\n  --text-xs: var(--fs-xs);\n  --text-sm: var(--fs-sm);\n  --text-base: var(--fs-base);\n  --text-md: var(--fs-md);\n  --text-lg: var(--fs-lg);\n  --text-xl: var(--fs-xl);\n  --text-2xl: var(--fs-2xl);\n  --text-3xl: var(--fs-3xl);\n\n  /* Motion */\n  --ease-standard: var(--ease);\n  --ease-out: var(--ease-out);\n  --ease-pop: var(--ease-pop);\n}\n"
+      "content": "/* ------------------------------------------------------------\n   Optioneel — alleen voor projecten met Tailwind v4.\n   Importeer dit NA @import \"tailwindcss\" (en na tokens.css/themes.css).\n\n   Maakt alle design tokens beschikbaar als Tailwind-utilities:\n     bg-surface, bg-accent-tint, text-text-2, border-border-strong,\n     rounded-md (= --r-md), shadow-md (= --sh-md), font-sans, text-base …\n   Door @theme inline volgen de utilities het actieve thema\n   (data-palette) én licht/donker, net als de .lui-* klassen.\n\n   De Tailwind-varianten van de componenten gebruiken deze utilities.\n   ------------------------------------------------------------ */\n@custom-variant dark (&:where([data-theme=\"dark\"], [data-theme=\"dark\"] *));\n/* Hover/active alleen als het element niet uitgeschakeld is: can-hover:bg-… */\n@custom-variant can-hover {\n  @media (hover: hover) {\n    &:hover:not(:disabled):not([aria-disabled=\"true\"]) { @slot; }\n  }\n}\n@custom-variant can-active (&:active:not(:disabled):not([aria-disabled=\"true\"]));\n/* FxButton: hover óf toetsenbordfocus, op de knop zelf én op alles erin. */\n@custom-variant fx-on (&:is(:hover, :focus-visible, [data-slot=\"fx-button\"]:is(:hover, :focus-visible) *));\n/* LogoutButton: de \"zet al een stapje\"-stand bij hover of focus, zolang hij niet vertrokken is. */\n@custom-variant logout-ready (&:is([data-slot=\"logout-button\"][data-state=\"idle\"]:is(:hover, :focus-visible) *));\n\n@theme inline {\n  /* Kleuren */\n  --color-accent: var(--accent);\n  --color-accent-hover: var(--accent-hover);\n  --color-accent-active: var(--accent-active);\n  --color-accent-fg: var(--accent-fg);\n  --color-accent-tint: var(--accent-tint);\n  --color-accent-tint-2: var(--accent-tint-2);\n  --color-accent-border: var(--accent-border);\n  --color-bg: var(--bg);\n  --color-surface: var(--surface);\n  --color-surface-2: var(--surface-2);\n  --color-surface-3: var(--surface-3);\n  --color-surface-hover: var(--surface-hover);\n  --color-border: var(--border);\n  --color-border-strong: var(--border-strong);\n  --color-text: var(--text);\n  --color-text-2: var(--text-2);\n  --color-text-3: var(--text-3);\n  --color-text-inv: var(--text-inv);\n  --color-overlay: var(--overlay);\n  --color-green: var(--green);\n  --color-green-tint: var(--green-tint);\n  --color-green-border: var(--green-border);\n  --color-amber: var(--amber);\n  --color-amber-tint: var(--amber-tint);\n  --color-amber-border: var(--amber-border);\n  --color-red: var(--red);\n  --color-red-tint: var(--red-tint);\n  --color-red-border: var(--red-border);\n  --color-blue: var(--blue);\n  --color-blue-tint: var(--blue-tint);\n  --color-blue-border: var(--blue-border);\n  --color-violet: var(--violet);\n  --color-violet-tint: var(--violet-tint);\n  --color-violet-border: var(--violet-border);\n  --color-chart-1: var(--chart-1);\n  --color-chart-2: var(--chart-2);\n  --color-chart-3: var(--chart-3);\n  --color-chart-4: var(--chart-4);\n  --color-chart-5: var(--chart-5);\n  --color-chart-6: var(--chart-6);\n\n  /* Radius */\n  --radius-xs: var(--r-xs);\n  --radius-sm: var(--r-sm);\n  --radius-md: var(--r-md);\n  --radius-lg: var(--r-lg);\n  --radius-xl: var(--r-xl);\n  --radius-2xl: var(--r-2xl);\n\n  /* Schaduw */\n  --shadow-xs: var(--sh-xs);\n  --shadow-sm: var(--sh-sm);\n  --shadow-md: var(--sh-md);\n  --shadow-lg: var(--sh-lg);\n  --shadow-xl: var(--sh-xl);\n  --shadow-ring: var(--ring);\n  --shadow-ring-red: var(--ring-red);\n\n  /* Typografie */\n  --font-sans: var(--font);\n  --font-mono: var(--mono);\n  --text-xs: var(--fs-xs);\n  --text-sm: var(--fs-sm);\n  --text-base: var(--fs-base);\n  --text-md: var(--fs-md);\n  --text-lg: var(--fs-lg);\n  --text-xl: var(--fs-xl);\n  --text-2xl: var(--fs-2xl);\n  --text-3xl: var(--fs-3xl);\n\n  /* Motion */\n  --ease-standard: var(--ease);\n  --ease-out: var(--ease-out);\n  --ease-pop: var(--ease-pop);\n}\n\n/* Animaties voor de Tailwind-varianten (animate-shimmer, animate-ping-soft …). */\n@theme {\n  --animate-spin-fast: spin .8s linear infinite;\n  --animate-shimmer: lui-shimmer 1.4s infinite;\n  --animate-ping-soft: lui-ping-soft 1.5s cubic-bezier(.2, .9, .3, 1) infinite;\n  --animate-fade-in: lui-fade-in .28s cubic-bezier(.2, .9, .3, 1) both;\n  --animate-pop-in: lui-pop-in .18s cubic-bezier(.2, .9, .3, 1.2) both;\n  --animate-overlay-in: lui-overlay-in .18s cubic-bezier(.4, 0, .2, 1) both;\n  --animate-logout-swing: lui-logout-swing .5s ease-in-out infinite alternate;\n  --animate-logout-swing-reverse: lui-logout-swing .5s ease-in-out infinite alternate-reverse;\n  --animate-logout-swing-fast: lui-logout-swing .22s ease-in-out infinite alternate;\n  --animate-logout-swing-fast-reverse: lui-logout-swing .22s ease-in-out infinite alternate-reverse;\n  --animate-logout-walk: lui-logout-walk calc(var(--lui-logout-dur, 1100ms) * .75) cubic-bezier(.4, 0, .2, 1) forwards;\n  --animate-fx-caret: lui-fx-caret .8s steps(1) infinite;\n  --animate-fx-launch: lui-fx-launch .9s cubic-bezier(.2, .9, .3, 1) both;\n  --animate-fx-spin: lui-fx-spin 1.6s linear infinite;\n  --animate-fx-sheen: lui-fx-sheen .8s cubic-bezier(.2, .9, .3, 1);\n  --animate-fx-warp: lui-fx-warp .9s cubic-bezier(.2, .9, .3, 1) both;\n\n  @keyframes lui-shimmer { to { background-position: -200% 0; } }\n  @keyframes lui-ping-soft { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }\n  @keyframes lui-fade-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }\n  @keyframes lui-pop-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }\n  @keyframes lui-overlay-in { from { opacity: 0; } to { opacity: 1; } }\n}\n\n@keyframes lui-logout-swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }\n@keyframes lui-logout-walk {\n  0% { transform: translateX(0); opacity: 1; }\n  80% { transform: translateX(18px); opacity: 1; }\n  100% { transform: translateX(20px); opacity: 0; }\n}\n@keyframes lui-fx-caret { 50% { opacity: 0; } }\n@keyframes lui-fx-launch {\n  0% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }\n  40% { transform: translate(10px, -30px) rotate(-45deg); opacity: 0; }\n  41% { transform: translate(-8px, 26px) rotate(-45deg); opacity: 0; }\n  100% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }\n}\n@property --lui-fx-angle { syntax: \"<angle>\"; inherits: false; initial-value: 0deg; }\n@keyframes lui-fx-spin { to { --lui-fx-angle: 360deg; } }\n@keyframes lui-fx-sheen { to { transform: translateX(110%); } }\n@keyframes lui-fx-warp {\n  0% { transform: none; filter: none; letter-spacing: normal; }\n  45% { transform: scaleX(1.6) skewX(-14deg); filter: blur(3px); letter-spacing: .3em; opacity: .15; color: var(--lui-fx-a); }\n  55% { transform: scaleX(.4); filter: blur(4px); opacity: 0; }\n  100% { transform: none; filter: none; opacity: 1; color: var(--lui-fx-a); }\n}\n"
     },
     {
       "path": "styles/base.css",
@@ -65,7 +65,8 @@
       "files": [
         "components/button.tsx",
         "components/button.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "badge",
@@ -77,7 +78,8 @@
       "files": [
         "components/badge.tsx",
         "components/badge.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "card",
@@ -89,7 +91,8 @@
       "files": [
         "components/card.tsx",
         "components/card.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "spinner",
@@ -101,7 +104,8 @@
       "files": [
         "components/spinner.tsx",
         "components/spinner.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "icon",
@@ -113,7 +117,8 @@
       "files": [
         "icons/icon.tsx",
         "icons/icons.ts"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "separator",
@@ -125,7 +130,8 @@
       "files": [
         "components/separator.tsx",
         "components/separator.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "kbd",
@@ -137,7 +143,8 @@
       "files": [
         "components/kbd.tsx",
         "components/kbd.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "skeleton",
@@ -149,7 +156,8 @@
       "files": [
         "components/skeleton.tsx",
         "components/skeleton.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "avatar",
@@ -161,7 +169,8 @@
       "files": [
         "components/avatar.tsx",
         "components/avatar.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "chip",
@@ -173,7 +182,8 @@
       "files": [
         "components/chip.tsx",
         "components/chip.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "copy-button",
@@ -185,7 +195,8 @@
       "files": [
         "components/copy-button.tsx",
         "components/copy-button.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "label",
@@ -197,7 +208,8 @@
       "files": [
         "components/label.tsx",
         "components/label.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "input",
@@ -211,7 +223,8 @@
       "files": [
         "components/input.tsx",
         "components/input.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "textarea",
@@ -225,7 +238,8 @@
       "files": [
         "components/textarea.tsx",
         "components/textarea.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "field",
@@ -239,7 +253,8 @@
       "files": [
         "components/field.tsx",
         "components/field.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "fieldset",
@@ -251,7 +266,8 @@
       "files": [
         "components/fieldset.tsx",
         "components/fieldset.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "checkbox",
@@ -265,7 +281,8 @@
       "files": [
         "components/checkbox.tsx",
         "components/checkbox.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "radio-group",
@@ -277,7 +294,8 @@
       "files": [
         "components/radio-group.tsx",
         "components/radio-group.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "rating",
@@ -289,7 +307,8 @@
       "files": [
         "components/rating.tsx",
         "components/rating.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "switch",
@@ -301,7 +320,8 @@
       "files": [
         "components/switch.tsx",
         "components/switch.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "toggle",
@@ -313,7 +333,8 @@
       "files": [
         "components/toggle.tsx",
         "components/toggle.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "select",
@@ -325,7 +346,8 @@
       "files": [
         "components/select.tsx",
         "components/select.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "alert",
@@ -337,7 +359,8 @@
       "files": [
         "components/alert.tsx",
         "components/alert.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "empty-state",
@@ -349,7 +372,8 @@
       "files": [
         "components/empty-state.tsx",
         "components/empty-state.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "indicator",
@@ -361,7 +385,8 @@
       "files": [
         "components/indicator.tsx",
         "components/indicator.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "progress",
@@ -374,7 +399,8 @@
         "components/progress.tsx",
         "components/progress.css",
         "lib/count-up.tsx"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "tabs",
@@ -386,7 +412,8 @@
       "files": [
         "components/tabs.tsx",
         "components/tabs.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "segmented",
@@ -398,7 +425,8 @@
       "files": [
         "components/segmented.tsx",
         "components/segmented.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "accordion",
@@ -410,7 +438,8 @@
       "files": [
         "components/accordion.tsx",
         "components/accordion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "collapsible",
@@ -422,7 +451,8 @@
       "files": [
         "components/collapsible.tsx",
         "components/collapsible.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "menubar",
@@ -436,7 +466,8 @@
       "files": [
         "components/menubar.tsx",
         "components/menubar.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "breadcrumb",
@@ -448,7 +479,8 @@
       "files": [
         "components/breadcrumb.tsx",
         "components/breadcrumb.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "pagination",
@@ -460,7 +492,8 @@
       "files": [
         "components/pagination.tsx",
         "components/pagination.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "stepper",
@@ -472,7 +505,8 @@
       "files": [
         "components/stepper.tsx",
         "components/stepper.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "table",
@@ -484,7 +518,8 @@
       "files": [
         "components/table.tsx",
         "components/table.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "dialog",
@@ -498,7 +533,8 @@
       "files": [
         "components/dialog.tsx",
         "components/dialog.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "alert-dialog",
@@ -513,7 +549,8 @@
       "files": [
         "components/alert-dialog.tsx",
         "components/alert-dialog.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "drawer",
@@ -528,7 +565,8 @@
       "files": [
         "components/drawer.tsx",
         "components/drawer.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "popover",
@@ -540,7 +578,8 @@
       "files": [
         "components/popover.tsx",
         "components/popover.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "hover-card",
@@ -552,7 +591,8 @@
       "files": [
         "components/hover-card.tsx",
         "components/hover-card.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "tooltip",
@@ -564,7 +604,8 @@
       "files": [
         "components/tooltip.tsx",
         "components/tooltip.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "dropdown-menu",
@@ -578,7 +619,8 @@
       "files": [
         "components/dropdown-menu.tsx",
         "components/dropdown-menu.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "context-menu",
@@ -592,7 +634,8 @@
       "files": [
         "components/context-menu.tsx",
         "components/context-menu.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "toast",
@@ -604,7 +647,8 @@
       "files": [
         "components/toast.tsx",
         "components/toast.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "command",
@@ -618,7 +662,8 @@
       "files": [
         "components/command.tsx",
         "components/command.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "combobox",
@@ -632,7 +677,8 @@
       "files": [
         "components/combobox.tsx",
         "components/combobox.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "modal-manager",
@@ -645,7 +691,8 @@
       "requires": [],
       "files": [
         "components/modal-manager.tsx"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "calendar",
@@ -658,7 +705,8 @@
         "components/calendar.tsx",
         "components/calendar.css",
         "lib/date.ts"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "date-picker",
@@ -675,7 +723,8 @@
         "components/date-picker.tsx",
         "components/date-picker.css",
         "lib/date.ts"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "time-field",
@@ -690,7 +739,8 @@
         "components/time-field.tsx",
         "components/time-field.css",
         "lib/date.ts"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "period-nav",
@@ -702,7 +752,8 @@
       "files": [
         "components/period-nav.tsx",
         "components/period-nav.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "week-schedule",
@@ -716,7 +767,8 @@
         "components/week-schedule.css",
         "lib/date.ts",
         "lib/schedule.ts"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "resource-columns",
@@ -730,7 +782,8 @@
         "components/resource-columns.css",
         "lib/schedule.ts",
         "lib/date.ts"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "swimlanes",
@@ -744,7 +797,8 @@
         "components/swimlanes.css",
         "lib/schedule.ts",
         "lib/date.ts"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "time-slot-list",
@@ -758,7 +812,8 @@
         "components/time-slot-list.css",
         "lib/schedule.ts",
         "lib/date.ts"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "stat",
@@ -773,7 +828,8 @@
         "components/stat.tsx",
         "components/stat.css",
         "lib/count-up.tsx"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "data-pill",
@@ -785,7 +841,8 @@
       "files": [
         "components/data-pill.tsx",
         "components/data-pill.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "list-row",
@@ -797,7 +854,8 @@
       "files": [
         "components/list-row.tsx",
         "components/list-row.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "task-item",
@@ -811,7 +869,8 @@
       "files": [
         "components/task-item.tsx",
         "components/task-item.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "chart",
@@ -825,7 +884,8 @@
         "components/chart.css",
         "lib/count-up.tsx",
         "lib/chart-utils.tsx"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "area-chart",
@@ -839,7 +899,8 @@
       "files": [
         "components/area-chart.tsx",
         "lib/chart-utils.tsx"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "combo-chart",
@@ -853,7 +914,8 @@
       "files": [
         "components/combo-chart.tsx",
         "lib/chart-utils.tsx"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "scatter-chart",
@@ -867,7 +929,8 @@
       "files": [
         "components/scatter-chart.tsx",
         "lib/chart-utils.tsx"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "bar-list",
@@ -880,7 +943,8 @@
         "components/bar-list.tsx",
         "components/bar-list.css",
         "lib/chart-utils.tsx"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "category-bar",
@@ -893,7 +957,8 @@
         "components/category-bar.tsx",
         "components/category-bar.css",
         "lib/chart-utils.tsx"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "tracker",
@@ -907,7 +972,8 @@
       "files": [
         "components/tracker.tsx",
         "components/tracker.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "contribution-graph",
@@ -919,7 +985,8 @@
       "files": [
         "components/contribution-graph.tsx",
         "components/contribution-graph.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "gauge",
@@ -933,7 +1000,8 @@
         "components/gauge.css",
         "lib/count-up.tsx",
         "lib/chart-utils.tsx"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "radar-chart",
@@ -947,7 +1015,8 @@
       "files": [
         "components/radar-chart.tsx",
         "lib/chart-utils.tsx"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "data-table",
@@ -967,7 +1036,8 @@
       "files": [
         "components/data-table.tsx",
         "components/data-table.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "form",
@@ -981,7 +1051,8 @@
       "files": [
         "components/form.tsx",
         "components/form.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "editable",
@@ -993,7 +1064,8 @@
       "files": [
         "components/editable.tsx",
         "components/editable.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "kanban",
@@ -1005,7 +1077,8 @@
       "files": [
         "components/kanban.tsx",
         "components/kanban.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "lightbox",
@@ -1017,7 +1090,8 @@
       "files": [
         "components/lightbox.tsx",
         "components/lightbox.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "image-compare",
@@ -1029,7 +1103,8 @@
       "files": [
         "components/image-compare.tsx",
         "components/image-compare.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "masonry",
@@ -1041,7 +1116,8 @@
       "files": [
         "components/masonry.tsx",
         "components/masonry.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "tour",
@@ -1053,7 +1129,8 @@
       "files": [
         "components/tour.tsx",
         "components/tour.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "marquee",
@@ -1065,7 +1142,8 @@
       "files": [
         "components/marquee.tsx",
         "components/marquee.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "in-view",
@@ -1077,7 +1155,8 @@
       "files": [
         "components/in-view.tsx",
         "components/in-view.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "prompt-input",
@@ -1089,7 +1168,8 @@
       "files": [
         "components/prompt-input.tsx",
         "components/prompt-input.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "streaming-text",
@@ -1101,7 +1181,8 @@
       "files": [
         "components/streaming-text.tsx",
         "components/streaming-text.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "tool-call",
@@ -1113,7 +1194,8 @@
       "files": [
         "components/tool-call.tsx",
         "components/tool-call.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "citations",
@@ -1125,7 +1207,8 @@
       "files": [
         "components/citations.tsx",
         "components/citations.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "number-flow",
@@ -1139,7 +1222,8 @@
       "files": [
         "motion/number-flow.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "dock",
@@ -1153,7 +1237,8 @@
       "files": [
         "motion/dock.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "animated-list",
@@ -1167,7 +1252,8 @@
       "files": [
         "motion/animated-list.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "multi-step-loader",
@@ -1181,7 +1267,8 @@
       "files": [
         "motion/multi-step-loader.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "swipe-to-delete",
@@ -1196,7 +1283,8 @@
         "motion/swipe-to-delete.tsx",
         "motion/hold-to-confirm.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "phone-input",
@@ -1210,7 +1298,8 @@
       "files": [
         "components/phone-input.tsx",
         "components/phone-input.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "cookie-consent",
@@ -1224,7 +1313,8 @@
       "files": [
         "components/cookie-consent.tsx",
         "components/cookie-consent.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "signature",
@@ -1236,7 +1326,8 @@
       "files": [
         "components/signature.tsx",
         "components/signature.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "relative-time",
@@ -1248,7 +1339,8 @@
       "files": [
         "components/relative-time.tsx",
         "components/relative-time.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "direction",
@@ -1260,7 +1352,8 @@
       "files": [
         "components/direction.tsx",
         "components/direction.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "split-button",
@@ -1275,7 +1368,8 @@
       "files": [
         "components/split-button.tsx",
         "components/split-button.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "search-field",
@@ -1289,7 +1383,8 @@
       "files": [
         "components/search-field.tsx",
         "components/search-field.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "selectable-grid",
@@ -1303,7 +1398,8 @@
       "files": [
         "components/selectable-grid.tsx",
         "components/selectable-grid.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "fold-card",
@@ -1315,7 +1411,8 @@
       "files": [
         "components/fold-card.tsx",
         "components/fold-card.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "download-button",
@@ -1329,7 +1426,8 @@
       "files": [
         "motion/download-button.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "morph-button",
@@ -1344,7 +1442,8 @@
         "motion/morph-button.tsx",
         "motion/use-action.ts",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "notification-stack",
@@ -1358,7 +1457,8 @@
       "files": [
         "motion/notification-stack.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "fx-button",
@@ -1370,7 +1470,8 @@
       "files": [
         "components/fx-button.tsx",
         "components/fx-button.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "logout-button",
@@ -1382,7 +1483,8 @@
       "files": [
         "components/logout-button.tsx",
         "components/logout-button.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "publish-button",
@@ -1397,7 +1499,8 @@
         "motion/publish-button.tsx",
         "motion/use-action.ts",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "liquid-upload-button",
@@ -1411,7 +1514,8 @@
       "files": [
         "motion/liquid-upload-button.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "step-tracker",
@@ -1423,7 +1527,8 @@
       "files": [
         "components/step-tracker.tsx",
         "components/step-tracker.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "swipe-actions",
@@ -1437,7 +1542,8 @@
       "files": [
         "motion/swipe-actions.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "countdown",
@@ -1449,7 +1555,8 @@
       "files": [
         "components/countdown.tsx",
         "components/countdown.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "carousel",
@@ -1463,7 +1570,8 @@
       "files": [
         "components/carousel.tsx",
         "components/carousel.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "timeline",
@@ -1475,7 +1583,8 @@
       "files": [
         "components/timeline.tsx",
         "components/timeline.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "message-thread",
@@ -1487,7 +1596,8 @@
       "files": [
         "components/message-thread.tsx",
         "components/message-thread.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "qr-code",
@@ -1500,7 +1610,8 @@
         "components/qr-code.tsx",
         "components/qr-encode.ts",
         "components/qr-code.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "toolbar",
@@ -1512,7 +1623,8 @@
       "files": [
         "components/toolbar.tsx",
         "components/toolbar.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "section-header",
@@ -1524,7 +1636,8 @@
       "files": [
         "components/section-header.tsx",
         "components/section-header.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "entity-header",
@@ -1536,7 +1649,8 @@
       "files": [
         "components/entity-header.tsx",
         "components/entity-header.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "sidebar",
@@ -1550,7 +1664,8 @@
       "files": [
         "components/sidebar.tsx",
         "components/sidebar.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "bottom-nav",
@@ -1562,7 +1677,8 @@
       "files": [
         "components/bottom-nav.tsx",
         "components/bottom-nav.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "fab",
@@ -1576,7 +1692,8 @@
       "files": [
         "components/fab.tsx",
         "components/fab.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "app-shell",
@@ -1588,7 +1705,8 @@
       "files": [
         "components/app-shell.tsx",
         "components/app-shell.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "aspect-ratio",
@@ -1600,7 +1718,8 @@
       "files": [
         "components/aspect-ratio.tsx",
         "components/aspect-ratio.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "workspace",
@@ -1614,7 +1733,8 @@
       "files": [
         "components/workspace.tsx",
         "components/workspace.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "resizable",
@@ -1626,7 +1746,8 @@
       "files": [
         "components/resizable.tsx",
         "components/resizable.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "scroll-area",
@@ -1638,7 +1759,8 @@
       "files": [
         "components/scroll-area.tsx",
         "components/scroll-area.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "mockup",
@@ -1650,7 +1772,8 @@
       "files": [
         "components/mockup.tsx",
         "components/mockup.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "auth-layout",
@@ -1662,7 +1785,8 @@
       "files": [
         "components/auth-layout.tsx",
         "components/auth-layout.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "confetti",
@@ -1674,7 +1798,8 @@
       "files": [
         "components/confetti.tsx",
         "components/confetti.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "slider",
@@ -1686,7 +1811,8 @@
       "files": [
         "components/slider.tsx",
         "components/slider.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "otp-input",
@@ -1698,7 +1824,8 @@
       "files": [
         "components/otp-input.tsx",
         "components/otp-input.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "file-drop",
@@ -1710,7 +1837,8 @@
       "files": [
         "components/file-drop.tsx",
         "components/file-drop.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "swatch-picker",
@@ -1722,7 +1850,8 @@
       "files": [
         "components/swatch-picker.tsx",
         "components/swatch-picker.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "avatar-upload",
@@ -1737,7 +1866,8 @@
         "components/avatar-upload.tsx",
         "components/avatar-upload.css",
         "lib/image.ts"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "composer",
@@ -1751,7 +1881,8 @@
       "files": [
         "components/composer.tsx",
         "components/composer.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "rich-editor",
@@ -1763,7 +1894,8 @@
       "files": [
         "components/rich-editor.tsx",
         "components/rich-editor.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "voice-button",
@@ -1776,7 +1908,8 @@
         "components/voice-button.tsx",
         "components/voice-button.css",
         "lib/use-voice.ts"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "pulse-dot",
@@ -1788,7 +1921,8 @@
       "files": [
         "components/pulse-dot.tsx",
         "components/pulse-dot.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "theme",
@@ -1800,7 +1934,8 @@
       "files": [
         "components/theme.tsx",
         "components/theme.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "motion-drawer",
@@ -1817,7 +1952,8 @@
       "files": [
         "motion/motion-drawer.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "otp-verification",
@@ -1831,7 +1967,8 @@
       "files": [
         "motion/otp-verification.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "upload-button",
@@ -1845,7 +1982,8 @@
       "files": [
         "motion/upload-button.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "payment-checkout",
@@ -1863,7 +2001,8 @@
       "files": [
         "motion/payment-checkout.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "send-button",
@@ -1878,7 +2017,8 @@
         "motion/send-button.tsx",
         "motion/use-action.ts",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "order-button",
@@ -1893,7 +2033,8 @@
         "motion/order-button.tsx",
         "motion/use-action.ts",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "add-to-cart-button",
@@ -1908,7 +2049,8 @@
         "motion/add-to-cart-button.tsx",
         "motion/use-action.ts",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "share-button",
@@ -1922,7 +2064,8 @@
       "files": [
         "motion/share-button.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "delete-button",
@@ -1937,7 +2080,8 @@
         "motion/delete-button.tsx",
         "motion/use-action.ts",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "layout",
@@ -1949,7 +2093,8 @@
       "files": [
         "components/layout.tsx",
         "components/layout.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "text",
@@ -1961,7 +2106,8 @@
       "files": [
         "components/text.tsx",
         "components/text.css"
-      ]
+      ],
+      "tailwind": true
     },
     {
       "name": "key-value",
@@ -1973,7 +2119,8 @@
       "files": [
         "components/key-value.tsx",
         "components/key-value.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "filter-panel",
@@ -1985,7 +2132,8 @@
       "files": [
         "components/filter-panel.tsx",
         "components/filter-panel.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "tree",
@@ -1997,7 +2145,8 @@
       "files": [
         "components/tree.tsx",
         "components/tree.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "number-field",
@@ -2011,7 +2160,8 @@
       "files": [
         "components/number-field.tsx",
         "components/number-field.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "input-group",
@@ -2025,7 +2175,8 @@
       "files": [
         "components/input-group.tsx",
         "components/input-group.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "tags-input",
@@ -2039,7 +2190,8 @@
       "files": [
         "components/tags-input.tsx",
         "components/tags-input.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "code-block",
@@ -2051,7 +2203,8 @@
       "files": [
         "components/code-block.tsx",
         "components/code-block.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "navigation-menu",
@@ -2063,7 +2216,8 @@
       "files": [
         "components/navigation-menu.tsx",
         "components/navigation-menu.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "autocomplete",
@@ -2077,7 +2231,8 @@
       "files": [
         "components/autocomplete.tsx",
         "components/autocomplete.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "color-picker",
@@ -2089,7 +2244,8 @@
       "files": [
         "components/color-picker.tsx",
         "components/color-picker.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "scrollspy",
@@ -2101,7 +2257,8 @@
       "files": [
         "components/scrollspy.tsx",
         "components/scrollspy.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "meter",
@@ -2114,7 +2271,8 @@
         "components/meter.tsx",
         "components/meter.css",
         "lib/count-up.tsx"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "visually-hidden",
@@ -2126,7 +2284,8 @@
       "files": [
         "components/visually-hidden.tsx",
         "components/visually-hidden.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "reorder-list",
@@ -2140,7 +2299,8 @@
       "files": [
         "motion/reorder-list.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "motion-segmented",
@@ -2156,7 +2316,8 @@
       "files": [
         "motion/motion-segmented.tsx",
         "motion/motion.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "eid-status",
@@ -2171,7 +2332,8 @@
       "files": [
         "components/eid-status.tsx",
         "components/eid-status.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "eid-card",
@@ -2186,7 +2348,8 @@
       "files": [
         "components/eid-card.tsx",
         "components/eid-card.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "eid-pin-dialog",
@@ -2203,7 +2366,8 @@
       "files": [
         "components/eid-pin-dialog.tsx",
         "components/eid-pin-dialog.css"
-      ]
+      ],
+      "tailwind": false
     },
     {
       "name": "eid-reader-picker",
@@ -2218,7 +2382,8 @@
       "files": [
         "components/eid-reader-picker.tsx",
         "components/eid-reader-picker.css"
-      ]
+      ],
+      "tailwind": false
     }
   ]
 }

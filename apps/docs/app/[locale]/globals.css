@@ -4,6 +4,9 @@
 @import "../../../../packages/ui/src/styles/index.css";
 /* Tokens ook als Tailwind-utilities (bg-accent, rounded-lg …). */
 @import "../../../../packages/ui/src/styles/tailwind.css";
+/* Tailwind-varianten van de componenten. */
+@source "../../../../packages/ui/src/tailwind";
+@source "../../content/html/tailwind";
 
 /* ------------------------------------------------------------
    Documentatiesite — eigen chrome (alleen voor deze site)
@@ -211,3 +214,13 @@ a { color: inherit; }
 .docs-theme-desc { font-size: 13px; color: var(--text-2); }
 .docs-theme-demo { display: grid; gap: 12px; padding: 14px; border-radius: var(--r-md); background: var(--bg); border: 1px solid var(--border); }
 @media (max-width: 640px) { .docs-palette { display: none; } }
+
+/* ---------- Varianten ---------- */
+.docs-variant-switch {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding: 10px;
+  border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface);
+  position: sticky; top: 72px; z-index: 5; box-shadow: var(--sh-xs);
+}
+.docs-html-stage { display: contents; }
+.docs-preview-note { margin: 0; padding: 8px 14px 10px; font-size: 12px; color: var(--text-3); border-top: 1px solid var(--border); }
+.docs-summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-2); margin-top: 12px; font-family: var(--mono); }

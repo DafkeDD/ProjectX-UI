@@ -170,5 +170,18 @@
     "statusDesc": "Jeder Status hat eine Farbe, eine Tönung und einen Rand.",
     "dataviz": "Datenvisualisierung",
     "datavizDesc": "Sechs Reihen für Diagramme, aus denselben Farben abgeleitet."
+  },
+  "variant": {
+    "framework": "Framework",
+    "styling": "Styling",
+    "plainCss": "Reines CSS",
+    "tailwindSoonTitle": "Tailwind-Version folgt",
+    "tailwindSoon": "Diese Komponente hat noch keine Tailwind-Version. Nutze vorerst die CSS-Version: Sie funktioniert auch in einem Tailwind-Projekt.",
+    "htmlMissing": "Keine HTML-Version für diese Demo.",
+    "htmlNote": "Statisches HTML, direkt aus der React-Komponente gerendert. Öffnen, Schließen und Tastatur übernimmt die React-Version.",
+    "installReactCss": "Kopiert {files} in dein Projekt, samt Abhängigkeiten.",
+    "installReactTailwind": "Kopiert die Tailwind-Version von {name} in dein Projekt.",
+    "installHtmlCss": "Lade das Stylesheet und kopiere das HTML aus den Beispielen unten.",
+    "installHtmlTailwind": "Füge die DafkeDD-UI-Tokens zu deinem Tailwind-v4-CSS hinzu und kopiere das HTML aus den Beispielen unten."
   }
 }

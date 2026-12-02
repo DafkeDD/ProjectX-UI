@@ -170,5 +170,18 @@
     "statusDesc": "Every status has a colour, a tint and a border.",
     "dataviz": "Data visualisation",
     "datavizDesc": "Six series for charts, derived from the same colours."
+  },
+  "variant": {
+    "framework": "Framework",
+    "styling": "Styling",
+    "plainCss": "Plain CSS",
+    "tailwindSoonTitle": "Tailwind version coming",
+    "tailwindSoon": "This component has no Tailwind version yet. Use the plain CSS version meanwhile: it also works in a Tailwind project.",
+    "htmlMissing": "No HTML version for this demo.",
+    "htmlNote": "Static HTML, rendered straight from the React component. Opening, closing and keyboard handling is done by the React version.",
+    "installReactCss": "Copies {files} into your project, with their dependencies.",
+    "installReactTailwind": "Copies the Tailwind version of {name} into your project.",
+    "installHtmlCss": "Load the stylesheet and copy the HTML from the examples below.",
+    "installHtmlTailwind": "Add the DafkeDD UI tokens to your Tailwind v4 CSS and copy the HTML from the examples below."
   }
 }

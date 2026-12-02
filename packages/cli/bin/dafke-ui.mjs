@@ -6,6 +6,7 @@
  *   npx dafke-ui init
  *   npx dafke-ui add button card dialog
  *   npx dafke-ui add --all
+ *   npx dafke-ui add button --style tailwind
  *   npx dafke-ui update
  *   npx dafke-ui list
  */
@@ -42,7 +43,11 @@ const DEFAULT_CONFIG = {
   componentsDir: "components/ui",
   cssEntry: "components/ui/ui.css",
   importAlias: "@/components/ui",
+  /** "css" (plain CSS, standaard) of "tailwind" (Tailwind v4-klassen). */
+  style: "css",
 };
+
+const STYLES = ["css", "tailwind"];
 
 const LOCK_FILE = "dafke-ui.lock.json";
 
@@ -166,6 +171,8 @@ function ensureIndexExport(config, fileName, sourcePath = fileName) {
   // Interne hulpbestanden (lib/) horen niet in de index: ze exporteren namen
   // als Align of Side die botsen met die van componenten. Importeer ze rechtstreeks.
   if (sourcePath.startsWith("lib/")) return;
+  // tw.ts is de cn-hulp van de Tailwind-versies; die exporteert cn en hoort er ook niet in.
+  if (sourcePath === "tailwind/tw.ts") return;
   const entry = join(cwd, config.componentsDir, "index.ts");
   const line = `export * from "./${fileName.replace(/\.tsx?$/, "")}";`;
 
@@ -220,6 +227,24 @@ function flag(args, name) {
   return index === -1 ? undefined : args[index + 1];
 }
 
+/** Gekozen stijl: --style, anders die uit de config, anders plain CSS. */
+function kiesStyle(args, config) {
+  const style = flag(args, "--style") ?? config?.style ?? "css";
+  if (!STYLES.includes(style)) fail(`Onbekende stijl "${style}". Kies uit: ${STYLES.join(", ")}.`);
+  return style;
+}
+
+/**
+ * Welke bestanden van een component in deze stijl? Zonder Tailwind-versie
+ * valt het terug op plain CSS en meldt dat.
+ */
+function bestandenVoor(payload, style, stil = false) {
+  if (style !== "tailwind") return payload.files;
+  if (payload.tailwind) return payload.tailwind;
+  if (!stil) warn(`${payload.name} heeft nog geen Tailwind-versie — de plain-CSS-versie wordt gebruikt.`);
+  return payload.files;
+}
+
 /* ------------------------------------------------------------------ */
 /* Commando's                                                          */
 /* ------------------------------------------------------------------ */
@@ -241,7 +266,9 @@ async function cmdInit(args) {
       componentsDir: await ask("Waar mogen de componenten komen?", DEFAULT_CONFIG.componentsDir),
       cssEntry: await ask("Pad van het CSS-verzamelbestand?", DEFAULT_CONFIG.cssEntry),
       importAlias: await ask("Import-alias voor je componenten?", DEFAULT_CONFIG.importAlias),
+      style: flag(args, "--style") ?? (await ask("Stijl: css of tailwind?", DEFAULT_CONFIG.style)),
     };
+    if (!STYLES.includes(config.style)) fail(`Onbekende stijl "${config.style}". Kies uit: ${STYLES.join(", ")}.`);
     rl?.close();
     writeFileSync(join(cwd, CONFIG_FILE), `${JSON.stringify(config, null, 2)}\n`);
     ok(`${CONFIG_FILE} aangemaakt`);
@@ -263,6 +290,14 @@ async function cmdInit(args) {
   log();
   ok("Klaar. Importeer het verzamelbestand in je globale stylesheet:");
   log(`  ${c.dim}@import "./${config.cssEntry}";${c.reset}`);
+  if (config.style === "tailwind") {
+    const dir = config.componentsDir;
+    log();
+    log("Tailwind-stijl: zet daaronder, na @import \"tailwindcss\":");
+    log(`  ${c.dim}@import "./${dir}/tailwind.css";${c.reset}`);
+    log(`  ${c.dim}@source "./${dir}";${c.reset}`);
+    log(`En installeer: ${c.teal}npm i tailwind-merge${c.reset}`);
+  }
   log();
   log(`Volgende stap: ${c.teal}npx dafke-ui add button${c.reset}`);
 }
@@ -288,6 +323,8 @@ async function cmdAdd(args) {
   const force = args.includes("--force") || args.includes("-f");
   const all = args.includes("--all");
   const registryArg = flag(args, "--registry");
+  const styleArg = flag(args, "--style");
+  const style = kiesStyle(args, config);
   // --all pakt alleen wat zonder extra npm-packages werkt; de motion-laag
   // haal je er bewust bij met de naam of met --with-extras.
   const withExtras = args.includes("--with-extras");
@@ -295,7 +332,7 @@ async function cmdAdd(args) {
     ? registry.components
         .filter((component) => withExtras || (component.requires ?? []).length === 0)
         .map((component) => component.name)
-    : args.filter((argument) => !argument.startsWith("-") && argument !== registryArg);
+    : args.filter((argument) => !argument.startsWith("-") && argument !== registryArg && argument !== styleArg);
 
   if (requested.length === 0) fail("Geef minstens een component op, of gebruik --all.");
 
@@ -321,7 +358,7 @@ async function cmdAdd(args) {
     log();
     log(`${c.bold}${payload.title}${c.reset} ${c.dim}${payload.description}${c.reset}`);
     const bestanden = (lock.components[component.name] ??= {});
-    for (const file of payload.files) {
+    for (const file of bestandenVoor(payload, style)) {
       installFile(config, file, force, (name, digest) => {
         bestanden[name] = digest;
       });
@@ -330,13 +367,14 @@ async function cmdAdd(args) {
   writeLock(lock, registry);
 
   log();
-  ok(`${queue.length} component(en) klaar in ${config.componentsDir}/`);
-  meldPackages(queue);
+  ok(`${queue.length} component(en) klaar in ${config.componentsDir}/${style === "tailwind" ? " (Tailwind)" : ""}`);
+  meldPackages(queue, style);
 }
 
 /** Vertelt welke npm-packages de gekopieerde componenten nodig hebben. */
-function meldPackages(components) {
+function meldPackages(components, style = "css") {
   const packages = [...new Set(components.flatMap((component) => component.requires ?? []))];
+  if (style === "tailwind" && components.some((component) => component.tailwind)) packages.push("tailwind-merge");
   if (packages.length === 0) return;
   log();
   warn(`Deze componenten hebben een extra package nodig:`);
@@ -356,6 +394,7 @@ async function cmdUpdate(args) {
   const force = args.includes("--force") || args.includes("-f");
   const dryRun = args.includes("--dry-run") || args.includes("-n");
   const alleenBestaande = args.includes("--only-installed");
+  const style = kiesStyle(args, config);
   const lock = readLock();
 
   /** Staat dit component al in het project? Lockfile eerst, anders de bestanden zelf. */
@@ -394,8 +433,10 @@ async function cmdUpdate(args) {
       if (!dryRun) {
         mkdirSync(dirname(target), { recursive: true });
         writeFileSync(target, content);
-        if (name.endsWith(".css")) ensureCssImport(config, name);
-        else ensureIndexExport(config, name);
+        if (name === "tailwind.css") {
+          /* opt-in, zie installFile */
+        } else if (name.endsWith(".css")) ensureCssImport(config, name);
+        else ensureIndexExport(config, name, file.path);
       }
       opgeslagen[name] = hash(content);
       telling.nieuw += 1;
@@ -424,8 +465,10 @@ async function cmdUpdate(args) {
 
     if (!dryRun) {
       writeFileSync(target, content);
-      if (name.endsWith(".css")) ensureCssImport(config, name);
-      else ensureIndexExport(config, name);
+      if (name === "tailwind.css") {
+        /* opt-in, zie installFile */
+      } else if (name.endsWith(".css")) ensureCssImport(config, name);
+      else ensureIndexExport(config, name, file.path);
     }
     opgeslagen[name] = hash(content);
     telling.bijgewerkt += 1;
@@ -442,7 +485,7 @@ async function cmdUpdate(args) {
     for (const component of bestaande) {
       const payload = await readComponentPayload(component.name);
       const opgeslagen = (lock.components[component.name] ??= {});
-      for (const file of payload.files) verwerk(file, opgeslagen);
+      for (const file of bestandenVoor(payload, style, true)) verwerk(file, opgeslagen);
     }
   }
 
@@ -453,7 +496,7 @@ async function cmdUpdate(args) {
       const payload = await readComponentPayload(component.name);
       log(`${c.teal}${component.name}${c.reset} ${c.dim}${component.description}${c.reset}`);
       const opgeslagen = (lock.components[component.name] ??= {});
-      for (const file of payload.files) verwerk(file, opgeslagen);
+      for (const file of bestandenVoor(payload, style, true)) verwerk(file, opgeslagen);
     }
   }
 
@@ -463,7 +506,7 @@ async function cmdUpdate(args) {
 
   if (!dryRun) writeLock(lock, registry);
 
-  meldPackages([...bestaande, ...nieuwe]);
+  meldPackages([...bestaande, ...nieuwe], style);
 
   log();
   const delen = [
@@ -492,7 +535,8 @@ async function cmdList(args) {
     log();
     log(`${c.teal}${category}${c.reset}`);
     for (const item of items) {
-      log(`  ${item.name.padEnd(16)} ${c.dim}${item.description}${c.reset}`);
+      const tw = item.tailwind ? `${c.teal}tw${c.reset} ` : "   ";
+      log(`  ${item.name.padEnd(16)} ${tw}${c.dim}${item.description}${c.reset}`);
     }
   }
   log();
@@ -522,10 +566,11 @@ async function main() {
       log(`  ${c.teal}init${c.reset}                 tokens, basis-CSS en hulpfuncties kopieren`);
       log(`  ${c.teal}add <namen...>${c.reset}       componenten kopieren (met hun afhankelijkheden)`);
       log(`  ${c.teal}add --all${c.reset}            alles in een keer`);
+      log(`  ${c.teal}add <naam> --style tailwind${c.reset}  de Tailwind-versie (standaard uit de config)`);
       log(`  ${c.teal}update${c.reset}               alles bijwerken + nieuwe componenten erbij`);
       log(`  ${c.teal}list${c.reset}                 toont alle beschikbare componenten`);
       log();
-      log(`${c.dim}Opties: --force  --yes  --dry-run  --only-installed  --with-extras  --registry <pad|url>${c.reset}`);
+      log(`${c.dim}Opties: --force  --yes  --dry-run  --only-installed  --with-extras  --style <css|tailwind>  --registry <pad|url>${c.reset}`);
       log();
       return undefined;
   }

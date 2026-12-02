@@ -337,6 +337,42 @@ async function testAlles(page, basis) {
     const modules = await page.$eval(".lui-qr-fg", (el) => (el.getAttribute("d").match(/M/g) ?? []).length);
     check("tekent een volledige code", modules > 200, `${modules} donkere modules`);
   }
+
+  console.log("\nTailwind-varianten");
+  {
+    const kies = (framework, style) =>
+      page.evaluate((v) => localStorage.setItem("docs-variant", JSON.stringify(v)), { framework, style });
+    await kies("react", "tailwind");
+    await ga("/docs/componenten/fx-button");
+    const vonk = await page.$('[data-slot="fx-button"][data-effect="spark"]');
+    check("FxButton (Tailwind) staat er", Boolean(vonk));
+    const voorHover = await page.evaluate((el) => getComputedStyle(el, "::before").opacity, vonk);
+    await vonk.hover();
+    await wacht(400);
+    const naHover = await page.evaluate((el) => getComputedStyle(el, "::before").opacity, vonk);
+    check("vonk verschijnt bij hover", voorHover === "0" && naHover === "1", `${voorHover} -> ${naHover}`);
+
+    await ga("/docs/componenten/logout-button");
+    const uit = await page.$('[data-slot="logout-button"]');
+    const mannetje = () => page.evaluate((el) => getComputedStyle(el.querySelector("g")).translate, uit);
+    const rust = await mannetje();
+    await uit.hover();
+    await wacht(400);
+    const stapje = await mannetje();
+    check("LogoutButton zet een stapje bij hover", rust !== stapje, `${rust} -> ${stapje}`);
+    await uit.click();
+    check("klik start de wandeling", (await page.evaluate((el) => el.dataset.state, uit)) === "leaving");
+
+    await kies("html", "tailwind");
+    await ga("/docs/componenten/button");
+    const html = await page.$(".docs-html-stage button");
+    check("HTML + Tailwind toont de statische knop", Boolean(html));
+    if (html) {
+      const kleur = await page.evaluate((el) => getComputedStyle(el).backgroundColor, html);
+      check("en die is opgemaakt (geen transparante knop)", kleur !== "rgba(0, 0, 0, 0)", kleur);
+    }
+    await kies("react", "css");
+  }
 }
 
 /* ------------------------------------------------------------------ */

@@ -12,18 +12,23 @@
     "./styles/tokens": "./src/styles/tokens.css",
     "./styles/tailwind": "./src/styles/tailwind.css",
     "./*": "./src/components/*.tsx",
-    "./motion": "./src/motion/index.ts"
+    "./motion": "./src/motion/index.ts",
+    "./tailwind/*": "./src/tailwind/*.tsx"
   },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18",
-    "motion": ">=12"
+    "motion": ">=12",
+    "tailwind-merge": ">=3"
   },
   "sideEffects": [
     "*.css"
   ],
   "peerDependenciesMeta": {
     "motion": {
+      "optional": true
+    },
+    "tailwind-merge": {
       "optional": true
     }
   }

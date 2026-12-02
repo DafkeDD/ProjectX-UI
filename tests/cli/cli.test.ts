@@ -112,6 +112,80 @@ describe("dafke-ui add", () => {
   }, 120_000);
 });
 
+describe("dafke-ui met --style tailwind", () => {
+  it("init --style tailwind bewaart de stijl en legt uit hoe je tailwind.css importeert", () => {
+    const { code, out } = run("init", "--yes", "--style", "tailwind");
+    expect(code).toBe(0);
+    expect(JSON.parse(lees("dafke-ui.json")).style).toBe("tailwind");
+    expect(existsSync(ui("tailwind.css"))).toBe(true);
+    expect(lees("components/ui/ui.css")).not.toContain("tailwind.css");
+    expect(out).toContain('@import "./components/ui/tailwind.css"');
+    expect(out).toContain("tailwind-merge");
+  });
+
+  it("add kopieert de Tailwind-versie, met tw.ts en zonder .css", () => {
+    run("init", "--yes", "--style", "tailwind");
+    const { code, out } = run("add", "button", "--yes");
+    expect(code).toBe(0);
+    expect(lees("components/ui/button.tsx")).toContain('from "./tw"');
+    expect(lees("components/ui/spinner.tsx")).toContain('from "./tw"'); // afhankelijkheid ook in Tailwind
+    expect(existsSync(ui("tw.ts"))).toBe(true);
+    expect(existsSync(ui("button.css"))).toBe(false);
+    expect(lees("components/ui/ui.css")).not.toContain("button.css");
+    expect(lees("components/ui/index.ts")).toContain('export * from "./button"');
+    expect(lees("components/ui/index.ts")).not.toContain('"./tw"');
+    expect(out).toContain("npm i tailwind-merge");
+  });
+
+  it("--style op de opdrachtregel wint van de config", () => {
+    run("init", "--yes");
+    expect(run("add", "badge", "--style", "tailwind", "--yes").code).toBe(0);
+    expect(lees("components/ui/badge.tsx")).toContain('from "./tw"');
+    expect(existsSync(ui("tailwind"))).toBe(false); // "tailwind" is geen componentnaam
+  });
+
+  it("valt terug op plain CSS als er nog geen Tailwind-versie is", () => {
+    run("init", "--yes", "--style", "tailwind");
+    const { code, out } = run("add", "accordion", "--yes");
+    expect(code).toBe(0);
+    expect(out).toContain("accordion heeft nog geen Tailwind-versie");
+    expect(existsSync(ui("accordion.css"))).toBe(true);
+  });
+
+  it("een onbekende stijl geeft een duidelijke fout", () => {
+    run("init", "--yes");
+    const { code, out } = run("add", "button", "--style", "sass");
+    expect(code).not.toBe(0);
+    expect(out).toContain('Onbekende stijl "sass"');
+  });
+
+  it("add --all --style tailwind levert code op die compileert (strict TypeScript)", () => {
+    run("init", "--yes", "--style", "tailwind");
+    expect(run("add", "--all", "--yes").code).toBe(0);
+    writeFileSync(
+      join(dir, "tsconfig.json"),
+      JSON.stringify({
+        compilerOptions: {
+          target: "ES2022",
+          lib: ["dom", "dom.iterable", "ES2022"],
+          module: "ESNext",
+          moduleResolution: "bundler",
+          jsx: "react-jsx",
+          strict: true,
+          noEmit: true,
+          skipLibCheck: true,
+        },
+        include: ["components/**/*"],
+      })
+    );
+    const tsc = spawnSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", dir], {
+      encoding: "utf8",
+    });
+    expect(tsc.stdout + tsc.stderr).toBe("");
+    expect(tsc.status).toBe(0);
+  }, 120_000);
+});
+
 describe("dafke-ui update", () => {
   it("--dry-run schrijft niets", () => {
     run("init", "--yes");
@@ -144,7 +218,7 @@ describe("dafke-ui update", () => {
     expect(lijst().length).toBeLessThan(voor + 20);
   });
 
-  it.fails("BEKENDE BUG: update zet geen lib-bestanden in index.ts en geen tailwind.css in ui.css", () => {
+  it("update zet geen lib-bestanden in index.ts en geen tailwind.css in ui.css", () => {
     run("init", "--yes");
     run("add", "dialog", "--yes");
     // Gedeelde bestanden laten afwijken, zodat update ze opnieuw schrijft.

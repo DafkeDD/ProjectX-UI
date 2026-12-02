@@ -6,7 +6,9 @@ import { COMPONENTS, componentBySlug, entryTag } from "@/content/catalog";
 import { CodeBlock } from "@/components/code-block";
 import { Preview } from "@/components/preview";
 import { PropsTable } from "@/components/props-table";
-import { demoSource, uiSource } from "@/lib/source";
+import { demoSource, hasTailwindVersion, htmlSource, uiSource } from "@/lib/source";
+import { InstallSection } from "@/components/install-section";
+import { VariantSwitch } from "@/components/variant";
 
 export function generateStaticParams() {
   return COMPONENTS.map((component) => ({ slug: component.slug }));
@@ -36,6 +38,7 @@ export default async function ComponentPage({
   const index = COMPONENTS.findIndex((entry) => entry.slug === slug);
   const previous = COMPONENTS[index - 1];
   const next = COMPONENTS[index + 1];
+  const hasTailwind = hasTailwindVersion(component.slug, component.files);
   const sourceFile = component.files.find((file) => file.endsWith(".tsx"));
   const source = sourceFile ? uiSource(sourceFile.startsWith("../") ? sourceFile.replace("../", "") : `components/${sourceFile}`) : "";
 
@@ -57,35 +60,44 @@ export default async function ComponentPage({
       <h1 className="docs-title" style={{ marginTop: 14 }}>{component.name}</h1>
       <p className="docs-lead">{component.description}</p>
 
-      <div className="docs-section">
-        <h2 className="docs-section-title">{t("install")}</h2>
-        <CodeBlock standalone code={`npx dafke-ui add ${component.slug}`} />
-        <p className="docs-p">
-          {t("copies")}{" "}
-          {component.files.map((file, fileIndex) => (
-            <span key={file}>
-              <code className="docs-inline-code">{file.replace("../", "")}</code>
-              {fileIndex < component.files.length - 1 ? ` ${t("and")} ` : ""}
-            </span>
-          ))}
-          {component.dependsOn?.length ? (
-            <>
-              {" "}{t("andTakes")}{" "}
-              {component.dependsOn.map((dependency, dependencyIndex) => (
-                <span key={dependency}>
-                  <Link href={`/docs/componenten/${dependency}`} style={{ color: "var(--accent)" }}>
-                    {dependency}
-                  </Link>
-                  {dependencyIndex < (component.dependsOn?.length ?? 0) - 1 ? ", " : ""}
+      <VariantSwitch />
+
+      <InstallSection
+        slug={component.slug}
+        name={component.name}
+        hasTailwind={hasTailwind}
+        tailwindSource={hasTailwind ? uiSource(`tailwind/${component.slug}.tsx`) : undefined}
+        reactCss={
+          <>
+            <CodeBlock standalone code={`npx dafke-ui add ${component.slug}`} />
+            <p className="docs-p">
+              {t("copies")}{" "}
+              {component.files.map((file, fileIndex) => (
+                <span key={file}>
+                  <code className="docs-inline-code">{file.replace("../", "")}</code>
+                  {fileIndex < component.files.length - 1 ? ` ${t("and")} ` : ""}
                 </span>
-              ))}{" "}
-              {t("along")}
-            </>
-          ) : (
-            t("intoProject")
-          )}
-        </p>
-      </div>
+              ))}
+              {component.dependsOn?.length ? (
+                <>
+                  {" "}{t("andTakes")}{" "}
+                  {component.dependsOn.map((dependency, dependencyIndex) => (
+                    <span key={dependency}>
+                      <Link href={`/docs/componenten/${dependency}`} style={{ color: "var(--accent)" }}>
+                        {dependency}
+                      </Link>
+                      {dependencyIndex < (component.dependsOn?.length ?? 0) - 1 ? ", " : ""}
+                    </span>
+                  ))}{" "}
+                  {t("along")}
+                </>
+              ) : (
+                t("intoProject")
+              )}
+            </p>
+          </>
+        }
+      />
 
       {component.demos.map((demo) => (
         <div className="docs-section" key={demo.key}>
@@ -102,7 +114,13 @@ export default async function ComponentPage({
             )}
           </h2>
           {demo.description && <p className="docs-section-desc">{demo.description}</p>}
-          <Preview demoKey={demo.key} code={demoSource(demo.key)} align={demo.align} />
+          <Preview
+            demoKey={demo.key}
+            code={demoSource(demo.key)}
+            html={{ css: htmlSource("css", demo.key), tailwind: htmlSource("tailwind", demo.key) }}
+            hasTailwind={hasTailwind}
+            align={demo.align}
+          />
         </div>
       ))}
 

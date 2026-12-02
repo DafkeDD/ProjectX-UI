@@ -196,6 +196,36 @@ Donkere modus staat in hetzelfde bestand onder `[data-theme="dark"]`.
 
 ---
 
+## Thema's
+
+Vijf kleurthema's worden door `scripts/build-themes.mjs` gegenereerd in
+`packages/ui/src/styles/themes.css`: **dafkedd** (standaard), **neutraal**, **oceaan**,
+**roos** en **bos**. Elk met een lichte en donkere versie, een eigen lettertype en afronding.
+
+```html
+<html data-palette="oceaan">          <!-- hele pagina -->
+<section data-palette="roos">…</section>  <!-- of enkel een stuk -->
+```
+
+In React zetten en onthouden `ThemeProvider defaultPalette="…"` en `<PalettePicker />` het thema.
+
+---
+
+## Vier varianten: React of HTML, plain CSS of Tailwind
+
+Elke componentpagina op de docs-site heeft twee schakelaars: **React / HTML** en
+**plain CSS / Tailwind CSS**.
+
+- **React + plain CSS** — `packages/ui/src/components/*` (de `.tsx` + `.css`).
+- **React + Tailwind** — `packages/ui/src/tailwind/*`: zelfde API en namen, Tailwind
+  v4-klassen, `cn` met tailwind-merge (`tailwind/tw.ts`). Vraagt `styles/tailwind.css`
+  na `@import "tailwindcss"`. Installeren met `npx dafke-ui add button --style tailwind`
+  (of `init --style tailwind`). Nog niet omgezet? Dan valt de CLI terug op plain CSS.
+- **HTML** — gegenereerd door `scripts/build-html.mjs`, dat elke demo naar statische
+  markup rendert, in beide stijlen. Interactieve delen (overlays, slepen) vragen eigen JS.
+
+---
+
 ## Eigen primitieven (geen dependencies)
 
 | Bestand | Vervangt | Wat het doet |
