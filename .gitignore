@@ -4,6 +4,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
-registry/__generated__
+apps/docs/registry/__generated__
 apps/docs/public/r
 apps/docs/public/customui.css
