@@ -224,3 +224,18 @@ a { color: inherit; }
 .docs-html-stage { display: contents; }
 .docs-preview-note { margin: 0; padding: 8px 14px 10px; font-size: 12px; color: var(--text-3); border-top: 1px solid var(--border); }
 .docs-summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-2); margin-top: 12px; font-family: var(--mono); }
+
+/* Zoekknop in de bovenbalk; op smalle schermen enkel het vergrootglas. */
+@media (max-width: 720px) {
+  .docs-search { min-width: 0; width: 34px; padding: 0; justify-content: center; }
+  .docs-search .lui-command-trigger-text, .docs-search .lui-command-trigger-kbd { display: none; }
+}
+
+/* Kruisje in het zoekveld van de navigatie. */
+.docs-nav-clear {
+  display: grid; place-items: center; width: 20px; height: 20px; padding: 0;
+  border: none; border-radius: var(--r-full); background: transparent;
+  color: var(--text-3); cursor: pointer;
+}
+.docs-nav-clear:hover { background: var(--surface-3); color: var(--text); }
+.docs-nav-clear:focus-visible { outline: none; box-shadow: var(--ring); }

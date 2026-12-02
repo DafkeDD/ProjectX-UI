@@ -3,7 +3,7 @@ import * as React from "react";
 import { cn } from "./tw";
 import { Icon } from "../icons/icon";
 import { Kbd } from "./kbd";
-import { useControllableState, useOutsideClick } from "../lib/hooks";
+import { sneltoetsLabel, useControllableState, useIsMac, useOutsideClick } from "../lib/hooks";
 
 
 /* Klassen per waarde (Tailwind-versie van de lui-…-modifiers). */
@@ -58,7 +58,8 @@ export interface SearchFieldProps
   onRecentSelect?: (value: string) => void;
   /**
    * Sneltoets die in het veld getoond wordt én echt werkt, bv. "Ctrl K" of "⌘ K".
-   * Ctrl en ⌘ worden allebei aanvaard, zodat hij op Windows en Mac werkt.
+   * Ctrl en ⌘ worden allebei aanvaard, zodat hij op Windows en Mac werkt; het label
+   * past zich aan het platform aan ("⌘K" op een Mac, "Ctrl K" elders).
    */
   shortcut?: string;
   /**
@@ -179,6 +180,7 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
 
   /* De sneltoets echt laten werken, niet alleen tonen. */
   const toets = toetsUit(shortcut);
+  const mac = useIsMac();
   React.useEffect(() => {
     if (!toets || disabled) return;
     const opToets = (event: KeyboardEvent) => {
@@ -349,7 +351,7 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
             <Icon name="x" size={14} />
           </button>
         )}
-        {shortcut && !expandable && <Kbd className="flex-none">{shortcut}</Kbd>}
+        {shortcut && !expandable && <Kbd className="flex-none">{sneltoetsLabel(shortcut, mac)}</Kbd>}
       </div>
 
       {toonHint && veldOpen && !toontPaneel && <p className="flex items-center justify-center gap-[6px] m-[8px_0_0] text-xs text-text-3 [animation:lui-sf-fade_var(--dur)_var(--ease-out)] motion-reduce:[transition:none] motion-reduce:[animation:none]">{hintInhoud}</p>}

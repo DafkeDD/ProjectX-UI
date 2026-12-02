@@ -2388,8 +2388,34 @@
         "name": "shortcut",
         "required": false,
         "type": "boolean",
-        "description": "Opent automatisch met ⌘K / Ctrl+K.",
+        "description": "Opent automatisch met ⌘K op een Mac en Ctrl+K op Windows en Linux.",
         "default": "true"
+      },
+      {
+        "name": "shortcutKey",
+        "required": false,
+        "type": "string",
+        "description": "Letter van de sneltoets; standaard \"k\".",
+        "default": "\"k\""
+      }
+    ]
+  },
+  "CommandTriggerProps": {
+    "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+    "props": [
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string",
+        "description": "Tekst in de knop, zoals een placeholder.",
+        "default": "\"Typ een commando of zoek…\""
+      },
+      {
+        "name": "shortcutKey",
+        "required": false,
+        "type": "string",
+        "description": "Letter van de sneltoets die ernaast staat; standaard \"K\".",
+        "default": "\"k\""
       }
     ]
   },
@@ -5834,7 +5860,7 @@
         "name": "keys",
         "required": false,
         "type": "string[]",
-        "description": "Toetsen als reeks, bv. [\"⌘\", \"K\"]."
+        "description": "Toetsen als reeks, bv. [\"mod\", \"K\"]. De namen mod, alt, shift, ctrl en enter worden per platform getoond: \"mod\" is ⌘ op een Mac en Ctrl op Windows en Linux."
       }
     ]
   },
@@ -8580,7 +8606,7 @@
         "name": "shortcut",
         "required": false,
         "type": "string",
-        "description": "Sneltoets die in het veld getoond wordt én echt werkt, bv. \"Ctrl K\" of \"⌘ K\". Ctrl en ⌘ worden allebei aanvaard, zodat hij op Windows en Mac werkt."
+        "description": "Sneltoets die in het veld getoond wordt én echt werkt, bv. \"Ctrl K\" of \"⌘ K\". Ctrl en ⌘ worden allebei aanvaard, zodat hij op Windows en Mac werkt; het label past zich aan het platform aan (\"⌘K\" op een Mac, \"Ctrl K\" elders)."
       },
       {
         "name": "expandable",

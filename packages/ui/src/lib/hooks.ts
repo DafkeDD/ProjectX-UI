@@ -249,3 +249,43 @@ export function usePresence(
 
   return { render, state: open ? "open" : "closed" };
 }
+
+/* ------------------------------------------------------------------ */
+/* Mac of niet: ⌘ of Ctrl                                              */
+/* ------------------------------------------------------------------ */
+
+/** Draait de pagina op een Apple-toestel (macOS, iPadOS, iOS)? */
+export function isMacPlatform(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
+  const platform = nav.userAgentData?.platform || nav.platform || nav.userAgent || "";
+  return /mac|iphone|ipad|ipod/i.test(platform);
+}
+
+/**
+ * true op een Mac. Tijdens server-rendering en de eerste render altijd false,
+ * zodat de HTML van server en browser gelijk is; daarna past het zich aan.
+ */
+export function useIsMac(): boolean {
+  const [mac, setMac] = React.useState(false);
+  React.useEffect(() => setMac(isMacPlatform()), []);
+  return mac;
+}
+
+const TOETSEN_MAC: Record<string, string> = { mod: "⌘", cmd: "⌘", ctrl: "⌃", alt: "⌥", option: "⌥", shift: "⇧", enter: "↵" };
+const TOETSEN_PC: Record<string, string> = { mod: "Ctrl", cmd: "Ctrl", ctrl: "Ctrl", alt: "Alt", option: "Alt", shift: "Shift", enter: "Enter" };
+
+/** Zet een toetsnaam ("mod", "alt", "shift" …) om naar het label van dit platform. */
+export function toetsLabel(toets: string, mac: boolean): string {
+  return (mac ? TOETSEN_MAC : TOETSEN_PC)[toets.toLowerCase()] ?? toets;
+}
+
+/**
+ * Een sneltoets als tekst ("Ctrl K", "⌘K", "mod+K") voor dit platform:
+ * "⌘K" op een Mac, "Ctrl K" elders.
+ */
+export function sneltoetsLabel(sneltoets: string, mac: boolean): string {
+  const toets = sneltoets.replace(/^(?:mod|cmd|ctrl|⌘|control)\s*\+?\s*/i, "");
+  if (toets === sneltoets) return sneltoets;
+  return mac ? `⌘${toets.toUpperCase()}` : `Ctrl ${toets.toUpperCase()}`;
+}

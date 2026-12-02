@@ -128,8 +128,13 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Toetsaanslag of sneltoets tonen.",
     category: "Basis",
     files: ["kbd.tsx", "kbd.css"],
-    demos: [{ key: "kbd-basic", title: "Sneltoetsen" }],
+    isUpdated: true,
+    demos: [{ key: "kbd-basic", title: "Sneltoetsen", description: "\"mod\" wordt ⌘ op een Mac en Ctrl op Windows en Linux.", isUpdated: true }],
     props: ["KbdProps"],
+    notes: [
+      "Schrijf mod, alt, shift, ctrl of enter in keys: Kbd toont dan ⌘ ⌥ ⇧ ⌃ ↵ op een Mac en Ctrl, Alt, Shift, Enter elders.",
+      "De eerste render toont altijd de Windows-labels, zodat server en browser dezelfde HTML hebben; meteen daarna past het label zich aan.",
+    ],
   },
   {
     slug: "skeleton",
@@ -566,12 +571,20 @@ export const COMPONENTS: ComponentEntry[] = [
   {
     slug: "command",
     name: "Command",
-    description: "Zoek- en actiepalet met ⌘K-sneltoets.",
+    description: "Zoek- en actiepalet dat midden op het scherm opent met Ctrl+K, of ⌘K op een Mac.",
     category: "Overlays",
     files: ["command.tsx", "command.css"],
-    dependsOn: ["dialog"],
-    demos: [{ key: "command-basic", title: "Palet", align: "block" }],
-    props: ["CommandProps", "CommandItemProps", "CommandDialogProps"],
+    dependsOn: ["dialog", "kbd"],
+    isUpdated: true,
+    demos: [
+      { key: "command-search", title: "Zoeken met Ctrl+K / ⌘K", description: "CommandTrigger ziet eruit als een zoekveld en toont de juiste sneltoets voor het toestel.", isNew: true },
+      { key: "command-basic", title: "Palet", align: "block" },
+    ],
+    props: ["CommandProps", "CommandItemProps", "CommandDialogProps", "CommandTriggerProps"],
+    notes: [
+      "CommandDialog opent met Ctrl+K én ⌘K, zodat de sneltoets op Windows, Linux en Mac werkt. Met shortcutKey kies je een andere letter.",
+      "CommandTrigger toont ⌘K op een Mac en Ctrl K elders; op de docs-site zit hij rechtsboven.",
+    ],
   },
   {
     slug: "combobox",

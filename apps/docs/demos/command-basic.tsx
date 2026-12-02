@@ -21,7 +21,7 @@ export default function Demo() {
           <CommandItem icon={<Icon name="ticket" />} onSelect={() => setLaatste("Tickets")}>Tickets</CommandItem>
         </CommandGroup>
         <CommandGroup heading="Acties">
-          <CommandItem icon={<Icon name="plus" />} shortcut={<Kbd keys={["⌘", "N"]} />} onSelect={() => setLaatste("Nieuwe tenant")}>
+          <CommandItem icon={<Icon name="plus" />} shortcut={<Kbd keys={["mod", "N"]} />} onSelect={() => setLaatste("Nieuwe tenant")}>
             Nieuwe tenant
           </CommandItem>
           <CommandItem icon={<Icon name="users" />} onSelect={() => setLaatste("Gebruiker uitnodigen")}>
@@ -44,7 +44,7 @@ export default function Demo() {
           Palet openen
         </Button>
         <span style={{ fontSize: 13, color: "var(--text-3)" }}>
-          of druk <Kbd keys={["⌘", "K"]} /> {laatste && `· laatst gekozen: ${laatste}`}
+          of druk <Kbd keys={["mod", "K"]} /> {laatste && `· laatst gekozen: ${laatste}`}
         </span>
       </div>
 

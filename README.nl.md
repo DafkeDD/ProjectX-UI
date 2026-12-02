@@ -183,6 +183,12 @@ Vertaald zijn de metadata, de navigatie, de topbar en de homepage. De teksten op
 de documentatiepagina's zelf (introductie, installatie, theming, componentbeschrijvingen
 in `content/catalog.ts`) staan nog hardcoded in het Nederlands.
 
+**Zoeken:** druk overal op de docs-site op `Ctrl+K` (Windows/Linux) of `⌘K` (Mac), of klik op de
+zoekknop in de bovenbalk. Midden op het scherm opent een zoekvenster met alle pagina's en
+componenten. Het is gebouwd met `CommandDialog` en `CommandTrigger` (`components/docs-search.tsx`).
+Sneltoetslabels volgen het toestel: schrijf `"mod"` in `<Kbd keys={["mod", "K"]} />` en je ziet ⌘ op
+een Mac en Ctrl elders.
+
 ---
 
 ## Design tokens

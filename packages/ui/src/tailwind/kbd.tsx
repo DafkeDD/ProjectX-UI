@@ -1,8 +1,13 @@
+"use client";
 import * as React from "react";
 import { cn } from "./tw";
+import { toetsLabel, useIsMac } from "../lib/hooks";
 
 export interface KbdProps extends React.HTMLAttributes<HTMLElement> {
-  /** Toetsen als reeks, bv. ["⌘", "K"]. */
+  /**
+   * Toetsen als reeks, bv. ["mod", "K"]. De namen mod, alt, shift, ctrl en enter
+   * worden per platform getoond: "mod" is ⌘ op een Mac en Ctrl op Windows en Linux.
+   */
   keys?: string[];
 }
 
@@ -14,6 +19,7 @@ export const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
   { keys, className, children, ...rest },
   ref
 ) {
+  const mac = useIsMac();
   if (keys?.length) {
     return (
       <span
@@ -22,9 +28,9 @@ export const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
         className={cn("inline-flex items-center gap-[3px]", className)}
         {...rest}
       >
-        {keys.map((key) => (
-          <kbd key={key} data-slot="kbd" className={KEY}>
-            {key}
+        {keys.map((key, i) => (
+          <kbd key={`${i}-${key}`} data-slot="kbd" className={KEY}>
+            {toetsLabel(key, mac)}
           </kbd>
         ))}
       </span>

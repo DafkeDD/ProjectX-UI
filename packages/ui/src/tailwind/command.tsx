@@ -3,6 +3,7 @@ import * as React from "react";
 import { cn } from "./tw";
 import { Icon } from "../icons/icon";
 import { Dialog, DialogContent } from "./dialog";
+import { Kbd } from "./kbd";
 
 interface CommandContextValue {
   query: string;
@@ -64,9 +65,9 @@ export const Command = React.forwardRef<HTMLDivElement, CommandProps>(function C
   };
 
   React.useEffect(() => {
-    const items = Array.from(listRef.current?.querySelectorAll<HTMLElement>(ITEM_SELECTOR) ?? []);
-    items.forEach((item) => item.removeAttribute("data-active"));
-    items[0]?.setAttribute("data-active", "");
+    // Ook verborgen items opruimen: anders blijft een weggefilterd item "actief" en kiest Enter dat.
+    listRef.current?.querySelectorAll("[data-lui-command-item][data-active]").forEach((item) => item.removeAttribute("data-active"));
+    listRef.current?.querySelector<HTMLElement>(ITEM_SELECTOR)?.setAttribute("data-active", "");
   }, [query, children]);
 
   return (
@@ -83,7 +84,7 @@ export const Command = React.forwardRef<HTMLDivElement, CommandProps>(function C
             event.preventDefault();
             move(-1);
           } else if (event.key === "Enter") {
-            const active = listRef.current?.querySelector<HTMLElement>("[data-active]");
+            const active = listRef.current?.querySelector<HTMLElement>(`${ITEM_SELECTOR}[data-active]`);
             if (active) {
               event.preventDefault();
               active.click();
@@ -259,8 +260,10 @@ export const CommandFooter = React.forwardRef<HTMLDivElement, React.HTMLAttribut
 export interface CommandDialogProps extends CommandProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Opent automatisch met ⌘K / Ctrl+K. */
+  /** Opent automatisch met ⌘K op een Mac en Ctrl+K op Windows en Linux. */
   shortcut?: boolean;
+  /** Letter van de sneltoets; standaard "k". */
+  shortcutKey?: string;
 }
 
 /** CommandDialog — het palet in een modaal venster, met ⌘K-sneltoets. */
@@ -268,6 +271,7 @@ export function CommandDialog({
   open,
   onOpenChange,
   shortcut = true,
+  shortcutKey = "k",
   children,
   ...commandProps
 }: CommandDialogProps) {
@@ -286,20 +290,45 @@ export function CommandDialog({
   React.useEffect(() => {
     if (!shortcut) return;
     const listener = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
+      // Ctrl én ⌘ werken allebei: zo doet de sneltoets het op elk toestel.
+      if (event.key.toLowerCase() === shortcutKey.toLowerCase() && (event.metaKey || event.ctrlKey) && !event.altKey) {
         event.preventDefault();
         wissel.current();
       }
     };
     document.addEventListener("keydown", listener);
     return () => document.removeEventListener("keydown", listener);
-  }, [shortcut]);
+  }, [shortcut, shortcutKey]);
 
   return (
     <Dialog open={isOpen} onOpenChange={setOpen}>
-      <DialogContent size="lg" hideClose className="ui-command-dialog p-0 overflow-hidden">
+      <DialogContent size="lg" hideClose className="ui-command-dialog p-0 overflow-hidden" aria-label={commandProps["aria-label"] ?? "Zoeken"}>
         <Command {...commandProps}>{children}</Command>
       </DialogContent>
     </Dialog>
   );
 }
+
+export interface CommandTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Tekst in de knop, zoals een placeholder. */
+  placeholder?: string;
+  /** Letter van de sneltoets die ernaast staat; standaard "K". */
+  shortcutKey?: string;
+}
+
+/**
+ * CommandTrigger — zoekknop in de vorm van een zoekveld, met de sneltoets ernaast
+ * (⌘K op een Mac, Ctrl K elders). Opent een CommandDialog met onClick.
+ */
+export const CommandTrigger = React.forwardRef<HTMLButtonElement, CommandTriggerProps>(function CommandTrigger(
+  { placeholder = "Zoeken…", shortcutKey = "K", className, children, ...rest },
+  ref
+) {
+  return (
+    <button ref={ref} type="button" aria-haspopup="dialog" className={cn("inline-flex items-center gap-[9px] min-w-[220px] h-[calc(34px_*_var(--density))] p-[0_6px_0_11px] border border-solid border-border rounded-full bg-surface-2 text-text-3 text-sm text-left cursor-pointer [transition:border-color_var(--dur-fast)_var(--ease),_background_var(--dur-fast)_var(--ease)] hover:border-border-strong hover:bg-surface focus-visible:outline-none focus-visible:shadow-ring", className)} {...rest}>
+      <Icon name="search" size={15} className="flex-none" />
+      <span className="flex-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">{children ?? placeholder}</span>
+      <Kbd keys={["mod", shortcutKey.toUpperCase()]} className="flex-none" aria-hidden="true" />
+    </button>
+  );
+});

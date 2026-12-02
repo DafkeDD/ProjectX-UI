@@ -55,3 +55,16 @@ test.describe("navigatie", () => {
     });
   }
 });
+
+test("het zoekveld in de navigatie heeft een kruisje dat het veld leegmaakt", async ({ page, fouten }) => {
+  void fouten;
+  await page.goto("/docs");
+  await wachtOpPagina(page);
+  const veld = page.getByRole("navigation").getByRole("textbox");
+  await expect(page.getByRole("button", { name: "Zoekterm wissen" })).toHaveCount(0);
+  await veld.fill("dock");
+  await expect(page.getByRole("navigation").getByRole("link", { name: /^Button/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Zoekterm wissen" }).click();
+  await expect(veld).toHaveValue("");
+  await expect(page.getByRole("navigation").getByRole("link", { name: /^Button/ })).toBeVisible();
+});

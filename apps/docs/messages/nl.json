@@ -12,7 +12,8 @@
     "theming": "Thema & tokens",
     "results": "{count} resultaten",
     "new": "nieuw",
-    "updated": "bijgewerkt"
+    "updated": "bijgewerkt",
+    "clear": "Zoekterm wissen"
   },
   "categories": {
     "basis": "Basis",
@@ -183,5 +184,14 @@
     "installReactTailwind": "Kopieert de Tailwind-versie van {name} naar je project.",
     "installHtmlCss": "Laad de stylesheet en kopieer de HTML uit de voorbeelden hieronder.",
     "installHtmlTailwind": "Voeg de ProjectX UI-tokens toe aan je Tailwind v4-CSS en kopieer de HTML uit de voorbeelden hieronder."
+  },
+  "search": {
+    "title": "Zoeken in de documentatie",
+    "placeholder": "Zoek een component of pagina…",
+    "empty": "Niets gevonden.",
+    "pages": "Pagina's",
+    "navigate": "navigeren",
+    "choose": "openen",
+    "close": "sluiten"
   }
 }

@@ -182,6 +182,12 @@ The metadata, navigation, top bar and homepage are translated. The texts on the 
 pages themselves (introduction, installation, theming, component descriptions in
 `content/catalog.ts`) are still hardcoded in Dutch.
 
+**Search:** press `Ctrl+K` (Windows/Linux) or `⌘K` (Mac) anywhere on the docs site, or click the
+search button in the top bar. A search window opens in the middle of the screen with every page and
+component. It is built with `CommandDialog` and `CommandTrigger` (`components/docs-search.tsx`).
+Shortcut labels follow the device: write `"mod"` in `<Kbd keys={["mod", "K"]} />` and it shows ⌘ on a
+Mac and Ctrl elsewhere.
+
 ---
 
 ## Design tokens

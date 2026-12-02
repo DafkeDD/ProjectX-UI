@@ -43,6 +43,7 @@ import ColorpickerBasic from "./colorpicker-basic";
 import ComboboxBasic from "./combobox-basic";
 import CombochartBasic from "./combochart-basic";
 import CommandBasic from "./command-basic";
+import CommandSearch from "./command-search";
 import ComposerBasic from "./composer-basic";
 import ConfettiBasic from "./confetti-basic";
 import ContextmenuBasic from "./contextmenu-basic";
@@ -237,6 +238,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "combobox-basic": ComboboxBasic,
   "combochart-basic": CombochartBasic,
   "command-basic": CommandBasic,
+  "command-search": CommandSearch,
   "composer-basic": ComposerBasic,
   "confetti-basic": ConfettiBasic,
   "contextmenu-basic": ContextmenuBasic,

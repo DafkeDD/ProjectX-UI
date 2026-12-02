@@ -13,7 +13,7 @@ const START_LINKS = [
 ] as const;
 
 /** Categorieën uit de catalogus koppelen aan een vertaalsleutel. */
-const CATEGORY_KEYS: Record<string, string> = {
+export const CATEGORY_KEYS: Record<string, string> = {
   Basis: "basis",
   Formulieren: "forms",
   Overlays: "overlays",
@@ -63,6 +63,16 @@ export function DocsNav({ open }: { open?: boolean }) {
         placeholder={t("search")}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setQuery("");
+        }}
+        suffix={
+          query ? (
+            <button type="button" className="docs-nav-clear" aria-label={t("clear")} onClick={() => setQuery("")}>
+              <Icon name="x" size={14} />
+            </button>
+          ) : undefined
+        }
       />
 
       {!query && (
