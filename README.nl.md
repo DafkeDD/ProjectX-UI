@@ -220,7 +220,9 @@ Elke componentpagina op de docs-site heeft twee schakelaars: **React / HTML** en
 - **React + Tailwind** — `packages/ui/src/tailwind/*`: zelfde API en namen, Tailwind
   v4-klassen, `cn` met tailwind-merge (`tailwind/tw.ts`). Vraagt `styles/tailwind.css`
   na `@import "tailwindcss"`. Installeren met `npx projectx-ui add button --style tailwind`
-  (of `init --style tailwind`). Nog niet omgezet? Dan valt de CLI terug op plain CSS.
+  (of `init --style tailwind`). Elk component heeft een Tailwind-versie, ook de motion-laag
+  (`tailwind/motion/*`). `scripts/css-naar-tailwind.mjs` zet nieuwe component-CSS om;
+  `scripts/compare-tailwind.mjs` vergelijkt beide versies pixel per pixel.
 - **HTML** — gegenereerd door `scripts/build-html.mjs`, dat elke demo naar statische
   markup rendert, in beide stijlen. Interactieve delen (overlays, slepen) vragen eigen JS.
 
