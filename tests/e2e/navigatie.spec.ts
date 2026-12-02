@@ -1,0 +1,57 @@
+/** De vaste pagina's, elke link in de navigatie, de vier talen en het zoeken naar componenten. */
+import { COMPONENTS, expect, test, wachtOpPagina } from "./helpers";
+
+const PAGINAS = ["/", "/docs", "/docs/installatie", "/docs/theming"];
+
+test.describe("navigatie", () => {
+  for (const pad of PAGINAS) {
+    test(`${pad} laadt zonder fouten`, async ({ page, fouten }) => {
+      void fouten;
+      const antwoord = await page.goto(pad);
+      expect(antwoord?.status()).toBe(200);
+      await wachtOpPagina(page);
+    });
+  }
+
+  test("elke interne link op de docs-pagina's werkt", async ({ page, request }) => {
+    const links = new Set<string>();
+    for (const pad of PAGINAS) {
+      await page.goto(pad);
+      await wachtOpPagina(page);
+      for (const href of await page.locator("a[href^='/']").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""))) {
+        links.add(href.split("#")[0]);
+      }
+    }
+    expect(links.size).toBeGreaterThan(COMPONENTS.length);
+    const kapot: string[] = [];
+    for (const link of links) {
+      const antwoord = await request.get(link);
+      if (antwoord.status() >= 400) kapot.push(`${link} → ${antwoord.status()}`);
+    }
+    expect(kapot).toEqual([]);
+  });
+
+  test("elke component uit de catalogus staat in de navigatie", async ({ page }) => {
+    await page.goto("/docs");
+    await wachtOpPagina(page);
+    const hrefs = new Set(await page.locator("a[href^='/docs/componenten/']").evaluateAll((as) => as.map((a) => a.getAttribute("href"))));
+    const ontbreekt = COMPONENTS.filter((c) => !hrefs.has(`/docs/componenten/${c.slug}`)).map((c) => c.slug);
+    expect(ontbreekt).toEqual([]);
+  });
+
+  for (const [taal, tekst] of [
+    ["nl", "Aan de slag"],
+    ["fr", "Pour commencer"],
+    ["en", "Getting started"],
+    ["de", "Erste Schritte"],
+  ] as const) {
+    test(`taal ${taal}`, async ({ page, context, fouten, baseURL }) => {
+      void fouten;
+      await context.addCookies([{ name: "NEXT_LOCALE", value: taal, url: baseURL! }]);
+      await page.goto("/docs");
+      await wachtOpPagina(page);
+      await expect(page.locator("html")).toHaveAttribute("lang", taal);
+      await expect(page.getByText(tekst, { exact: true }).first()).toBeVisible();
+    });
+  }
+});

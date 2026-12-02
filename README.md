@@ -40,6 +40,7 @@ npm run dev        # docs site on http://localhost:3000 (or 3001, 3002, ... if 3
 | `npm test` | Vitest: unit, component and CLI tests (`tests/`) |
 | `npm run test:watch` | Same, re-running on every change |
 | `npm run test:ui` | Builds the site and clicks through the interactive components in Chrome |
+| `npm run test:e2e` | Playwright: builds the site and checks every component page in all 4 variants, themes, light/dark, mobile and languages (first once: `npm run test:e2e:install`; without rebuilding: `npm run test:e2e:snel`) |
 | `npm run cli -- <command>` | Runs the CLI straight from the monorepo |
 
 ---
@@ -80,7 +81,7 @@ npx projectx-ui add button card dialog # copy components (+ their dependencies)
 npx projectx-ui add --all              # everything at once
 npx projectx-ui update                 # update everything + add new components
 npx projectx-ui list                   # overview
-npx projectx-ui add button --registry https://raw.githubusercontent.com/DafkeDD/DafkeDD_UI/main/registry/index.json
+npx projectx-ui add button --registry https://raw.githubusercontent.com/DafkeDD/ProjectX-UI/main/registry/index.json
 ```
 
 The CLI writes to `components/ui/` (configurable in `projectx-ui.json`), rewrites the imports into

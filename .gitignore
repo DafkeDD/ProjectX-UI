@@ -17,3 +17,5 @@ apps/docs/content/html
 apps/docs/public/projectx-ui.css
 .tmp-compare
 apps/docs/lib/ui-tailwind-motion.ts
+playwright-report
+test-results

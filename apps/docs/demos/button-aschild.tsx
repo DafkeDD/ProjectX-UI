@@ -10,7 +10,7 @@ export default function Demo() {
         <a href="#documentatie">Documentatie</a>
       </Button>
       <Button asChild variant="secondary" iconRight={<Icon name="externalLink" />}>
-        <a href="https://github.com/DafkeDD/DafkeDD_UI" target="_blank" rel="noreferrer">
+        <a href="https://github.com/DafkeDD/ProjectX-UI" target="_blank" rel="noreferrer">
           GitHub
         </a>
       </Button>

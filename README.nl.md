@@ -40,6 +40,7 @@ npm run dev        # documentatiesite op http://localhost:3000 (of 3001, 3002, .
 | `npm test` | Vitest: unit-, component- en CLI-tests (`tests/`) |
 | `npm run test:watch` | Idem, opnieuw bij elke wijziging |
 | `npm run test:ui` | Bouwt de site en klikt de interactieve componenten na in Chrome |
+| `npm run test:e2e` | Playwright: bouwt de site en controleert elke componentpagina in alle 4 varianten, thema's, licht/donker, mobiel en talen (eenmalig eerst `npm run test:e2e:install`; zonder opnieuw te bouwen: `npm run test:e2e:snel`) |
 | `npm run cli -- <commando>` | De CLI rechtstreeks vanuit de monorepo draaien |
 
 ---
@@ -80,7 +81,7 @@ npx projectx-ui add button card dialog # componenten kopiëren (+ afhankelijkhed
 npx projectx-ui add --all              # alles in één keer
 npx projectx-ui update                 # alles bijwerken + nieuwe componenten erbij
 npx projectx-ui list                   # overzicht
-npx projectx-ui add button --registry https://raw.githubusercontent.com/DafkeDD/DafkeDD_UI/main/registry/index.json
+npx projectx-ui add button --registry https://raw.githubusercontent.com/DafkeDD/ProjectX-UI/main/registry/index.json
 ```
 
 De CLI schrijft naar `components/ui/` (instelbaar in `projectx-ui.json`), herschrijft de imports naar

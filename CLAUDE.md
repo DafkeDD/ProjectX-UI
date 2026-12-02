@@ -11,7 +11,7 @@ Instructies voor Claude (en andere AI-assistenten) die in deze repo werken.
 - `main` krijgt enkel wijzigingen via een pull request `developer → main`.
   Elke merge naar `main` maakt automatisch een GitHub-release (`.github/workflows/release.yml`).
 - Nooit force-pushen naar `main` of `developer`.
-- Remote: `https://github.com/DafkeDD/DafkeDD_UI.git`
+- Remote: `https://github.com/DafkeDD/ProjectX-UI.git`
 
 ## Release maken
 
@@ -35,6 +35,8 @@ Maak nooit zelf tags of releases met de hand; dat doet de workflow.
   - `tests/ui/*.test.tsx` — hooks en componenten (Vitest + Testing Library, jsdom)
   - `tests/cli/*.test.ts` — de CLI, end-to-end in een tijdelijke map
   - `tests/ui/structuur.test.ts` — exports, CSS-imports, geen externe deps, geen hex-kleuren
+  - `tests/e2e/*.spec.ts` — Playwright op de gebouwde docs-site: elke componentpagina in de 4 varianten,
+    thema's, mobiel, navigatie. Nieuw component of nieuwe demo? Die wordt vanzelf meegenomen (catalogus).
   - `scripts/ui-test.mjs` — echte Chrome-browsertest op de gebouwde docs-site; voeg een
     controle toe voor interactie die jsdom niet kan (layout, slepen, animaties, scrollen)
 - Een bugfix begint met een test die de bug aantoont.
@@ -52,6 +54,7 @@ npm run typecheck   # library, docs én tests
 npm test            # Vitest: unit-, component- en CLI-tests
 npm run build
 npm run test:ui     # optioneel lokaal (Chrome nodig); draait sowieso in CI
+npm run test:e2e    # Playwright: alle docs-pagina's × varianten, thema's, mobiel (eenmalig: npm run test:e2e:install)
 ```
 
 CI (`.github/workflows/ci.yml`, job `CI-check`) draait dit allemaal en faalt als
