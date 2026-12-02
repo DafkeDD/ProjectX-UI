@@ -1,9 +1,12 @@
 node_modules
 .next
+dist
 out
 *.tsbuildinfo
-next-env.d.ts
 .DS_Store
-apps/docs/registry/__generated__
-apps/docs/public/r
-apps/docs/public/customui.css
+.env*
+*.tar.gz
+
+# knowledge-graph output (graphify)
+graphify-out
+.tmp-tests

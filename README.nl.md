@@ -1,0 +1,319 @@
+# DafkeDD UI
+
+**Nederlands** · [English](README.md)
+
+Een volledig eigen React component library, gebouwd op het **DafkeDD UI-design**.
+Werkt zoals shadcn/ui — dezelfde compositie, dezelfde copy-paste-aanpak — maar **zonder één regel
+code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/src`.
+
+```
+165 componenten · 4 talen · 2 thema's · 3 dichtheden · 0 UI-dependencies in de kern
+```
+
+| Categorie | Aantal | Waarvoor |
+| --- | --- | --- |
+| Basis | 12 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
+| Formulieren | 20 | Input, Select, Combobox, Toggle, Rating, Fieldset, RichEditor … |
+| Overlays | 11 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
+| Data | 13 | Table, Chart, Stat, Timeline, MessageThread, Carousel, Countdown … |
+| Navigatie | 13 | Tabs, Sidebar, BottomNav, Menubar, Fab, Collapsible, FilterPanel … |
+| Datum & planning | 8 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
+| Layout | 11 | AppShell, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
+| Feedback | 5 | Alert, EmptyState, Indicator, Confetti, PulseDot |
+| Motion | 11 | Optioneel, achter `@dafke/ui/motion` |
+
+---
+
+## Snel starten
+
+```bash
+npm install
+npm run dev        # documentatiesite op http://localhost:3000 (of 3001, 3002, ... als 3000 bezet is)
+```
+
+| Commando | Wat het doet |
+| --- | --- |
+| `npm run dev` | Start de documentatiesite (Next.js 15) |
+| `npm run build` | Genereert de registry en bouwt de site |
+| `npm run registry` | Regenereert `registry/`, de props-tabellen en de demo-index |
+| `npm run typecheck` | TypeScript-check op de library, de docs en de tests |
+| `npm test` | Vitest: unit-, component- en CLI-tests (`tests/`) |
+| `npm run test:watch` | Idem, opnieuw bij elke wijziging |
+| `npm run test:ui` | Bouwt de site en klikt de interactieve componenten na in Chrome |
+| `npm run cli -- <commando>` | De CLI rechtstreeks vanuit de monorepo draaien |
+
+---
+
+## Structuur
+
+```
+dafke-ui/
+├─ packages/
+│  ├─ ui/                 De library
+│  │  └─ src/
+│  │     ├─ components/   142 componenten (.tsx + .css per component)
+│  │     ├─ motion/       23 componenten achter @dafke/ui/motion (optioneel)
+│  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positionering, datums
+│  │     ├─ icons/        eigen icon set (één path per glyph)
+│  │     └─ styles/       tokens.css + base.css + index.css
+│  └─ cli/                npx dafke-ui  (init / add / update / list)
+├─ apps/
+│  └─ docs/               De documentatiesite met live previews
+├─ registry/              Gegenereerd: bron per component voor de CLI
+└─ scripts/
+   └─ build-registry.mjs  Genereert registry, props-tabellen en demo-index
+```
+
+---
+
+## In een ander project gebruiken
+
+Zolang de CLI niet op npm staat, koppel je hem eenmalig vanuit deze repo:
+
+```bash
+cd packages/cli && npm link            # daarna werkt `dafke-ui` overal op je machine
+```
+
+```bash
+npx dafke-ui init                   # tokens, base-CSS en hulpfuncties
+npx dafke-ui add button card dialog # componenten kopiëren (+ afhankelijkheden)
+npx dafke-ui add --all              # alles in één keer
+npx dafke-ui update                 # alles bijwerken + nieuwe componenten erbij
+npx dafke-ui list                   # overzicht
+npx dafke-ui add button --registry https://raw.githubusercontent.com/DafkeDD/DafkeDD_UI/main/registry/index.json
+```
+
+De CLI schrijft naar `components/ui/` (instelbaar in `dafke-ui.json`), herschrijft de imports naar
+één platte map en houdt `components/ui/ui.css` (CSS-imports) en `components/ui/index.ts` (exports) bij. Importeer dat ene
+bestand in je globale stylesheet en je bent klaar.
+
+`update` haalt de nieuwste versie van alles wat al in je project staat, installeert meteen de componenten
+die sinds je laatste update in de registry bijgekomen zijn, en laat bestanden die je zelf aangepast hebt met
+rust — die worden overgeslagen tenzij je `--force` meegeeft. Wat er precies zou gebeuren zie je vooraf met
+`--dry-run`; met `--only-installed` blijf je bij wat je al hebt. De CLI houdt daarvoor `dafke-ui.lock.json`
+bij (welke componenten je hebt + een hash per bestand) — commit dat bestand mee.
+
+---
+
+## Animatie in de kern
+
+Overlays komen zacht binnen én gaan zacht weg: Dialog, Drawer, Popover, Tooltip
+en Toast blijven na het sluiten kort in de DOM staan met `data-state="closed"`,
+zodat de CSS een uitgaande animatie kan draaien. Dat regelt de hook `usePresence`
+in `packages/ui/src/lib/hooks.ts` — ongeveer veertig regels, geen dependency.
+
+Accordion en Collapsible animeren hun hoogte met `grid-template-rows: 0fr → 1fr`.
+Zo hoeft de hoogte niet gemeten te worden en schuift ook inhoud die onderweg
+verandert netjes mee.
+
+Alles respecteert `prefers-reduced-motion`.
+
+---
+
+## Motion-laag (optioneel)
+
+De kern van de library heeft geen enkele dependency en dat blijft zo. Daarnaast staat er één
+map die wél iets nodig heeft: `packages/ui/src/motion`, met de dingen die in pure CSS veel te
+duur worden — gebaren, uitgaande animaties en meeschuivende layout.
+
+```bash
+npm i motion            # alleen nodig als je hieruit importeert
+```
+
+```tsx
+import { MotionDrawerContent, ReorderList, SendButton } from "@dafke/ui/motion";
+```
+
+| Component | Wat het toevoegt |
+|---|---|
+| `MotionDrawerContent` | Vervangt `DrawerContent`: veerbeweging, echte exit-animatie, wegvegen om te sluiten |
+| `ReorderList` | Lijst waarvan je de volgorde sleept, met of zonder greepje |
+| `MotionSegmented` | Zelfde API als `Segmented`, maar de actieve achtergrond schuift mee |
+| `OtpVerification` | Verificatiekaart die zichzelf controleert: rij → raster → bevestiging |
+| `PaymentCheckout` | Kaartgegevens met een kaart die meeschrijft en omdraait voor de CVC |
+| `UploadButton` | Bestandsveld waarvan de knop openklapt en zich vult met de voortgang |
+| `SendButton` | Vouwt zich tot een papieren vliegtuigje dat wegvliegt |
+| `OrderButton` | Bestelwagen die door de knop rijdt |
+| `AddToCartButton` | Trekt samen tot een mandje waar het artikel in valt |
+| `ShareButton` | Waaiert open naar je deelkanalen |
+| `DeleteButton` | Vuilnisbak die het label opeet |
+
+De actieknoppen delen één statusmachine: `useAction` (idle → busy → done of error),
+met een minimale speelduur zodat een snelle backend de animatie niet afkapt.
+
+`motion` staat in `package.json` als **optionele** peer dependency: importeer je niets uit
+`@dafke/ui/motion`, dan hoef je het niet te installeren en komt het ook niet in je bundel.
+
+De CLI houdt dat onderscheid vast: `npx dafke-ui add --all` slaat deze map over, en
+`npx dafke-ui update` installeert ze niet vanzelf. Je haalt ze er bewust bij met hun naam
+of met `--with-extras`; daarna vertelt de CLI welk npm-package je nog nodig hebt.
+
+Ze respecteren allemaal `prefers-reduced-motion`: dan vervagen ze in plaats van te bewegen en
+staat slepen uit.
+
+---
+
+## Meertalige documentatiesite
+
+De docs-site draait op [next-intl](https://next-intl.dev):
+
+```
+apps/docs/i18n/routing.ts      # locales + defaultLocale + localePrefix
+apps/docs/i18n/request.ts      # laadt messages/<locale>.json per request
+apps/docs/i18n/navigation.ts   # Link, redirect, usePathname, useRouter
+apps/docs/middleware.ts        # taaldetectie (Next 16 noemt dit proxy.ts)
+apps/docs/messages/*.json      # nl · fr · en · de
+apps/docs/app/[locale]/...     # alle routes onder een locale-segment
+```
+
+`localePrefix` staat op `never`: de URL blijft `/docs`, de taal komt uit de
+`NEXT_LOCALE`-cookie en anders uit de `Accept-Language`-header. De taalkiezer
+rechtsboven (`components/locale-switcher.tsx`) zet die cookie.
+
+Een tekst vertalen: sleutel toevoegen in alle vier de `messages/*.json`, daarna
+`useTranslations("namespace")` in een client component of
+`getTranslations("namespace")` in een server component.
+
+Vertaald zijn de metadata, de navigatie, de topbar en de homepage. De teksten op
+de documentatiepagina's zelf (introductie, installatie, theming, componentbeschrijvingen
+in `content/catalog.ts`) staan nog hardcoded in het Nederlands.
+
+---
+
+## Design tokens
+
+**Alle kleuren komen uit `packages/ui/src/styles/tokens.css`** — exact overgenomen uit het
+DafkeDD UI-design. Componenten schrijven nooit een hex-waarde; ze gebruiken uitsluitend variabelen:
+
+```css
+--accent: #0d9488;   --surface: #ffffff;   --text: #0f1729;
+--green: #16a34a;    --amber: #d97706;     --red: #dc2626;
+--r-sm: 8px;         --sh-md: 0 4px 12px rgba(16,23,41,.07);
+```
+
+Eén token aanpassen herkleurt de hele library, in licht én donker.
+Donkere modus staat in hetzelfde bestand onder `[data-theme="dark"]`.
+
+---
+
+## Eigen primitieven (geen dependencies)
+
+| Bestand | Vervangt | Wat het doet |
+| --- | --- | --- |
+| `lib/cn.ts` | clsx / classnames | Klassen samenvoegen |
+| `lib/variants.ts` | cva | Varianten → klassen |
+| `lib/slot.tsx` | @radix-ui/react-slot | `asChild`-patroon |
+| `lib/anchor.ts` | Floating UI / Popper | Positionering met flip + clamp |
+| `lib/portal.tsx` | Radix Portal | Renderen in `document.body` |
+| `lib/hooks.ts` | Radix-hooks | Controlled state, focus-trap, escape, scroll-lock, outside-click |
+| `lib/date.ts` | date-fns / dayjs | Weken, maanden, ISO-weeknummers, tijd parsen en formatteren (Intl, nl-BE) |
+| `lib/schedule.ts` | — | Gedeeld agendamodel: resources, events, overlap-packing, groeperen |
+| `lib/use-voice.ts` | react-speech-recognition | Spraakherkenning van de browser, met nette terugval |
+| `lib/image.ts` | react-easy-crop / browser-image-compression | Foto vierkant bijsnijden en verkleinen op canvas |
+| `icons/` | lucide / feather | Eigen icon set, 24×24, stroke-based |
+
+---
+
+## Componenten
+
+**Basis** — Button, Badge, Chip, Avatar, Card, Text, Separator, Kbd, Skeleton, Spinner, CopyButton, Icon
+**Formulieren** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, FileDrop, RichEditor, Composer, VoiceButton, AvatarUpload, SwatchPicker
+**Overlays** — Dialog, AlertDialog (+ useConfirm), Drawer, Popover, HoverCard, DropdownMenu, ContextMenu, Tooltip, Command, Toast, ModalProvider (imperatief)
+**Navigatie** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, Fab (+ SpeedDial), FilterPanel
+**Datum & planning** — Calendar, DatePicker, DateRangePicker, TimeField, TimeRangeField, PeriodNav
+**Agendaweergaven** — WeekSchedule (tijdraster), ResourceColumns, Swimlanes, TimeSlotList — één datamodel
+**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), Progress
+**Feedback** — Alert, EmptyState, Indicator, PulseDot, ConfettiBurst
+**Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, Stack/Row/Grid, Theme (+ DensityToggle)
+
+Elk component: TypeScript, controlled + uncontrolled, ARIA-rollen, toetsenbordnavigatie,
+zichtbare focus, licht + donker.
+
+---
+
+## Conventies
+
+- Elke CSS-klasse begint met `lui-` — botst nooit met bestaande styling.
+- Eén `.tsx` + één `.css` per component, altijd samen gekopieerd.
+- Sub-componenten volgen de compositie die je van shadcn kent:
+  `Dialog / DialogTrigger / DialogContent / DialogHeader / DialogTitle / DialogFooter`.
+- Props-tabellen in de docs worden **uit de TypeScript-bron gegenereerd** en kunnen dus niet verouderen.
+- Tailwind v4 draait enkel als CSS-engine (reset + utilities voor je eigen markup) en is niet verplicht.
+- Drag & drop (WeekSchedule) is eigen pointer-code: geen dnd-kit, geen react-beautiful-dnd.
+- `Sidebar` heeft een `tone="inverted"` variant: een donkere rail waarvan alle kleuren met `color-mix`
+  uit de bestaande tokens komen, dus ook die blijft binnen het DafkeDD UI-palet.
+- `Workspace` stapelt op basis van zijn eigen breedte (container query), niet op vensterbreedte.
+- De vier agendaweergaven delen `ScheduleResource` en `ScheduleEvent` uit `lib/schedule.ts`, dus wisselen
+  van weergave kost geen omzetting van je data.
+- Dichtheid zit in één token: `--density`. Elke hoogte en padding is `calc(Npx * var(--density))`, dus
+  `DensityToggle` (compact / normaal / ruim) schaalt de hele library zonder een component aan te raken.
+- Spraak (`VoiceButton`, `Composer`) draait op de Web Speech API van de browser. Ondersteunt die het niet,
+  dan verdwijnt de knop of wordt ze grijs — je krijgt nooit een dood knopje.
+- Nieuwe componenten dragen `isNew: true` in `apps/docs/content/catalog.ts`; dat toont het "nieuw"-label
+  in de navigatie, op de pagina en in het blok "Nieuw in deze versie".
+
+---
+
+## Opbouw
+
+Deze library is in vijftien stappen opgebouwd (zie `apps/docs/content/roadmap.ts` en de
+introductiepagina): fundament → formulieren & basis → navigatie & feedback → overlays →
+datum & planning → data & layout → extra's → CLI → meertalig → de gaten uit de designs →
+beweging → wat shadcn en daisyUI wél hadden → animatie in de kern → de lijst afgewerkt →
+alles vertaald.
+
+## Labels per release
+
+`isNew` en `isUpdated` in `apps/docs/content/catalog.ts` horen bij één release, niet bij een component.
+Bij elke release: eerst alle vlaggen weghalen, daarna alleen de componenten van die release opnieuw labelen.
+
+---
+
+## Tests
+
+| Waar | Wat |
+| --- | --- |
+| `tests/ui/` | Hooks en componenten in jsdom (Vitest + Testing Library) |
+| `tests/cli/` | De CLI end-to-end: init, add, update, en of `add --all` strict compileert |
+| `tests/ui/structuur.test.ts` | Elk component geëxporteerd en gestyled, geen externe deps in de kern |
+| `scripts/ui-test.mjs` | Echte Chrome op de gebouwde site: layout, slepen, animaties, hydratie |
+
+Tests met `it.fails` en "BEKENDE BUG" in de naam documenteren bugs die nog open staan.
+Ze slagen zolang de bug bestaat; is hij opgelost, dan faalt de test en zet je hem om naar `it`.
+
+Regel: **alles wat erbij komt, krijgt een test.**
+
+---
+
+## Branches & releases
+
+| Branch | Rol |
+| --- | --- |
+| `developer` | Hier wordt gewerkt en gepusht. Elke push draait CI (registry-check, typecheck, build, tests, browsertest). |
+| `main` | Alleen via een pull request vanuit `developer`. Elke merge maakt automatisch een GitHub-release. |
+
+Een release maken:
+
+```bash
+git switch developer
+npm run version:patch        # of version:minor / version:major — past alle package.json's, de lockfile en de registry aan
+git commit -am "chore: release v0.1.1"
+git push
+```
+
+Open daarna een pull request `developer → main` en merge die. De workflow
+`.github/workflows/release.yml` bouwt alles, maakt tag `vX.Y.Z` en een release met
+automatisch gegenereerde release notes, de registry (`dafke-ui-registry-vX.Y.Z.tar.gz`)
+en het CLI-pakket (`dafke-ui-X.Y.Z.tgz`). Bestaat de tag al omdat je vergat de versie
+te verhogen, dan slaat de workflow de release over met een waarschuwing.
+
+Na de release zet je `developer` gelijk met `main` (fast-forward, geen extra merge-commit):
+
+```bash
+git switch developer
+git pull --ff-only origin main
+git push
+```
+
+De GitHub-melding "main had recent pushes → Compare & pull request" negeer je: open nooit
+een pull request `main → developer`.

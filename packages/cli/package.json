@@ -1,10 +1,17 @@
 {
-  "name": "customui",
-  "version": "0.1.0",
-  "description": "CLI om CustomUI-componenten aan je project toe te voegen",
+  "name": "dafke-ui",
+  "version": "0.2.0",
+  "private": true,
+  "description": "CLI die Dafke UI-componenten in je project kopieert. Nul dependencies.",
   "type": "module",
-  "bin": { "customui": "./bin/customui.mjs" },
-  "files": ["bin"],
-  "engines": { "node": ">=20" },
-  "license": "UNLICENSED"
+  "bin": {
+    "dafke-ui": "./bin/dafke-ui.mjs"
+  },
+  "files": [
+    "bin",
+    "registry"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
 }

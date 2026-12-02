@@ -1,0 +1,389 @@
+/* Automatisch gegenereerd door scripts/build-registry.mjs — niet handmatig aanpassen. */
+"use client";
+import type { ComponentType } from "react";
+
+import AccordionBasic from "./accordion-basic";
+import AccordionCard from "./accordion-card";
+import AddtocartBasic from "./addtocart-basic";
+import AgendaViews from "./agenda-views";
+import AlertBasic from "./alert-basic";
+import AlertdialogBasic from "./alertdialog-basic";
+import AnimatedlistBasic from "./animatedlist-basic";
+import AppshellBasic from "./appshell-basic";
+import AreachartBasic from "./areachart-basic";
+import AspectratioBasic from "./aspectratio-basic";
+import AuthCentered from "./auth-centered";
+import AuthSplit from "./auth-split";
+import AutocompleteBasic from "./autocomplete-basic";
+import AvatarBasic from "./avatar-basic";
+import AvatarUploadBasic from "./avatar-upload-basic";
+import BadgeTones from "./badge-tones";
+import BadgeUsage from "./badge-usage";
+import BarlistBasic from "./barlist-basic";
+import BottomnavBasic from "./bottomnav-basic";
+import BottomnavBubble from "./bottomnav-bubble";
+import BreadcrumbBasic from "./breadcrumb-basic";
+import ButtonAschild from "./button-aschild";
+import ButtonSizes from "./button-sizes";
+import ButtonStates from "./button-states";
+import ButtonVariants from "./button-variants";
+import CalendarBasic from "./calendar-basic";
+import CalendarMultiple from "./calendar-multiple";
+import CardBasic from "./card-basic";
+import CarouselBasic from "./carousel-basic";
+import CategorybarBasic from "./categorybar-basic";
+import ChartBar from "./chart-bar";
+import ChartDonut from "./chart-donut";
+import CheckboxBasic from "./checkbox-basic";
+import ChipBasic from "./chip-basic";
+import CitationsBasic from "./citations-basic";
+import CodeblockBasic from "./codeblock-basic";
+import CollapsibleBasic from "./collapsible-basic";
+import ColorpickerBasic from "./colorpicker-basic";
+import ComboboxBasic from "./combobox-basic";
+import CombochartBasic from "./combochart-basic";
+import CommandBasic from "./command-basic";
+import ComposerBasic from "./composer-basic";
+import ConfettiBasic from "./confetti-basic";
+import ContextmenuBasic from "./contextmenu-basic";
+import ContributiongraphBasic from "./contributiongraph-basic";
+import CookieconsentBasic from "./cookieconsent-basic";
+import CopybuttonBasic from "./copybutton-basic";
+import CountdownBasic from "./countdown-basic";
+import DatapillBasic from "./datapill-basic";
+import DatatableBasic from "./datatable-basic";
+import DatatableUsers from "./datatable-users";
+import DatepickerBasic from "./datepicker-basic";
+import DeletebuttonBasic from "./deletebutton-basic";
+import DensityBasic from "./density-basic";
+import DialogBasic from "./dialog-basic";
+import DialogForm from "./dialog-form";
+import DockBasic from "./dock-basic";
+import DownloadbuttonBasic from "./downloadbutton-basic";
+import DrawerBasic from "./drawer-basic";
+import DropdownBasic from "./dropdown-basic";
+import EditableBasic from "./editable-basic";
+import EidCardBasic from "./eid-card-basic";
+import EidPinDialogBasic from "./eid-pin-dialog-basic";
+import EidReaderPickerBasic from "./eid-reader-picker-basic";
+import EidStatusCompact from "./eid-status-compact";
+import EidStatusPhases from "./eid-status-phases";
+import EmptyBasic from "./empty-basic";
+import EntityHeaderBasic from "./entity-header-basic";
+import FabBasic from "./fab-basic";
+import FieldBasic from "./field-basic";
+import FieldFloating from "./field-floating";
+import FieldsetBasic from "./fieldset-basic";
+import FiledropBasic from "./filedrop-basic";
+import FiledropLimits from "./filedrop-limits";
+import FilterpanelBasic from "./filterpanel-basic";
+import FoldcardBasic from "./foldcard-basic";
+import FormBasic from "./form-basic";
+import FxbuttonBasic from "./fxbutton-basic";
+import GaugeBasic from "./gauge-basic";
+import HovercardBasic from "./hovercard-basic";
+import IconGallery from "./icon-gallery";
+import ImagecompareBasic from "./imagecompare-basic";
+import IndicatorBasic from "./indicator-basic";
+import InputAffix from "./input-affix";
+import InputBasic from "./input-basic";
+import InputgroupBasic from "./inputgroup-basic";
+import InviewBasic from "./inview-basic";
+import KanbanBasic from "./kanban-basic";
+import KbdBasic from "./kbd-basic";
+import KeyvalueBasic from "./keyvalue-basic";
+import LabelBasic from "./label-basic";
+import LayoutBasic from "./layout-basic";
+import LightboxBasic from "./lightbox-basic";
+import LiquiduploadBasic from "./liquidupload-basic";
+import ListRowBasic from "./list-row-basic";
+import LogoutbuttonBasic from "./logoutbutton-basic";
+import MarqueeBasic from "./marquee-basic";
+import MasonryBasic from "./masonry-basic";
+import MenubarBasic from "./menubar-basic";
+import MessagethreadBasic from "./messagethread-basic";
+import MeterBasic from "./meter-basic";
+import MockupBasic from "./mockup-basic";
+import ModalManagerBasic from "./modal-manager-basic";
+import MorphbuttonBasic from "./morphbutton-basic";
+import MotiondrawerBasic from "./motiondrawer-basic";
+import MotionsegmentedBasic from "./motionsegmented-basic";
+import MultisteploaderBasic from "./multisteploader-basic";
+import NavigationmenuBasic from "./navigationmenu-basic";
+import NavigationmenuPill from "./navigationmenu-pill";
+import NotificationstackBasic from "./notificationstack-basic";
+import NumberfieldBasic from "./numberfield-basic";
+import NumberflowBasic from "./numberflow-basic";
+import OrderbuttonBasic from "./orderbutton-basic";
+import OtpBasic from "./otp-basic";
+import OtpverificationBasic from "./otpverification-basic";
+import OtpverificationOrbit from "./otpverification-orbit";
+import OtpverificationVerify from "./otpverification-verify";
+import PaginationBasic from "./pagination-basic";
+import PaymentcheckoutBasic from "./paymentcheckout-basic";
+import PaymentcheckoutReal from "./paymentcheckout-real";
+import PeriodnavBasic from "./periodnav-basic";
+import PhoneinputBasic from "./phoneinput-basic";
+import PopoverBasic from "./popover-basic";
+import ProgressBasic from "./progress-basic";
+import PromptinputBasic from "./promptinput-basic";
+import PublishbuttonBasic from "./publishbutton-basic";
+import PulsedotBasic from "./pulsedot-basic";
+import QrBasic from "./qr-basic";
+import RadarchartBasic from "./radarchart-basic";
+import RadioBasic from "./radio-basic";
+import RadioCards from "./radio-cards";
+import RatingBasic from "./rating-basic";
+import RelativetimeBasic from "./relativetime-basic";
+import ReorderBasic from "./reorder-basic";
+import ResizableBasic from "./resizable-basic";
+import ResourceColumnsBasic from "./resource-columns-basic";
+import RicheditorBasic from "./richeditor-basic";
+import ScatterchartBasic from "./scatterchart-basic";
+import ScheduleBasic from "./schedule-basic";
+import ScrollareaBasic from "./scrollarea-basic";
+import ScrollspyBasic from "./scrollspy-basic";
+import SearchfieldBasic from "./searchfield-basic";
+import SearchfieldExpandable from "./searchfield-expandable";
+import SectionHeaderBasic from "./section-header-basic";
+import SegmentedBasic from "./segmented-basic";
+import SelectBasic from "./select-basic";
+import SelectRich from "./select-rich";
+import SelectablegridBasic from "./selectablegrid-basic";
+import SendbuttonBasic from "./sendbutton-basic";
+import SeparatorBasic from "./separator-basic";
+import SharebuttonBasic from "./sharebutton-basic";
+import SidebarBasic from "./sidebar-basic";
+import SidebarInverted from "./sidebar-inverted";
+import SignatureBasic from "./signature-basic";
+import SkeletonBasic from "./skeleton-basic";
+import SliderBasic from "./slider-basic";
+import SpinnerBasic from "./spinner-basic";
+import SplitbuttonBasic from "./splitbutton-basic";
+import StatBasic from "./stat-basic";
+import StepperBasic from "./stepper-basic";
+import SteptrackerBasic from "./steptracker-basic";
+import StreamingtextBasic from "./streamingtext-basic";
+import SwatchBasic from "./swatch-basic";
+import SwimlanesBasic from "./swimlanes-basic";
+import SwipeactionsBasic from "./swipeactions-basic";
+import SwipetodeleteBasic from "./swipetodelete-basic";
+import SwitchBasic from "./switch-basic";
+import TableBasic from "./table-basic";
+import TabsBasic from "./tabs-basic";
+import TagsinputBasic from "./tagsinput-basic";
+import TaskBasic from "./task-basic";
+import TextBasic from "./text-basic";
+import TextareaBasic from "./textarea-basic";
+import TextareaCounter from "./textarea-counter";
+import ThemeBasic from "./theme-basic";
+import TimefieldBasic from "./timefield-basic";
+import TimelineBasic from "./timeline-basic";
+import TimeslotBasic from "./timeslot-basic";
+import ToastBasic from "./toast-basic";
+import ToggleBasic from "./toggle-basic";
+import ToolbarBasic from "./toolbar-basic";
+import ToolcallBasic from "./toolcall-basic";
+import TooltipBasic from "./tooltip-basic";
+import TourBasic from "./tour-basic";
+import TrackerBasic from "./tracker-basic";
+import TreeBasic from "./tree-basic";
+import UploadbuttonBasic from "./uploadbutton-basic";
+import UploadbuttonReal from "./uploadbutton-real";
+import VisuallyhiddenBasic from "./visuallyhidden-basic";
+import VoiceBasic from "./voice-basic";
+import WorkspaceBasic from "./workspace-basic";
+
+export const DEMOS: Record<string, ComponentType> = {
+  "accordion-basic": AccordionBasic,
+  "accordion-card": AccordionCard,
+  "addtocart-basic": AddtocartBasic,
+  "agenda-views": AgendaViews,
+  "alert-basic": AlertBasic,
+  "alertdialog-basic": AlertdialogBasic,
+  "animatedlist-basic": AnimatedlistBasic,
+  "appshell-basic": AppshellBasic,
+  "areachart-basic": AreachartBasic,
+  "aspectratio-basic": AspectratioBasic,
+  "auth-centered": AuthCentered,
+  "auth-split": AuthSplit,
+  "autocomplete-basic": AutocompleteBasic,
+  "avatar-basic": AvatarBasic,
+  "avatar-upload-basic": AvatarUploadBasic,
+  "badge-tones": BadgeTones,
+  "badge-usage": BadgeUsage,
+  "barlist-basic": BarlistBasic,
+  "bottomnav-basic": BottomnavBasic,
+  "bottomnav-bubble": BottomnavBubble,
+  "breadcrumb-basic": BreadcrumbBasic,
+  "button-aschild": ButtonAschild,
+  "button-sizes": ButtonSizes,
+  "button-states": ButtonStates,
+  "button-variants": ButtonVariants,
+  "calendar-basic": CalendarBasic,
+  "calendar-multiple": CalendarMultiple,
+  "card-basic": CardBasic,
+  "carousel-basic": CarouselBasic,
+  "categorybar-basic": CategorybarBasic,
+  "chart-bar": ChartBar,
+  "chart-donut": ChartDonut,
+  "checkbox-basic": CheckboxBasic,
+  "chip-basic": ChipBasic,
+  "citations-basic": CitationsBasic,
+  "codeblock-basic": CodeblockBasic,
+  "collapsible-basic": CollapsibleBasic,
+  "colorpicker-basic": ColorpickerBasic,
+  "combobox-basic": ComboboxBasic,
+  "combochart-basic": CombochartBasic,
+  "command-basic": CommandBasic,
+  "composer-basic": ComposerBasic,
+  "confetti-basic": ConfettiBasic,
+  "contextmenu-basic": ContextmenuBasic,
+  "contributiongraph-basic": ContributiongraphBasic,
+  "cookieconsent-basic": CookieconsentBasic,
+  "copybutton-basic": CopybuttonBasic,
+  "countdown-basic": CountdownBasic,
+  "datapill-basic": DatapillBasic,
+  "datatable-basic": DatatableBasic,
+  "datatable-users": DatatableUsers,
+  "datepicker-basic": DatepickerBasic,
+  "deletebutton-basic": DeletebuttonBasic,
+  "density-basic": DensityBasic,
+  "dialog-basic": DialogBasic,
+  "dialog-form": DialogForm,
+  "dock-basic": DockBasic,
+  "downloadbutton-basic": DownloadbuttonBasic,
+  "drawer-basic": DrawerBasic,
+  "dropdown-basic": DropdownBasic,
+  "editable-basic": EditableBasic,
+  "eid-card-basic": EidCardBasic,
+  "eid-pin-dialog-basic": EidPinDialogBasic,
+  "eid-reader-picker-basic": EidReaderPickerBasic,
+  "eid-status-compact": EidStatusCompact,
+  "eid-status-phases": EidStatusPhases,
+  "empty-basic": EmptyBasic,
+  "entity-header-basic": EntityHeaderBasic,
+  "fab-basic": FabBasic,
+  "field-basic": FieldBasic,
+  "field-floating": FieldFloating,
+  "fieldset-basic": FieldsetBasic,
+  "filedrop-basic": FiledropBasic,
+  "filedrop-limits": FiledropLimits,
+  "filterpanel-basic": FilterpanelBasic,
+  "foldcard-basic": FoldcardBasic,
+  "form-basic": FormBasic,
+  "fxbutton-basic": FxbuttonBasic,
+  "gauge-basic": GaugeBasic,
+  "hovercard-basic": HovercardBasic,
+  "icon-gallery": IconGallery,
+  "imagecompare-basic": ImagecompareBasic,
+  "indicator-basic": IndicatorBasic,
+  "input-affix": InputAffix,
+  "input-basic": InputBasic,
+  "inputgroup-basic": InputgroupBasic,
+  "inview-basic": InviewBasic,
+  "kanban-basic": KanbanBasic,
+  "kbd-basic": KbdBasic,
+  "keyvalue-basic": KeyvalueBasic,
+  "label-basic": LabelBasic,
+  "layout-basic": LayoutBasic,
+  "lightbox-basic": LightboxBasic,
+  "liquidupload-basic": LiquiduploadBasic,
+  "list-row-basic": ListRowBasic,
+  "logoutbutton-basic": LogoutbuttonBasic,
+  "marquee-basic": MarqueeBasic,
+  "masonry-basic": MasonryBasic,
+  "menubar-basic": MenubarBasic,
+  "messagethread-basic": MessagethreadBasic,
+  "meter-basic": MeterBasic,
+  "mockup-basic": MockupBasic,
+  "modal-manager-basic": ModalManagerBasic,
+  "morphbutton-basic": MorphbuttonBasic,
+  "motiondrawer-basic": MotiondrawerBasic,
+  "motionsegmented-basic": MotionsegmentedBasic,
+  "multisteploader-basic": MultisteploaderBasic,
+  "navigationmenu-basic": NavigationmenuBasic,
+  "navigationmenu-pill": NavigationmenuPill,
+  "notificationstack-basic": NotificationstackBasic,
+  "numberfield-basic": NumberfieldBasic,
+  "numberflow-basic": NumberflowBasic,
+  "orderbutton-basic": OrderbuttonBasic,
+  "otp-basic": OtpBasic,
+  "otpverification-basic": OtpverificationBasic,
+  "otpverification-orbit": OtpverificationOrbit,
+  "otpverification-verify": OtpverificationVerify,
+  "pagination-basic": PaginationBasic,
+  "paymentcheckout-basic": PaymentcheckoutBasic,
+  "paymentcheckout-real": PaymentcheckoutReal,
+  "periodnav-basic": PeriodnavBasic,
+  "phoneinput-basic": PhoneinputBasic,
+  "popover-basic": PopoverBasic,
+  "progress-basic": ProgressBasic,
+  "promptinput-basic": PromptinputBasic,
+  "publishbutton-basic": PublishbuttonBasic,
+  "pulsedot-basic": PulsedotBasic,
+  "qr-basic": QrBasic,
+  "radarchart-basic": RadarchartBasic,
+  "radio-basic": RadioBasic,
+  "radio-cards": RadioCards,
+  "rating-basic": RatingBasic,
+  "relativetime-basic": RelativetimeBasic,
+  "reorder-basic": ReorderBasic,
+  "resizable-basic": ResizableBasic,
+  "resource-columns-basic": ResourceColumnsBasic,
+  "richeditor-basic": RicheditorBasic,
+  "scatterchart-basic": ScatterchartBasic,
+  "schedule-basic": ScheduleBasic,
+  "scrollarea-basic": ScrollareaBasic,
+  "scrollspy-basic": ScrollspyBasic,
+  "searchfield-basic": SearchfieldBasic,
+  "searchfield-expandable": SearchfieldExpandable,
+  "section-header-basic": SectionHeaderBasic,
+  "segmented-basic": SegmentedBasic,
+  "select-basic": SelectBasic,
+  "select-rich": SelectRich,
+  "selectablegrid-basic": SelectablegridBasic,
+  "sendbutton-basic": SendbuttonBasic,
+  "separator-basic": SeparatorBasic,
+  "sharebutton-basic": SharebuttonBasic,
+  "sidebar-basic": SidebarBasic,
+  "sidebar-inverted": SidebarInverted,
+  "signature-basic": SignatureBasic,
+  "skeleton-basic": SkeletonBasic,
+  "slider-basic": SliderBasic,
+  "spinner-basic": SpinnerBasic,
+  "splitbutton-basic": SplitbuttonBasic,
+  "stat-basic": StatBasic,
+  "stepper-basic": StepperBasic,
+  "steptracker-basic": SteptrackerBasic,
+  "streamingtext-basic": StreamingtextBasic,
+  "swatch-basic": SwatchBasic,
+  "swimlanes-basic": SwimlanesBasic,
+  "swipeactions-basic": SwipeactionsBasic,
+  "swipetodelete-basic": SwipetodeleteBasic,
+  "switch-basic": SwitchBasic,
+  "table-basic": TableBasic,
+  "tabs-basic": TabsBasic,
+  "tagsinput-basic": TagsinputBasic,
+  "task-basic": TaskBasic,
+  "text-basic": TextBasic,
+  "textarea-basic": TextareaBasic,
+  "textarea-counter": TextareaCounter,
+  "theme-basic": ThemeBasic,
+  "timefield-basic": TimefieldBasic,
+  "timeline-basic": TimelineBasic,
+  "timeslot-basic": TimeslotBasic,
+  "toast-basic": ToastBasic,
+  "toggle-basic": ToggleBasic,
+  "toolbar-basic": ToolbarBasic,
+  "toolcall-basic": ToolcallBasic,
+  "tooltip-basic": TooltipBasic,
+  "tour-basic": TourBasic,
+  "tracker-basic": TrackerBasic,
+  "tree-basic": TreeBasic,
+  "uploadbutton-basic": UploadbuttonBasic,
+  "uploadbutton-real": UploadbuttonReal,
+  "visuallyhidden-basic": VisuallyhiddenBasic,
+  "voice-basic": VoiceBasic,
+  "workspace-basic": WorkspaceBasic,
+};
