@@ -1,0 +1,28 @@
+{
+  "name": "page-transition",
+  "title": "PageTransition",
+  "description": "Nieuwe inhoud komt binnen met een korte vervaging, zoals bij een paginawissel.",
+  "category": "Motion",
+  "dependencies": [],
+  "requires": [],
+  "files": [
+    {
+      "path": "components/page-transition.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface PageTransitionProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Verandert deze sleutel, dan komt de inhoud opnieuw binnen (vervagen + infaden). */\n  pageKey: string | number;\n  /** Soort overgang. */\n  effect?: \"blur\" | \"fade\" | \"rise\";\n}\n\n/**\n * PageTransition — laat nieuwe inhoud binnenkomen met een korte vervaging, zoals\n * bij het wisselen van pagina in een dashboard. Puur CSS, geen extra packages.\n */\nexport const PageTransition = React.forwardRef<HTMLDivElement, PageTransitionProps>(function PageTransition(\n  { pageKey, effect = \"blur\", className, ...rest },\n  ref\n) {\n  return <div key={pageKey} ref={ref} data-page={pageKey} className={cn(\"lui-pagetr\", `lui-pagetr-${effect}`, className)} {...rest} />;\n});\n"
+    },
+    {
+      "path": "components/page-transition.css",
+      "content": "/* ============================ PageTransition ============================ */\n.lui-pagetr { min-width: 0; }\n.lui-pagetr-blur { animation: lui-pagetr-blur 480ms var(--ease-out) both; }\n.lui-pagetr-fade { animation: lui-pagetr-fade 320ms var(--ease) both; }\n.lui-pagetr-rise { animation: lui-pagetr-rise 420ms var(--ease-out) both; }\n\n@keyframes lui-pagetr-blur {\n  from { opacity: 0; filter: blur(14px); transform: scale(.985); }\n  to { opacity: 1; filter: blur(0); transform: none; }\n}\n@keyframes lui-pagetr-fade { from { opacity: 0; } to { opacity: 1; } }\n@keyframes lui-pagetr-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }\n\n@media (prefers-reduced-motion: reduce) {\n  .lui-pagetr-blur, .lui-pagetr-rise { animation: lui-pagetr-fade 160ms var(--ease) both; }\n}\n"
+    }
+  ],
+  "tailwind": [
+    {
+      "path": "tailwind/page-transition.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"./tw\";\n\n\n/* Klassen per waarde (Tailwind-versie van de lui-…-modifiers). */\nconst KLASSEN_PAGETR: Record<string, string> = {\n  \"blur\": \"[animation:lui-pagetr-blur_480ms_var(--ease-out)_both] motion-reduce:[animation:lui-pagetr-fade_160ms_var(--ease)_both]\",\n  \"fade\": \"[animation:lui-pagetr-fade_320ms_var(--ease)_both]\",\n  \"rise\": \"[animation:lui-pagetr-rise_420ms_var(--ease-out)_both] motion-reduce:[animation:lui-pagetr-fade_160ms_var(--ease)_both]\",\n};\n\nexport interface PageTransitionProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Verandert deze sleutel, dan komt de inhoud opnieuw binnen (vervagen + infaden). */\n  pageKey: string | number;\n  /** Soort overgang. */\n  effect?: \"blur\" | \"fade\" | \"rise\";\n}\n\n/**\n * PageTransition — laat nieuwe inhoud binnenkomen met een korte vervaging, zoals\n * bij het wisselen van pagina in een dashboard. Puur CSS, geen extra packages.\n */\nexport const PageTransition = React.forwardRef<HTMLDivElement, PageTransitionProps>(function PageTransition(\n  { pageKey, effect = \"blur\", className, ...rest },\n  ref\n) {\n  return <div key={pageKey} ref={ref} data-page={pageKey} className={cn(\"min-w-0\", `${KLASSEN_PAGETR[String(effect)] ?? \"\"}`, className)} {...rest} />;\n});\n"
+    },
+    {
+      "path": "tailwind/tw.ts",
+      "content": "/**\n * cn voor de Tailwind-varianten: zelfde API als lib/cn, maar met tailwind-merge,\n * zodat een className van buitenaf de standaardklassen netjes overschrijft\n * (bv. <Button className=\"h-12\"> wint van h-10).\n *\n * tailwind-merge kent onze eigen thema-namen (text-md, text-text-2, rounded-md …)\n * niet vanzelf; die staan hieronder, anders worden ze als conflict gezien.\n */\nimport { extendTailwindMerge } from \"tailwind-merge\";\nimport { cn as join, type ClassValue } from \"../lib/cn\";\n\nconst merge = extendTailwindMerge({\n  // Onze text-* zetten geen regelhoogte (zie tailwind.css), dus text-sm mag leading-* niet wegnemen.\n  override: { conflictingClassGroups: { \"font-size\": [] } },\n  extend: {\n    theme: {\n      text: [\"xs\", \"sm\", \"base\", \"md\", \"lg\", \"xl\", \"2xl\", \"3xl\"],\n      radius: [\"xs\", \"sm\", \"md\", \"lg\", \"xl\", \"2xl\"],\n      shadow: [\"xs\", \"sm\", \"md\", \"lg\", \"xl\", \"ring\", \"ring-red\"],\n      color: [\n        \"accent\", \"accent-hover\", \"accent-active\", \"accent-fg\", \"accent-tint\", \"accent-tint-2\", \"accent-border\",\n        \"bg\", \"surface\", \"surface-2\", \"surface-3\", \"surface-hover\", \"border\", \"border-strong\",\n        \"text\", \"text-2\", \"text-3\", \"text-inv\", \"overlay\",\n        \"green\", \"green-tint\", \"green-border\", \"amber\", \"amber-tint\", \"amber-border\",\n        \"red\", \"red-tint\", \"red-border\", \"blue\", \"blue-tint\", \"blue-border\",\n        \"violet\", \"violet-tint\", \"violet-border\",\n        \"chart-1\", \"chart-2\", \"chart-3\", \"chart-4\", \"chart-5\", \"chart-6\",\n      ],\n    },\n  },\n});\n\nexport type { ClassValue };\n\nexport function cn(...inputs: ClassValue[]): string {\n  return merge(join(...inputs));\n}\n"
+    }
+  ]
+}

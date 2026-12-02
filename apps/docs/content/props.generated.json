@@ -4597,6 +4597,79 @@
       }
     ]
   },
+  "FeatureTileProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "FeatureTileTone",
+        "description": "Kleur van de tegel als hij aanstaat. Uit = een neutrale tegel.",
+        "default": "\"accent\""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Groot icoon of beeld in het midden."
+      },
+      {
+        "name": "footer",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Regel onderaan links, bv. \"85% afgeleverd\"."
+      },
+      {
+        "name": "action",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Knop of icoon onderaan rechts."
+      },
+      {
+        "name": "toggle",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon een schakelaar rechtsboven. Staat ook aan zodra checked of defaultChecked meegegeven is."
+      },
+      {
+        "name": "checked",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "onCheckedChange",
+        "required": false,
+        "type": "(checked: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\"",
+        "description": "Kleine tegel: minder hoog, kleiner icoon.",
+        "default": "\"md\""
+      }
+    ]
+  },
   "FieldProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"id\">",
     "props": [
@@ -4946,6 +5019,59 @@
         "required": false,
         "type": "React.ReactNode",
         "description": "Avatar of icoontje voor het label."
+      }
+    ]
+  },
+  "FloatingTabBarProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "action",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Ronde knop rechts naast de tabs, bv. een plus."
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "FloatingTabBarItemProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\">",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "dot",
+        "required": false,
+        "type": "boolean",
+        "description": "Klein rood bolletje: er is iets nieuws."
       }
     ]
   },
@@ -5412,6 +5538,30 @@
       }
     ]
   },
+  "GlassPanelProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "blur",
+        "required": false,
+        "type": "number",
+        "description": "Hoe sterk de achtergrond vervaagt, in px."
+      },
+      {
+        "name": "padding",
+        "required": false,
+        "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+        "description": "Binnenruimte.",
+        "default": "\"md\""
+      },
+      {
+        "name": "interactive",
+        "required": false,
+        "type": "boolean",
+        "description": "Komt iets omhoog bij hover, voor klikbare panelen."
+      }
+    ]
+  },
   "HoverCardProps": {
     "extends": "",
     "props": [
@@ -5497,6 +5647,60 @@
         "type": "number | string",
         "description": "",
         "default": "280"
+      }
+    ]
+  },
+  "IconRailProps": {
+    "extends": "React.HTMLAttributes<HTMLElement>",
+    "props": [
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de navigatie voor hulptechnologie."
+      }
+    ]
+  },
+  "IconRailItemProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\">",
+    "props": [
+      {
+        "name": "icon",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam van het item; ook de tooltip.",
+        "default": "\"Hoofdmenu\""
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "number | string",
+        "description": "Rood bolletje met een aantal (of een korte tekst)."
+      },
+      {
+        "name": "active",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "href",
+        "required": false,
+        "type": "string",
+        "description": "Maakt er een link van in plaats van een knop."
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"default\" | \"light\"",
+        "description": "Lichte variant, bv. voor een profiel- of actieknop.",
+        "default": "\"default\""
       }
     ]
   },
@@ -7171,6 +7375,24 @@
         "required": false,
         "type": "boolean",
         "description": ""
+      }
+    ]
+  },
+  "PageTransitionProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "pageKey",
+        "required": true,
+        "type": "string | number",
+        "description": "Verandert deze sleutel, dan komt de inhoud opnieuw binnen (vervagen + infaden)."
+      },
+      {
+        "name": "effect",
+        "required": false,
+        "type": "\"blur\" | \"fade\" | \"rise\"",
+        "description": "Soort overgang.",
+        "default": "\"blur\""
       }
     ]
   },

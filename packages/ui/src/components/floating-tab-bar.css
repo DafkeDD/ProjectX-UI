@@ -1,0 +1,27 @@
+/* ============================ FloatingTabBar ============================ */
+.lui-ftb {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 6px 6px 10px; border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  box-shadow: var(--sh-lg);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+.lui-ftb-items { display: flex; align-items: center; gap: 2px; }
+.lui-ftb-item {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  height: calc(38px * var(--density)); padding: 0 16px;
+  border: none; border-radius: var(--r-full); background: transparent;
+  font: inherit; font-size: var(--fs-base); font-weight: 550; color: var(--text-3);
+  cursor: pointer; white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.lui-ftb-item:hover { color: var(--text); }
+.lui-ftb-item:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-ftb-item[data-active] { color: var(--text); font-weight: 650; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.lui-ftb-dot { width: 5px; height: 5px; border-radius: var(--r-full); background: var(--red); }
+.lui-ftb-action { display: inline-flex; flex: none; }
+
+@media (max-width: 560px) {
+  .lui-ftb-item { padding: 0 10px; font-size: var(--fs-sm); }
+}

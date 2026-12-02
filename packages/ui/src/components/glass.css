@@ -1,0 +1,20 @@
+/* ============================ GlassPanel ============================ */
+.lui-glass {
+  position: relative; min-width: 0;
+  border-radius: var(--r-2xl);
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  box-shadow: var(--sh-lg), inset 0 1px 0 color-mix(in srgb, white 10%, transparent);
+  backdrop-filter: blur(var(--lui-glass-blur, 22px)) saturate(150%);
+  color: var(--text);
+}
+.lui-glass-pad-none { padding: 0; }
+.lui-glass-pad-sm { padding: 12px; }
+.lui-glass-pad-md { padding: 18px; }
+.lui-glass-pad-lg { padding: 26px; }
+.lui-glass-interactive { transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+.lui-glass-interactive:hover { transform: translateY(-3px); box-shadow: var(--sh-xl), inset 0 1px 0 color-mix(in srgb, white 12%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-glass-interactive, .lui-glass-interactive:hover { transition: none; transform: none; }
+}

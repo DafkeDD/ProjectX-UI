@@ -75,19 +75,23 @@ import EidStatusPhases from "./eid-status-phases";
 import EmptyBasic from "./empty-basic";
 import EntityHeaderBasic from "./entity-header-basic";
 import FabBasic from "./fab-basic";
+import FeaturetileBasic from "./featuretile-basic";
 import FieldBasic from "./field-basic";
 import FieldFloating from "./field-floating";
 import FieldsetBasic from "./fieldset-basic";
 import FiledropBasic from "./filedrop-basic";
 import FiledropLimits from "./filedrop-limits";
 import FilterpanelBasic from "./filterpanel-basic";
+import FloatingtabbarBasic from "./floatingtabbar-basic";
 import FoldcardBasic from "./foldcard-basic";
 import FormBasic from "./form-basic";
 import FxbuttonBasic from "./fxbutton-basic";
 import GaugeBasic from "./gauge-basic";
 import GaugeGradient from "./gauge-gradient";
+import GlassBasic from "./glass-basic";
 import HovercardBasic from "./hovercard-basic";
 import IconGallery from "./icon-gallery";
+import IconrailBasic from "./iconrail-basic";
 import ImagecompareBasic from "./imagecompare-basic";
 import IndicatorBasic from "./indicator-basic";
 import InputAffix from "./input-affix";
@@ -124,6 +128,7 @@ import OtpBasic from "./otp-basic";
 import OtpverificationBasic from "./otpverification-basic";
 import OtpverificationOrbit from "./otpverification-orbit";
 import OtpverificationVerify from "./otpverification-verify";
+import PagetransitionBasic from "./pagetransition-basic";
 import PaginationBasic from "./pagination-basic";
 import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
@@ -273,19 +278,23 @@ export const DEMOS: Record<string, ComponentType> = {
   "empty-basic": EmptyBasic,
   "entity-header-basic": EntityHeaderBasic,
   "fab-basic": FabBasic,
+  "featuretile-basic": FeaturetileBasic,
   "field-basic": FieldBasic,
   "field-floating": FieldFloating,
   "fieldset-basic": FieldsetBasic,
   "filedrop-basic": FiledropBasic,
   "filedrop-limits": FiledropLimits,
   "filterpanel-basic": FilterpanelBasic,
+  "floatingtabbar-basic": FloatingtabbarBasic,
   "foldcard-basic": FoldcardBasic,
   "form-basic": FormBasic,
   "fxbutton-basic": FxbuttonBasic,
   "gauge-basic": GaugeBasic,
   "gauge-gradient": GaugeGradient,
+  "glass-basic": GlassBasic,
   "hovercard-basic": HovercardBasic,
   "icon-gallery": IconGallery,
+  "iconrail-basic": IconrailBasic,
   "imagecompare-basic": ImagecompareBasic,
   "indicator-basic": IndicatorBasic,
   "input-affix": InputAffix,
@@ -322,6 +331,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "otpverification-basic": OtpverificationBasic,
   "otpverification-orbit": OtpverificationOrbit,
   "otpverification-verify": OtpverificationVerify,
+  "pagetransition-basic": PagetransitionBasic,
   "pagination-basic": PaginationBasic,
   "paymentcheckout-basic": PaymentcheckoutBasic,
   "paymentcheckout-real": PaymentcheckoutReal,

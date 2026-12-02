@@ -1,0 +1,39 @@
+/* ============================ IconRail ============================ */
+.lui-iconrail {
+  display: inline-flex; padding: 8px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  box-shadow: var(--sh-md);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+.lui-iconrail-list { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lui-iconrail-li { list-style: none; display: flex; }
+.lui-iconrail-sep { list-style: none; height: 10px; }
+
+.lui-iconrail-item {
+  position: relative; display: grid; place-items: center;
+  width: calc(40px * var(--density)); height: calc(40px * var(--density));
+  padding: 0; border: none; border-radius: var(--r-full);
+  background: transparent; color: var(--text-2); cursor: pointer; text-decoration: none;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-iconrail-item:hover { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); }
+.lui-iconrail-item:active { transform: scale(.94); }
+.lui-iconrail-item:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-iconrail-item[data-active] {
+  background: var(--accent); color: var(--accent-fg);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.lui-iconrail-item-light { background: var(--surface); color: var(--text); box-shadow: var(--sh-sm); }
+.lui-iconrail-icon { display: inline-flex; }
+.lui-iconrail-icon svg { width: 18px; height: 18px; }
+
+.lui-iconrail-badge {
+  position: absolute; top: 3px; right: 3px;
+  min-width: 15px; height: 15px; padding: 0 4px;
+  display: grid; place-items: center;
+  border-radius: var(--r-full); background: var(--red); color: white;
+  font-size: 9.5px; font-weight: 700; line-height: 1;
+  box-shadow: 0 0 0 2px var(--surface);
+}

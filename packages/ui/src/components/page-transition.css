@@ -1,0 +1,16 @@
+/* ============================ PageTransition ============================ */
+.lui-pagetr { min-width: 0; }
+.lui-pagetr-blur { animation: lui-pagetr-blur 480ms var(--ease-out) both; }
+.lui-pagetr-fade { animation: lui-pagetr-fade 320ms var(--ease) both; }
+.lui-pagetr-rise { animation: lui-pagetr-rise 420ms var(--ease-out) both; }
+
+@keyframes lui-pagetr-blur {
+  from { opacity: 0; filter: blur(14px); transform: scale(.985); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes lui-pagetr-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-pagetr-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-pagetr-blur, .lui-pagetr-rise { animation: lui-pagetr-fade 160ms var(--ease) both; }
+}
