@@ -1,0 +1,3 @@
+/* Separator: horizontaal standaard, --vertical (of data-orientation="vertical") voor verticaal */
+.cui-separator { flex-shrink: 0; border: 0; margin: 0; background: var(--border); height: 1px; width: 100%; }
+.cui-separator--vertical, .cui-separator[data-orientation="vertical"] { height: auto; width: 1px; align-self: stretch; }

@@ -1,0 +1,16 @@
+<!-- Gebruikt de native popover-API; positionering via CSS anchor positioning -->
+<button popovertarget="account-menu" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 h-9 px-4 border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground">Mijn account</button>
+
+<div id="account-menu" popover role="menu" class="inset-auto mt-1 w-56 rounded-md border bg-popover p-1 text-popover-foreground shadow-md [position-area:bottom_span-right]">
+  <div class="px-2 py-1.5 text-sm font-medium">Account</div>
+  <button role="menuitem" class="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent [&_svg]:size-4">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Profiel <span class="ml-auto text-xs tracking-widest text-muted-foreground">⇧P</span>
+  </button>
+  <button role="menuitem" class="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent [&_svg]:size-4">Instellingen</button>
+  <hr class="-mx-1 my-1 h-px border-0 bg-border">
+  <button role="menuitem" class="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent [&_svg]:size-4 text-destructive hover:bg-destructive/10 hover:text-destructive">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+    Afmelden
+  </button>
+</div>

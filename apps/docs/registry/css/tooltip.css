@@ -1,0 +1,13 @@
+/* Tooltip: Radix-variant, of puur CSS met .cui-tooltip-wrap (toont bij hover en focus) */
+.cui-tooltip {
+  z-index: 50; width: fit-content; max-width: 20rem; padding: 0.375rem 0.75rem;
+  border-radius: calc(var(--radius) - 2px); background: var(--foreground); color: var(--background);
+  font-size: 0.75rem; text-wrap: balance; animation: cui-in 120ms ease-out;
+}
+.cui-tooltip__arrow { fill: var(--foreground); }
+.cui-tooltip-wrap { position: relative; display: inline-flex; }
+.cui-tooltip-wrap > .cui-tooltip {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0;
+  white-space: nowrap; pointer-events: none; display: none;
+}
+.cui-tooltip-wrap:hover > .cui-tooltip, .cui-tooltip-wrap:focus-within > .cui-tooltip { display: block; }

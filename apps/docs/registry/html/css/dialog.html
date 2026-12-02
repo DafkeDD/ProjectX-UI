@@ -1,0 +1,19 @@
+<button class="cui-button cui-button--outline" onclick="document.getElementById('profile-dialog').showModal()">Profiel bewerken</button>
+
+<dialog id="profile-dialog" class="cui-dialog" aria-labelledby="profile-dialog-title">
+  <div class="cui-dialog__header">
+    <h2 id="profile-dialog-title" class="cui-dialog__title">Profiel bewerken</h2>
+    <p class="cui-dialog__description">Pas je gegevens aan en klik op opslaan.</p>
+  </div>
+  <div style="display: grid; gap: 8px">
+    <label for="dialog-name" class="cui-label">Naam</label>
+    <input id="dialog-name" class="cui-input" value="Davey">
+  </div>
+  <form method="dialog" class="cui-dialog__footer">
+    <button value="cancel" class="cui-button cui-button--outline">Annuleren</button>
+    <button value="save" class="cui-button">Opslaan</button>
+    <button class="cui-dialog__close" aria-label="Sluiten">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </form>
+</dialog>

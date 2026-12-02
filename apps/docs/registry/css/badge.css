@@ -1,0 +1,12 @@
+/* Badge. Varianten: --secondary --destructive --success --outline */
+.cui-badge {
+  display: inline-flex; width: fit-content; align-items: center; gap: 0.25rem;
+  padding: 0.125rem 0.5rem; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--primary); color: var(--primary-foreground);
+  font-size: 0.75rem; font-weight: 500; line-height: 1rem; white-space: nowrap;
+}
+.cui-badge svg { width: 0.75rem; height: 0.75rem; }
+.cui-badge--secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.cui-badge--destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.cui-badge--success { background: var(--success); color: var(--success-foreground); }
+.cui-badge--outline { background: transparent; color: var(--foreground); border-color: var(--border); }

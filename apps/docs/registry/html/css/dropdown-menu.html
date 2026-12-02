@@ -1,0 +1,16 @@
+<!-- Gebruikt de native popover-API; positionering via CSS anchor positioning -->
+<button class="cui-button cui-button--outline" popovertarget="account-menu">Mijn account</button>
+
+<div id="account-menu" popover role="menu" class="cui-menu" style="width: 224px">
+  <div class="cui-menu__label">Account</div>
+  <button role="menuitem" class="cui-menu__item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Profiel <span class="cui-menu__shortcut">⇧P</span>
+  </button>
+  <button role="menuitem" class="cui-menu__item">Instellingen</button>
+  <hr class="cui-menu__separator">
+  <button role="menuitem" class="cui-menu__item cui-menu__item--destructive">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+    Afmelden
+  </button>
+</div>

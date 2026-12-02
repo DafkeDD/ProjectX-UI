@@ -1,0 +1,12 @@
+{
+  "name": "customui",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter docs dev",
+    "build": "pnpm --filter docs build",
+    "registry:build": "pnpm --filter docs registry:build",
+    "typecheck": "pnpm --filter docs typecheck",
+    "test": "pnpm registry:build && node --test packages/cli/test/*.test.mjs"
+  }
+}

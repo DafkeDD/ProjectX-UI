@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../registry/styles/theme.css";
+@import "../registry/css/base.css";
+@import "../registry/css/button.css";
+@import "../registry/css/badge.css";
+@import "../registry/css/card.css";
+@import "../registry/css/separator.css";
+@import "../registry/css/input.css";
+@import "../registry/css/textarea.css";
+@import "../registry/css/label.css";
+@import "../registry/css/checkbox.css";
+@import "../registry/css/switch.css";
+@import "../registry/css/dialog.css";
+@import "../registry/css/dropdown-menu.css";
+@import "../registry/css/tooltip.css";
+
+/* Shiki: wissel tussen light/dark code-thema */
+.shiki, .shiki span { color: var(--shiki-light); background-color: transparent !important; }
+.dark .shiki, .dark .shiki span { color: var(--shiki-dark); }
+.shiki { font-size: 13px; line-height: 1.6; }
+.shiki code { counter-reset: line; }

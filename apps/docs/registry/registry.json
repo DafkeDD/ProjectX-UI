@@ -1,0 +1,131 @@
+{
+  "name": "customui",
+  "homepage": "https://customui.local",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "De cn()-helper om Tailwind-klassen samen te voegen.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [{ "path": "lib/utils.ts", "target": "lib/utils.ts" }]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "category": "Acties",
+      "description": "Een knop met varianten en groottes. Ondersteunt asChild voor next/link.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/button.tsx" }]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "category": "Weergave",
+      "description": "Kleine label om status of categorie aan te duiden.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/badge.tsx" }]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "category": "Weergave",
+      "description": "Container met header, inhoud en footer.",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/card.tsx" }]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "category": "Weergave",
+      "description": "Horizontale of verticale scheidingslijn.",
+      "dependencies": ["@radix-ui/react-separator"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/separator.tsx" }]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "category": "Formulieren",
+      "description": "Tekstveld voor formulieren.",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/input.tsx" }]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "category": "Formulieren",
+      "description": "Tekstvak over meerdere regels dat meegroeit met de inhoud.",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/textarea.tsx" }]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "category": "Formulieren",
+      "description": "Toegankelijk label gekoppeld aan een formulierveld.",
+      "dependencies": ["@radix-ui/react-label"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/label.tsx" }]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "category": "Formulieren",
+      "description": "Vinkje dat aan of uit staat, met toetsenbordbediening.",
+      "dependencies": ["@radix-ui/react-checkbox", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/checkbox.tsx" }]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "category": "Formulieren",
+      "description": "Schakelaar om een instelling aan of uit te zetten.",
+      "dependencies": ["@radix-ui/react-switch"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/switch.tsx" }]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "category": "Overlays",
+      "description": "Modaal venster met focus-trap en Escape om te sluiten.",
+      "dependencies": ["@radix-ui/react-dialog", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/dialog.tsx" }]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "category": "Overlays",
+      "description": "Menu met acties, vinkjes en submenu's, volledig bedienbaar met het toetsenbord.",
+      "dependencies": ["@radix-ui/react-dropdown-menu", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/dropdown-menu.tsx" }]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "category": "Overlays",
+      "description": "Korte uitleg die verschijnt bij hover of focus.",
+      "dependencies": ["@radix-ui/react-tooltip"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "ui/tooltip.tsx" }]
+    }
+  ]
+}
