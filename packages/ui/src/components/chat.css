@@ -24,6 +24,26 @@
   --lui-chat-wall: color-mix(in srgb, var(--amber) 9%, var(--surface-2));
 }
 /* Smal (een container query werkt op de kinderen): één kolom, lijst of gesprek. */
+/* Workspace: zakelijk teamgesprek met paarse accenten op een lichtgrijze achtergrond. */
+.lui-chat-workspace {
+  --lui-chat-me: color-mix(in srgb, var(--violet) 13%, var(--surface));
+  --lui-chat-me-text: var(--text);
+  --lui-chat-them: var(--surface);
+  --lui-chat-read: var(--violet);
+  --lui-chat-send: var(--violet);
+  --lui-chat-wall: var(--surface-2);
+  border-radius: var(--r-md);
+}
+/* Community: geen bellen, alles links, kanalen en leden; best op een donker thema. */
+.lui-chat-community {
+  --lui-chat-me: transparent;
+  --lui-chat-me-text: var(--text);
+  --lui-chat-them: transparent;
+  --lui-chat-them-text: var(--text);
+  --lui-chat-send: color-mix(in srgb, var(--violet) 60%, var(--blue));
+  --lui-chat-wall: var(--surface);
+  background: var(--surface-2); border-radius: var(--r-md);
+}
 @container (max-width: 560px) {
   .lui-chat .lui-convlist { flex: 1 1 auto; max-width: none; border-right: 0; }
   .lui-chat[data-view="list"] .lui-chat-pane { display: none; }
@@ -151,7 +171,6 @@
 .lui-bubble-media { margin: -3px -6px 2px; border-radius: var(--r-sm); overflow: hidden; }
 .lui-bubble-media > img { display: block; width: 100%; }
 /* De tijd zweeft rechtsonder in de laatste regel, zoals in een berichtenapp. */
-.lui-bubble-text { white-space: pre-wrap; }
 .lui-bubble-meta {
   float: right; display: inline-flex; align-items: center; gap: 3px;
   margin: 6px -2px -3px 12px; line-height: 1;
@@ -201,6 +220,70 @@
 .lui-chat-send:hover:not(:disabled) { transform: scale(1.05); }
 .lui-chat-send:disabled { opacity: .45; cursor: default; }
 .lui-chat-send:focus-visible { outline: none; box-shadow: var(--ring); }
+
+/* ---------- Derde kolom ---------- */
+.lui-chat-aside {
+  flex: 0 0 200px; min-width: 0; overflow-y: auto;
+  padding: 14px 12px; border-left: 1px solid var(--border);
+}
+@container (max-width: 700px) {
+  .lui-chat .lui-chat-aside { display: none; }
+}
+
+/* ---------- Kop boven een bericht (workspace en community) ---------- */
+.lui-bubble-avatar { position: absolute; left: -46px; top: 2px; display: inline-flex; }
+.lui-bubble-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.lui-bubble-head .lui-bubble-author { font-size: var(--fs-sm); color: var(--text); }
+.lui-bubble-head .lui-bubble-time { font-size: var(--fs-xs); color: var(--text-3); }
+.lui-bubble-head .lui-chat-receipt { align-self: center; }
+
+/* Workspace: bellen met hoekjes van 6px, de ander links met avatar ernaast. */
+.lui-chat-workspace .lui-chat-messages { gap: 2px; padding: 16px 22px; }
+.lui-chat-workspace .lui-bubble { border-radius: var(--r-xs); padding: 8px 12px; max-width: min(72%, 560px); }
+.lui-chat-workspace .lui-bubble-tail { margin-top: 12px; }
+.lui-chat-workspace .lui-bubble-them { margin-left: 46px; }
+.lui-chat-workspace .lui-bubble-me .lui-bubble-head { justify-content: flex-end; }
+.lui-chat-workspace .lui-conv { border-radius: var(--r-xs); padding: 8px 10px; }
+.lui-chat-workspace .lui-conv[data-state="active"] { background: var(--surface-3); box-shadow: inset 3px 0 0 var(--violet); }
+.lui-chat-workspace .lui-convlist { background: var(--surface-2); }
+.lui-chat-workspace .lui-convlist-search { border-radius: var(--r-xs); }
+.lui-chat-workspace .lui-chat-input { border-top: 0; background: var(--lui-chat-wall); padding: 4px 22px 16px; }
+.lui-chat-workspace .lui-chat-input-box {
+  border-radius: var(--r-xs); background: var(--surface); height: 46px;
+  box-shadow: inset 0 -2px 0 var(--violet), var(--sh-xs);
+}
+.lui-chat-workspace .lui-chat-send { width: 40px; height: 40px; border-radius: var(--r-xs); background: transparent; color: var(--violet); }
+.lui-chat-workspace .lui-chat-send:disabled { color: var(--text-3); }
+
+/* Community: rijen zonder bel, met hover; de avatar staat links in de kantlijn. */
+.lui-chat-community .lui-chat-messages { gap: 0; padding: 12px 0; }
+.lui-chat-community .lui-chat-day {
+  align-self: stretch; margin: 14px 16px 6px; padding: 0; background: none; box-shadow: none;
+  display: flex; align-items: center; gap: 10px; font-size: 11px;
+}
+.lui-chat-community .lui-chat-day::before,
+.lui-chat-community .lui-chat-day::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.lui-chat-community .lui-bubble {
+  align-self: stretch; max-width: none; border-radius: 0; box-shadow: none;
+  padding: 2px 16px 2px 72px; line-height: 1.5;
+}
+.lui-chat-community .lui-bubble:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.lui-chat-community .lui-bubble-tail { margin-top: 14px; padding-top: 4px; }
+.lui-chat-community .lui-bubble-avatar { left: 16px; top: 6px; }
+.lui-chat-community .lui-bubble-head .lui-bubble-author { font-size: var(--fs-base); font-weight: 650; }
+.lui-chat-community .lui-chat-typing { align-self: flex-start; margin-left: 72px; padding: 8px 0; }
+.lui-chat-community .lui-chat-header { padding: 10px 16px; box-shadow: 0 1px 0 var(--border); border-bottom: 0; }
+.lui-chat-community .lui-convlist { flex-basis: 210px; border-right: 0; }
+.lui-chat-community .lui-conv { border-radius: var(--r-xs); padding: 6px 8px; gap: 8px; }
+.lui-chat-community .lui-conv[data-state="active"] { background: color-mix(in srgb, var(--text) 10%, transparent); }
+.lui-chat-community .lui-convlist-heading { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
+.lui-chat-community .lui-convlist-search { border-radius: var(--r-xs); height: 32px; }
+.lui-chat-community .lui-chat-pane { background: var(--lui-chat-wall); }
+.lui-chat-community .lui-chat-input { border-top: 0; background: var(--lui-chat-wall); padding: 0 16px 16px; }
+.lui-chat-community .lui-chat-input-box { border-radius: var(--r-md); height: 46px; }
+.lui-chat-community .lui-chat-send { background: transparent; color: var(--lui-chat-send); }
+.lui-chat-community .lui-chat-send:disabled { color: var(--text-3); }
+.lui-chat-community .lui-chat-aside { border-left: 0; background: var(--surface-2); }
 
 @media (prefers-reduced-motion: reduce) {
   .lui-chat-typing-dot { animation: none; }

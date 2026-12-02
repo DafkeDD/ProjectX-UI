@@ -133,4 +133,62 @@ describe.each([
     });
     expect(log.scrollTop).toBe(900);
   });
+
+  it.each(["workspace", "community"] as const)("look %s: avatar, naam en tijd in een kop, vervolgberichten zonder", (look) => {
+    const { container } = render(
+      <C.Chat look={look}>
+        <C.ChatMessages>
+          <C.ChatBubble author="Eva" time="09:02" avatar={<span data-testid="avatar">EJ</span>}>
+            Goeiemorgen
+          </C.ChatBubble>
+          <C.ChatBubble author="Eva" time="09:02" tail={false} avatar={<span data-testid="avatar">EJ</span>}>
+            Nog iets
+          </C.ChatBubble>
+          <C.ChatBubble from="me" time="09:21" receipt="read">
+            Top
+          </C.ChatBubble>
+        </C.ChatMessages>
+      </C.Chat>
+    );
+    expect(container.firstElementChild!.getAttribute("data-look")).toBe(look);
+    const [eerste, tweede, mijn] = Array.from(container.querySelectorAll("[data-from]"));
+    // Kop eerst, dan de tekst; de tijd staat niet nog eens in de bel.
+    expect(eerste.textContent).toBe("EJEva09:02Goeiemorgen");
+    expect(tweede.textContent).toBe("Nog iets");
+    expect(screen.getAllByTestId("avatar")).toHaveLength(1);
+    expect(mijn.textContent).toBe("09:21GelezenTop");
+  });
+
+  it("toont geen avatar in de standaardlook", () => {
+    render(
+      <C.Chat>
+        <C.ChatMessages>
+          <C.ChatBubble author="Eva" time="09:02" avatar={<span data-testid="avatar">EJ</span>}>
+            Hoi
+          </C.ChatBubble>
+        </C.ChatMessages>
+      </C.Chat>
+    );
+    expect(screen.queryByTestId("avatar")).toBeNull();
+    expect(screen.getByRole("log").textContent).toBe("EvaHoi09:02");
+  });
+
+  it("zet een gesprek zonder voorbeeldtekst op één regel, met de teller erbij", () => {
+    render(
+      <C.ConversationList aria-label="Kanalen">
+        <C.ConversationItem value="hulp" name="hulp" unread={2} />
+      </C.ConversationList>
+    );
+    const item = screen.getByRole("listitem", { name: "hulp, 2 ongelezen" });
+    expect(item.textContent).toBe("hulp2");
+  });
+
+  it("ChatAside is een aanvullende kolom", () => {
+    render(
+      <C.Chat look="community">
+        <C.ChatAside aria-label="Leden">Kobe</C.ChatAside>
+      </C.Chat>
+    );
+    expect(screen.getByRole("complementary", { name: "Leden" }).textContent).toBe("Kobe");
+  });
 });

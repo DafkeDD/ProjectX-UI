@@ -110,6 +110,7 @@ export const ICONS = {
   paperclip: "M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5",
   video: "M23 7l-7 5 7 5V7z M3 5h11a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z",
   checks: "M2 12.5l4.5 4.5L15 8.5 M11 16.5l.5.5L22 6.5",
+  hash: "M4 9h16 M4 15h16 M10 3L8 21 M16 3l-2 18",
 } as const;
 
 export type IconName = keyof typeof ICONS;

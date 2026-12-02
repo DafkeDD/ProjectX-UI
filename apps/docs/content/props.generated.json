@@ -1794,8 +1794,8 @@
       {
         "name": "look",
         "required": false,
-        "type": "\"default\" | \"messenger\"",
-        "description": "Uitzicht. \"default\" volgt het thema (accentkleur voor eigen berichten), \"messenger\" geeft groene bellen met staartje en een patroon achter het gesprek.",
+        "type": "ChatLook",
+        "description": "Uitzicht. - \"default\" volgt het thema (accentkleur voor eigen berichten). - \"messenger\": groene bellen met staartje en een patroon achter het gesprek. - \"workspace\": zakelijk teamgesprek; avatar, naam en tijd boven elke bel, paarse accenten. - \"community\": community-server; geen bellen, alles links met avatar en gekleurde naam.",
         "default": "\"default\""
       },
       {
@@ -2006,6 +2006,12 @@
         "required": false,
         "type": "React.ReactNode",
         "description": "Bijlage of afbeelding boven de tekst."
+      },
+      {
+        "name": "avatar",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Avatar naast het bericht; enkel getoond in de looks \"workspace\" en \"community\"."
       }
     ]
   },

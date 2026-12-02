@@ -176,4 +176,38 @@ test.describe("Chat", () => {
       expect(smal).toBe(breedte < 600);
     });
   }
+
+  test("Community-stijl: ledenlijst naast het kanaal, een antwoord na het typen, en kanalen wisselen", async ({ page, fouten }) => {
+    void fouten;
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/docs/componenten/chat");
+    await wachtOpPagina(page);
+    const chat = page.locator('[data-look="community"]').first();
+    await chat.scrollIntoViewIfNeeded();
+    await expect(chat.getByRole("complementary", { name: "Leden" })).toBeVisible();
+    // Berichten zonder bel: geen achtergrondkleur, de naam staat boven de tekst.
+    const eerste = chat.locator("[data-from]").first();
+    await expect(eerste).toContainText("KobeVandaag om 19:02Welkom");
+    expect(await eerste.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+    await chat.getByRole("textbox", { name: "Bericht naar #algemeen" }).fill("Ik ook!");
+    await chat.getByRole("button", { name: "Versturen" }).click();
+    await expect(chat.getByRole("status", { name: "Typt…" })).toBeVisible();
+    await expect(chat.getByRole("log")).toContainText("Nice!");
+    await chat.getByRole("listitem", { name: "hulp, 2 ongelezen" }).click();
+    await expect(chat.locator("header")).toContainText("hulp");
+    await expect(chat.getByRole("listitem", { name: "hulp" })).toHaveAttribute("aria-current", "true");
+  });
+
+  test("Teamwerk-stijl: avatar en kop boven de bel van de ander", async ({ page, fouten }) => {
+    void fouten;
+    await page.goto("/docs/componenten/chat");
+    await wachtOpPagina(page);
+    const chat = page.locator('[data-look="workspace"]').first();
+    await chat.scrollIntoViewIfNeeded();
+    const eerste = chat.locator('[data-from="them"]').first();
+    await expect(eerste).toContainText("EJEva Janssens09:02Goeiemorgen");
+    const bel = (await eerste.boundingBox())!;
+    const avatar = (await eerste.locator("> span").first().boundingBox())!;
+    expect(avatar.x + avatar.width).toBeLessThanOrEqual(bel.x);
+  });
 });

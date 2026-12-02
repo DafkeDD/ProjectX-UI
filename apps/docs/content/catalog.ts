@@ -1598,19 +1598,23 @@ export const COMPONENTS: ComponentEntry[] = [
   {
     slug: "chat",
     name: "Chat",
-    description: "Berichtenapp: lijst met gesprekken, bellen met vinkjes, typindicator en invoer.",
+    description: "Berichtenapp: gesprekken, bellen met vinkjes, typindicator en invoer, in vier looks.",
     category: "Data",
     files: ["chat.tsx", "chat.css"],
     isNew: true,
     demos: [
       { key: "chat-basic", title: "Klantgesprekken", description: "Zoeken in gesprekken, verzonden en gelezen, de ander typt en antwoordt.", align: "block", isNew: true },
       { key: "chat-messenger", title: "Messenger-stijl", description: "look=\"messenger\": groene bellen met staartje, blauwe vinkjes, groepen en een spraakknop.", align: "block", isNew: true },
+      { key: "chat-workspace", title: "Teamwerk-stijl", description: "look=\"workspace\": zakelijk teamgesprek met avatar, naam en tijd boven de bel en paarse accenten.", align: "block", isNew: true },
+      { key: "chat-community", title: "Community-stijl", description: "look=\"community\": kanalen, berichten zonder bel met gekleurde namen, en een ledenlijst in ChatAside.", align: "block", isNew: true },
     ],
     props: ["ChatProps", "ConversationListProps", "ConversationItemProps", "ChatHeaderProps", "ChatBubbleProps", "ChatInputProps"],
     notes: [
       "Onder 560px breed toont Chat één kolom: zet view op \"list\" of \"conversation\" en geef ChatHeader een onBack.",
       "De vinkjes hebben een tekst voor schermlezers: Verzonden, Afgeleverd of Gelezen.",
       "Eigen kleuren? Overschrijf --lui-chat-me, --lui-chat-them, --lui-chat-send en --lui-chat-wall op de Chat.",
+      "In de looks workspace en community krijgt het eerste bericht van een reeks avatar, naam en tijd; zet tail={false} voor de volgende berichten van dezelfde persoon.",
+      "ChatAside is een derde kolom (bv. de leden) die verdwijnt als de Chat smaller is dan 700px.",
     ],
   },
   {

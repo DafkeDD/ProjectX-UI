@@ -7,12 +7,23 @@ import { Icon } from "../icons/icon";
 /* Chat — de omhulling                                                 */
 /* ------------------------------------------------------------------ */
 
+export type ChatLook = "default" | "messenger" | "workspace" | "community";
+
+/* De look bepaalt ook de opbouw van een bericht (tijd in de bel of in een kop erboven). */
+const ChatLookContext = React.createContext<ChatLook>("default");
+
+/** Looks waarin een bericht een kop heeft met naam en tijd, en een avatar ernaast. */
+const MET_KOP: ChatLook[] = ["workspace", "community"];
+
 export interface ChatProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
-   * Uitzicht. "default" volgt het thema (accentkleur voor eigen berichten),
-   * "messenger" geeft groene bellen met staartje en een patroon achter het gesprek.
+   * Uitzicht.
+   * - "default" volgt het thema (accentkleur voor eigen berichten).
+   * - "messenger": groene bellen met staartje en een patroon achter het gesprek.
+   * - "workspace": zakelijk teamgesprek; avatar, naam en tijd boven elke bel, paarse accenten.
+   * - "community": community-server; geen bellen, alles links met avatar en gekleurde naam.
    */
-  look?: "default" | "messenger";
+  look?: ChatLook;
   /**
    * Wat een smalle Chat (onder 560px breed) toont: de lijst of het gesprek.
    * Breder staan ze altijd naast elkaar.
@@ -26,14 +37,30 @@ export const Chat = React.forwardRef<HTMLDivElement, ChatProps>(function Chat(
   ref
 ) {
   return (
-    <div
-      ref={ref}
-      data-look={look}
-      data-view={view}
-      className={cn("lui-chat", look === "messenger" && "lui-chat-messenger", className)}
-      {...rest}
-    />
+    <ChatLookContext.Provider value={look}>
+      <div
+        ref={ref}
+        data-look={look}
+        data-view={view}
+        className={cn(
+          "lui-chat",
+          look === "messenger" && "lui-chat-messenger",
+          look === "workspace" && "lui-chat-workspace",
+          look === "community" && "lui-chat-community",
+          className
+        )}
+        {...rest}
+      />
+    </ChatLookContext.Provider>
   );
+});
+
+/** ChatAside — derde kolom, bijvoorbeeld de leden; verdwijnt als de Chat smaller is dan 700px. */
+export const ChatAside = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(function ChatAside(
+  { className, ...rest },
+  ref
+) {
+  return <aside ref={ref} className={cn("lui-chat-aside", className)} {...rest} />;
 });
 
 /** ChatPane — de rechterkolom: ChatHeader, ChatMessages en ChatInput onder elkaar. */
@@ -165,6 +192,9 @@ export const ConversationItem = React.forwardRef<HTMLButtonElement, Conversation
   const tekst = `${name} ${typeof preview === "string" ? preview : ""}`.toLowerCase();
   const zichtbaar = !context.query.trim() || tekst.includes(context.query.trim().toLowerCase());
   const label = unread ? `${name}, ${unread} ongelezen` : name;
+  // Zonder voorbeeldtekst (bv. een kanaal) blijft alles op één regel, met de teller rechts.
+  const tweeRegels = Boolean(preview || receipt);
+  const teller = unread ? <span className={cn("lui-conv-unread", muted && "lui-conv-unread-muted")}>{unread}</span> : null;
 
   return (
     <button
@@ -188,14 +218,17 @@ export const ConversationItem = React.forwardRef<HTMLButtonElement, Conversation
         <span className="lui-conv-top">
           <span className="lui-conv-name">{name}</span>
           {time && <span className={cn("lui-conv-time", unread && !muted && "lui-conv-time-unread")}>{time}</span>}
+          {!tweeRegels && teller}
         </span>
-        <span className="lui-conv-bottom">
-          <span className="lui-conv-preview">
-            {receipt && <ReceiptIcon receipt={receipt} />}
-            {preview}
+        {tweeRegels && (
+          <span className="lui-conv-bottom">
+            <span className="lui-conv-preview">
+              {receipt && <ReceiptIcon receipt={receipt} />}
+              {preview}
+            </span>
+            {teller}
           </span>
-          {unread ? <span className={cn("lui-conv-unread", muted && "lui-conv-unread-muted")}>{unread}</span> : null}
-        </span>
+        )}
       </span>
     </button>
   );
@@ -323,28 +356,45 @@ export interface ChatBubbleProps extends React.HTMLAttributes<HTMLDivElement> {
   tail?: boolean;
   /** Bijlage of afbeelding boven de tekst. */
   media?: React.ReactNode;
+  /** Avatar naast het bericht; enkel getoond in de looks "workspace" en "community". */
+  avatar?: React.ReactNode;
 }
 
 /** ChatBubble — één bericht, met tijd en vinkjes rechtsonder in de bel. */
 export const ChatBubble = React.forwardRef<HTMLDivElement, ChatBubbleProps>(function ChatBubble(
-  { from = "them", time, receipt, author, tail = true, media, className, children, ...rest },
+  { from = "them", time, receipt, author, tail = true, media, avatar, className, children, ...rest },
   ref
 ) {
+  const look = React.useContext(ChatLookContext);
+  const metKop = MET_KOP.includes(look);
+  // Met kop: het eerste bericht van een reeks (tail) krijgt avatar, naam en tijd; de rest schuift mee in.
+  const kop = metKop && tail && (author || time);
+  const vinkjes = from === "me" && receipt && <ReceiptIcon receipt={receipt} />;
+
   return (
     <div
       ref={ref}
       data-from={from}
-      className={cn("lui-bubble", `lui-bubble-${from}`, tail && "lui-bubble-tail", className)}
+      className={cn("lui-bubble", `lui-bubble-${from}`, tail && "lui-bubble-tail", metKop && avatar && "lui-bubble-has-avatar", className)}
       {...rest}
     >
-      {author && <span className="lui-bubble-author">{author}</span>}
+      {metKop && tail && avatar && <span className="lui-bubble-avatar">{avatar}</span>}
+      {kop ? (
+        <span className="lui-bubble-head">
+          {author && <span className="lui-bubble-author">{author}</span>}
+          {time && <time className="lui-bubble-time">{time}</time>}
+          {vinkjes}
+        </span>
+      ) : (
+        !metKop && author && <span className="lui-bubble-author">{author}</span>
+      )}
       {media && <div className="lui-bubble-media">{media}</div>}
       <div className="lui-bubble-text">
         {children}
-        {(time || receipt) && (
+        {!metKop && (time || receipt) && (
           <span className="lui-bubble-meta">
             {time && <time className="lui-bubble-time">{time}</time>}
-            {from === "me" && receipt && <ReceiptIcon receipt={receipt} />}
+            {vinkjes}
           </span>
         )}
       </div>
