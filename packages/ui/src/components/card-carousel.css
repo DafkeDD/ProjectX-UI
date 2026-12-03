@@ -45,8 +45,11 @@
    en wordt alleen op de bladeren (face, strook) doorzichtigheid gezet. */
 .lui-cc-fold .lui-cc-slide { opacity: 1; }
 .lui-cc-fold .lui-cc-slide[data-hidden] { visibility: hidden; }
-/* Zodra de kaart buigt, nemen de stroken het over van de echte kaart. */
-.lui-cc-fold .lui-cc-face { opacity: clamp(0, calc(1 - var(--lui-cc-bend) * 40), 1); }
+/* Zodra de kaart buigt, nemen de stroken het over van de echte kaart. Die wissel
+   gebeurt in één keer (round(up …) is 1 zodra er ook maar een beetje buiging is):
+   een geleidelijke overgang maakte kaart én stroken halfdoorzichtig, waardoor de
+   kaart erachter door de voorste scheen. */
+.lui-cc-fold .lui-cc-face { opacity: calc(1 - round(up, var(--lui-cc-bend), 1)); }
 .lui-cc-strips {
   position: absolute; inset: 0; pointer-events: none;
   transform-style: preserve-3d;
@@ -61,7 +64,7 @@
   left: calc(var(--lui-cc-s) * 100cqw / 12 - 1px);
   width: calc(100cqw / 12 + 2px); overflow: hidden;
   --lui-cc-t: max(calc(var(--lui-cc-bend) * .8), .0001);
-  opacity: clamp(0, calc(var(--lui-cc-bend) * 40), 1);
+  opacity: round(up, var(--lui-cc-bend), 1);
   transform:
     translateX(calc((sin(calc(var(--lui-cc-u) * var(--lui-cc-t) * 1rad)) / (2 * var(--lui-cc-t)) - var(--lui-cc-u) / 2) * 100cqw))
     translateZ(calc((cos(calc(var(--lui-cc-u) * var(--lui-cc-t) * 1rad)) - 1) / (2 * var(--lui-cc-t)) * 100cqw))

@@ -1,5 +1,5 @@
 /** Interactie die alleen in een echte browser te zien is. */
-import { expect, test, wachtOpPagina } from "./helpers";
+import { VARIANTEN, expect, test, wachtOpPagina, zetVoorkeuren } from "./helpers";
 
 test.describe("Dock radiaal", () => {
   test("icoon onder de muis groeit, de middenknop klapt het menu dicht", async ({ page, fouten }) => {
@@ -78,6 +78,34 @@ test.describe("CardCarousel", () => {
     await carrousel.getByRole("button", { name: "Volgende kaart" }).click();
     await expect(carrousel.getByRole("group")).toHaveAccessibleName("Kaart 3 van 4");
   });
+
+  for (const variant of VARIANTEN.filter((v) => v.framework === "react")) {
+    test(`Fold (${variant.style}): tijdens het verschuiven is een kaart nooit doorzichtig`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant });
+      await page.goto("/docs/componenten/card-carousel");
+      await wachtOpPagina(page);
+      const carrousel = page.locator('[data-effect="fold"]').first();
+      await carrousel.scrollIntoViewIfNeeded();
+      // Halfdoorzichtige stroken of een halfdoorzichtige kaart lieten de kaart erachter door de voorste schijnen.
+      await carrousel.getByRole("button", { name: "Volgende kaart" }).click();
+      const metingen = await carrousel.evaluate(async (el) => {
+        const uit: string[] = [];
+        const start = performance.now();
+        while (performance.now() - start < 900) {
+          await new Promise(requestAnimationFrame);
+          for (const slide of Array.from(el.querySelectorAll<HTMLElement>("[data-lui-cc-slide]"))) {
+            const strook = getComputedStyle(slide.lastElementChild!.firstElementChild!).opacity;
+            const kaart = getComputedStyle(slide.firstElementChild!).opacity;
+            if (Number(strook) > 0 && Number(strook) < 1) uit.push(`strook ${strook}`);
+            if (Number(kaart) > 0 && Number(kaart) < 1 && Number(strook) < 1) uit.push(`kaart ${kaart} zonder stroken`);
+          }
+        }
+        return uit;
+      });
+      expect(metingen).toEqual([]);
+    });
+  }
 
   test("Dust: na een wissel tekent het canvas gekleurde deeltjes", async ({ page, fouten }) => {
     void fouten;
