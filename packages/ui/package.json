@@ -1,6 +1,6 @@
 {
   "name": "@projectx/ui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "ProjectX UI — een volledig eigen component library. Geen shadcn, geen Radix, geen externe UI-dependencies.",
   "type": "module",
