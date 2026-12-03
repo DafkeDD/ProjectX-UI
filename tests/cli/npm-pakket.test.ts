@@ -62,4 +62,15 @@ describe("npm-pakket projectx-ui", () => {
     expect(cli("add", "button", "--yes").status).toBe(0);
     expect(existsSync(join(project, "components/ui/button.tsx"))).toBe(true);
   }, 60_000);
+
+  it("de release-workflow publiceert precies het pakket dat npm pack maakt", () => {
+    const workflow = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
+    expect(workflow).toMatch(/id-token: write/);
+    expect(workflow).toContain("cp -r registry packages/cli/registry");
+    expect(workflow).toContain('PAKKET="projectx-ui-$VERSION.tgz"');
+    expect(workflow).toMatch(/npm publish "\$PAKKET" --access public --provenance/);
+    // Nooit een versie twee keer proberen, en geen token in de logs.
+    expect(workflow).toContain('npm view "projectx-ui@$VERSION" version');
+    expect(workflow).toContain("NPM_TOKEN: ${{ secrets.NPM_TOKEN }}");
+  });
 });

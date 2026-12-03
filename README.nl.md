@@ -69,7 +69,8 @@ projectx-ui/
 
 ## In een ander project gebruiken
 
-Zolang de CLI niet op npm staat, koppel je hem eenmalig vanuit deze repo:
+De CLI staat op npm als [`projectx-ui`](https://www.npmjs.com/package/projectx-ui), met de registry in het pakket.
+Wil je tegen de nieuwste `developer` werken, koppel hem dan eenmalig vanuit deze repo:
 
 ```bash
 cd packages/cli && npm link            # daarna werkt `projectx-ui` overal op je machine
@@ -373,6 +374,17 @@ Open daarna een pull request `developer → main` en merge die. De workflow
 automatisch gegenereerde release notes, de registry (`projectx-ui-registry-vX.Y.Z.tar.gz`)
 en het CLI-pakket (`projectx-ui-X.Y.Z.tgz`). Bestaat de tag al omdat je vergat de versie
 te verhogen, dan slaat de workflow de release over met een waarschuwing.
+
+### De CLI op npm
+
+Dezelfde workflow zet dat `projectx-ui-X.Y.Z.tgz` op npm (met provenance), tenzij die versie er al staat.
+
+- **De eerste keer:** maak op npmjs.com een *granular access token* (Read and write, alle pakketten, *bypass 2FA*,
+  korte geldigheid) en bewaar het in GitHub onder *Settings → Secrets and variables → Actions* als `NPM_TOKEN`.
+  Zonder dat geheim, en zolang het pakket nog niet bestaat, slaat de workflow npm over met een waarschuwing.
+- **Na de eerste publicatie:** open op npmjs.com het pakket → *Settings → Trusted Publisher* → GitHub Actions,
+  met `DafkeDD`, `ProjectX-UI` en `release.yml`. Verwijder daarna het token op npmjs.com en het geheim `NPM_TOKEN`:
+  vanaf dan publiceert de workflow via OIDC, zonder token.
 
 Na de release zet je `developer` gelijk met `main` (fast-forward, geen extra merge-commit):
 

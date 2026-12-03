@@ -1,4 +1,5 @@
-# Maakt een GitHub-release zodra er naar main gemerged wordt.
+# Maakt een GitHub-release zodra er naar main gemerged wordt, en zet de CLI
+# `projectx-ui` (met de registry erin) op npm.
 # Het versienummer komt uit package.json (root). Bestaat de tag vX.Y.Z al,
 # dan wordt er niets gereleased: verhoog eerst de versie op developer
 # met `npm run version:patch` (of :minor / :major).
@@ -15,6 +16,8 @@ concurrency:
 
 permissions:
   contents: write
+  # Voor npm: trusted publishing (OIDC) en de provenance-vermelding op npmjs.com.
+  id-token: write
 
 jobs:
   release:
@@ -77,3 +80,28 @@ jobs:
             projectx-ui-registry-$TAG.tar.gz \
             projectx-ui-*.tgz \
             projectx-ui-docs-site-$TAG.zip
+
+      # npm: de eerste keer met het geheim NPM_TOKEN, daarna via trusted publishing
+      # (npmjs.com → pakket projectx-ui → Settings → Trusted Publisher: GitHub Actions,
+      # DafkeDD / ProjectX-UI / release.yml). Dan mag NPM_TOKEN weg. Zie README.
+      - name: CLI op npm publiceren
+        if: steps.version.outputs.exists == 'false'
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TAG_VERSION: ${{ steps.version.outputs.tag }}
+        run: |
+          VERSION=${TAG_VERSION#v}
+          PAKKET="projectx-ui-$VERSION.tgz"
+          if npm view "projectx-ui@$VERSION" version >/dev/null 2>&1; then
+            echo "projectx-ui@$VERSION staat al op npm — overgeslagen."
+            exit 0
+          fi
+          # Trusted publishing heeft npm 11.5.1 of nieuwer nodig.
+          npm install -g npm@11 --no-fund --no-audit
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
+          elif ! npm view projectx-ui name >/dev/null 2>&1; then
+            echo "::warning::projectx-ui staat nog niet op npm en het geheim NPM_TOKEN ontbreekt — niet gepubliceerd. Zie README, 'De CLI op npm zetten'."
+            exit 0
+          fi
+          npm publish "$PAKKET" --access public --provenance
