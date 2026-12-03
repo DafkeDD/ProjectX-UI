@@ -91,7 +91,10 @@ async function loadRegistry(explicit) {
   const candidates = [
     explicit,
     process.env.PROJECTX_UI_REGISTRY,
-    findUp("registry/index.json"),
+    // Een registry/ hoger in de mappenboom telt alleen als het de onze is: een
+    // project kan zelf een registry/index.json hebben die niets met ons te maken heeft.
+    findUp("registry/index.json", isOnzeRegistry),
+    // Het npm-pakket levert de registry mee naast bin/.
     join(here, "../registry/index.json"),
     // Ook buiten de monorepo (bv. na `npm link`): de registry naast deze CLI.
     join(here, "../../../registry/index.json"),
@@ -114,11 +117,19 @@ async function loadRegistry(explicit) {
   return null;
 }
 
-function findUp(relative) {
+function isOnzeRegistry(path) {
+  try {
+    return JSON.parse(readFileSync(path, "utf8")).name === "projectx-ui";
+  } catch {
+    return false;
+  }
+}
+
+function findUp(relative, accept = () => true) {
   let dir = cwd;
   for (let depth = 0; depth < 8; depth += 1) {
     const candidate = join(dir, relative);
-    if (existsSync(candidate)) return candidate;
+    if (existsSync(candidate) && accept(candidate)) return candidate;
     const parent = dirname(dir);
     if (parent === dir) break;
     dir = parent;
