@@ -26,4 +26,41 @@ test.describe("mobiel", () => {
     await knop.click();
     await expect(page.locator("a[href='/docs/componenten/button']").first()).toBeVisible();
   });
+
+  test("de open navigatie gaat weer dicht: sluitknop, klik ernaast, Escape en na een keuze", async ({ page }) => {
+    await page.goto("/docs");
+    await wachtOpPagina(page);
+    const nav = page.getByRole("navigation", { name: "Documentatie" });
+    const openen = page.getByRole("button", { name: "Navigatie openen" });
+    const binnenBeeld = async () => {
+      const vak = await nav.boundingBox();
+      return vak !== null && vak.x + vak.width > 1;
+    };
+
+    await openen.click();
+    await expect.poll(binnenBeeld).toBe(true);
+    // 1. De sluitknop in de navigatie.
+    await nav.getByRole("button", { name: "Navigatie sluiten" }).click();
+    await expect.poll(binnenBeeld).toBe(false);
+
+    // 2. Een tik op de verduisterde pagina ernaast.
+    await openen.click();
+    await expect.poll(binnenBeeld).toBe(true);
+    const breedte = page.viewportSize()!.width;
+    await page.mouse.click(breedte - 10, 400);
+    await expect.poll(binnenBeeld).toBe(false);
+
+    // 3. Escape.
+    await openen.click();
+    await expect.poll(binnenBeeld).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect.poll(binnenBeeld).toBe(false);
+
+    // 4. Een pagina kiezen sluit de navigatie ook.
+    await openen.click();
+    await expect.poll(binnenBeeld).toBe(true);
+    await nav.locator("a[href='/docs/componenten/button']").first().click();
+    await expect(page).toHaveURL(/\/docs\/componenten\/button$/);
+    await expect.poll(binnenBeeld).toBe(false);
+  });
 });

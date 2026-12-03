@@ -4,6 +4,8 @@
     "description": "Een volledig eigen React component library op basis van het ProjectX UI-design. Geen shadcn, geen Radix, geen externe UI-dependencies."
   },
   "nav": {
+    "label": "Documentatie",
+    "close": "Navigatie sluiten",
     "subtitle": "Design system",
     "search": "Zoek component…",
     "start": "Aan de slag",

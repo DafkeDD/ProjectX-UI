@@ -4,6 +4,8 @@
     "description": "Une bibliothèque de composants React entièrement maison, basée sur le design ProjectX UI. Pas de shadcn, pas de Radix, aucune dépendance UI externe."
   },
   "nav": {
+    "label": "Documentation",
+    "close": "Fermer la navigation",
     "subtitle": "Design system",
     "search": "Rechercher un composant…",
     "start": "Pour commencer",
