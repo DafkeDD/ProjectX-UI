@@ -149,6 +149,35 @@ test.describe("CardCarousel", () => {
     });
   }
 
+  for (const variant of VARIANTEN.filter((v) => v.framework === "react")) {
+    test(`Fold (${variant.style}): de echte kaart komt terug terwijl hij nog schuift, niet na afloop`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant });
+      await page.goto("/docs/componenten/card-carousel");
+      await wachtOpPagina(page);
+      const carrousel = page.locator('[data-effect="fold"]').first();
+      await carrousel.scrollIntoViewIfNeeded();
+      await carrousel.getByRole("button", { name: "Volgende kaart" }).click();
+      // Wisselen de stroken pas op het einde naar de echte kaart, dan verspringt de tekst
+      // een fractie nadat alles stilstaat. Die wissel moet vallen terwijl de kaart nog beweegt.
+      const { terug, stil } = await carrousel.evaluate(async (el) => {
+        const start = performance.now();
+        let terug = -1;
+        let stil = -1;
+        while (performance.now() - start < 1200 && stil < 0) {
+          await new Promise(requestAnimationFrame);
+          const actief = el.querySelector<HTMLElement>("[data-active]")!;
+          const nu = performance.now() - start;
+          if (terug < 0 && getComputedStyle(actief.firstElementChild!).opacity === "1") terug = nu;
+          if (actief.getAnimations().filter((a) => a.playState === "running").length === 0) stil = nu;
+        }
+        return { terug, stil };
+      });
+      expect(terug).toBeGreaterThan(0);
+      expect(stil - terug, JSON.stringify({ terug, stil })).toBeGreaterThan(150);
+    });
+  }
+
   test("Dust: na een wissel tekent het canvas gekleurde deeltjes", async ({ page, fouten }) => {
     void fouten;
     await page.goto("/docs/componenten/card-carousel");
