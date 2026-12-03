@@ -84,8 +84,9 @@ jobs:
       # npm: de eerste keer met het geheim NPM_TOKEN, daarna via trusted publishing
       # (npmjs.com → pakket projectx-ui → Settings → Trusted Publisher: GitHub Actions,
       # DafkeDD / ProjectX-UI / release.yml). Dan mag NPM_TOKEN weg. Zie README.
+      # Draait ook als de GitHub-release al bestaat: mislukte npm-publicatie wordt zo bij
+      # de volgende push naar main (of via "Run workflow") alsnog ingehaald.
       - name: CLI op npm publiceren
-        if: steps.version.outputs.exists == 'false'
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           TAG_VERSION: ${{ steps.version.outputs.tag }}
@@ -97,6 +98,10 @@ jobs:
             exit 0
           fi
           # Trusted publishing heeft npm 11.5.1 of nieuwer nodig.
+          if [ ! -f "$PAKKET" ]; then
+            rm -rf packages/cli/registry && cp -r registry packages/cli/registry
+            (cd packages/cli && npm pack --pack-destination ../..)
+          fi
           npm install -g npm@11 --no-fund --no-audit
           if [ -n "$NPM_TOKEN" ]; then
             echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
