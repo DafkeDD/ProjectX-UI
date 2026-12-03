@@ -20,6 +20,8 @@
     "version:major": "node scripts/bump-version.mjs major",
     "themes": "node scripts/build-themes.mjs",
     "html": "node scripts/build-html.mjs",
+    "deploy:pack": "npm run build && node scripts/pack-docs.mjs",
+    "deploy:start": "node deploy/projectx-docs/app.js",
     "test:e2e": "npm run build && playwright test",
     "test:e2e:snel": "playwright test",
     "test:e2e:install": "playwright install chromium"

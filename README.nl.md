@@ -312,6 +312,30 @@ Bij elke release: eerst alle vlaggen weghalen, daarna alleen de componenten van 
 
 ---
 
+## Docs-site zelf hosten
+
+De docs-site is een gewone Next.js-app en draait op elke hosting met Node.js 20 of nieuwer
+(bijvoorbeeld DirectAdmin of cPanel "Setup Node.js App"). `next.config.mjs` bouwt een
+zelfstandige (standalone) versie, dus op de hosting is geen `npm install` nodig.
+
+```bash
+npm run deploy:pack     # build + deploy/projectx-docs/ en deploy/projectx-docs.zip
+npm run deploy:start    # het pakket lokaal proberen op http://localhost:3000
+```
+
+Het pakket bevat `app.js` (het opstartbestand), `LEESMIJ.txt` en `site/` (server, `node_modules`,
+statische bestanden). Op de hosting:
+
+1. Upload de zip naar de toepassingsroot (bv. `/home/<gebruiker>/projectx-docs`) en pak hem daar uit.
+2. In het Node.js-paneel: Node.js-versie 20 of hoger, modus **Productie**, opstartbestand **`app.js`**,
+   toepassings-URL bv. `docs.voorbeeld.be` (een subdomein of de hoofdmap van een domein, geen submap).
+3. Klik niet op "Run NPM Install": alles zit al in `site/`.
+4. Herstart de app. Bij een update: nieuwe zip uploaden en uitpakken, dan herstarten.
+
+Elke GitHub-release bevat het pakket ook als `projectx-ui-docs-site-vX.Y.Z.zip`.
+
+---
+
 ## Tests
 
 | Waar | Wat |

@@ -61,6 +61,8 @@ jobs:
           tar -czf "projectx-ui-registry-$TAG.tar.gz" registry
           cp -r registry packages/cli/registry
           (cd packages/cli && npm pack --pack-destination ../..)
+          # Docs-site voor eigen hosting (zie README, "Docs-site zelf hosten").
+          node scripts/pack-docs.mjs --uit "projectx-ui-docs-site-$TAG"
 
       - name: GitHub-release maken
         if: steps.version.outputs.exists == 'false'
@@ -73,4 +75,5 @@ jobs:
             --title "ProjectX UI $TAG" \
             --generate-notes \
             projectx-ui-registry-$TAG.tar.gz \
-            projectx-ui-*.tgz
+            projectx-ui-*.tgz \
+            projectx-ui-docs-site-$TAG.zip
