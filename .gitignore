@@ -20,3 +20,6 @@ apps/docs/lib/ui-tailwind-motion.ts
 playwright-report
 test-results
 deploy
+
+# registry-kopie die de release-workflow in het npm-pakket van de CLI legt
+packages/cli/registry

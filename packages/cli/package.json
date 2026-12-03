@@ -1,8 +1,24 @@
 {
   "name": "projectx-ui",
   "version": "0.2.0",
-  "private": true,
-  "description": "CLI die ProjectX UI-componenten in je project kopieert. Nul dependencies.",
+  "description": "CLI die ProjectX UI-componenten in je project kopieert (React of HTML, plain CSS of Tailwind). Nul dependencies.",
+  "keywords": [
+    "projectx-ui",
+    "ui",
+    "components",
+    "react",
+    "tailwind",
+    "cli"
+  ],
+  "homepage": "https://ui.dafkedd.be",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DafkeDD/ProjectX-UI.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/DafkeDD/ProjectX-UI/issues"
+  },
   "type": "module",
   "bin": {
     "projectx-ui": "./bin/projectx-ui.mjs"
@@ -13,5 +29,8 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
