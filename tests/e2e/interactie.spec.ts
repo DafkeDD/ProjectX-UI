@@ -107,6 +107,48 @@ test.describe("CardCarousel", () => {
     });
   }
 
+  for (const variant of VARIANTEN.filter((v) => v.framework === "react")) {
+    test(`Fold (${variant.style}): de schaduw blijft onder de kaart tijdens het verschuiven`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant });
+      await page.goto("/docs/componenten/card-carousel");
+      await wachtOpPagina(page);
+      const carrousel = page.locator('[data-effect="fold"]').first();
+      await carrousel.scrollIntoViewIfNeeded();
+      const schaduw = (slide: Element) => {
+        const stijl = getComputedStyle(slide.lastElementChild!, "::before");
+        return { opacity: Number(stijl.opacity), shadow: stijl.boxShadow };
+      };
+      // In rust heeft alleen de echte kaart een schaduw: geen dubbele schaduw.
+      const rust = await carrousel.evaluate((el, fn) => {
+        const meet = new Function(`return (${fn})`)() as typeof schaduw;
+        return meet(el.querySelector("[data-active]")!);
+      }, schaduw.toString());
+      expect(rust.shadow === "none" ? 0 : rust.opacity).toBe(0);
+      await carrousel.getByRole("button", { name: "Volgende kaart" }).click();
+      // Onderweg, terwijl de stroken de kaart vervangen, staat er wel een schaduw onder.
+      const onderweg = await carrousel.evaluate(async (el, fn) => {
+        const meet = new Function(`return (${fn})`)() as typeof schaduw;
+        const uit: number[] = [];
+        const start = performance.now();
+        while (performance.now() - start < 900) {
+          await new Promise(requestAnimationFrame);
+          const actief = el.querySelector<HTMLElement>("[data-active]")!;
+          const kaartWeg = getComputedStyle(actief.firstElementChild!).opacity === "0";
+          const buiging = Number(getComputedStyle(actief).getPropertyValue("--lui-cc-bend"));
+          // Het laatste stuk: de kaart is bijna recht maar nog niet terug.
+          if (kaartWeg && buiging < 0.2) {
+            const m = meet(actief);
+            uit.push(m.shadow === "none" ? 0 : m.opacity);
+          }
+        }
+        return uit;
+      }, schaduw.toString());
+      expect(onderweg.length).toBeGreaterThan(3);
+      expect(Math.min(...onderweg)).toBeGreaterThan(0.5);
+    });
+  }
+
   test("Dust: na een wissel tekent het canvas gekleurde deeltjes", async ({ page, fouten }) => {
     void fouten;
     await page.goto("/docs/componenten/card-carousel");

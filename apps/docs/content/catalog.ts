@@ -1504,6 +1504,7 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
     props: ["CardCarouselProps", "GradientCardProps"],
     notes: [
+      "Fold: tijdens het buigen ligt er een losse schaduw onder de kaart. Eigen kaartinhoud? Zet --lui-cc-shadow en --lui-cc-radius gelijk aan de schaduw en hoekafronding van je kaart.",
       "Bedienen kan met de knoppen, de stippen, de pijltjestoetsen, vegen of een klik op een buurkaart.",
       "effect=\"slide\" (standaard) schuift en verkleint; \"fold\" buigt de buren met acht verticale stroken; \"dust\" tekent deeltjes op een canvas dat alleen loopt zolang het in beeld is.",
       "GradientCard haalt zijn kleurverloop uit de thematokens (tone amber, blue, green, violet, red of accent); de deeltjes van Dust nemen die kleuren over.",

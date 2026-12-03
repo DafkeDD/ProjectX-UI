@@ -54,6 +54,16 @@
   position: absolute; inset: 0; pointer-events: none;
   transform-style: preserve-3d;
 }
+/* De stroken knippen de schaduw van de kaart weg (overflow: hidden). Daarom ligt er
+   een losse schaduw onder: alleen zolang de stroken de kaart vervangen, en ze vervaagt
+   naarmate de kaart verder buigt (een gebogen kaart staat achteraan).
+   Eigen kaart? Zet --lui-cc-shadow en --lui-cc-radius op de CardCarousel. */
+.lui-cc-strips::before {
+  content: ""; position: absolute; inset: 0;
+  border-radius: var(--lui-cc-radius, var(--r-2xl));
+  box-shadow: var(--lui-cc-shadow, var(--sh-lg));
+  opacity: calc(round(up, var(--lui-cc-bend), 1) * clamp(0, 1 - var(--lui-cc-bend) * 2, 1));
+}
 /* Elke strook ligt op een cilinder: hoek θ = u·Θ, met Θ de buiging (in radialen).
    Zo sluiten de stroken naadloos aan, hoe ver de kaart ook buigt.
    100cqw is de breedte van de kaart (de slide is een container). */
