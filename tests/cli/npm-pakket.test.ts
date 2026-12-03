@@ -73,4 +73,12 @@ describe("npm-pakket projectx-ui", () => {
     expect(workflow).toContain('npm view "projectx-ui@$VERSION" version');
     expect(workflow).toContain("NPM_TOKEN: ${{ secrets.NPM_TOKEN }}");
   });
+
+  it("de npm-stap hangt niet af van een nieuwe tag, zodat een mislukte publicatie ingehaald wordt", () => {
+    const workflow = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
+    const stap = workflow.slice(workflow.indexOf("- name: CLI op npm publiceren"));
+    expect(stap.split("run: |")[0]).not.toContain("if:");
+    // Bestaat de release al, dan is er nog geen pakket: de stap maakt het zelf.
+    expect(stap).toContain("npm pack --pack-destination ../..");
+  });
 });
