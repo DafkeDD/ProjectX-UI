@@ -69,7 +69,8 @@ projectx-ui/
 
 ## Using it in another project
 
-As long as the CLI isn't published on npm, link it once from this repo:
+The CLI is published on npm as [`projectx-ui`](https://www.npmjs.com/package/projectx-ui), with the registry inside
+the package. To work against the latest `developer` instead, link it once from this repo:
 
 ```bash
 cd packages/cli && npm link            # after this, `projectx-ui` works anywhere on your machine
@@ -311,6 +312,30 @@ On every release: first remove all flags, then label only the components of that
 
 ---
 
+## Hosting the docs site
+
+The docs site is a normal Next.js app and runs on any host with Node.js 20 or newer
+(for example DirectAdmin or cPanel "Setup Node.js App"). `next.config.mjs` builds a
+standalone version, so the host needs no `npm install`.
+
+```bash
+npm run deploy:pack     # build + deploy/projectx-docs/ and deploy/projectx-docs.zip
+npm run deploy:start    # try the package locally on http://localhost:3000
+```
+
+The package contains `app.js` (the startup file), `LEESMIJ.txt` and `site/` (server, `node_modules`,
+static files). On the host:
+
+1. Upload the zip to the application root (e.g. `/home/<user>/projectx-docs`) and extract it there.
+2. In the Node.js panel: Node.js version 20 or higher, mode **Production**, startup file **`app.js`**,
+   application URL e.g. `docs.example.com` (a subdomain or the root of a domain, not a subfolder).
+3. Do not click "Run NPM Install": everything is already in `site/`.
+4. Restart the app. After an update: upload and extract the new zip, then restart.
+
+Every GitHub release also carries the package as `projectx-ui-docs-site-vX.Y.Z.zip`.
+
+---
+
 ## Tests
 
 | Where | What |
@@ -348,6 +373,17 @@ Then open a pull request `developer → main` and merge it. The workflow
 auto-generated release notes, the registry (`projectx-ui-registry-vX.Y.Z.tar.gz`)
 and the CLI package (`projectx-ui-X.Y.Z.tgz`). If the tag already exists because you forgot to bump
 the version, the workflow skips the release with a warning.
+
+### The CLI on npm
+
+The same workflow publishes that `projectx-ui-X.Y.Z.tgz` to npm (with provenance), unless that version is already there.
+
+- **First time:** on npmjs.com create a *granular access token* (Read and write, all packages, *bypass 2FA*,
+  short expiry) and store it in GitHub under *Settings → Secrets and variables → Actions* as `NPM_TOKEN`.
+  Without that secret and as long as the package doesn't exist yet, the workflow skips npm with a warning.
+- **After the first publish:** on npmjs.com open the package → *Settings → Trusted Publisher* → GitHub Actions,
+  with `DafkeDD`, `ProjectX-UI` and `release.yml`. Then delete the token on npmjs.com and the `NPM_TOKEN` secret:
+  from then on the workflow publishes via OIDC, without a token.
 
 After the release, bring `developer` level with `main` (fast-forward, no extra merge commit):
 

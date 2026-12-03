@@ -323,3 +323,14 @@ describe("foutafhandeling", () => {
     expect(run("add", "button", "--yes", "--registry", join(dir, "bestaat/niet/index.json")).code).not.toBe(0);
   });
 });
+
+describe("registry zoeken", () => {
+  it("negeert een registry/index.json van het project zelf die niet van ProjectX UI is", () => {
+    mkdirSync(join(dir, "registry"), { recursive: true });
+    writeFileSync(join(dir, "registry/index.json"), '{ "name": "iets-anders", "components": [] }\n');
+    run("init", "--yes");
+    const { code } = run("add", "button", "--yes");
+    expect(code).toBe(0);
+    expect(existsSync(ui("button.tsx"))).toBe(true);
+  });
+});
