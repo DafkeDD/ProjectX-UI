@@ -45,7 +45,7 @@ export default function Demo() {
         <Button size="sm" variant="secondary" icon={<Icon name="download" />}>Exporteren</Button>
       </TableToolbar>
 
-      <Table>
+      <Table stack>
         <TableHeader>
           <TableRow>
             <TableHead sortable sorted={sort.key === "naam" && sort.dir} onClick={() => toggle("naam")}>Tenant</TableHead>
@@ -64,12 +64,12 @@ export default function Demo() {
                   {rij.naam}
                 </span>
               </TableCell>
-              <TableCell>{rij.contact}</TableCell>
-              <TableCell align="right">{rij.seats}</TableCell>
-              <TableCell>
+              <TableCell label="Contact">{rij.contact}</TableCell>
+              <TableCell label="Seats" align="right">{rij.seats}</TableCell>
+              <TableCell label="Status">
                 <Badge tone={TONEN[rij.status as keyof typeof TONEN]} dot>{rij.status}</Badge>
               </TableCell>
-              <TableCell align="right">€ {rij.bedrag.toLocaleString("nl-BE")}</TableCell>
+              <TableCell label="Per maand" align="right">€ {rij.bedrag.toLocaleString("nl-BE")}</TableCell>
             </TableRow>
           ))}
         </TableBody>

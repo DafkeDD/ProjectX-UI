@@ -457,6 +457,7 @@ export const COMPONENTS: ComponentEntry[] = [
     notes: [
       "striped geeft om de andere rij een lichte achtergrond; stickyHeader laat de kop staan zodra je maxHeight meegeeft.",
       "Een selectiekolom maak je met een gewone Checkbox in de eerste cel — zo blijft de logica bij jou.",
+      "stack maakt de tabel gsm-vriendelijk: op een plek van 560px of smaller wordt elke rij een kaartje met de cellen onder elkaar. Geef elke TableCell een label met de kolomnaam; de cel zonder label wordt de titel van het kaartje. De kolomkoppen (en dus het sorteren) zijn dan verborgen: bied op gsm eventueel een aparte sorteerkeuze aan.",
     ],
   },
   {

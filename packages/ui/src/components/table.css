@@ -51,6 +51,28 @@
 }
 .lui-table-toolbar > .lui-pagination { margin-left: auto; }
 
+/* ---------- Gestapeld op smalle plekken (prop stack) ---------- */
+.lui-table-stackable { container-type: inline-size; }
+@container (max-width: 560px) {
+  .lui-table-stack { min-width: 0 !important; }
+  .lui-table-stack .lui-table-header {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .lui-table-stack, .lui-table-stack .lui-table-body, .lui-table-stack .lui-table-footer, .lui-table-stack .lui-table-row { display: block; }
+  .lui-table-stack .lui-table-row { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .lui-table-stack .lui-table-body .lui-table-row:last-child { border-bottom: none; }
+  .lui-table-stack .lui-table-cell {
+    display: grid; grid-template-columns: minmax(80px, 34%) minmax(0, 1fr); gap: 12px; align-items: baseline; justify-items: start;
+    padding: 5px 16px; border-bottom: none; text-align: left; overflow-wrap: anywhere;
+  }
+  .lui-table-stack .lui-table-cell::before {
+    content: attr(data-label); font-size: 11px; font-weight: 600; letter-spacing: .03em;
+    text-transform: uppercase; color: var(--text-3);
+  }
+  .lui-table-stack .lui-table-cell:not([data-label]) { display: block; }
+  .lui-table-stack .lui-table-cell:not([data-label])::before { content: none; }
+}
+
 /* ---------- Zebra en plakkende kop ---------- */
 .lui-table-striped .lui-table-body tr:nth-child(even) { background: var(--surface-2); }
 .lui-table-striped .lui-table-body tr:nth-child(even):hover { background: var(--surface-hover); }

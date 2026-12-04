@@ -10741,6 +10741,12 @@
         "required": false,
         "type": "number",
         "description": "Maximale hoogte van de scrollcontainer, bv. 420."
+      },
+      {
+        "name": "stack",
+        "required": false,
+        "type": "boolean",
+        "description": "Op een smalle plek (560px of minder, bv. een gsm) wordt elke rij een kaartje met de cellen onder elkaar, in plaats van horizontaal te scrollen. Geef elke TableCell een `label` (de kolomnaam); een cel zonder label staat bovenaan als titel van het kaartje."
       }
     ]
   },
@@ -10800,6 +10806,12 @@
         "required": false,
         "type": "boolean",
         "description": "Nadrukkelijke tekstkleur (voor de eerste kolom)."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Kolomnaam, getoond voor de waarde als de tabel gestapeld is (zie `stack` op Table)."
       }
     ]
   },

@@ -3,7 +3,7 @@
  * van de hele pagina) en toont zijn demo's zonder JS-fouten.
  */
 import type { Page } from "@playwright/test";
-import { COMPONENTS, expect, test, wachtOpPagina } from "./helpers";
+import { COMPONENTS, VARIANTEN, expect, test, wachtOpPagina, zetVoorkeuren } from "./helpers";
 
 /**
  * Hoeveel de pagina breder is dan het scherm. Vergelijk met de ingestelde breedte, niet met
@@ -65,6 +65,39 @@ test.describe("mobiel", () => {
     await podium.evaluate((element) => (element.scrollLeft = element.scrollWidth));
     const vak = (await vandaag.boundingBox())!;
     expect(vak.x + vak.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  });
+
+  for (const variant of VARIANTEN) {
+    test(`de Table-demo wordt kaartjes op gsm (${variant.framework} + ${variant.style})`, async ({ page }) => {
+      await zetVoorkeuren(page, { variant });
+      await page.goto("/docs/componenten/table");
+      await wachtOpPagina(page);
+      const tabel = page.locator(".docs-preview-stage table").first();
+      // Elke cel, ook de laatste kolom, staat binnen het scherm: niets om opzij te scrollen.
+      const cel = tabel.locator("td[data-label='Per maand']").first();
+      await cel.scrollIntoViewIfNeeded();
+      const vak = (await cel.boundingBox())!;
+      expect(vak.x + vak.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+      // De kolomnaam staat bij de waarde.
+      expect(await cel.evaluate((element) => getComputedStyle(element, "::before").content)).toBe('"Per maand"');
+      await expect(tabel.getByRole("columnheader").first()).not.toBeInViewport();
+    });
+  }
+
+  test("de API-tabel en de tokentabel passen op gsm", async ({ page }) => {
+    for (const [pad, label] of [["/docs/componenten/button", "Omschrijving"], ["/docs/theming", "Donker"]]) {
+      await page.goto(pad);
+      await wachtOpPagina(page);
+      const cel = page.locator(`td[data-label='${label}']`).first();
+      await cel.scrollIntoViewIfNeeded();
+      const vak = (await cel.boundingBox())!;
+      expect(vak.x + vak.width, pad).toBeLessThanOrEqual(page.viewportSize()!.width);
+      const scroll = await cel.evaluate((element) => {
+        const container = element.closest(".lui-table-scroll, [class*='overflow-x-auto']")!;
+        return container.scrollWidth - container.clientWidth;
+      });
+      expect(scroll, `${pad}: tabel scrolt opzij`).toBeLessThanOrEqual(1);
+    }
   });
 
   test("lange types en notities lopen niet buiten beeld", async ({ page }) => {

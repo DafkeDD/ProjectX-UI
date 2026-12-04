@@ -17,7 +17,7 @@ export async function PropsTable({ name }: { name: string }) {
           Erft daarnaast alle props van <code className="docs-inline-code">{entry.extends}</code>.
         </p>
       )}
-      <Table dense minWidth={640}>
+      <Table dense stack minWidth={640}>
         <TableHeader>
           <TableRow>
             <TableHead>{t("prop")}</TableHead>
@@ -33,13 +33,13 @@ export async function PropsTable({ name }: { name: string }) {
                 {prop.name}
                 {prop.required && <span style={{ color: "var(--red)" }}>*</span>}
               </TableCell>
-              <TableCell>
+              <TableCell label={t("type")}>
                 <span className="docs-type">{prop.type}</span>
               </TableCell>
-              <TableCell>
+              <TableCell label={t("default")}>
                 <span className="docs-default">{prop.default ?? "—"}</span>
               </TableCell>
-              <TableCell>{prop.description || "—"}</TableCell>
+              <TableCell label={t("description")}>{prop.description || "—"}</TableCell>
             </TableRow>
           ))}
         </TableBody>
