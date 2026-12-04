@@ -35,7 +35,12 @@ export function DocsSearch({ shortcut = true, className }: { shortcut?: boolean;
 
   return (
     <>
-      <CommandTrigger className={className ?? "docs-search"} placeholder={t("placeholder")} onClick={() => setOpen(true)} />
+      <CommandTrigger
+        className={className ?? "docs-search"}
+        placeholder={t("placeholder")}
+        aria-label={t("placeholder")}
+        onClick={() => setOpen(true)}
+      />
       <CommandDialog open={open} onOpenChange={setOpen} shortcut={shortcut} aria-label={t("title")}>
         <CommandInput placeholder={t("placeholder")} />
         <CommandList>

@@ -6,6 +6,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { DocsNav } from "./docs-nav";
 import { DocsSearch } from "./docs-search";
 import { LocaleSwitcher } from "./locale-switcher";
+import { version } from "../package.json";
 
 export function DocsShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = React.useState(false);
@@ -39,10 +40,12 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
             icon={<Icon name="menu" />}
             onClick={() => setOpen((value) => !value)}
           />
-          <Link href="/docs" style={{ fontWeight: 650, fontSize: 14.5, textDecoration: "none" }}>
+          <Link href="/docs" className="docs-topbar-title">
             {t("docs")}
           </Link>
-          <Badge tone="accent" size="sm">v0.1.0</Badge>
+          <Badge tone="accent" size="sm" className="docs-topbar-version">
+            v{version}
+          </Badge>
           <span style={{ flex: 1 }} />
           <DocsSearch />
           <PalettePicker size="sm" className="docs-palette" aria-label={t("palette")} />

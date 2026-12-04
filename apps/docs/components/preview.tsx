@@ -70,7 +70,7 @@ export function Preview({ demoKey, code, html, hasTailwind = false, align = "cen
           ]}
         />
         <span style={{ flex: 1 }} />
-        <span style={{ fontSize: 11.5, color: "var(--text-3)", fontFamily: "var(--mono)" }}>{file}</span>
+        <span className="docs-preview-file">{file}</span>
       </div>
 
       {tab === "preview" ? (
