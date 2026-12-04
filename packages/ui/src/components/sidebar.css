@@ -62,6 +62,46 @@
 .lui-sidebar-item:hover .lui-sidebar-item-badge { background: var(--surface); }
 .lui-sidebar-item[data-active] .lui-sidebar-item-badge { background: var(--accent-border); color: var(--accent-active); }
 
+/* ---------- Groepen met subitems ---------- */
+.lui-sidebar-group { display: flex; flex-direction: column; }
+.lui-sidebar-group-chevron { display: inline-flex; flex: none; color: var(--text-3); transition: transform var(--dur) var(--ease), opacity .14s var(--ease); }
+.lui-sidebar-group[data-open] > .lui-sidebar-group-trigger .lui-sidebar-group-chevron { transform: rotate(180deg); }
+.lui-sidebar-group-panel {
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows var(--dur-slow) var(--ease), visibility 0s var(--dur-slow);
+}
+.lui-sidebar-group[data-open] > .lui-sidebar-group-panel {
+  grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows var(--dur-slow) var(--ease);
+}
+.lui-sidebar-group-inner { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
+.lui-sidebar-group[data-open] > .lui-sidebar-group-panel > .lui-sidebar-group-inner { padding: 2px 0 4px; }
+.lui-sidebar[data-collapsed] .lui-sidebar-group-panel { grid-template-rows: 0fr; visibility: hidden; }
+
+.lui-sidebar-subitem {
+  position: relative; display: flex; align-items: center; width: 100%; min-height: 38px;
+  padding: 0 12px 0 44px; border: none; background: transparent; border-radius: var(--r-md);
+  color: var(--text-2); font: inherit; font-size: var(--fs-sm); font-weight: 500;
+  cursor: pointer; text-align: left; text-decoration: none;
+  transition: background var(--dur-fast), color var(--dur-fast), opacity .14s var(--ease);
+}
+.lui-sidebar-subitem::before {
+  content: ""; position: absolute; left: 20px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px;
+  border-radius: var(--r-full); background: var(--text-3); opacity: .7;
+  transition: background var(--dur-fast), transform var(--dur-fast);
+}
+.lui-sidebar-subitem:hover { background: var(--surface-3); color: var(--text); }
+.lui-sidebar-subitem:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-sidebar-subitem[data-active] { color: var(--accent-active); font-weight: 600; }
+.lui-sidebar-subitem[data-active]::before { background: var(--accent); opacity: 1; transform: scale(1.3); }
+
+/* ---------- Zwevend paneel (variant="floating") ---------- */
+.lui-sidebar[data-variant="floating"] {
+  margin: 12px 0 12px 12px; top: 12px; height: calc(100vh - 24px);
+  border: 1px solid var(--border); border-radius: var(--r-2xl); box-shadow: var(--sh-lg);
+}
+.lui-sidebar[data-variant="floating"] .lui-sidebar-item[data-active]::before { display: none; }
+
 .lui-sidebar-footer { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
 
 .lui-sidebar-collapse {
@@ -93,6 +133,11 @@
     color: var(--text-3); border-radius: var(--r-sm); cursor: pointer;
   }
   .lui-sidebar-mobile-close:hover { background: var(--surface-3); color: var(--text); }
+  /* Het zwevende paneel staat 12px van de rand: schuif het daar ook helemaal voorbij. */
+  .lui-sidebar[data-variant="floating"] {
+    margin: 0; top: 12px; left: 12px; height: calc(100dvh - 24px); transform: translateX(calc(-100% - 24px));
+  }
+  .lui-sidebar[data-variant="floating"].lui-sidebar-open { transform: none; }
 }
 
 /* ---------- Donkere variant (tone="inverted") ---------- */
@@ -130,6 +175,12 @@
 .lui-sidebar[data-tone="inverted"] .lui-sidebar-mobile-close:hover {
   background: var(--sidebar-ink-hover); color: var(--sidebar-ink-strong);
 }
+.lui-sidebar[data-tone="inverted"] .lui-sidebar-group-chevron { color: var(--sidebar-ink-dim); }
+.lui-sidebar[data-tone="inverted"] .lui-sidebar-subitem { color: var(--sidebar-ink-text); }
+.lui-sidebar[data-tone="inverted"] .lui-sidebar-subitem::before { background: var(--sidebar-ink-dim); }
+.lui-sidebar[data-tone="inverted"] .lui-sidebar-subitem:hover { background: var(--sidebar-ink-hover); color: var(--sidebar-ink-strong); }
+.lui-sidebar[data-tone="inverted"] .lui-sidebar-subitem[data-active] { color: var(--sidebar-ink-accent); }
+.lui-sidebar[data-tone="inverted"] .lui-sidebar-subitem[data-active]::before { background: var(--sidebar-ink-accent); }
 .lui-sidebar[data-tone="inverted"] .lui-sidebar-footer { border-top: 1px solid var(--sidebar-ink-border); }
 
 /* Een blokje binnen de donkere rail, bv. een locatiekiezer of profielkaart. */

@@ -1683,8 +1683,14 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: [
       { key: "sidebar-basic", title: "In een app-shell", align: "block" },
       { key: "sidebar-inverted", title: "Donkere rail", description: "tone=\"inverted\" — kleuren afgeleid van het ProjectX UI-accent, werkt in beide thema's.", align: "block" },
+      { key: "sidebar-floating", title: "Zwevend met submenu's", description: "variant=\"floating\" met SidebarGroup en SidebarSubItem; accordion op SidebarNav houdt één groep open.", align: "block" },
     ],
-    props: ["SidebarProps", "SidebarItemProps"],
+    props: ["SidebarProps", "SidebarItemProps", "SidebarNavProps", "SidebarGroupProps", "SidebarSubItemProps"],
+    notes: [
+      "SidebarGroup klapt open met een vloeiende hoogte-animatie (pure CSS) en is een echte knop met aria-expanded en aria-controls. Een dichte groep is onzichtbaar voor Tab en schermlezers.",
+      "Zet active op de groep als een van zijn subitems de huidige pagina is; zo blijft de groep gemarkeerd, ook dichtgeklapt.",
+      "In de ingeklapte rail verdwijnen de subitems; op mobiel schuift het zwevende paneel net als de gewone sidebar in en uit.",
+    ],
   },
   {
     slug: "bottom-nav",

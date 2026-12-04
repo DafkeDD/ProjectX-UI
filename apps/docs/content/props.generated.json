@@ -9772,6 +9772,13 @@
         "type": "\"surface\" | \"inverted\"",
         "description": "\"surface\" volgt de achtergrond van de app (standaard). \"inverted\" geeft een donkere, teal-getinte rail — ook in lichtmodus.",
         "default": "\"surface\""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"default\" | \"floating\"",
+        "description": "\"floating\" maakt er een los paneel van met afgeronde hoeken en een marge rondom.",
+        "default": "\"default\""
       }
     ]
   },
@@ -9799,6 +9806,18 @@
       }
     ]
   },
+  "SidebarNavProps": {
+    "extends": "React.HTMLAttributes<HTMLElement>",
+    "props": [
+      {
+        "name": "accordion",
+        "required": false,
+        "type": "boolean",
+        "description": "Er staat telkens maar één SidebarGroup open: een andere openen klapt de vorige dicht.",
+        "default": "false"
+      }
+    ]
+  },
   "SidebarItemProps": {
     "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
     "props": [
@@ -9819,6 +9838,72 @@
         "required": false,
         "type": "React.ReactNode",
         "description": "Telling of status rechts."
+      },
+      {
+        "name": "asChild",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
+  "SidebarGroupProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onToggle\">",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Tekst van de groep (de knop die open- en dichtklapt).",
+        "default": "\"Menu sluiten\""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "active",
+        "required": false,
+        "type": "boolean",
+        "description": "Markeert de groep, bv. omdat een van zijn subitems de huidige pagina is."
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Telling of status rechts, voor de pijl."
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean",
+        "description": "Begint open (ongecontroleerd). Geef het in een accordion-nav aan hoogstens één groep.",
+        "default": "false"
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": "Gecontroleerd open of dicht."
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "(open: boolean) => void",
+        "description": ""
+      }
+    ]
+  },
+  "SidebarSubItemProps": {
+    "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+    "props": [
+      {
+        "name": "active",
+        "required": false,
+        "type": "boolean",
+        "description": ""
       },
       {
         "name": "asChild",

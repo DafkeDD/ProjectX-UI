@@ -310,3 +310,37 @@ test.describe("Chat", () => {
     expect(avatar.x + avatar.width).toBeLessThanOrEqual(bel.x);
   });
 });
+
+test.describe("Sidebar zwevend met submenu's", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`een groep schuift vloeiend open en de vorige dicht (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sidebar");
+      await wachtOpPagina(page);
+      const nav = page.getByRole("navigation", { name: "Hoofdmenu" });
+      await nav.scrollIntoViewIfNeeded();
+      const producten = nav.getByRole("button", { name: "Producten" });
+      const planning = nav.getByRole("button", { name: "Planning" });
+      await expect(producten).toHaveAttribute("aria-expanded", "true");
+      await expect(nav.getByRole("button", { name: "Catalogus" })).toBeVisible();
+
+      await planning.click();
+      const paneel = page.locator(`[id="${await planning.getAttribute("aria-controls")}"]`);
+      // Halverwege de animatie is het paneel nog niet op volle hoogte.
+      await page.waitForTimeout(90);
+      const tussen = (await paneel.boundingBox())!.height;
+      await page.waitForTimeout(600);
+      const eind = (await paneel.boundingBox())!.height;
+      expect(tussen).toBeGreaterThan(0);
+      expect(tussen).toBeLessThan(eind);
+
+      // Accordion: Producten is dicht en zijn subitems zijn niet meer bereikbaar.
+      await expect(producten).toHaveAttribute("aria-expanded", "false");
+      await expect(nav.getByRole("button", { name: "Catalogus", includeHidden: true })).toBeHidden();
+      await expect(nav.getByRole("button", { name: "Kalender" })).toBeVisible();
+      // De onderste knop past nog in het paneel.
+      await expect(page.getByRole("button", { name: "Instellingen" }).last()).toBeInViewport();
+    });
+  }
+});
