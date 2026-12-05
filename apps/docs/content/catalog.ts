@@ -2201,7 +2201,9 @@ export const COMPONENTS: ComponentEntry[] = [
     notes: [
       "De kleuring is een eigen highlighter in één doorgang — geen dependency, en genoeg voor TSX, CSS en shell.",
       "highlightLines licht regels op, lineNumbers zet er nummers bij en wrap breekt lange regels af.",
+      "De kopieerknop heet standaard \"Code kopiëren\" en daarna \"Gekopieerd\". Op een site in een andere taal geef je copyLabel en copiedLabel mee, bv. copyLabel=\"Copy code\".",
     ],
+    isUpdated: true,
   },
   {
     slug: "navigation-menu",

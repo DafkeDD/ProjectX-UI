@@ -2355,6 +2355,20 @@
         "required": false,
         "type": "boolean",
         "description": "Kleuring uitzetten voor tekst die geen code is."
+      },
+      {
+        "name": "copyLabel",
+        "required": false,
+        "type": "string",
+        "description": "Toegankelijke naam van de kopieerknop, voor andere talen.",
+        "default": "\"Code kopiëren\""
+      },
+      {
+        "name": "copiedLabel",
+        "required": false,
+        "type": "string",
+        "description": "Toegankelijke naam van de kopieerknop net na het kopiëren.",
+        "default": "\"Gekopieerd\""
       }
     ]
   },

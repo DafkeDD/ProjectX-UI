@@ -55,6 +55,10 @@ export interface CodeBlockProps extends Omit<React.HTMLAttributes<HTMLDivElement
   maxHeight?: number;
   /** Kleuring uitzetten voor tekst die geen code is. */
   plain?: boolean;
+  /** Toegankelijke naam van de kopieerknop, voor andere talen. */
+  copyLabel?: string;
+  /** Toegankelijke naam van de kopieerknop net na het kopiëren. */
+  copiedLabel?: string;
 }
 
 export interface CodeProps extends React.HTMLAttributes<HTMLElement> {}
@@ -81,6 +85,8 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
     wrap,
     maxHeight,
     plain,
+    copyLabel = "Code kopiëren",
+    copiedLabel = "Gekopieerd",
     className,
     ...rest
   },
@@ -103,7 +109,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
             <button
               type="button"
               className="lui-codeblock-copy"
-              aria-label={copied ? "Gekopieerd" : "Code kopiëren"}
+              aria-label={copied ? copiedLabel : copyLabel}
               onClick={() => void copy(code)}
             >
               <Icon name={copied ? "check" : "copy"} size={15} />
