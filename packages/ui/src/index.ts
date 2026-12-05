@@ -54,6 +54,7 @@ export * from "./components/icon-rail";
 export * from "./components/feature-tile";
 export * from "./components/chat";
 export * from "./components/floating-tab-bar";
+export * from "./components/markdown";
 export * from "./components/page-transition";
 export * from "./components/card";
 export * from "./components/category-bar";

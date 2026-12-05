@@ -7,7 +7,7 @@ Werkt zoals shadcn/ui — dezelfde compositie, dezelfde copy-paste-aanpak — ma
 code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/src`.
 
 ```
-173 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
+174 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
 ```
 
 | Categorie | Aantal | Waarvoor |
@@ -52,7 +52,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 De library
 │  │  └─ src/
-│  │     ├─ components/   150 componenten (.tsx + .css per component)
+│  │     ├─ components/   151 componenten (.tsx + .css per component)
 │  │     ├─ motion/       23 componenten achter @projectx/ui/motion (optioneel)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positionering, datums
 │  │     ├─ icons/        eigen icon set (één path per glyph)

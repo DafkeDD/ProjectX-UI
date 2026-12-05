@@ -6938,6 +6938,62 @@
       }
     ]
   },
+  "MarkdownProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "source",
+        "required": true,
+        "type": "string",
+        "description": "De Markdown-tekst. Frontmatter bovenaan (--- … ---) wordt overgeslagen."
+      },
+      {
+        "name": "anchors",
+        "required": false,
+        "type": "boolean",
+        "description": "Elke kop wordt een link naar zichzelf (#id), handig om te delen.",
+        "default": "true"
+      },
+      {
+        "name": "externalNewTab",
+        "required": false,
+        "type": "boolean",
+        "description": "Links naar een andere site (http/https) openen in een nieuw tabblad.",
+        "default": "true"
+      },
+      {
+        "name": "headingOffset",
+        "required": false,
+        "type": "number",
+        "description": "Schuift de kopniveaus op: 1 maakt van # een <h2>, van ## een <h3> … (max. h6).",
+        "default": "0"
+      },
+      {
+        "name": "resolveUrl",
+        "required": false,
+        "type": "(url: string, kind: \"link\" | \"image\") => string",
+        "description": "Past elke link en afbeelding aan, bv. relatieve paden naar je eigen map."
+      },
+      {
+        "name": "codeLineNumbers",
+        "required": false,
+        "type": "boolean",
+        "description": "Regelnummers in de codeblokken."
+      },
+      {
+        "name": "copyLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de kopieerknop in codeblokken, voor andere talen."
+      },
+      {
+        "name": "copiedLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de kopieerknop net na het kopiëren."
+      }
+    ]
+  },
   "MarqueeProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -13276,6 +13332,69 @@
         "type": "\"image/jpeg\" | \"image/png\" | \"image/webp\"",
         "description": "",
         "default": "\"image/jpeg\""
+      }
+    ]
+  },
+  "MarkdownListItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "checked",
+        "required": true,
+        "type": "boolean | null",
+        "description": "true/false bij een takenlijst (- [x] / - [ ]), anders null."
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "MarkdownBlock[]",
+        "description": ""
+      }
+    ]
+  },
+  "MarkdownHeading": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": "Het id op de kop, om naar te linken: href={`#${id}`}."
+      },
+      {
+        "name": "text",
+        "required": true,
+        "type": "string",
+        "description": "De tekst van de kop, zonder opmaak."
+      },
+      {
+        "name": "level",
+        "required": true,
+        "type": "1 | 2 | 3 | 4 | 5 | 6",
+        "description": ""
+      }
+    ]
+  },
+  "MarkdownDocument": {
+    "extends": "",
+    "props": [
+      {
+        "name": "data",
+        "required": true,
+        "type": "Record<string, string>",
+        "description": "De velden uit de frontmatter (alles als tekst)."
+      },
+      {
+        "name": "blocks",
+        "required": true,
+        "type": "MarkdownBlock[]",
+        "description": ""
+      },
+      {
+        "name": "headings",
+        "required": true,
+        "type": "MarkdownHeading[]",
+        "description": "Alle koppen in volgorde, met hun id: de bouwstenen van een inhoudstafel."
       }
     ]
   },

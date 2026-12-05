@@ -112,6 +112,8 @@ import LightboxBasic from "./lightbox-basic";
 import LiquiduploadBasic from "./liquidupload-basic";
 import ListRowBasic from "./list-row-basic";
 import LogoutbuttonBasic from "./logoutbutton-basic";
+import MarkdownBasic from "./markdown-basic";
+import MarkdownToc from "./markdown-toc";
 import MarqueeBasic from "./marquee-basic";
 import MasonryBasic from "./masonry-basic";
 import MenubarBasic from "./menubar-basic";
@@ -323,6 +325,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "liquidupload-basic": LiquiduploadBasic,
   "list-row-basic": ListRowBasic,
   "logoutbutton-basic": LogoutbuttonBasic,
+  "markdown-basic": MarkdownBasic,
+  "markdown-toc": MarkdownToc,
   "marquee-basic": MarqueeBasic,
   "masonry-basic": MasonryBasic,
   "menubar-basic": MenubarBasic,

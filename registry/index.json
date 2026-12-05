@@ -2322,6 +2322,22 @@
       "tailwind": true
     },
     {
+      "name": "markdown",
+      "title": "Markdown",
+      "description": "Zet Markdown om naar opgemaakte inhoud: koppen met id, lijsten, tabellen, citaten, afbeeldingen en codeblokken.",
+      "category": "Data",
+      "dependencies": [
+        "code-block"
+      ],
+      "requires": [],
+      "files": [
+        "components/markdown.tsx",
+        "components/markdown.css",
+        "lib/markdown-parser.ts"
+      ],
+      "tailwind": true
+    },
+    {
       "name": "navigation-menu",
       "title": "NavigationMenu",
       "description": "Horizontale hoofdnavigatie met dropdowns en een megamenu in kolommen.",
