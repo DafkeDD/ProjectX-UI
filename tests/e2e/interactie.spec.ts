@@ -344,3 +344,26 @@ test.describe("Sidebar zwevend met submenu's", () => {
     });
   }
 });
+
+test.describe("PlanCheckout", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`betalen toont de gloed en daarna het ontvangstbewijs (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/plan-checkout");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage [role=group][data-state]").first();
+      await kaart.scrollIntoViewIfNeeded();
+      await kaart.getByRole("button", { name: /Betalen/ }).click();
+      await expect(kaart).toHaveAttribute("data-state", "busy");
+      // De gloed wordt zichtbaar en de inhoud (behalve de knop) wordt wazig.
+      const gloed = kaart.locator("span[aria-hidden]").first();
+      await expect.poll(() => gloed.evaluate((e) => Number(getComputedStyle(e).opacity))).toBeGreaterThan(0.5);
+      expect(await kaart.locator("ul").evaluate((e) => getComputedStyle(e).filter)).toContain("blur");
+      await expect(kaart).toHaveAttribute("data-state", "done", { timeout: 5000 });
+      await expect(kaart.getByRole("heading", { name: "Betaling gelukt" })).toBeVisible();
+      await kaart.getByRole("button", { name: "Klaar" }).click();
+      await expect(page.locator(".docs-preview-stage [role=group][data-state]").first().getByRole("button", { name: /Betalen/ })).toBeVisible();
+    });
+  }
+});

@@ -2003,6 +2003,26 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "plan-checkout",
+    name: "PlanCheckout",
+    description: "Abonnement bevestigen met een opgeslagen kaart: een kleurgloed tijdens het betalen, een groene ring en het ontvangstbewijs.",
+    category: "Motion",
+    files: ["plan-checkout.tsx", "plan-checkout.css"],
+    dependsOn: ["copy-button"],
+    isNew: true,
+    demos: [
+      { key: "plancheckout-basic", title: "Betalen en ontvangstbewijs", description: "Druk op Betalen; de demo lukt altijd en begint opnieuw met Klaar.", align: "center" },
+      { key: "plancheckout-error", title: "Mislukte betaling", description: "onPay geeft false terug: de knop schudt en er verschijnt een melding.", align: "center" },
+    ],
+    props: ["PlanCheckoutProps", "PlanCheckoutTexts"],
+    notes: [
+      "Pure CSS-animatie, geen motion-package nodig. De kleuren komen uit je thema (violet, blauw, amber, accent en groen), dus het werkt in licht en donker.",
+      "onPay mag async zijn. De verwerking duurt minstens minDuration (standaard 1,6 s), zodat de gloed kan uitspelen; false of een fout geeft de foutstatus.",
+      "Tijdens het betalen meldt een live-regio \"Bezig met betalen\" en daarna \"Betaling gelukt\" aan schermlezers. Met prefers-reduced-motion vallen de animaties weg.",
+      "Alle teksten zijn te vervangen via texts, bv. voor een andere taal.",
+    ],
+  },
+  {
     slug: "payment-checkout",
     name: "PaymentCheckout",
     description: "Kaartgegevens invullen met een kaart die meeschrijft, omdraait voor de CVC en de betaling afrondt.",

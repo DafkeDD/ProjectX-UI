@@ -124,6 +124,7 @@ export * from "./components/otp-input";
 export * from "./components/pagination";
 export * from "./components/period-nav";
 export * from "./components/phone-input";
+export * from "./components/plan-checkout";
 export * from "./components/popover";
 export * from "./components/progress";
 export * from "./components/prompt-input";

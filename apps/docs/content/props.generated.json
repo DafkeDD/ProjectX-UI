@@ -7955,6 +7955,188 @@
       }
     ]
   },
+  "PlanCheckoutTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "pay",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "busy",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "change",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "secure",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "error",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "doneTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "receiptSent",
+        "required": true,
+        "type": "(email: string) => React.ReactNode",
+        "description": "Krijgt het e-mailadres mee."
+      },
+      {
+        "name": "paid",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "card",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "date",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "order",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "done",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "active",
+        "required": true,
+        "type": "(plan: string) => React.ReactNode",
+        "description": "Krijgt de naam van het plan mee."
+      }
+    ]
+  },
+  "PlanCheckoutProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "plan",
+        "required": true,
+        "type": "string",
+        "description": "Naam van het plan, bv. \"Pro\"."
+      },
+      {
+        "name": "amount",
+        "required": true,
+        "type": "number",
+        "description": "Te betalen bedrag, bv. 20."
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"EUR\""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "period",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Regel onder de titel, bv. \"vandaag, daarna maandelijks\"."
+      },
+      {
+        "name": "features",
+        "required": false,
+        "type": "React.ReactNode[]",
+        "description": "Wat het plan inhoudt; elk punt krijgt een vinkje.",
+        "default": "[]"
+      },
+      {
+        "name": "method",
+        "required": true,
+        "type": "{ brand: string; last4: string }",
+        "description": "Opgeslagen betaalmiddel."
+      },
+      {
+        "name": "onChangeMethod",
+        "required": false,
+        "type": "() => void",
+        "description": "Toont \"Wijzigen\" naast het betaalmiddel."
+      },
+      {
+        "name": "email",
+        "required": false,
+        "type": "string",
+        "description": "Voor de regel op het ontvangstbewijs."
+      },
+      {
+        "name": "orderId",
+        "required": false,
+        "type": "string",
+        "description": "Bestelnummer op het ontvangstbewijs; zonder wordt er een gemaakt."
+      },
+      {
+        "name": "onPay",
+        "required": false,
+        "type": "() => boolean | void | Promise<boolean | void>",
+        "description": "Doet de betaling; `false` of een fout geeft de foutstatus."
+      },
+      {
+        "name": "onDone",
+        "required": false,
+        "type": "() => void",
+        "description": "Na de knop \"Klaar\" op het ontvangstbewijs."
+      },
+      {
+        "name": "minDuration",
+        "required": false,
+        "type": "number",
+        "description": "Minimale duur van de verwerking in ms, zodat de animatie kan uitspelen.",
+        "default": "1600"
+      },
+      {
+        "name": "stage",
+        "required": false,
+        "type": "PlanCheckoutStage",
+        "description": "Gecontroleerde fase, bv. om een stap te tonen."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PlanCheckoutTexts>",
+        "description": ""
+      }
+    ]
+  },
   "PopoverProps": {
     "extends": "",
     "props": [
