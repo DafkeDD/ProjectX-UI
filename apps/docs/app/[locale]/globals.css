@@ -284,3 +284,6 @@ a { color: inherit; }
 @media (max-width: 400px) {
   .docs-topbar-home .docs-topbar-name { display: none; }
 }
+/* Is het lettertype breder dan verwacht (ander systeemfont), dan krimpt de naam
+   met "…" in plaats van dat de hele pagina horizontaal gaat scrollen. */
+.docs-topbar-home .docs-topbar-name { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

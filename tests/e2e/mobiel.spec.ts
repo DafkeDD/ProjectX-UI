@@ -37,6 +37,16 @@ test.describe("mobiel", () => {
     });
   }
 
+  test("de startpagina past ook als het lettertype breder uitvalt (ander systeemfont)", async ({ page }) => {
+    // In CI viel de bovenbalk 10px te breed uit op 412px: daar is de tekst breder dan lokaal.
+    // DejaVu Sans (standaard op Linux) is breder dan Hanken Grotesk en bootst dat na.
+    await page.setViewportSize({ width: 412, height: 780 });
+    await page.goto("/");
+    await wachtOpPagina(page);
+    await page.addStyleTag({ content: '.docs-topbar * { font-family: "DejaVu Sans", "Verdana", sans-serif !important; }' });
+    expect(await teBreed(page), "/ op 412px met bredere tekst").toBeLessThanOrEqual(1);
+  });
+
   test("de bovenbalk past op 360px en de zoekknop heeft een naam", async ({ page }) => {
     for (const pad of ["/", "/docs/componenten/button"]) {
       await page.setViewportSize({ width: 360, height: 780 });
