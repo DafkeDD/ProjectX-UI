@@ -25,7 +25,7 @@ export const CATEGORY_KEYS: Record<string, string> = {
   Motion: "motion",
 };
 
-export function DocsNav({ open }: { open?: boolean }) {
+export function DocsNav({ open, onClose }: { open?: boolean; onClose?: () => void }) {
   const pathname = usePathname();
   const [query, setQuery] = React.useState("");
   const t = useTranslations("nav");
@@ -48,7 +48,11 @@ export function DocsNav({ open }: { open?: boolean }) {
       }));
 
   return (
-    <nav className="docs-nav" data-open={open ? "" : undefined}>
+    <nav className="docs-nav" aria-label={t("label")} data-open={open ? "" : undefined}>
+      {/* Enkel op mobiel zichtbaar: de knop in de bovenbalk valt daar onder de open navigatie. */}
+      <button type="button" className="docs-nav-close" aria-label={t("close")} onClick={onClose}>
+        <Icon name="x" size={18} />
+      </button>
       <Link href="/" className="docs-nav-brand">
         <span className="docs-nav-mark">L</span>
         <span>

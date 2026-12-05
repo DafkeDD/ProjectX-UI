@@ -30,11 +30,17 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
   stickyHeader?: boolean;
   /** Maximale hoogte van de scrollcontainer, bv. 420. */
   maxHeight?: number;
+  /**
+   * Op een smalle plek (560px of minder, bv. een gsm) wordt elke rij een kaartje met de cellen
+   * onder elkaar, in plaats van horizontaal te scrollen. Geef elke TableCell een `label`
+   * (de kolomnaam); een cel zonder label staat bovenaan als titel van het kaartje.
+   */
+  stack?: boolean;
 }
 
 /** Table — datatabel met sticky-vriendelijke kop en scrollcontainer. */
 export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Table(
-  { dense, wrapped = true, minWidth = 560, striped, stickyHeader, maxHeight, className, children, ...rest },
+  { dense, wrapped = true, minWidth = 560, striped, stickyHeader, maxHeight, stack, className, children, ...rest },
   ref
 ) {
   const table = (
@@ -45,6 +51,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Tab
         dense && "ui-table-dense",
         striped && "ui-table-striped",
         stickyHeader && "ui-table-sticky",
+        stack && "ui-table-stack [@container(max-width:_560px)]:min-w-0! [@container(max-width:_560px)]:block",
         className
       )}
       style={{ minWidth }}
@@ -55,7 +62,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Tab
   );
 
   const scroll = (
-    <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]" style={maxHeight ? { maxHeight, overflowY: "auto" } : undefined}>
+    <div className={cn("overflow-x-auto [-webkit-overflow-scrolling:touch]", stack && "[container-type:inline-size]")} style={maxHeight ? { maxHeight, overflowY: "auto" } : undefined}>
       {table}
     </div>
   );
@@ -68,21 +75,21 @@ export const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(function TableHeader({ className, ...rest }, ref) {
-  return <thead ref={ref} className={cn("", className)} {...rest} />;
+  return <thead ref={ref} className={cn("[@container(max-width:_560px)]:[.ui-table-stack_&]:absolute [@container(max-width:_560px)]:[.ui-table-stack_&]:w-[1px] [@container(max-width:_560px)]:[.ui-table-stack_&]:h-[1px] [@container(max-width:_560px)]:[.ui-table-stack_&]:overflow-hidden [@container(max-width:_560px)]:[.ui-table-stack_&]:[clip-path:inset(50%)] [@container(max-width:_560px)]:[.ui-table-stack_&]:whitespace-nowrap", className)} {...rest} />;
 });
 
 export const TableBody = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(function TableBody({ className, ...rest }, ref) {
-  return <tbody ref={ref} className={cn("ui-table-body [.ui-table-striped_&]:[&_tr:nth-child(even)]:bg-surface-2 [.ui-table-striped_&]:[&_tr:nth-child(even):hover]:bg-surface-hover", className)} {...rest} />;
+  return <tbody ref={ref} className={cn("ui-table-body [@container(max-width:_560px)]:[.ui-table-stack_&]:block [.ui-table-striped_&]:[&_tr:nth-child(even)]:bg-surface-2 [.ui-table-striped_&]:[&_tr:nth-child(even):hover]:bg-surface-hover", className)} {...rest} />;
 });
 
 export const TableFooter = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(function TableFooter({ className, ...rest }, ref) {
-  return <tfoot ref={ref} className={cn("ui-table-footer", className)} {...rest} />;
+  return <tfoot ref={ref} className={cn("ui-table-footer [@container(max-width:_560px)]:[.ui-table-stack_&]:block", className)} {...rest} />;
 });
 
 export interface TableRowProps extends React.HTMLAttributes<HTMLTableRowElement> {
@@ -99,7 +106,7 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(fun
     <tr
       ref={ref}
       data-selected={selected ? "" : undefined}
-      className={cn("ui-table-row [transition:background_var(--dur-fast)] data-[selected]:bg-accent-tint", clickable && "cursor-pointer hover:bg-surface-hover", className)}
+      className={cn("ui-table-row [transition:background_var(--dur-fast)] data-[selected]:bg-accent-tint [@container(max-width:_560px)]:[.ui-table-stack_&]:block [@container(max-width:_560px)]:[.ui-table-stack_&]:py-[8px] [@container(max-width:_560px)]:[.ui-table-stack_&]:px-0 [@container(max-width:_560px)]:[.ui-table-stack_&]:border-b [@container(max-width:_560px)]:[.ui-table-stack_&]:border-solid [@container(max-width:_560px)]:[.ui-table-stack_&]:border-b-border [@container(max-width:_560px)]:[.ui-table-stack_.ui-table-body_&]:last:border-b-0", clickable && "cursor-pointer hover:bg-surface-hover", className)}
       {...rest}
     />
   );
@@ -143,16 +150,19 @@ export interface TableCellProps extends React.TdHTMLAttributes<HTMLTableCellElem
   align?: "left" | "center" | "right";
   /** Nadrukkelijke tekstkleur (voor de eerste kolom). */
   strong?: boolean;
+  /** Kolomnaam, getoond voor de waarde als de tabel gestapeld is (zie `stack` op Table). */
+  label?: string;
 }
 
 export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
-  { align = "left", strong, className, ...rest },
+  { align = "left", strong, label, className, ...rest },
   ref
 ) {
   return (
     <td
       ref={ref}
-      className={cn("p-[calc(14px_*_var(--density))_18px] border-b border-solid border-b-border text-text-2 [vertical-align:middle] [.ui-table-body_.ui-table-row:last-child_&]:border-b-0 [.ui-table-dense_&]:py-[9px] [.ui-table-dense_&]:px-[14px] [.ui-table-footer_&]:bg-surface-2 [.ui-table-footer_&]:font-semibold [.ui-table-footer_&]:text-text [.ui-table-footer_&]:border-t [.ui-table-footer_&]:border-solid [.ui-table-footer_&]:border-t-border [.ui-table-footer_&]:border-b-0", `${KLASSEN_ALIGN_2[String(align)] ?? ""}`, strong && "text-text font-semibold", className)}
+      data-label={label}
+      className={cn("p-[calc(14px_*_var(--density))_18px] border-b border-solid border-b-border text-text-2 [vertical-align:middle] [.ui-table-body_.ui-table-row:last-child_&]:border-b-0 [.ui-table-dense_&]:py-[9px] [.ui-table-dense_&]:px-[14px] [.ui-table-footer_&]:bg-surface-2 [.ui-table-footer_&]:font-semibold [.ui-table-footer_&]:text-text [.ui-table-footer_&]:border-t [.ui-table-footer_&]:border-solid [.ui-table-footer_&]:border-t-border [.ui-table-footer_&]:border-b-0 [@container(max-width:_560px)]:[.ui-table-stack_&]:grid [@container(max-width:_560px)]:[.ui-table-stack_&]:grid-cols-[minmax(80px,_34%)_minmax(0,_1fr)] [@container(max-width:_560px)]:[.ui-table-stack_&]:gap-[12px] [@container(max-width:_560px)]:[.ui-table-stack_&]:items-baseline [@container(max-width:_560px)]:[.ui-table-stack_&]:[justify-items:start] [@container(max-width:_560px)]:[.ui-table-stack_&]:py-[5px] [@container(max-width:_560px)]:[.ui-table-stack_&]:px-[16px] [@container(max-width:_560px)]:[.ui-table-stack_&]:border-b-0 [@container(max-width:_560px)]:[.ui-table-stack_&]:text-left [@container(max-width:_560px)]:[.ui-table-stack_&]:[overflow-wrap:anywhere] [@container(max-width:_560px)]:[.ui-table-stack_&]:before:content-[attr(data-label)] [@container(max-width:_560px)]:[.ui-table-stack_&]:before:text-[11px] [@container(max-width:_560px)]:[.ui-table-stack_&]:before:font-semibold [@container(max-width:_560px)]:[.ui-table-stack_&]:before:tracking-[.03em] [@container(max-width:_560px)]:[.ui-table-stack_&]:before:uppercase [@container(max-width:_560px)]:[.ui-table-stack_&]:before:text-text-3 [@container(max-width:_560px)]:[.ui-table-stack_&]:[&:not([data-label])]:block [@container(max-width:_560px)]:[.ui-table-stack_&]:[&:not([data-label])]:before:content-[none]", `${KLASSEN_ALIGN_2[String(align)] ?? ""}`, strong && "text-text font-semibold", className)}
       {...rest}
     />
   );

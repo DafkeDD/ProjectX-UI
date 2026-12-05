@@ -4,6 +4,8 @@
     "description": "Eine vollständig eigene React-Component-Library auf Basis des ProjectX UI-Designs. Kein shadcn, kein Radix, keine externen UI-Abhängigkeiten."
   },
   "nav": {
+    "label": "Dokumentation",
+    "close": "Navigation schließen",
     "subtitle": "Design System",
     "search": "Komponente suchen…",
     "start": "Erste Schritte",

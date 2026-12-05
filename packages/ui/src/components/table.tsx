@@ -16,11 +16,17 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
   stickyHeader?: boolean;
   /** Maximale hoogte van de scrollcontainer, bv. 420. */
   maxHeight?: number;
+  /**
+   * Op een smalle plek (560px of minder, bv. een gsm) wordt elke rij een kaartje met de cellen
+   * onder elkaar, in plaats van horizontaal te scrollen. Geef elke TableCell een `label`
+   * (de kolomnaam); een cel zonder label staat bovenaan als titel van het kaartje.
+   */
+  stack?: boolean;
 }
 
 /** Table — datatabel met sticky-vriendelijke kop en scrollcontainer. */
 export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Table(
-  { dense, wrapped = true, minWidth = 560, striped, stickyHeader, maxHeight, className, children, ...rest },
+  { dense, wrapped = true, minWidth = 560, striped, stickyHeader, maxHeight, stack, className, children, ...rest },
   ref
 ) {
   const table = (
@@ -31,6 +37,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Tab
         dense && "lui-table-dense",
         striped && "lui-table-striped",
         stickyHeader && "lui-table-sticky",
+        stack && "lui-table-stack",
         className
       )}
       style={{ minWidth }}
@@ -41,7 +48,7 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Tab
   );
 
   const scroll = (
-    <div className="lui-table-scroll" style={maxHeight ? { maxHeight, overflowY: "auto" } : undefined}>
+    <div className={cn("lui-table-scroll", stack && "lui-table-stackable")} style={maxHeight ? { maxHeight, overflowY: "auto" } : undefined}>
       {table}
     </div>
   );
@@ -129,15 +136,18 @@ export interface TableCellProps extends React.TdHTMLAttributes<HTMLTableCellElem
   align?: "left" | "center" | "right";
   /** Nadrukkelijke tekstkleur (voor de eerste kolom). */
   strong?: boolean;
+  /** Kolomnaam, getoond voor de waarde als de tabel gestapeld is (zie `stack` op Table). */
+  label?: string;
 }
 
 export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
-  { align = "left", strong, className, ...rest },
+  { align = "left", strong, label, className, ...rest },
   ref
 ) {
   return (
     <td
       ref={ref}
+      data-label={label}
       className={cn("lui-table-cell", `lui-align-${align}`, strong && "lui-table-cell-strong", className)}
       {...rest}
     />

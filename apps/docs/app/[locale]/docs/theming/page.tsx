@@ -137,7 +137,7 @@ export default async function ThemingPage({ params }: { params: Promise<{ locale
 
       <div className="docs-section">
         <h2 className="docs-section-title">{t("allTitle")}</h2>
-        <Table dense minWidth={620}>
+        <Table dense stack minWidth={620}>
           <TableHeader>
             <TableRow>
               <TableHead>{t("token")}</TableHead>
@@ -151,10 +151,10 @@ export default async function ThemingPage({ params }: { params: Promise<{ locale
                 <TableCell strong>
                   <span className="docs-type">{token.name}</span>
                 </TableCell>
-                <TableCell>
+                <TableCell label={t("light")}>
                   <span className="docs-default">{token.light}</span>
                 </TableCell>
-                <TableCell>
+                <TableCell label={t("darkCol")}>
                   <span className="docs-default">{token.dark ?? "—"}</span>
                 </TableCell>
               </TableRow>

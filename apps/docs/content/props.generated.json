@@ -2355,6 +2355,20 @@
         "required": false,
         "type": "boolean",
         "description": "Kleuring uitzetten voor tekst die geen code is."
+      },
+      {
+        "name": "copyLabel",
+        "required": false,
+        "type": "string",
+        "description": "Toegankelijke naam van de kopieerknop, voor andere talen.",
+        "default": "\"Code kopiëren\""
+      },
+      {
+        "name": "copiedLabel",
+        "required": false,
+        "type": "string",
+        "description": "Toegankelijke naam van de kopieerknop net na het kopiëren.",
+        "default": "\"Gekopieerd\""
       }
     ]
   },
@@ -6924,6 +6938,62 @@
       }
     ]
   },
+  "MarkdownProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "source",
+        "required": true,
+        "type": "string",
+        "description": "De Markdown-tekst. Frontmatter bovenaan (--- … ---) wordt overgeslagen."
+      },
+      {
+        "name": "anchors",
+        "required": false,
+        "type": "boolean",
+        "description": "Elke kop wordt een link naar zichzelf (#id), handig om te delen.",
+        "default": "true"
+      },
+      {
+        "name": "externalNewTab",
+        "required": false,
+        "type": "boolean",
+        "description": "Links naar een andere site (http/https) openen in een nieuw tabblad.",
+        "default": "true"
+      },
+      {
+        "name": "headingOffset",
+        "required": false,
+        "type": "number",
+        "description": "Schuift de kopniveaus op: 1 maakt van # een <h2>, van ## een <h3> … (max. h6).",
+        "default": "0"
+      },
+      {
+        "name": "resolveUrl",
+        "required": false,
+        "type": "(url: string, kind: \"link\" | \"image\") => string",
+        "description": "Past elke link en afbeelding aan, bv. relatieve paden naar je eigen map."
+      },
+      {
+        "name": "codeLineNumbers",
+        "required": false,
+        "type": "boolean",
+        "description": "Regelnummers in de codeblokken."
+      },
+      {
+        "name": "copyLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de kopieerknop in codeblokken, voor andere talen."
+      },
+      {
+        "name": "copiedLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de kopieerknop net na het kopiëren."
+      }
+    ]
+  },
   "MarqueeProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -7938,6 +8008,188 @@
         "type": "string",
         "description": "",
         "default": "\"Geen land gevonden\""
+      }
+    ]
+  },
+  "PlanCheckoutTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "pay",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "busy",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "change",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "secure",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "error",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "doneTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "receiptSent",
+        "required": true,
+        "type": "(email: string) => React.ReactNode",
+        "description": "Krijgt het e-mailadres mee."
+      },
+      {
+        "name": "paid",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "card",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "date",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "order",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "done",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "active",
+        "required": true,
+        "type": "(plan: string) => React.ReactNode",
+        "description": "Krijgt de naam van het plan mee."
+      }
+    ]
+  },
+  "PlanCheckoutProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "plan",
+        "required": true,
+        "type": "string",
+        "description": "Naam van het plan, bv. \"Pro\"."
+      },
+      {
+        "name": "amount",
+        "required": true,
+        "type": "number",
+        "description": "Te betalen bedrag, bv. 20."
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"EUR\""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "period",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Regel onder de titel, bv. \"vandaag, daarna maandelijks\"."
+      },
+      {
+        "name": "features",
+        "required": false,
+        "type": "React.ReactNode[]",
+        "description": "Wat het plan inhoudt; elk punt krijgt een vinkje.",
+        "default": "[]"
+      },
+      {
+        "name": "method",
+        "required": true,
+        "type": "{ brand: string; last4: string }",
+        "description": "Opgeslagen betaalmiddel."
+      },
+      {
+        "name": "onChangeMethod",
+        "required": false,
+        "type": "() => void",
+        "description": "Toont \"Wijzigen\" naast het betaalmiddel."
+      },
+      {
+        "name": "email",
+        "required": false,
+        "type": "string",
+        "description": "Voor de regel op het ontvangstbewijs."
+      },
+      {
+        "name": "orderId",
+        "required": false,
+        "type": "string",
+        "description": "Bestelnummer op het ontvangstbewijs; zonder wordt er een gemaakt."
+      },
+      {
+        "name": "onPay",
+        "required": false,
+        "type": "() => boolean | void | Promise<boolean | void>",
+        "description": "Doet de betaling; `false` of een fout geeft de foutstatus."
+      },
+      {
+        "name": "onDone",
+        "required": false,
+        "type": "() => void",
+        "description": "Na de knop \"Klaar\" op het ontvangstbewijs."
+      },
+      {
+        "name": "minDuration",
+        "required": false,
+        "type": "number",
+        "description": "Minimale duur van de verwerking in ms, zodat de animatie kan uitspelen.",
+        "default": "1600"
+      },
+      {
+        "name": "stage",
+        "required": false,
+        "type": "PlanCheckoutStage",
+        "description": "Gecontroleerde fase, bv. om een stap te tonen."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PlanCheckoutTexts>",
+        "description": ""
       }
     ]
   },
@@ -9772,6 +10024,13 @@
         "type": "\"surface\" | \"inverted\"",
         "description": "\"surface\" volgt de achtergrond van de app (standaard). \"inverted\" geeft een donkere, teal-getinte rail — ook in lichtmodus.",
         "default": "\"surface\""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"default\" | \"floating\"",
+        "description": "\"floating\" maakt er een los paneel van met afgeronde hoeken en een marge rondom.",
+        "default": "\"default\""
       }
     ]
   },
@@ -9799,6 +10058,18 @@
       }
     ]
   },
+  "SidebarNavProps": {
+    "extends": "React.HTMLAttributes<HTMLElement>",
+    "props": [
+      {
+        "name": "accordion",
+        "required": false,
+        "type": "boolean",
+        "description": "Er staat telkens maar één SidebarGroup open: een andere openen klapt de vorige dicht.",
+        "default": "false"
+      }
+    ]
+  },
   "SidebarItemProps": {
     "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
     "props": [
@@ -9819,6 +10090,72 @@
         "required": false,
         "type": "React.ReactNode",
         "description": "Telling of status rechts."
+      },
+      {
+        "name": "asChild",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
+  "SidebarGroupProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onToggle\">",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Tekst van de groep (de knop die open- en dichtklapt).",
+        "default": "\"Menu sluiten\""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "active",
+        "required": false,
+        "type": "boolean",
+        "description": "Markeert de groep, bv. omdat een van zijn subitems de huidige pagina is."
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Telling of status rechts, voor de pijl."
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean",
+        "description": "Begint open (ongecontroleerd). Geef het in een accordion-nav aan hoogstens één groep.",
+        "default": "false"
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": "Gecontroleerd open of dicht."
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "(open: boolean) => void",
+        "description": ""
+      }
+    ]
+  },
+  "SidebarSubItemProps": {
+    "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+    "props": [
+      {
+        "name": "active",
+        "required": false,
+        "type": "boolean",
+        "description": ""
       },
       {
         "name": "asChild",
@@ -10741,6 +11078,12 @@
         "required": false,
         "type": "number",
         "description": "Maximale hoogte van de scrollcontainer, bv. 420."
+      },
+      {
+        "name": "stack",
+        "required": false,
+        "type": "boolean",
+        "description": "Op een smalle plek (560px of minder, bv. een gsm) wordt elke rij een kaartje met de cellen onder elkaar, in plaats van horizontaal te scrollen. Geef elke TableCell een `label` (de kolomnaam); een cel zonder label staat bovenaan als titel van het kaartje."
       }
     ]
   },
@@ -10800,6 +11143,12 @@
         "required": false,
         "type": "boolean",
         "description": "Nadrukkelijke tekstkleur (voor de eerste kolom)."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Kolomnaam, getoond voor de waarde als de tabel gestapeld is (zie `stack` op Table)."
       }
     ]
   },
@@ -12983,6 +13332,69 @@
         "type": "\"image/jpeg\" | \"image/png\" | \"image/webp\"",
         "description": "",
         "default": "\"image/jpeg\""
+      }
+    ]
+  },
+  "MarkdownListItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "checked",
+        "required": true,
+        "type": "boolean | null",
+        "description": "true/false bij een takenlijst (- [x] / - [ ]), anders null."
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "MarkdownBlock[]",
+        "description": ""
+      }
+    ]
+  },
+  "MarkdownHeading": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": "Het id op de kop, om naar te linken: href={`#${id}`}."
+      },
+      {
+        "name": "text",
+        "required": true,
+        "type": "string",
+        "description": "De tekst van de kop, zonder opmaak."
+      },
+      {
+        "name": "level",
+        "required": true,
+        "type": "1 | 2 | 3 | 4 | 5 | 6",
+        "description": ""
+      }
+    ]
+  },
+  "MarkdownDocument": {
+    "extends": "",
+    "props": [
+      {
+        "name": "data",
+        "required": true,
+        "type": "Record<string, string>",
+        "description": "De velden uit de frontmatter (alles als tekst)."
+      },
+      {
+        "name": "blocks",
+        "required": true,
+        "type": "MarkdownBlock[]",
+        "description": ""
+      },
+      {
+        "name": "headings",
+        "required": true,
+        "type": "MarkdownHeading[]",
+        "description": "Alle koppen in volgorde, met hun id: de bouwstenen van een inhoudstafel."
       }
     ]
   },

@@ -1,9 +1,18 @@
 /** De vaste pagina's, elke link in de navigatie, de vier talen en het zoeken naar componenten. */
+import { version } from "../../apps/docs/package.json";
 import { COMPONENTS, expect, test, wachtOpPagina } from "./helpers";
 
 const PAGINAS = ["/", "/docs", "/docs/installatie", "/docs/theming"];
 
 test.describe("navigatie", () => {
+  test("de bovenbalk toont het echte versienummer", async ({ page }) => {
+    for (const pad of ["/", "/docs"]) {
+      await page.goto(pad);
+      await wachtOpPagina(page);
+      await expect(page.locator("header").getByText(`v${version}`, { exact: true })).toBeVisible();
+    }
+  });
+
   for (const pad of PAGINAS) {
     test(`${pad} laadt zonder fouten`, async ({ page, fouten }) => {
       void fouten;

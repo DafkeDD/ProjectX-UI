@@ -58,6 +58,9 @@ a { color: inherit; }
   background: color-mix(in srgb, var(--surface) 82%, transparent);
   backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 30;
 }
+.docs-topbar-title { font-weight: 650; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
+.docs-topbar-name { font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
+.docs-topbar > * { flex-shrink: 0; }
 .docs-body { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 40px 32px 96px; min-width: 0; }
 .docs-body-wide { max-width: 1180px; }
 
@@ -69,6 +72,7 @@ a { color: inherit; }
 .docs-h3 { font-size: 15px; font-weight: 650; color: var(--text); margin-top: 26px; }
 .docs-p { font-size: 14.5px; color: var(--text-2); line-height: 1.7; margin-top: 10px; }
 .docs-p code, .docs-inline-code {
+  overflow-wrap: anywhere;
   font-family: var(--mono); font-size: .88em; padding: 2px 5px;
   background: var(--surface-3); border: 1px solid var(--border);
   border-radius: 5px; color: var(--text);
@@ -86,6 +90,10 @@ a { color: inherit; }
   background:
     radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0) 0 0 / 18px 18px,
     var(--surface);
+}
+.docs-preview-file {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11.5px; color: var(--text-3); font-family: var(--mono);
 }
 .docs-preview-stage-start { justify-content: flex-start; align-items: flex-start; }
 .docs-preview-stage-block { display: block; }
@@ -134,19 +142,34 @@ a { color: inherit; }
 .docs-toc a { display: block; padding: 5px 0; font-size: 13px; color: var(--text-3); text-decoration: none; }
 .docs-toc a:hover { color: var(--text); }
 
+.docs-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+.docs-notes .lui-alert-text { overflow-wrap: anywhere; }
+
 .docs-nav-toggle { display: none; }
+.docs-nav-close,
+.docs-nav-scrim { display: none; }
 
 @media (max-width: 1100px) { .docs-toc { display: none; } }
 @media (max-width: 900px) {
   .docs-nav {
     position: fixed; z-index: 80; transform: translateX(-100%);
-    transition: transform .26s var(--ease); box-shadow: var(--sh-xl);
+    /* Dicht: onzichtbaar (geen schaduw aan de rand, links niet bereikbaar met Tab). */
+    visibility: hidden; transition: transform .26s var(--ease), visibility 0s .26s;
   }
-  .docs-nav[data-open] { transform: none; }
+  .docs-nav[data-open] { transform: none; visibility: visible; box-shadow: var(--sh-xl); transition: transform .26s var(--ease); }
   .docs-nav-toggle { display: grid; }
+  .docs-nav-close {
+    display: grid; place-items: center; position: absolute; top: 14px; right: 10px;
+    width: 34px; height: 34px; border: 0; border-radius: var(--r-full);
+    background: transparent; color: var(--text-2); cursor: pointer;
+  }
+  .docs-nav-close:hover { background: var(--surface-3); color: var(--text); }
+  .docs-nav-close:focus-visible { outline: none; box-shadow: var(--ring); }
+  .docs-nav-scrim { display: block; position: fixed; inset: 0; z-index: 79; background: var(--overlay); }
   .docs-body { padding: 26px 18px 80px; }
   .docs-title { font-size: 27px; }
 }
+
 
 /* ---------- labels "nieuw" en "bijgewerkt" ---------- */
 .docs-tag {
@@ -243,3 +266,24 @@ a { color: inherit; }
 /* Startpagina: titel van "Alle componenten" met de zoekknop ernaast. */
 .docs-all-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; }
 .docs-all-search { min-width: 260px; }
+
+/* ---------- Gsm (onderaan, zodat deze regels voorrang krijgen) ---------- */
+@media (max-width: 640px) {
+  .docs-topbar { gap: 6px; padding: 0 12px; }
+  .docs-variant-switch { position: static; }
+  /* Meer ruimte voor de demo; wat toch breder is, kan je opzij vegen in plaats van dat het wegvalt. */
+  .docs-preview-stage { padding: 26px 14px; overflow-x: auto; overscroll-behavior-x: contain; justify-content: safe center; }
+  .docs-preview-stage-start { justify-content: flex-start; }
+  .docs-hero { padding: 56px 18px 48px; }
+}
+@media (max-width: 480px) {
+  .docs-topbar-version { display: none; }
+  .docs-locale svg:last-child { display: none; }
+  .docs-locale { padding: 0 8px; }
+}
+@media (max-width: 400px) {
+  .docs-topbar-home .docs-topbar-name { display: none; }
+}
+/* Is het lettertype breder dan verwacht (ander systeemfont), dan krimpt de naam
+   met "…" in plaats van dat de hele pagina horizontaal gaat scrollen. */
+.docs-topbar-home .docs-topbar-name { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

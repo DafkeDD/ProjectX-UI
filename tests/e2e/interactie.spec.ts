@@ -310,3 +310,60 @@ test.describe("Chat", () => {
     expect(avatar.x + avatar.width).toBeLessThanOrEqual(bel.x);
   });
 });
+
+test.describe("Sidebar zwevend met submenu's", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`een groep schuift vloeiend open en de vorige dicht (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sidebar");
+      await wachtOpPagina(page);
+      const nav = page.getByRole("navigation", { name: "Hoofdmenu" });
+      await nav.scrollIntoViewIfNeeded();
+      const producten = nav.getByRole("button", { name: "Producten" });
+      const planning = nav.getByRole("button", { name: "Planning" });
+      await expect(producten).toHaveAttribute("aria-expanded", "true");
+      await expect(nav.getByRole("button", { name: "Catalogus" })).toBeVisible();
+
+      await planning.click();
+      const paneel = page.locator(`[id="${await planning.getAttribute("aria-controls")}"]`);
+      // Halverwege de animatie is het paneel nog niet op volle hoogte.
+      await page.waitForTimeout(90);
+      const tussen = (await paneel.boundingBox())!.height;
+      await page.waitForTimeout(600);
+      const eind = (await paneel.boundingBox())!.height;
+      expect(tussen).toBeGreaterThan(0);
+      expect(tussen).toBeLessThan(eind);
+
+      // Accordion: Producten is dicht en zijn subitems zijn niet meer bereikbaar.
+      await expect(producten).toHaveAttribute("aria-expanded", "false");
+      await expect(nav.getByRole("button", { name: "Catalogus", includeHidden: true })).toBeHidden();
+      await expect(nav.getByRole("button", { name: "Kalender" })).toBeVisible();
+      // De onderste knop past nog in het paneel.
+      await expect(page.getByRole("button", { name: "Instellingen" }).last()).toBeInViewport();
+    });
+  }
+});
+
+test.describe("PlanCheckout", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`betalen toont de gloed en daarna het ontvangstbewijs (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/plan-checkout");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage [role=group][data-state]").first();
+      await kaart.scrollIntoViewIfNeeded();
+      await kaart.getByRole("button", { name: /Betalen/ }).click();
+      await expect(kaart).toHaveAttribute("data-state", "busy");
+      // De gloed wordt zichtbaar en de inhoud (behalve de knop) wordt wazig.
+      const gloed = kaart.locator("span[aria-hidden]").first();
+      await expect.poll(() => gloed.evaluate((e) => Number(getComputedStyle(e).opacity))).toBeGreaterThan(0.5);
+      expect(await kaart.locator("ul").evaluate((e) => getComputedStyle(e).filter)).toContain("blur");
+      await expect(kaart).toHaveAttribute("data-state", "done", { timeout: 5000 });
+      await expect(kaart.getByRole("heading", { name: "Betaling gelukt" })).toBeVisible();
+      await kaart.getByRole("button", { name: "Klaar" }).click();
+      await expect(page.locator(".docs-preview-stage [role=group][data-state]").first().getByRole("button", { name: /Betalen/ })).toBeVisible();
+    });
+  }
+});

@@ -1,0 +1,86 @@
+/* ============================ Markdown ============================ */
+.lui-markdown {
+  font-size: 15px; line-height: 1.7; color: var(--text-2);
+  overflow-wrap: break-word;
+}
+.lui-markdown > :first-child { margin-top: 0; }
+
+.lui-markdown-h1, .lui-markdown-h2, .lui-markdown-h3,
+.lui-markdown-h4, .lui-markdown-h5, .lui-markdown-h6 {
+  color: var(--text); font-weight: 650; line-height: 1.3;
+  margin: 0; scroll-margin-top: 80px;
+}
+.lui-markdown-h1 { font-size: 28px; letter-spacing: -.025em; margin-top: 40px; }
+.lui-markdown-h2 { font-size: 21px; letter-spacing: -.02em; margin-top: 44px; }
+.lui-markdown-h3 { font-size: 16px; margin-top: 28px; }
+.lui-markdown-h4 { font-size: 15px; margin-top: 24px; }
+.lui-markdown-h5 { font-size: 14px; margin-top: 20px; }
+.lui-markdown-h6 { font-size: 13px; margin-top: 20px; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+
+.lui-markdown-anchor { color: inherit; text-decoration: none; }
+.lui-markdown-anchor:hover::after { content: " #"; color: var(--text-3); }
+.lui-markdown-anchor:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }
+
+.lui-markdown-p { margin: 12px 0 0; }
+
+.lui-markdown-link {
+  color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+}
+.lui-markdown-link:hover { color: var(--accent-hover); }
+.lui-markdown-link:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }
+
+.lui-markdown-strong { color: var(--text); font-weight: 650; }
+
+.lui-markdown-code {
+  font-family: var(--mono); font-size: .88em; padding: 2px 5px;
+  background: var(--surface-3); border: 1px solid var(--border);
+  border-radius: 5px; color: var(--text); overflow-wrap: anywhere;
+}
+
+.lui-markdown-pre { margin-top: 14px; }
+
+.lui-markdown-list {
+  margin: 12px 0 0; padding-inline-start: 22px;
+  display: grid; gap: 6px;
+}
+.lui-markdown-ul { list-style: disc; }
+.lui-markdown-ol { list-style: decimal; }
+.lui-markdown-li > .lui-markdown-list { margin-top: 6px; }
+.lui-markdown-li > .lui-markdown-ul { list-style-type: circle; }
+.lui-markdown-li > .lui-markdown-p:first-child { margin-top: 0; }
+.lui-markdown-li::marker { color: var(--text-3); }
+/* Taak: het vinkje staat waar anders het bolletje staat. */
+.lui-markdown-li.lui-markdown-task { list-style: none; }
+.lui-markdown-check {
+  margin: 0 6px 0 -20px; vertical-align: -2px;
+  accent-color: var(--accent);
+}
+
+.lui-markdown-quote {
+  margin: 16px 0 0; padding: 12px 16px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-tint); border-radius: var(--r-sm);
+  color: var(--text-2);
+}
+.lui-markdown-quote > :first-child { margin-top: 0; }
+
+.lui-markdown-table-wrap { margin-top: 16px; overflow-x: auto; }
+.lui-markdown-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.lui-markdown-th, .lui-markdown-td {
+  border: 1px solid var(--border); padding: 8px 10px;
+  text-align: start; vertical-align: top;
+}
+.lui-markdown-th { background: var(--surface-2); color: var(--text); font-weight: 600; }
+
+.lui-markdown-img {
+  display: block; max-width: 100%; height: auto;
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  box-shadow: var(--sh-sm);
+}
+.lui-markdown-figure { margin: 18px 0 0; }
+.lui-markdown-caption {
+  margin-top: 8px; text-align: center;
+  font-size: 13px; color: var(--text-3);
+}
+
+.lui-markdown-hr { margin: 32px 0 0; border: 0; border-top: 1px solid var(--border); }

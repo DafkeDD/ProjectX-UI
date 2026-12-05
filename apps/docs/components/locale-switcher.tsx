@@ -31,6 +31,7 @@ export function LocaleSwitcher() {
           variant="ghost"
           size="sm"
           aria-label={t("language")}
+          className="docs-locale"
           icon={<Icon name="globe" size={15} />}
           iconRight={<Icon name="chevronDown" size={13} />}
           suppressHydrationWarning

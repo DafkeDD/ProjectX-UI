@@ -127,7 +127,7 @@ export default async function ComponentPage({
       {component.notes?.length ? (
         <div className="docs-section">
           <h2 className="docs-section-title">{t("notes")}</h2>
-          <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
+          <div className="docs-notes">
             {component.notes.map((note) => (
               <Alert key={note} tone="blue" icon={<Icon name="info" size={17} />}>
                 {note}

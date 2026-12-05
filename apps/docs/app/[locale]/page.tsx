@@ -8,6 +8,7 @@ import { CodeBlock } from "@/components/code-block";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { DocsTag } from "@/components/docs-tag";
 import { DocsSearch } from "@/components/docs-search";
+import { version } from "../../package.json";
 
 const FEATURES = [
   { key: "zeroDeps", icon: "shield" as const },
@@ -28,18 +29,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <header
-        style={{
-          position: "sticky", top: 0, zIndex: 30, height: 60,
-          display: "flex", alignItems: "center", gap: 12, padding: "0 24px",
-          borderBottom: "1px solid var(--border)",
-          background: "color-mix(in srgb, var(--surface) 82%, transparent)",
-          backdropFilter: "blur(8px)",
-        }}
-      >
+      <header className="docs-topbar docs-topbar-home">
         <span className="docs-nav-mark" style={{ width: 32, height: 32, fontSize: 15 }}>L</span>
-        <strong style={{ fontSize: 15, letterSpacing: "-0.02em" }}>ProjectX UI</strong>
-        <Badge tone="accent" size="sm">v0.1.0</Badge>
+        <strong className="docs-topbar-name">ProjectX UI</strong>
+        <Badge tone="accent" size="sm" className="docs-topbar-version">
+          v{version}
+        </Badge>
         <span style={{ flex: 1 }} />
         <DocsSearch />
         <Button variant="ghost" size="sm" asChild>

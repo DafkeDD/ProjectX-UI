@@ -112,6 +112,8 @@ import LightboxBasic from "./lightbox-basic";
 import LiquiduploadBasic from "./liquidupload-basic";
 import ListRowBasic from "./list-row-basic";
 import LogoutbuttonBasic from "./logoutbutton-basic";
+import MarkdownBasic from "./markdown-basic";
+import MarkdownToc from "./markdown-toc";
 import MarqueeBasic from "./marquee-basic";
 import MasonryBasic from "./masonry-basic";
 import MenubarBasic from "./menubar-basic";
@@ -139,6 +141,8 @@ import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
 import PeriodnavBasic from "./periodnav-basic";
 import PhoneinputBasic from "./phoneinput-basic";
+import PlancheckoutBasic from "./plancheckout-basic";
+import PlancheckoutError from "./plancheckout-error";
 import PopoverBasic from "./popover-basic";
 import ProgressBasic from "./progress-basic";
 import PromptinputBasic from "./promptinput-basic";
@@ -169,6 +173,7 @@ import SendbuttonBasic from "./sendbutton-basic";
 import SeparatorBasic from "./separator-basic";
 import SharebuttonBasic from "./sharebutton-basic";
 import SidebarBasic from "./sidebar-basic";
+import SidebarFloating from "./sidebar-floating";
 import SidebarInverted from "./sidebar-inverted";
 import SignatureBasic from "./signature-basic";
 import SkeletonBasic from "./skeleton-basic";
@@ -320,6 +325,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "liquidupload-basic": LiquiduploadBasic,
   "list-row-basic": ListRowBasic,
   "logoutbutton-basic": LogoutbuttonBasic,
+  "markdown-basic": MarkdownBasic,
+  "markdown-toc": MarkdownToc,
   "marquee-basic": MarqueeBasic,
   "masonry-basic": MasonryBasic,
   "menubar-basic": MenubarBasic,
@@ -347,6 +354,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "paymentcheckout-real": PaymentcheckoutReal,
   "periodnav-basic": PeriodnavBasic,
   "phoneinput-basic": PhoneinputBasic,
+  "plancheckout-basic": PlancheckoutBasic,
+  "plancheckout-error": PlancheckoutError,
   "popover-basic": PopoverBasic,
   "progress-basic": ProgressBasic,
   "promptinput-basic": PromptinputBasic,
@@ -377,6 +386,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "separator-basic": SeparatorBasic,
   "sharebutton-basic": SharebuttonBasic,
   "sidebar-basic": SidebarBasic,
+  "sidebar-floating": SidebarFloating,
   "sidebar-inverted": SidebarInverted,
   "signature-basic": SignatureBasic,
   "skeleton-basic": SkeletonBasic,
