@@ -128,8 +128,7 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Toetsaanslag of sneltoets tonen.",
     category: "Basis",
     files: ["kbd.tsx", "kbd.css"],
-    isUpdated: true,
-    demos: [{ key: "kbd-basic", title: "Sneltoetsen", description: "\"mod\" wordt ⌘ op een Mac en Ctrl op Windows en Linux.", isUpdated: true }],
+    demos: [{ key: "kbd-basic", title: "Sneltoetsen", description: "\"mod\" wordt ⌘ op een Mac en Ctrl op Windows en Linux." }],
     props: ["KbdProps"],
     notes: [
       "Schrijf mod, alt, shift, ctrl of enter in keys: Kbd toont dan ⌘ ⌥ ⇧ ⌃ ↵ op een Mac en Ctrl, Alt, Shift, Enter elders.",
@@ -459,6 +458,7 @@ export const COMPONENTS: ComponentEntry[] = [
       "Een selectiekolom maak je met een gewone Checkbox in de eerste cel — zo blijft de logica bij jou.",
       "stack maakt de tabel gsm-vriendelijk: op een plek van 560px of smaller wordt elke rij een kaartje met de cellen onder elkaar. Geef elke TableCell een label met de kolomnaam; de cel zonder label wordt de titel van het kaartje. De kolomkoppen (en dus het sorteren) zijn dan verborgen: bied op gsm eventueel een aparte sorteerkeuze aan.",
     ],
+    isUpdated: true,
   },
   {
     slug: "dialog",
@@ -576,9 +576,8 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Overlays",
     files: ["command.tsx", "command.css"],
     dependsOn: ["dialog", "kbd"],
-    isUpdated: true,
     demos: [
-      { key: "command-search", title: "Zoeken met Ctrl+K / ⌘K", description: "CommandTrigger ziet eruit als een zoekveld en toont de juiste sneltoets voor het toestel.", isNew: true },
+      { key: "command-search", title: "Zoeken met Ctrl+K / ⌘K", description: "CommandTrigger ziet eruit als een zoekveld en toont de juiste sneltoets voor het toestel." },
       { key: "command-basic", title: "Palet", align: "block" },
     ],
     props: ["CommandProps", "CommandItemProps", "CommandDialogProps", "CommandTriggerProps"],
@@ -876,10 +875,9 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Boog met één waarde in het midden en drempelkleuren.",
     category: "Data",
     files: ["gauge.tsx", "gauge.css"],
-    isUpdated: true,
     demos: [
       { key: "gauge-basic", title: "Drie meters", align: "block" },
-      { key: "gauge-gradient", title: "Kleurverloop met knop", description: "gradient kleurt de boog van blauw via groen naar amber; knob zet een knopje op het einde.", align: "block", isNew: true },
+      { key: "gauge-gradient", title: "Kleurverloop met knop", description: "gradient kleurt de boog van blauw via groen naar amber; knob zet een knopje op het einde.", align: "block" },
     ],
     props: ["GaugeProps", "GaugeThreshold"],
     notes: [
@@ -1127,10 +1125,9 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Motion",
     files: ["../motion/dock.tsx", "../motion/motion.css"],
     requires: ["motion"],
-    isUpdated: true,
     demos: [
       { key: "dock-basic", title: "Zes iconen", align: "block" },
-      { key: "dock-radial", title: "Radiaal menu", description: "variant=\"radial\": ronde achtergrond, iconen in een cirkel en een knop in het midden die het menu opent en sluit.", align: "block", isNew: true },
+      { key: "dock-radial", title: "Radiaal menu", description: "variant=\"radial\": ronde achtergrond, iconen in een cirkel en een knop in het midden die het menu opent en sluit.", align: "block" },
     ],
     props: ["DockProps", "DockItemProps"],
     notes: [
@@ -1498,10 +1495,9 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Motion",
     files: ["card-carousel.tsx", "card-carousel.css"],
     dependsOn: ["button"],
-    isNew: true,
     demos: [
-      { key: "cardcarousel-fold", title: "Fold", description: "De buren buigen in 3D naar achteren, als een gebogen blad.", align: "block", isNew: true },
-      { key: "cardcarousel-dust", title: "Dust", description: "De kaart valt uiteen in gekleurde deeltjes; de buren zijn wolkjes stof.", align: "block", isNew: true },
+      { key: "cardcarousel-fold", title: "Fold", description: "De buren buigen in 3D naar achteren, als een gebogen blad.", align: "block" },
+      { key: "cardcarousel-dust", title: "Dust", description: "De kaart valt uiteen in gekleurde deeltjes; de buren zijn wolkjes stof.", align: "block" },
     ],
     props: ["CardCarouselProps", "GradientCardProps"],
     notes: [
@@ -1518,10 +1514,9 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Doorschijnend paneel met vervaagde achtergrond (glassmorphism).",
     category: "Layout",
     files: ["glass.tsx", "glass.css"],
-    isNew: true,
     demos: [
-      { key: "glass-basic", title: "Glas boven kleur", description: "Het effect komt pas tot zijn recht boven een kleurrijke of fotografische achtergrond.", align: "block", isNew: true },
-      { key: "glass-northwind", title: "Northwind CRM-dashboard", description: "Alles samen: IconRail, GlassPanel, Gauge met kleurverloop, FeatureTile, FloatingTabBar en PageTransition. Klik in de rail op Overzicht, Team of Facturen.", align: "block", isNew: true },
+      { key: "glass-basic", title: "Glas boven kleur", description: "Het effect komt pas tot zijn recht boven een kleurrijke of fotografische achtergrond.", align: "block" },
+      { key: "glass-northwind", title: "Northwind CRM-dashboard", description: "Alles samen: IconRail, GlassPanel, Gauge met kleurverloop, FeatureTile, FloatingTabBar en PageTransition. Klik in de rail op Overzicht, Team of Facturen.", align: "block" },
     ],
     props: ["GlassPanelProps"],
     notes: [
@@ -1536,8 +1531,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Navigatie",
     files: ["icon-rail.tsx", "icon-rail.css"],
     dependsOn: ["tooltip"],
-    isNew: true,
-    demos: [{ key: "iconrail-basic", title: "Hoofdmenu aan de zijkant", description: "Actief item in een gekleurde cirkel, rode bolletjes met aantallen en een tooltip rechts.", isNew: true }],
+    demos: [{ key: "iconrail-basic", title: "Hoofdmenu aan de zijkant", description: "Actief item in een gekleurde cirkel, rode bolletjes met aantallen en een tooltip rechts." }],
     props: ["IconRailProps", "IconRailItemProps"],
     notes: [
       "Elk item heeft een label: dat is de tooltip én de naam voor schermlezers; het aantal van de badge komt erachter, bv. \"Meldingen (4)\".",
@@ -1551,8 +1545,7 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Data",
     files: ["feature-tile.tsx", "feature-tile.css"],
     dependsOn: ["switch"],
-    isNew: true,
-    demos: [{ key: "featuretile-basic", title: "Automatiseringen", description: "Groot icoon, voettekst en een kleine variant voor rijen aan/uit-tegels.", align: "block", isNew: true }],
+    demos: [{ key: "featuretile-basic", title: "Automatiseringen", description: "Groot icoon, voettekst en een kleine variant voor rijen aan/uit-tegels.", align: "block" }],
     props: ["FeatureTileProps"],
     notes: [
       "De schakelaar krijgt de titel als naam, zodat een schermlezer \"E-mailreeksen, schakelaar, aan\" zegt.",
@@ -1565,8 +1558,7 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Zwevende pil onderaan met tekstlinks en een ronde actieknop.",
     category: "Navigatie",
     files: ["floating-tab-bar.tsx", "floating-tab-bar.css"],
-    isNew: true,
-    demos: [{ key: "floatingtabbar-basic", title: "Secties met plusknop", isNew: true }],
+    demos: [{ key: "floatingtabbar-basic", title: "Secties met plusknop" }],
     props: ["FloatingTabBarProps", "FloatingTabBarItemProps"],
     notes: [
       "Pijltjes links en rechts lopen door de items; het actieve item heeft aria-current=\"page\".",
@@ -1579,8 +1571,7 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Nieuwe inhoud komt binnen met een korte vervaging, zoals bij een paginawissel.",
     category: "Motion",
     files: ["page-transition.tsx", "page-transition.css"],
-    isNew: true,
-    demos: [{ key: "pagetransition-basic", title: "Wisselen tussen pagina's", align: "block", isNew: true }],
+    demos: [{ key: "pagetransition-basic", title: "Wisselen tussen pagina's", align: "block" }],
     props: ["PageTransitionProps"],
     notes: [
       "Zodra pageKey verandert, komt de inhoud opnieuw binnen. Puur CSS, geen motion nodig.",
@@ -1603,12 +1594,11 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Berichtenapp: gesprekken, bellen met vinkjes, typindicator en invoer, in vier looks.",
     category: "Data",
     files: ["chat.tsx", "chat.css"],
-    isNew: true,
     demos: [
-      { key: "chat-basic", title: "Klantgesprekken", description: "Zoeken in gesprekken, verzonden en gelezen, de ander typt en antwoordt.", align: "block", isNew: true },
-      { key: "chat-messenger", title: "Messenger-stijl", description: "look=\"messenger\": groene bellen met staartje, blauwe vinkjes, groepen en een spraakknop.", align: "block", isNew: true },
-      { key: "chat-workspace", title: "Teamwerk-stijl", description: "look=\"workspace\": zakelijk teamgesprek met avatar, naam en tijd boven de bel en paarse accenten.", align: "block", isNew: true },
-      { key: "chat-community", title: "Community-stijl", description: "look=\"community\": kanalen, berichten zonder bel met gekleurde namen, en een ledenlijst in ChatAside.", align: "block", isNew: true },
+      { key: "chat-basic", title: "Klantgesprekken", description: "Zoeken in gesprekken, verzonden en gelezen, de ander typt en antwoordt.", align: "block" },
+      { key: "chat-messenger", title: "Messenger-stijl", description: "look=\"messenger\": groene bellen met staartje, blauwe vinkjes, groepen en een spraakknop.", align: "block" },
+      { key: "chat-workspace", title: "Teamwerk-stijl", description: "look=\"workspace\": zakelijk teamgesprek met avatar, naam en tijd boven de bel en paarse accenten.", align: "block" },
+      { key: "chat-community", title: "Community-stijl", description: "look=\"community\": kanalen, berichten zonder bel met gekleurde namen, en een ledenlijst in ChatAside.", align: "block" },
     ],
     props: ["ChatProps", "ConversationListProps", "ConversationItemProps", "ChatHeaderProps", "ChatBubbleProps", "ChatInputProps"],
     notes: [
@@ -1691,6 +1681,7 @@ export const COMPONENTS: ComponentEntry[] = [
       "Zet active op de groep als een van zijn subitems de huidige pagina is; zo blijft de groep gemarkeerd, ook dichtgeklapt.",
       "In de ingeklapte rail verdwijnen de subitems; op mobiel schuift het zwevende paneel net als de gewone sidebar in en uit.",
     ],
+    isUpdated: true,
   },
   {
     slug: "bottom-nav",
@@ -2381,7 +2372,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "Vaste links naar de nieuwste versie: https://github.com/DafkeDD/DafkeDD_EID/releases/latest/download/dafke-eid-setup-windows-x64.exe (Windows-setup) en https://github.com/DafkeDD/DafkeDD_EID/releases/latest/download/dafke-eid-macos-arm64 (macOS Apple Silicon; Intel: dafke-eid-macos-x64).",
       "role=\"status\" met aria-live, zodat een schermlezer elke fasewissel meldt.",
     ],
-    isNew: true,
   },
   {
     slug: "eid-card",
@@ -2396,7 +2386,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "Rijksregisternummer, kaartnummer, geboortedag, straat en foto staan standaard afgeschermd; de gebruiker kiest zelf om ze te tonen.",
       "photo neemt een URL of het { mimeType, data }-object uit @dafkedd/eid; de data-URL wordt in de browser gemaakt en nergens bewaard.",
     ],
-    isNew: true,
   },
   {
     slug: "eid-pin-dialog",
@@ -2412,7 +2401,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "De PIN staat alleen in het veld zolang je typt: na versturen, sluiten of openen wordt het leeggemaakt.",
       "Tijdens het ondertekenen kan het venster niet sluiten, zodat er geen half afgebroken aanmelding achterblijft.",
     ],
-    isNew: true,
   },
   {
     slug: "eid-reader-picker",
@@ -2424,7 +2412,6 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: [{ key: "eid-reader-picker-basic", title: "Twee lezers", align: "block" }],
     props: ["EidReaderPickerProps"],
     notes: ["Geef readers en reader uit useEid() door; de gekozen naam gaat als reader-optie naar <EidProvider> of login()."],
-    isNew: true,
   },
 ];
 
