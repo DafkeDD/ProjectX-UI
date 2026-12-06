@@ -310,6 +310,8 @@
   from { opacity: 0; transform: translateY(10px) scale(.96); }
   to { opacity: 1; transform: none; }
 }
+@keyframes lui-signin-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes lui-signin-spin { to { transform: rotate(360deg); } }
 @keyframes lui-slideconfirm-spin { to { transform: rotate(360deg); } }
 @keyframes lui-slideconfirm-in { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-slideconfirm-shake {

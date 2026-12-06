@@ -149,6 +149,7 @@ export * from "./components/select";
 export * from "./components/selectable-grid";
 export * from "./components/separator";
 export * from "./components/sidebar";
+export * from "./components/sign-in-card";
 export * from "./components/slide-to-confirm";
 export * from "./components/signature";
 export * from "./components/skeleton";

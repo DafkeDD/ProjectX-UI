@@ -179,6 +179,9 @@ import SidebarFloating from "./sidebar-floating";
 import SidebarInverted from "./sidebar-inverted";
 import SidebarRail from "./sidebar-rail";
 import SignatureBasic from "./signature-basic";
+import SigninBasic from "./signin-basic";
+import SigninError from "./signin-error";
+import SigninSolo from "./signin-solo";
 import SkeletonBasic from "./skeleton-basic";
 import SlideconfirmBasic from "./slideconfirm-basic";
 import SlideconfirmTones from "./slideconfirm-tones";
@@ -400,6 +403,9 @@ export const DEMOS: Record<string, ComponentType> = {
   "sidebar-inverted": SidebarInverted,
   "sidebar-rail": SidebarRail,
   "signature-basic": SignatureBasic,
+  "signin-basic": SigninBasic,
+  "signin-error": SigninError,
+  "signin-solo": SigninSolo,
   "skeleton-basic": SkeletonBasic,
   "slideconfirm-basic": SlideconfirmBasic,
   "slideconfirm-tones": SlideconfirmTones,

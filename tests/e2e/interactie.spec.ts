@@ -443,3 +443,27 @@ test.describe("Knoppen: schuiven, mandje, thema, volume", () => {
     });
   }
 });
+
+test.describe("SignInCard", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`wisselt tussen aanmelden, account maken en wachtwoord vergeten (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sign-in-card");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage").first();
+      await kaart.getByRole("tab", { name: "Account maken" }).click();
+      await kaart.getByLabel("Volledige naam").fill("John Peeters");
+      await expect(kaart.getByText("John Peeters", { exact: true })).toBeVisible();
+      await kaart.getByRole("tab", { name: "Aanmelden" }).click();
+      await kaart.getByRole("button", { name: "Wachtwoord vergeten?" }).click();
+      await kaart.getByLabel("E-mailadres").fill("clara@studio.be");
+      await kaart.getByRole("button", { name: "Stuur herstellink" }).click();
+      await expect(kaart.getByRole("status")).toContainText("clara@studio.be", { timeout: 4000 });
+      // Paneel en formulier staan naast elkaar op desktop.
+      const paneel = (await kaart.locator("form").boundingBox())!;
+      const geheel = (await kaart.locator("[data-mode]").boundingBox())!;
+      expect(paneel.x).toBeGreaterThan(geheel.x + 100);
+    });
+  }
+});

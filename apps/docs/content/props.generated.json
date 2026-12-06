@@ -10382,6 +10382,376 @@
       }
     ]
   },
+  "SignInValues": {
+    "extends": "",
+    "props": [
+      {
+        "name": "email",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "password",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "remember",
+        "required": true,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
+  "SignUpValues": {
+    "extends": "",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"mail\""
+      },
+      {
+        "name": "email",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "password",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "SignInCardTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "signInTab",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "signUpTab",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "signInEyebrow",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signInTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signInSub",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUpEyebrow",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUpTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUpSub",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "forgotEyebrow",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "forgotTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "forgotSub",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"mail\""
+      },
+      {
+        "name": "namePlaceholder",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "email",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "emailPlaceholder",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "password",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "passwordPlaceholder",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "confirm",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "confirmPlaceholder",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "forgotLink",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "remember",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "sendReset",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "resetSent",
+        "required": true,
+        "type": "(email: string) => React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "backToSignIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "remembered",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "show",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hide",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "strength",
+        "required": true,
+        "type": "[string, string, string, string]",
+        "description": ""
+      },
+      {
+        "name": "errorRequired",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "errorEmail",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "errorShort",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "errorMatch",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "errorFailed",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "SignInCardProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSubmit\">",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "SignInCardMode",
+        "description": ""
+      },
+      {
+        "name": "defaultMode",
+        "required": false,
+        "type": "SignInCardMode",
+        "description": "",
+        "default": "\"signin\""
+      },
+      {
+        "name": "onModeChange",
+        "required": false,
+        "type": "(mode: SignInCardMode) => void",
+        "description": ""
+      },
+      {
+        "name": "onSignIn",
+        "required": false,
+        "type": "(values: SignInValues) => SignInResult | Promise<SignInResult>",
+        "description": ""
+      },
+      {
+        "name": "onSignUp",
+        "required": false,
+        "type": "(values: SignUpValues) => SignInResult | Promise<SignInResult>",
+        "description": ""
+      },
+      {
+        "name": "onResetPassword",
+        "required": false,
+        "type": "(email: string) => SignInResult | Promise<SignInResult>",
+        "description": ""
+      },
+      {
+        "name": "aside",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Eigen inhoud voor het donkere paneel; laat weg voor het standaardpaneel met lidkaart."
+      },
+      {
+        "name": "hideAside",
+        "required": false,
+        "type": "boolean",
+        "description": "Zet het paneel uit: alleen het formulier."
+      },
+      {
+        "name": "brand",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Merk linksboven in het paneel.",
+        "default": "\"ProjectX\""
+      },
+      {
+        "name": "edition",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Klein label rechtsboven in het paneel, bv. \"Nr. 08\"."
+      },
+      {
+        "name": "headline",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Grote regel onderaan het paneel.",
+        "default": "\"Rustig beginnen.\""
+      },
+      {
+        "name": "tagline",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Gemaakt voor de momenten die tellen.\""
+      },
+      {
+        "name": "cardLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Bovenregel op de lidkaart.",
+        "default": "\"Lid\""
+      },
+      {
+        "name": "cardName",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Naam op de lidkaart tot er een naam wordt getypt.",
+        "default": "\"Welkom\""
+      },
+      {
+        "name": "hideForgot",
+        "required": false,
+        "type": "boolean",
+        "description": "Laat \"Wachtwoord vergeten?\" weg."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<SignInCardTexts>",
+        "description": ""
+      }
+    ]
+  },
   "SignatureHandle": {
     "extends": "",
     "props": [
