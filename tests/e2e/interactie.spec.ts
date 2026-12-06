@@ -391,7 +391,15 @@ test.describe("Sidebar-rail", () => {
       await expect.poll(async () => (await zijbalk.boundingBox())!.width).toBeLessThan(breed / 2);
       await zijbalk.getByRole("button", { name: /Activiteit/ }).hover();
       await expect(page.getByRole("tooltip", { name: "Activiteit" })).toBeVisible();
-      await expect(zijbalk.getByRole("switch", { name: "Nachtmodus" })).toBeInViewport();
+      // De schakelaar onderaan blijft binnen de ingeklapte rail (niet afgeknipt).
+      // Niet "in beeld" meten: hoe ver de pagina gescrold is hangt af van het lettertype van de machine.
+      const schakelaar = zijbalk.getByRole("switch", { name: "Nachtmodus" });
+      await expect(schakelaar).toBeVisible();
+      const rail = (await zijbalk.boundingBox())!;
+      const knop = (await schakelaar.boundingBox())!;
+      expect(knop.x).toBeGreaterThanOrEqual(rail.x - 1);
+      expect(knop.x + knop.width).toBeLessThanOrEqual(rail.x + rail.width + 1);
+      expect(knop.y + knop.height).toBeLessThanOrEqual(rail.y + rail.height + 1);
     });
   }
 });
