@@ -1,0 +1,61 @@
+/* ============================ LiveSearch ============================ */
+.lui-livesearch { --lui-livesearch-tone: var(--green); position: relative; display: inline-flex; justify-content: center; align-items: center; min-height: 46px; }
+.lui-livesearch-accent { --lui-livesearch-tone: var(--accent); }
+.lui-livesearch-blue { --lui-livesearch-tone: var(--blue); }
+
+.lui-livesearch-toggle,
+.lui-livesearch-field,
+.lui-livesearch-found {
+  height: 46px; border-radius: var(--r-full); box-shadow: var(--sh-xs);
+  font: inherit; font-size: var(--fs-sm); font-weight: 600;
+}
+.lui-livesearch-toggle {
+  display: grid; place-items: center; width: 46px; padding: 0; cursor: pointer;
+  background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border);
+  transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-livesearch-toggle:hover { color: var(--text); }
+.lui-livesearch-toggle:active { transform: scale(.94); }
+.lui-livesearch-toggle:focus-visible,
+.lui-livesearch-clear:focus-visible { outline: none; box-shadow: var(--ring); }
+
+.lui-livesearch-field {
+  display: flex; align-items: center; gap: 10px; width: min(var(--lui-livesearch-w), 100%); padding: 0 8px 0 16px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  animation: lui-livesearch-open var(--dur-slow) var(--ease-pop);
+}
+.lui-livesearch-field:focus-within { border-color: var(--accent-border); box-shadow: var(--ring); }
+.lui-livesearch-icon { flex: none; color: var(--text-3); }
+.lui-livesearch-input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent;
+  font: inherit; font-weight: 500; color: var(--text);
+}
+.lui-livesearch-input::placeholder { color: var(--text-3); }
+.lui-livesearch-input::-webkit-search-cancel-button { display: none; }
+.lui-livesearch-clear {
+  display: grid; place-items: center; flex: none; width: 26px; height: 26px; padding: 0;
+  border: 0; border-radius: var(--r-full); background: var(--surface-3); color: var(--text-2); cursor: pointer;
+}
+
+.lui-livesearch-chip {
+  position: absolute; bottom: calc(100% + 8px); right: 8px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: var(--r-full);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-sm);
+  font-size: var(--fs-xs); font-weight: 600; white-space: nowrap;
+  animation: lui-livesearch-chip var(--dur-slow) var(--ease-pop);
+}
+.lui-livesearch-dot { width: 6px; height: 6px; border-radius: var(--r-full); background: var(--lui-livesearch-tone); }
+
+.lui-livesearch-found {
+  display: inline-flex; align-items: center; gap: 8px; padding: 0 22px;
+  background: var(--lui-livesearch-tone); color: var(--text-inv);
+  animation: lui-livesearch-pop .45s var(--ease-pop);
+}
+
+@keyframes lui-livesearch-open { from { width: 46px; opacity: .6; } }
+@keyframes lui-livesearch-chip { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes lui-livesearch-pop { from { transform: scale(.85); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-livesearch * { animation: none !important; transition: none !important; }
+}

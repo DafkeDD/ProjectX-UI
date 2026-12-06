@@ -51,6 +51,9 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
   Voor een eigen opbouw: `AuthLayout` + `AuthCard`.
 - Bevestigen of betalen: `SlideToConfirm` (schuif om te bevestigen), `PlanCheckout` (abonnement met opgeslagen kaart),
   `HoldToConfirm` (ingedrukt houden).
+- Verwijderen met een rem erop: `HoldToDelete` (pil vult zich terwijl je vasthoudt, met percentage).
+- Kopiëren, delen, inspreken, zoeken: `CopyPill` (waarde kopiëren met bubbel), `ShareBloom` (deelopties waaieren open),
+  `VoiceNote` (opnemen met golf en timer), `LiveSearch` (zoekicoon schuift open tot veld met aantal resultaten).
 - Webshop: `CartStepper` (mandknop wordt − aantal +), `AddToCartButton` (motion).
 - Licht/donker-schakelaar: `ThemeToggle` (klein icoon) of `ThemeSwitch` (grote zon/maan, koppel aan `useTheme()`).
 - Volume of één waarde in een brede balk: `VolumeControl`; gewone schuifregelaar: `Slider`.

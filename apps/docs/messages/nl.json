@@ -205,6 +205,8 @@
     "agentsDesc": "Een beheerscherm voor AI-agents: kosten, runs en slaagpercentage per agent, met filters en pauzeren. Klik op een filter of op Pauzeren.",
     "studioTitle": "Studio-dashboard",
     "studioDesc": "Een startscherm voor een creatieve studio: sprint met voortgangsringen, agenda per dag, KPI-tegels en snelle acties. Klik op een dag in de agenda.",
-    "uses": "Gebruikt:"
+    "uses": "Gebruikt:",
+    "knoppenTitle": "Knoppenset: negen in één stijl",
+    "knoppenDesc": "Negen interactieve knoppen die samen horen: kopiëren, ingedrukt houden, schuiven om te betalen, spraakbericht, volume, delen, zoeken, mandje en thema. Probeer ze allemaal."
   }
 }

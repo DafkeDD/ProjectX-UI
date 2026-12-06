@@ -7,20 +7,20 @@ Werkt zoals shadcn/ui — dezelfde compositie, dezelfde copy-paste-aanpak — ma
 code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/src`.
 
 ```
-181 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
+186 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
 ```
 
 | Categorie | Aantal | Waarvoor |
 | --- | --- | --- |
 | Basis | 15 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
-| Formulieren | 31 | Input, Select, Combobox, Toggle, Rating, Fieldset, RichEditor … |
+| Formulieren | 32 | Input, Select, Combobox, LiveSearch, Toggle, Rating, Fieldset, RichEditor … |
 | Overlays | 14 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
 | Data | 34 | Table, Chart, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
 | Navigatie | 17 | Tabs, Sidebar, BottomNav, Menubar, Fab, Collapsible, FilterPanel … |
 | Datum & planning | 9 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
 | Layout | 20 | AppShell, SignInCard, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
 | Feedback | 6 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 27 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, CartStepper, PlanCheckout … meestal achter het optionele `@projectx/ui/motion` |
+| Motion | 31 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … meestal achter het optionele `@projectx/ui/motion` |
 | AI | 4 | PromptInput, StreamingText, ToolCall, Citations |
 | eID | 4 | EidStatus, EidCard, EidPinDialog, EidReaderPicker (Belgische eID) |
 
@@ -54,7 +54,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 De library
 │  │  └─ src/
-│  │     ├─ components/   158 componenten (.tsx + .css per component)
+│  │     ├─ components/   163 componenten (.tsx + .css per component)
 │  │     ├─ motion/       23 componenten achter @projectx/ui/motion (optioneel)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positionering, datums
 │  │     ├─ icons/        eigen icon set (één path per glyph)
@@ -275,7 +275,7 @@ Elke componentpagina op de docs-site heeft twee schakelaars: **React / HTML** en
 **Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), SleepChart, ActivityRings, Progress
 **Feedback** — Alert, EmptyState, Indicator, PulseDot, ConfettiBurst
 **Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, SignInCard, Stack/Row/Grid, Theme (+ DensityToggle, ThemeSwitch)
-**Motion (CSS)** — SlideToConfirm, CartStepper, PlanCheckout
+**Motion (CSS)** — SlideToConfirm, HoldToDelete, CopyPill, VoiceNote, ShareBloom, CartStepper, PlanCheckout
 
 Elk component: TypeScript, controlled + uncontrolled, ARIA-rollen, toetsenbordnavigatie,
 zichtbare focus, licht + donker.

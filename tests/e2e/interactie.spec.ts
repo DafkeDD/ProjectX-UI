@@ -525,3 +525,48 @@ test.describe("Voorbeeldschermen", () => {
     });
   }
 });
+
+test.describe("Knoppenset uit de video", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`ingedrukt houden, delen, zoeken en spraakbericht (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const set = page.locator(".docs-preview-stage").nth(2);
+      await set.scrollIntoViewIfNeeded();
+
+      // Ingedrukt houden: de pil heeft echte ronde hoeken en vult zich tot "Verwijderd".
+      const houd = set.getByRole("button", { name: "Houd vast om te verwijderen" });
+      expect(await houd.evaluate((e) => parseFloat(getComputedStyle(e.parentElement!).borderTopWidth))).toBe(0);
+      // In rust geen rood randje: de vulling kleurt niet onder haar eigen rand.
+      expect(await houd.evaluate((e) => getComputedStyle(e.firstElementChild!).backgroundClip)).toBe("padding-box");
+      // hover() scrolt en wacht tot de knop stilstaat (de pagina scrolt vloeiend).
+      await houd.hover();
+      await page.mouse.down();
+      await expect(set.getByRole("status").filter({ hasText: "Verwijderd" })).toHaveCount(1, { timeout: 3000 });
+      await page.mouse.up();
+
+      // Delen: de opties staan boven de knop.
+      await set.getByRole("button", { name: "Delen" }).click();
+      const knop = (await set.getByRole("button", { name: "Sluiten" }).boundingBox())!;
+      const link = set.getByRole("button", { name: "Link" });
+      await expect(link).toBeVisible();
+      await expect.poll(async () => (await link.boundingBox())!.y).toBeLessThan(knop.y);
+      await link.click();
+      await expect(set.getByRole("button", { name: "Gedeeld via Link" })).toBeVisible();
+
+      // Zoeken: de eerste letter gaat niet verloren.
+      await set.getByRole("button", { name: "Zoeken" }).click();
+      await page.keyboard.type("glas");
+      await expect(set.getByRole("searchbox")).toHaveValue("glas");
+      await expect(set.getByText("3 resultaten").first()).toBeVisible();
+
+      // Spraakbericht: de timer loopt en versturen toont de duur.
+      await set.getByRole("button", { name: "Spraakbericht opnemen" }).click();
+      await expect(set.getByText("0:01").first()).toBeVisible({ timeout: 3000 });
+      await set.getByRole("button", { name: "Stoppen en versturen" }).click();
+      await expect(set.getByText(/Verzonden · 0:0\d/).first()).toBeVisible();
+    });
+  }
+});

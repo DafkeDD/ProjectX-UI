@@ -205,6 +205,8 @@
     "agentsDesc": "Un écran de gestion pour agents IA : coût, exécutions et taux de réussite par agent, avec filtres et pause. Cliquez sur un filtre ou sur Pause.",
     "studioTitle": "Tableau de bord studio",
     "studioDesc": "Un écran d'accueil pour un studio créatif : sprint avec anneaux de progression, agenda par jour, tuiles KPI et actions rapides. Cliquez sur un jour de l'agenda.",
-    "uses": "Utilise :"
+    "uses": "Utilise :",
+    "knoppenTitle": "Jeu de boutons : neuf dans un même style",
+    "knoppenDesc": "Neuf boutons interactifs qui vont ensemble : copier, maintenir pour supprimer, glisser pour payer, note vocale, volume, partager, rechercher, panier et thème. Essayez-les tous."
   }
 }

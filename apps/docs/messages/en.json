@@ -205,6 +205,8 @@
     "agentsDesc": "An admin screen for AI agents: cost, runs and success rate per agent, with filters and pausing. Click a filter or Pause.",
     "studioTitle": "Studio dashboard",
     "studioDesc": "A home screen for a creative studio: sprint with progress rings, agenda per day, KPI tiles and quick actions. Click a day in the agenda.",
-    "uses": "Uses:"
+    "uses": "Uses:",
+    "knoppenTitle": "Button set: nine in one style",
+    "knoppenDesc": "Nine interactive buttons that belong together: copy, hold to delete, slide to pay, voice note, volume, share, search, cart and theme. Try them all."
   }
 }

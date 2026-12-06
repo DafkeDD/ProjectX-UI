@@ -1,0 +1,50 @@
+/* ============================ CopyPill ============================ */
+.lui-copypill { --lui-copypill-tone: var(--accent); position: relative; display: inline-flex; justify-content: center; }
+.lui-copypill-violet { --lui-copypill-tone: var(--violet); }
+.lui-copypill-blue { --lui-copypill-tone: var(--blue); }
+.lui-copypill-green { --lui-copypill-tone: var(--green); }
+
+.lui-copypill-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 46px; min-width: 210px; max-width: 100%; padding: 0 22px 0 6px;
+  border: 1px solid var(--border); border-radius: var(--r-full); cursor: pointer;
+  background: var(--surface-2); color: var(--text); box-shadow: var(--sh-xs);
+  font: inherit; font-size: var(--fs-sm); font-weight: 600;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-copypill-btn:hover { background: var(--surface-hover); }
+.lui-copypill-btn:active { transform: scale(.97); }
+.lui-copypill-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-copypill-icon {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: var(--r-full);
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+}
+.lui-copypill-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+
+.lui-copypill[data-state="copied"] .lui-copypill-btn {
+  padding: 0 22px; background: var(--lui-copypill-tone); border-color: transparent; color: var(--accent-fg);
+  animation: lui-copypill-pop .45s var(--ease-pop);
+}
+.lui-copypill-green[data-state="copied"] .lui-copypill-btn,
+.lui-copypill-blue[data-state="copied"] .lui-copypill-btn,
+.lui-copypill-violet[data-state="copied"] .lui-copypill-btn { color: var(--text-inv); }
+
+.lui-copypill-bubble {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; display: grid; justify-items: center; gap: 4px;
+  pointer-events: none; opacity: 0; transform: translate(-50%, 10px) scale(.9);
+  transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-pop);
+}
+.lui-copypill[data-state="copied"] .lui-copypill-bubble { opacity: 1; transform: translate(-50%, 0); }
+.lui-copypill-hint { font-size: var(--fs-xs); font-weight: 600; color: var(--lui-copypill-tone); white-space: nowrap; }
+.lui-copypill-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--r-full);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-sm);
+  font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis;
+}
+.lui-copypill-dot { width: 6px; height: 6px; flex: none; border-radius: var(--r-full); background: var(--lui-copypill-tone); }
+
+@keyframes lui-copypill-pop { 0% { transform: scale(.94); } 60% { transform: scale(1.03); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-copypill * { animation: none !important; transition: none !important; }
+}

@@ -3503,6 +3503,50 @@
       }
     ]
   },
+  "CopyPillProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\" | \"children\" | \"onCopy\">",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": "Wat er gekopieerd wordt."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Wat er op de pil staat; standaard de waarde zelf."
+      },
+      {
+        "name": "copiedLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Gekopieerd\""
+      },
+      {
+        "name": "hint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine regel in het wolkje boven de pil.",
+        "default": "\"Klaar om te plakken\""
+      },
+      {
+        "name": "onCopy",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"violet\" | \"blue\" | \"green\"",
+        "description": "",
+        "default": "\"accent\""
+      }
+    ]
+  },
   "CountdownProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -6064,6 +6108,65 @@
       }
     ]
   },
+  "HoldToDeleteProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\">",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Ingedrukt houden om te verwijderen\""
+      },
+      {
+        "name": "doneLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Verwijderd\""
+      },
+      {
+        "name": "duration",
+        "required": false,
+        "type": "number",
+        "description": "Hoe lang (ms) je moet ingedrukt houden.",
+        "default": "1200"
+      },
+      {
+        "name": "onConfirm",
+        "required": false,
+        "type": "() => void",
+        "description": "Wordt aangeroepen zodra de balk vol is."
+      },
+      {
+        "name": "resetAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel ms de knop terugkeert; 0 = blijft op \"Verwijderd\".",
+        "default": "2200"
+      },
+      {
+        "name": "showPercent",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon het percentage boven de knop tijdens het vasthouden.",
+        "default": "true"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"red\" | \"amber\" | \"accent\"",
+        "description": "",
+        "default": "\"red\""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
   "HoverCardProps": {
     "extends": "",
     "props": [
@@ -7089,6 +7192,89 @@
         "required": false,
         "type": "boolean",
         "description": ""
+      }
+    ]
+  },
+  "LiveSearchProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"size\" | \"onSubmit\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "items",
+        "required": false,
+        "type": "string[]",
+        "description": "Waarin gezocht wordt; het aantal treffers verschijnt in een chip boven het veld.",
+        "default": "[]"
+      },
+      {
+        "name": "count",
+        "required": false,
+        "type": "(query: string) => number",
+        "description": "Of tel zelf: geeft het aantal treffers voor een zoekterm."
+      },
+      {
+        "name": "onSubmit",
+        "required": false,
+        "type": "(query: string, matches: number) => void",
+        "description": "Enter: krijgt de zoekterm en het aantal treffers."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de knop en het veld.",
+        "default": "\"Zoeken\""
+      },
+      {
+        "name": "matchesLabel",
+        "required": false,
+        "type": "(count: number) => React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "foundLabel",
+        "required": false,
+        "type": "(count: number) => React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "clearLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Zoekterm wissen\""
+      },
+      {
+        "name": "width",
+        "required": false,
+        "type": "number",
+        "description": "Breedte van het open veld in px.",
+        "default": "280"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"green\" | \"accent\" | \"blue\"",
+        "description": "",
+        "default": "\"green\""
       }
     ]
   },
@@ -10199,6 +10385,82 @@
         "required": false,
         "type": "React.ReactNode",
         "description": "Optioneel label in het midden van de lijn."
+      }
+    ]
+  },
+  "ShareBloomOption": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor schermlezers en in de bevestiging.",
+        "default": "\"Delen\""
+      },
+      {
+        "name": "icon",
+        "required": true,
+        "type": "IconName | React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "() => boolean | void | Promise<boolean | void>",
+        "description": ""
+      }
+    ]
+  },
+  "ShareBloomProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "options",
+        "required": false,
+        "type": "ShareBloomOption[]",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Delen\""
+      },
+      {
+        "name": "closeLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Sluiten\""
+      },
+      {
+        "name": "sentLabel",
+        "required": false,
+        "type": "(option: string) => React.ReactNode",
+        "description": "Krijgt de gekozen optie mee."
+      },
+      {
+        "name": "radius",
+        "required": false,
+        "type": "number",
+        "description": "Afstand van de knoppen tot het midden, in px.",
+        "default": "84"
+      },
+      {
+        "name": "resetAfter",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "2200"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"blue\" | \"accent\" | \"green\" | \"violet\"",
+        "description": "",
+        "default": "\"blue\""
       }
     ]
   },
@@ -13605,6 +13867,83 @@
         "type": "string",
         "description": "",
         "default": "\"Stop met luisteren\""
+      }
+    ]
+  },
+  "VoiceNoteProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "onStart",
+        "required": false,
+        "type": "() => boolean | void | Promise<boolean | void>",
+        "description": "Start de echte opname (bv. MediaRecorder). Geef false terug om niet te starten."
+      },
+      {
+        "name": "onSend",
+        "required": false,
+        "type": "(seconds: number) => void",
+        "description": "Stopt de opname; krijgt de duur in seconden mee."
+      },
+      {
+        "name": "onCancel",
+        "required": false,
+        "type": "() => void",
+        "description": "Annuleren met Escape."
+      },
+      {
+        "name": "maxDuration",
+        "required": false,
+        "type": "number",
+        "description": "Na zoveel seconden stopt en verstuurt hij vanzelf.",
+        "default": "120"
+      },
+      {
+        "name": "level",
+        "required": false,
+        "type": "number",
+        "description": "Geluidsniveau 0–1 van je eigen opname; zonder beweegt de golf vanzelf."
+      },
+      {
+        "name": "recordLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Spraakbericht opnemen\""
+      },
+      {
+        "name": "stopLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Stoppen en versturen\""
+      },
+      {
+        "name": "listeningLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Aan het opnemen\""
+      },
+      {
+        "name": "sentLabel",
+        "required": false,
+        "type": "(duration: string) => React.ReactNode",
+        "description": "Krijgt de duur als \"0:02\" mee."
+      },
+      {
+        "name": "resetAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel ms \"Verzonden\" weer de microfoon wordt.",
+        "default": "2200"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"red\" | \"accent\" | \"violet\"",
+        "description": "",
+        "default": "\"red\""
       }
     ]
   },

@@ -60,6 +60,7 @@ import ContextmenuBasic from "./contextmenu-basic";
 import ContributiongraphBasic from "./contributiongraph-basic";
 import CookieconsentBasic from "./cookieconsent-basic";
 import CopybuttonBasic from "./copybutton-basic";
+import CopypillBasic from "./copypill-basic";
 import CountdownBasic from "./countdown-basic";
 import DatapillBasic from "./datapill-basic";
 import DatatableBasic from "./datatable-basic";
@@ -98,6 +99,8 @@ import GaugeBasic from "./gauge-basic";
 import GaugeGradient from "./gauge-gradient";
 import GlassBasic from "./glass-basic";
 import GlassNorthwind from "./glass-northwind";
+import HolddeleteBasic from "./holddelete-basic";
+import HolddeleteTones from "./holddelete-tones";
 import HovercardBasic from "./hovercard-basic";
 import IconGallery from "./icon-gallery";
 import IconrailBasic from "./iconrail-basic";
@@ -115,6 +118,7 @@ import LayoutBasic from "./layout-basic";
 import LightboxBasic from "./lightbox-basic";
 import LiquiduploadBasic from "./liquidupload-basic";
 import ListRowBasic from "./list-row-basic";
+import LivesearchBasic from "./livesearch-basic";
 import LogoutbuttonBasic from "./logoutbutton-basic";
 import MarkdownBasic from "./markdown-basic";
 import MarkdownToc from "./markdown-toc";
@@ -175,6 +179,7 @@ import SelectRich from "./select-rich";
 import SelectablegridBasic from "./selectablegrid-basic";
 import SendbuttonBasic from "./sendbutton-basic";
 import SeparatorBasic from "./separator-basic";
+import SharebloomBasic from "./sharebloom-basic";
 import SharebuttonBasic from "./sharebutton-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
@@ -226,8 +231,10 @@ import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
+import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
 import VoorbeeldAgents from "./voorbeeld-agents";
+import VoorbeeldKnoppen from "./voorbeeld-knoppen";
 import VoorbeeldStudio from "./voorbeeld-studio";
 import WorkspaceBasic from "./workspace-basic";
 
@@ -290,6 +297,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "contributiongraph-basic": ContributiongraphBasic,
   "cookieconsent-basic": CookieconsentBasic,
   "copybutton-basic": CopybuttonBasic,
+  "copypill-basic": CopypillBasic,
   "countdown-basic": CountdownBasic,
   "datapill-basic": DatapillBasic,
   "datatable-basic": DatatableBasic,
@@ -328,6 +336,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "gauge-gradient": GaugeGradient,
   "glass-basic": GlassBasic,
   "glass-northwind": GlassNorthwind,
+  "holddelete-basic": HolddeleteBasic,
+  "holddelete-tones": HolddeleteTones,
   "hovercard-basic": HovercardBasic,
   "icon-gallery": IconGallery,
   "iconrail-basic": IconrailBasic,
@@ -345,6 +355,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "lightbox-basic": LightboxBasic,
   "liquidupload-basic": LiquiduploadBasic,
   "list-row-basic": ListRowBasic,
+  "livesearch-basic": LivesearchBasic,
   "logoutbutton-basic": LogoutbuttonBasic,
   "markdown-basic": MarkdownBasic,
   "markdown-toc": MarkdownToc,
@@ -405,6 +416,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "selectablegrid-basic": SelectablegridBasic,
   "sendbutton-basic": SendbuttonBasic,
   "separator-basic": SeparatorBasic,
+  "sharebloom-basic": SharebloomBasic,
   "sharebutton-basic": SharebuttonBasic,
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
@@ -456,8 +468,10 @@ export const DEMOS: Record<string, ComponentType> = {
   "uploadbutton-real": UploadbuttonReal,
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,
+  "voicenote-basic": VoicenoteBasic,
   "volume-basic": VolumeBasic,
   "voorbeeld-agents": VoorbeeldAgents,
+  "voorbeeld-knoppen": VoorbeeldKnoppen,
   "voorbeeld-studio": VoorbeeldStudio,
   "workspace-basic": WorkspaceBasic,
 };
