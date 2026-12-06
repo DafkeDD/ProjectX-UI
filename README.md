@@ -12,15 +12,17 @@ of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `pac
 
 | Category | Count | For |
 | --- | --- | --- |
-| Basics | 12 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
-| Forms | 20 | Input, Select, Combobox, Toggle, Rating, Fieldset, RichEditor … |
-| Overlays | 11 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
-| Data | 13 | Table, Chart, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
-| Navigation | 13 | Tabs, Sidebar, BottomNav, Menubar, Fab, Collapsible, FilterPanel … |
-| Dates & scheduling | 8 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
-| Layout | 11 | AppShell, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
-| Feedback | 5 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 23 | Dock, CardCarousel (Fold / Dust), NumberFlow … mostly behind the optional `@projectx/ui/motion` |
+| Basics | 15 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
+| Forms | 31 | Input, Select, Combobox, Toggle, Rating, Fieldset, RichEditor … |
+| Overlays | 14 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
+| Data | 34 | Table, Chart, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
+| Navigation | 17 | Tabs, Sidebar, BottomNav, Menubar, Fab, Collapsible, FilterPanel … |
+| Dates & scheduling | 9 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
+| Layout | 20 | AppShell, SignInCard, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
+| Feedback | 6 | Alert, EmptyState, Indicator, Confetti, PulseDot |
+| Motion | 27 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, CartStepper, PlanCheckout … mostly behind the optional `@projectx/ui/motion` |
+| AI | 4 | PromptInput, StreamingText, ToolCall, Citations |
+| eID | 4 | EidStatus, EidCard, EidPinDialog, EidReaderPicker (Belgian eID) |
 
 ---
 
@@ -189,6 +191,10 @@ component. It is built with `CommandDialog` and `CommandTrigger` (`components/do
 Shortcut labels follow the device: write `"mod"` in `<Kbd keys={["mod", "K"]} />` and it shows ⌘ on a
 Mac and Ctrl elsewhere.
 
+**Examples:** `/docs/voorbeelden` shows complete screens built from existing components (an AI agent
+and token usage dashboard, a studio dashboard). They are ordinary demos in `apps/docs/demos/voorbeeld-*.tsx`,
+so they work in all four variants; add one there and list it in `apps/docs/content/voorbeelden.ts`.
+
 ---
 
 ## Design tokens
@@ -260,14 +266,15 @@ Every component page on the docs site has two switches: **React / HTML** and
 ## Components
 
 **Basics** — Button, Badge, Chip, Avatar, Card, Text, Separator, Kbd, Skeleton, Spinner, CopyButton, Icon
-**Forms** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, FileDrop, RichEditor, Composer, VoiceButton, AvatarUpload, SwatchPicker
+**Forms** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, FileDrop, RichEditor, Composer, VoiceButton, VolumeControl, AvatarUpload, SwatchPicker
 **Overlays** — Dialog, AlertDialog (+ useConfirm), Drawer, Popover, HoverCard, DropdownMenu, ContextMenu, Tooltip, Command, Toast, ModalProvider (imperative)
 **Navigation** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, Fab (+ SpeedDial), FilterPanel
 **Dates & scheduling** — Calendar, DatePicker, DateRangePicker, TimeField, TimeRangeField, PeriodNav
 **Calendar views** — WeekSchedule (time grid), ResourceColumns, Swimlanes, TimeSlotList — one data model
-**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), Progress
+**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), SleepChart, ActivityRings, Progress
 **Feedback** — Alert, EmptyState, Indicator, PulseDot, ConfettiBurst
-**Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, Stack/Row/Grid, Theme (+ DensityToggle)
+**Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, SignInCard, Stack/Row/Grid, Theme (+ DensityToggle, ThemeSwitch)
+**Motion (CSS)** — SlideToConfirm, CartStepper, PlanCheckout
 
 Every component: TypeScript, controlled + uncontrolled, ARIA roles, keyboard navigation,
 visible focus, light + dark.
@@ -285,6 +292,8 @@ visible focus, light + dark.
 - Drag & drop (WeekSchedule) is in-house pointer code: no dnd-kit, no react-beautiful-dnd.
 - `Sidebar` has a `tone="inverted"` variant: a dark rail whose colors all come from the existing
   tokens via `color-mix`, so it stays within the ProjectX UI palette too.
+- `Sidebar` also collapses into an icon rail (tooltips, `SidebarSearch`, `SidebarSwitch`, `SidebarUser`) and
+  opens a sub-panel from an item with `panel`; `variant="floating"` floats it with accordion groups.
 - `Workspace` stacks based on its own width (container query), not the window width.
 - The four calendar views share `ScheduleResource` and `ScheduleEvent` from `lib/schedule.ts`, so
   switching views requires no conversion of your data.

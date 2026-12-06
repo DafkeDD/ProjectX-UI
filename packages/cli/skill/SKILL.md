@@ -36,11 +36,27 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 
 ## Thema's en tokens
 
-- Kleurthema via `data-palette` op `<html>`: `dafkedd` (standaard), `neutraal`, `oceaan`, `roos`, `bos`.
+- Kleurthema via `data-palette` op `<html>`: `dafkedd` (standaard), `neutraal`, `oceaan`, `roos`, `bos`, `terra`.
   Licht/donker via `data-theme`; dichtheid (`compact`, `regular`, `comfy`) via `ThemeProvider`.
 - Gebruik `ThemeProvider` rond de app, `ThemeScript` in `<head>` (geen flits bij het laden) en `ThemeToggle`.
 - Kleuren altijd uit de tokens, nooit hex-waarden: `var(--accent)`, `var(--text-2)`, `var(--border)` …{{tokenvoorbeeld}}
 - Afstanden en radii ook uit de tokens: `var(--r-md)`, `var(--sh-sm)`.
+
+## Vaak gevraagd: welk component?
+
+- App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
+  `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
+  zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.
+- Aanmeldscherm: `SignInCard` (aanmelden, account maken en wachtwoord vergeten in één kaart, met controle per veld).
+  Voor een eigen opbouw: `AuthLayout` + `AuthCard`.
+- Bevestigen of betalen: `SlideToConfirm` (schuif om te bevestigen), `PlanCheckout` (abonnement met opgeslagen kaart),
+  `HoldToConfirm` (ingedrukt houden).
+- Webshop: `CartStepper` (mandknop wordt − aantal +), `AddToCartButton` (motion).
+- Licht/donker-schakelaar: `ThemeToggle` (klein icoon) of `ThemeSwitch` (grote zon/maan, koppel aan `useTheme()`).
+- Volume of één waarde in een brede balk: `VolumeControl`; gewone schuifregelaar: `Slider`.
+- Gezondheid en voortgang: `SleepChart` (slaapfasen), `ActivityRings` (ringen per doel), `Gauge`, `Progress`.
+- KPI's: `Stat` + `StatGrid` met een `Sparkline` als `chart`.
+- Volledige voorbeeldschermen (AI-agents, studio-dashboard) staan op de docs-site onder **Voorbeelden**.
 
 ## Beschikbare componenten
 

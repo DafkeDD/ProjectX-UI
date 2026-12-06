@@ -12,15 +12,17 @@ code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/
 
 | Categorie | Aantal | Waarvoor |
 | --- | --- | --- |
-| Basis | 12 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
-| Formulieren | 20 | Input, Select, Combobox, Toggle, Rating, Fieldset, RichEditor … |
-| Overlays | 11 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
-| Data | 13 | Table, Chart, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
-| Navigatie | 13 | Tabs, Sidebar, BottomNav, Menubar, Fab, Collapsible, FilterPanel … |
-| Datum & planning | 8 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
-| Layout | 11 | AppShell, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
-| Feedback | 5 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 23 | Dock, CardCarousel (Fold / Dust), NumberFlow … meestal achter het optionele `@projectx/ui/motion` |
+| Basis | 15 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
+| Formulieren | 31 | Input, Select, Combobox, Toggle, Rating, Fieldset, RichEditor … |
+| Overlays | 14 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
+| Data | 34 | Table, Chart, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
+| Navigatie | 17 | Tabs, Sidebar, BottomNav, Menubar, Fab, Collapsible, FilterPanel … |
+| Datum & planning | 9 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
+| Layout | 20 | AppShell, SignInCard, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
+| Feedback | 6 | Alert, EmptyState, Indicator, Confetti, PulseDot |
+| Motion | 27 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, CartStepper, PlanCheckout … meestal achter het optionele `@projectx/ui/motion` |
+| AI | 4 | PromptInput, StreamingText, ToolCall, Citations |
+| eID | 4 | EidStatus, EidCard, EidPinDialog, EidReaderPicker (Belgische eID) |
 
 ---
 
@@ -190,6 +192,10 @@ componenten. Het is gebouwd met `CommandDialog` en `CommandTrigger` (`components
 Sneltoetslabels volgen het toestel: schrijf `"mod"` in `<Kbd keys={["mod", "K"]} />` en je ziet ⌘ op
 een Mac en Ctrl elders.
 
+**Voorbeelden:** `/docs/voorbeelden` toont volledige schermen, gebouwd met bestaande componenten (een dashboard
+voor AI-agents en tokengebruik, een studio-dashboard). Het zijn gewone demo's in `apps/docs/demos/voorbeeld-*.tsx`,
+dus ze werken in alle vier de varianten; voeg er een toe en zet hem in `apps/docs/content/voorbeelden.ts`.
+
 ---
 
 ## Design tokens
@@ -261,14 +267,15 @@ Elke componentpagina op de docs-site heeft twee schakelaars: **React / HTML** en
 ## Componenten
 
 **Basis** — Button, Badge, Chip, Avatar, Card, Text, Separator, Kbd, Skeleton, Spinner, CopyButton, Icon
-**Formulieren** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, FileDrop, RichEditor, Composer, VoiceButton, AvatarUpload, SwatchPicker
+**Formulieren** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, FileDrop, RichEditor, Composer, VoiceButton, VolumeControl, AvatarUpload, SwatchPicker
 **Overlays** — Dialog, AlertDialog (+ useConfirm), Drawer, Popover, HoverCard, DropdownMenu, ContextMenu, Tooltip, Command, Toast, ModalProvider (imperatief)
 **Navigatie** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, Fab (+ SpeedDial), FilterPanel
 **Datum & planning** — Calendar, DatePicker, DateRangePicker, TimeField, TimeRangeField, PeriodNav
 **Agendaweergaven** — WeekSchedule (tijdraster), ResourceColumns, Swimlanes, TimeSlotList — één datamodel
-**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), Progress
+**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), SleepChart, ActivityRings, Progress
 **Feedback** — Alert, EmptyState, Indicator, PulseDot, ConfettiBurst
-**Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, Stack/Row/Grid, Theme (+ DensityToggle)
+**Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, SignInCard, Stack/Row/Grid, Theme (+ DensityToggle, ThemeSwitch)
+**Motion (CSS)** — SlideToConfirm, CartStepper, PlanCheckout
 
 Elk component: TypeScript, controlled + uncontrolled, ARIA-rollen, toetsenbordnavigatie,
 zichtbare focus, licht + donker.
@@ -286,6 +293,8 @@ zichtbare focus, licht + donker.
 - Drag & drop (WeekSchedule) is eigen pointer-code: geen dnd-kit, geen react-beautiful-dnd.
 - `Sidebar` heeft een `tone="inverted"` variant: een donkere rail waarvan alle kleuren met `color-mix`
   uit de bestaande tokens komen, dus ook die blijft binnen het ProjectX UI-palet.
+- `Sidebar` klapt ook in tot een iconenrail (tooltips, `SidebarSearch`, `SidebarSwitch`, `SidebarUser`) en
+  opent een subpaneel vanuit een item met `panel`; `variant="floating"` laat hem zweven met accordeongroepen.
 - `Workspace` stapelt op basis van zijn eigen breedte (container query), niet op vensterbreedte.
 - De vier agendaweergaven delen `ScheduleResource` en `ScheduleEvent` uit `lib/schedule.ts`, dus wisselen
   van weergave kost geen omzetting van je data.
