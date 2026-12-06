@@ -132,7 +132,7 @@ export const CookieConsent = React.forwardRef<HTMLDivElement, CookieConsentProps
       settingsLabel = "Instellingen",
       saveLabel = "Keuze bewaren",
       onDecision,
-      storageKey = "",
+      storageKey = "lui-cookie-consent",
       expiresInDays = 180,
       open,
       onOpenChange,

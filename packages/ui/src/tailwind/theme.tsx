@@ -57,7 +57,7 @@ export function ThemeProvider({
   defaultTheme = "system",
   defaultDensity = "regular",
   defaultPalette = "dafkedd",
-  storageKey = "",
+  storageKey = "lui-theme",
 }: ThemeProviderProps) {
   const [palette, setPaletteState] = React.useState<Palette>(defaultPalette);
   const [theme, setThemeState] = React.useState<Theme>(defaultTheme);
@@ -197,14 +197,24 @@ export const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>
  * zodat er geen witte flits is. Plaats in <head>.
  */
 export function ThemeScript({
-  storageKey = "",
+  storageKey = "lui-theme",
   defaultPalette = "dafkedd",
 }: {
   storageKey?: string;
   defaultPalette?: Palette;
 }) {
   const code = `(function(){try{var t=localStorage.getItem('${storageKey}')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');r.style.colorScheme=d?'dark':'light';var y=localStorage.getItem('${storageKey}-density');if(y)r.setAttribute('data-density',y);r.setAttribute('data-palette',localStorage.getItem('${storageKey}-palette')||'${defaultPalette}');}catch(e){}})();`;
-  return <script dangerouslySetInnerHTML={{ __html: code }} />;
+  // Op de server een gewoon script: dat zet het thema vóór de eerste paint. Rendert React het
+  // later in de browser opnieuw (bv. de root layout na een taalwissel of een 404), dan is
+  // type="text/plain" nodig: zonder dat geeft React 19 de fout "Encountered a script tag".
+  // Het werk is dan al gedaan, en suppressHydrationWarning dekt het verschil in type.
+  return (
+    <script
+      suppressHydrationWarning
+      type={typeof window === "undefined" ? undefined : "text/plain"}
+      dangerouslySetInnerHTML={{ __html: code }}
+    />
+  );
 }
 
 export interface DensityToggleProps extends React.HTMLAttributes<HTMLDivElement> {
