@@ -118,7 +118,7 @@ export default function Demo() {
         <Stat label="Uren geregistreerd" value="92,5" icon={<Icon name="clock" />} tone="amber" delta={-4.8} chart={<Sparkline data={[18, 14, 16, 12, 15, 10, 8]} height={32} color="var(--amber)" />} />
       </StatGrid>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: 10 }}>
         {ACTIES.map(([icoon, label]) => (
           <Button key={label} variant="secondary" icon={<Icon name={icoon} />} style={{ justifyContent: "flex-start" }}>
             {label}
