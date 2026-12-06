@@ -175,6 +175,7 @@ import SharebuttonBasic from "./sharebutton-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
 import SidebarInverted from "./sidebar-inverted";
+import SidebarRail from "./sidebar-rail";
 import SignatureBasic from "./signature-basic";
 import SkeletonBasic from "./skeleton-basic";
 import SliderBasic from "./slider-basic";
@@ -388,6 +389,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
   "sidebar-inverted": SidebarInverted,
+  "sidebar-rail": SidebarRail,
   "signature-basic": SignatureBasic,
   "skeleton-basic": SkeletonBasic,
   "slider-basic": SliderBasic,

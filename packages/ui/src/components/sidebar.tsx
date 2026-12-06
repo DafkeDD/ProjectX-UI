@@ -4,6 +4,20 @@ import { cn } from "../lib/cn";
 import { Slot, slotChildren } from "../lib/slot";
 import { Icon } from "../icons/icon";
 import { useShell } from "./app-shell";
+import { Tooltip } from "./tooltip";
+
+interface SidebarPanelState {
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  content: React.ReactNode;
+}
+interface SidebarContextValue {
+  collapsed: boolean;
+  setCollapsed: (collapsed: boolean) => void;
+  openPanel: (panel: SidebarPanelState) => void;
+}
+const SidebarContext = React.createContext<SidebarContextValue | null>(null);
+const useSidebar = () => React.useContext(SidebarContext);
 
 export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   /** Verbergt de inklapknop onderaan. */
@@ -15,14 +29,65 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   tone?: "surface" | "inverted";
   /** "floating" maakt er een los paneel van met afgeronde hoeken en een marge rondom. */
   variant?: "default" | "floating";
+  /** Waar de inklapknop staat: onderaan (standaard) of bovenaan naast het merk. */
+  collapsePlacement?: "bottom" | "top";
+  /** Tekst voor de knop terug uit een doorklikpaneel. */
+  backLabel?: string;
 }
 
 /** Sidebar — vaste navigatiekolom; op mobiel een uitschuifbaar paneel. */
 export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Sidebar(
-  { hideCollapse, tone = "surface", variant = "default", className, children, ...rest },
+  {
+    hideCollapse,
+    tone = "surface",
+    variant = "default",
+    collapsePlacement = "bottom",
+    backLabel = "Terug",
+    className,
+    children,
+    ...rest
+  },
   ref
 ) {
   const { collapsed, setCollapsed, mobileOpen, setMobileOpen } = useShell();
+  const [panel, setPanel] = React.useState<SidebarPanelState | null>(null);
+  const backRef = React.useRef<HTMLButtonElement>(null);
+  const returnFocus = React.useRef<HTMLElement | null>(null);
+
+  const openPanel = React.useCallback(
+    (next: SidebarPanelState) => {
+      returnFocus.current = document.activeElement as HTMLElement | null;
+      if (collapsed) setCollapsed(false);
+      setPanel(next);
+    },
+    [collapsed, setCollapsed]
+  );
+  const closePanel = () => {
+    setPanel(null);
+    window.requestAnimationFrame(() => returnFocus.current?.focus());
+  };
+  React.useEffect(() => {
+    if (panel) backRef.current?.focus();
+  }, [panel]);
+  // Inklappen sluit een open paneel.
+  React.useEffect(() => {
+    if (collapsed) setPanel(null);
+  }, [collapsed]);
+
+  const context = React.useMemo(() => ({ collapsed, setCollapsed, openPanel }), [collapsed, setCollapsed, openPanel]);
+
+  const collapseButton = !hideCollapse && (
+    <button
+      type="button"
+      className={cn("lui-sidebar-collapse", collapsePlacement === "top" && "lui-sidebar-collapse-top")}
+      aria-label={collapsed ? "Zijbalk uitklappen" : "Zijbalk inklappen"}
+      aria-expanded={!collapsed}
+      onClick={() => setCollapsed(!collapsed)}
+    >
+      <Icon name={collapsed ? "chevronsRight" : "chevronsLeft"} size={collapsePlacement === "top" ? 15 : 17} />
+      {collapsePlacement === "bottom" && <span className="lui-sidebar-label">Inklappen</span>}
+    </button>
+  );
 
   return (
     <aside
@@ -41,18 +106,31 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
       >
         <Icon name="x" size={18} />
       </button>
-      {children}
-      {!hideCollapse && (
-        <button
-          type="button"
-          className="lui-sidebar-collapse"
-          aria-label={collapsed ? "Zijbalk uitklappen" : "Zijbalk inklappen"}
-          onClick={() => setCollapsed(!collapsed)}
-        >
-          <Icon name={collapsed ? "chevronsRight" : "chevronsLeft"} size={17} />
-          <span className="lui-sidebar-label">Inklappen</span>
-        </button>
-      )}
+      {collapsePlacement === "top" && collapseButton}
+      <SidebarContext.Provider value={context}>
+        <div className="lui-sidebar-views" data-panel={panel ? "" : undefined}>
+          <div className="lui-sidebar-view lui-sidebar-view-main" inert={panel ? true : undefined}>
+            {children}
+            {collapsePlacement === "bottom" && collapseButton}
+          </div>
+          <div className="lui-sidebar-view lui-sidebar-view-panel" inert={panel ? undefined : true}>
+            {panel && (
+              <>
+                <div className="lui-sidebar-panel-head">
+                  <button ref={backRef} type="button" className="lui-sidebar-back" aria-label={backLabel} onClick={closePanel}>
+                    <Icon name="chevronLeft" size={17} />
+                  </button>
+                  <span className="lui-sidebar-panel-titles">
+                    <span className="lui-sidebar-panel-title">{panel.title}</span>
+                    {panel.subtitle && <span className="lui-sidebar-panel-sub">{panel.subtitle}</span>}
+                  </span>
+                </div>
+                <div className="lui-sidebar-panel-body">{panel.content}</div>
+              </>
+            )}
+          </div>
+        </div>
+      </SidebarContext.Provider>
     </aside>
   );
 });
@@ -118,25 +196,42 @@ export const SidebarSection = React.forwardRef<HTMLDivElement, React.HTMLAttribu
 export interface SidebarItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: React.ReactNode;
   active?: boolean;
-  /** Telling of status rechts. */
+  /** Telling of status rechts; in de ingeklapte rail wordt het een bolletje op het icoon. */
   badge?: React.ReactNode;
+  /** Toont rechts een bolletje (bv. "nieuw") zonder getal. */
+  dot?: boolean;
+  /** Tekst in de tooltip van de ingeklapte rail. Standaard de tekst van het item. */
+  tooltip?: string;
+  /**
+   * Opent een doorklikpaneel in de sidebar (met een terugknop) in plaats van te navigeren,
+   * bv. een lijst berichten.
+   */
+  panel?: { title: React.ReactNode; subtitle?: React.ReactNode; content: React.ReactNode };
   asChild?: boolean;
 }
 
 export const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>(function SidebarItem(
-  { icon, active, badge, asChild, className, children, ...rest },
+  { icon, active, badge, dot, tooltip, panel, asChild, className, children, onClick, ...rest },
   ref
 ) {
+  const sidebar = useSidebar();
   const Comp = (asChild ? Slot : "button") as React.ElementType;
   const slot = slotChildren(asChild, children);
+  const tip = tooltip ?? (typeof slot.inner === "string" ? slot.inner : undefined);
 
-  return (
+  const item = (
     <Comp
       ref={ref}
       type={asChild ? undefined : "button"}
       aria-current={active ? "page" : undefined}
+      aria-haspopup={panel ? "true" : undefined}
       data-active={active ? "" : undefined}
+      data-marked={badge !== undefined || dot ? "" : undefined}
       className={cn("lui-sidebar-item", className)}
+      onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+        onClick?.(event);
+        if (panel && !event.defaultPrevented) sidebar?.openPanel(panel);
+      }}
       {...rest}
     >
       {slot.wrap(
@@ -144,9 +239,140 @@ export const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>
           {icon && <span className="lui-sidebar-item-icon">{icon}</span>}
           <span className="lui-sidebar-item-label lui-sidebar-label">{slot.inner}</span>
           {badge !== undefined && <span className="lui-sidebar-item-badge lui-sidebar-label">{badge}</span>}
+          {dot && badge === undefined && <span className="lui-sidebar-item-dot lui-sidebar-label" aria-hidden="true" />}
         </>
       )}
     </Comp>
+  );
+
+  if (!tip || !sidebar) return item;
+  return (
+    <Tooltip content={tip} side="right" disabled={!sidebar.collapsed}>
+      {item}
+    </Tooltip>
+  );
+});
+
+export interface SidebarSwitchProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "children"> {
+  icon?: React.ReactNode;
+  label: string;
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+}
+
+/** SidebarSwitch — een rij die zelf een schakelaar is (role="switch"), bv. voor de nachtmodus. */
+export const SidebarSwitch = React.forwardRef<HTMLButtonElement, SidebarSwitchProps>(function SidebarSwitch(
+  { icon, label, checked, defaultChecked = false, onCheckedChange, className, onClick, ...rest },
+  ref
+) {
+  const sidebar = useSidebar();
+  const [own, setOwn] = React.useState(defaultChecked);
+  const on = checked ?? own;
+  const row = (
+    <button
+      ref={ref}
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      className={cn("lui-sidebar-item lui-sidebar-switch", className)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        if (checked === undefined) setOwn(!on);
+        onCheckedChange?.(!on);
+      }}
+      {...rest}
+    >
+      {icon && <span className="lui-sidebar-item-icon">{icon}</span>}
+      <span className="lui-sidebar-item-label lui-sidebar-label">{label}</span>
+      <span className="lui-sidebar-switch-track lui-sidebar-label" data-on={on ? "" : undefined} aria-hidden="true">
+        <span className="lui-sidebar-switch-thumb" />
+      </span>
+    </button>
+  );
+  if (!sidebar) return row;
+  return (
+    <Tooltip content={label} side="right" disabled={!sidebar.collapsed}>
+      {row}
+    </Tooltip>
+  );
+});
+
+export interface SidebarSearchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
+  /** Sneltoets die rechts getoond wordt, bv. "⌘K". */
+  shortcut?: React.ReactNode;
+}
+
+/** SidebarSearch — zoekveld bovenaan; in de ingeklapte rail een knop die de sidebar openklapt en focust. */
+export const SidebarSearch = React.forwardRef<HTMLInputElement, SidebarSearchProps>(function SidebarSearch(
+  { shortcut, placeholder = "Zoeken", className, "aria-label": ariaLabel, ...rest },
+  ref
+) {
+  const sidebar = useSidebar();
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
+  const setRefs = (node: HTMLInputElement | null) => {
+    inputRef.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
+  const label = ariaLabel ?? placeholder;
+
+  if (sidebar?.collapsed) {
+    return (
+      <Tooltip content={label} side="right">
+        <button
+          type="button"
+          className={cn("lui-sidebar-item lui-sidebar-search-button", className)}
+          aria-label={label}
+          onClick={() => {
+            sidebar.setCollapsed(false);
+            window.setTimeout(() => inputRef.current?.focus(), 240);
+          }}
+        >
+          <span className="lui-sidebar-item-icon">
+            <Icon name="search" />
+          </span>
+        </button>
+      </Tooltip>
+    );
+  }
+
+  return (
+    <label className={cn("lui-sidebar-search", className)}>
+      <Icon name="search" size={16} />
+      <input ref={setRefs} type="search" placeholder={placeholder} aria-label={label} {...rest} />
+      {shortcut && <kbd className="lui-sidebar-search-kbd">{shortcut}</kbd>}
+    </label>
+  );
+});
+
+export interface SidebarUserProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "name"> {
+  /** Avatar of initialen. */
+  avatar: React.ReactNode;
+  name: React.ReactNode;
+  /** Tweede regel, bv. e-mail of gebruikersnaam. */
+  detail?: React.ReactNode;
+}
+
+/** SidebarUser — profielregel onderaan; ingeklapt blijft alleen de avatar. */
+export const SidebarUser = React.forwardRef<HTMLButtonElement, SidebarUserProps>(function SidebarUser(
+  { avatar, name, detail, className, ...rest },
+  ref
+) {
+  return (
+    <button ref={ref} type="button" className={cn("lui-sidebar-user", className)} {...rest}>
+      <span className="lui-sidebar-user-avatar">{avatar}</span>
+      <span className="lui-sidebar-user-text lui-sidebar-label">
+        <span className="lui-sidebar-user-name">{name}</span>
+        {detail && <span className="lui-sidebar-user-detail">{detail}</span>}
+      </span>
+      <span className="lui-sidebar-user-chevron lui-sidebar-label" aria-hidden="true">
+        <Icon name="chevronsUpDown" size={15} />
+      </span>
+    </button>
   );
 });
 
@@ -213,12 +439,14 @@ export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
 
 export interface SidebarSubItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean;
+  /** Kleur van het bolletje, bv. om projecten te onderscheiden. */
+  tone?: "accent" | "green" | "amber" | "red" | "blue" | "violet";
   asChild?: boolean;
 }
 
 /** SidebarSubItem — item binnen een SidebarGroup, met een bolletje in plaats van een icoon. */
 export const SidebarSubItem = React.forwardRef<HTMLButtonElement, SidebarSubItemProps>(function SidebarSubItem(
-  { active, asChild, className, ...rest },
+  { active, tone, asChild, className, ...rest },
   ref
 ) {
   const Comp = (asChild ? Slot : "button") as React.ElementType;
@@ -228,6 +456,7 @@ export const SidebarSubItem = React.forwardRef<HTMLButtonElement, SidebarSubItem
       type={asChild ? undefined : "button"}
       aria-current={active ? "page" : undefined}
       data-active={active ? "" : undefined}
+      data-tone={tone}
       className={cn("lui-sidebar-subitem lui-sidebar-label", className)}
       {...rest}
     />

@@ -10031,6 +10031,20 @@
         "type": "\"default\" | \"floating\"",
         "description": "\"floating\" maakt er een los paneel van met afgeronde hoeken en een marge rondom.",
         "default": "\"default\""
+      },
+      {
+        "name": "collapsePlacement",
+        "required": false,
+        "type": "\"bottom\" | \"top\"",
+        "description": "Waar de inklapknop staat: onderaan (standaard) of bovenaan naast het merk.",
+        "default": "\"bottom\""
+      },
+      {
+        "name": "backLabel",
+        "required": false,
+        "type": "string",
+        "description": "Tekst voor de knop terug uit een doorklikpaneel.",
+        "default": "\"Terug\""
       }
     ]
   },
@@ -10089,13 +10103,103 @@
         "name": "badge",
         "required": false,
         "type": "React.ReactNode",
-        "description": "Telling of status rechts."
+        "description": "Telling of status rechts; in de ingeklapte rail wordt het een bolletje op het icoon."
+      },
+      {
+        "name": "dot",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont rechts een bolletje (bv. \"nieuw\") zonder getal."
+      },
+      {
+        "name": "tooltip",
+        "required": false,
+        "type": "string",
+        "description": "Tekst in de tooltip van de ingeklapte rail. Standaard de tekst van het item."
+      },
+      {
+        "name": "panel",
+        "required": false,
+        "type": "{ title: React.ReactNode; subtitle?: React.ReactNode; content: React.ReactNode }",
+        "description": "Opent een doorklikpaneel in de sidebar (met een terugknop) in plaats van te navigeren, bv. een lijst berichten."
       },
       {
         "name": "asChild",
         "required": false,
         "type": "boolean",
         "description": ""
+      }
+    ]
+  },
+  "SidebarSwitchProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\" | \"children\">",
+    "props": [
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"Menu sluiten\""
+      },
+      {
+        "name": "checked",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onCheckedChange",
+        "required": false,
+        "type": "(checked: boolean) => void",
+        "description": ""
+      }
+    ]
+  },
+  "SidebarSearchProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"size\">",
+    "props": [
+      {
+        "name": "shortcut",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Sneltoets die rechts getoond wordt, bv. \"⌘K\"."
+      }
+    ]
+  },
+  "SidebarUserProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"name\">",
+    "props": [
+      {
+        "name": "avatar",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Avatar of initialen."
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"x\""
+      },
+      {
+        "name": "detail",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tweede regel, bv. e-mail of gebruikersnaam."
       }
     ]
   },
@@ -10156,6 +10260,13 @@
         "required": false,
         "type": "boolean",
         "description": ""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"green\" | \"amber\" | \"red\" | \"blue\" | \"violet\"",
+        "description": "Kleur van het bolletje, bv. om projecten te onderscheiden.",
+        "default": "\"surface\""
       },
       {
         "name": "asChild",

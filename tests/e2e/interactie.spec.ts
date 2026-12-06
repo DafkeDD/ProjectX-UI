@@ -318,7 +318,7 @@ test.describe("Sidebar zwevend met submenu's", () => {
       await zetVoorkeuren(page, { variant: { framework: "react", style } });
       await page.goto("/docs/componenten/sidebar");
       await wachtOpPagina(page);
-      const nav = page.getByRole("navigation", { name: "Hoofdmenu" });
+      const nav = page.locator(".docs-preview-stage").nth(3).getByRole("navigation", { name: "Hoofdmenu" });
       await nav.scrollIntoViewIfNeeded();
       const producten = nav.getByRole("button", { name: "Producten" });
       const planning = nav.getByRole("button", { name: "Planning" });
@@ -364,6 +364,34 @@ test.describe("PlanCheckout", () => {
       await expect(kaart.getByRole("heading", { name: "Betaling gelukt" })).toBeVisible();
       await kaart.getByRole("button", { name: "Klaar" }).click();
       await expect(page.locator(".docs-preview-stage [role=group][data-state]").first().getByRole("button", { name: /Betalen/ })).toBeVisible();
+    });
+  }
+});
+
+test.describe("Sidebar-rail", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`doorklikpaneel schuift in en de rail toont tooltips (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sidebar");
+      await wachtOpPagina(page);
+      const zijbalk = page.locator(".docs-preview-stage").nth(2).locator("aside");
+      await zijbalk.scrollIntoViewIfNeeded();
+      const breed = (await zijbalk.boundingBox())!.width;
+
+      await zijbalk.getByRole("button", { name: /^Berichten/ }).click();
+      await expect(zijbalk.getByRole("button", { name: "Terug" })).toBeFocused();
+      await expect(zijbalk.getByRole("button", { name: /Clara/ })).toBeInViewport();
+      // Het hoofdmenu is weg en niet meer bereikbaar.
+      await expect(zijbalk.getByRole("button", { name: "Dashboard" })).toBeHidden();
+      await zijbalk.getByRole("button", { name: "Terug" }).click();
+      await expect(zijbalk.getByRole("button", { name: /^Berichten/ })).toBeFocused();
+
+      await zijbalk.getByRole("button", { name: "Zijbalk inklappen" }).click();
+      await expect.poll(async () => (await zijbalk.boundingBox())!.width).toBeLessThan(breed / 2);
+      await zijbalk.getByRole("button", { name: /Activiteit/ }).hover();
+      await expect(page.getByRole("tooltip", { name: "Activiteit" })).toBeVisible();
+      await expect(zijbalk.getByRole("switch", { name: "Nachtmodus" })).toBeInViewport();
     });
   }
 });
