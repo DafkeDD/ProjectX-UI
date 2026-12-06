@@ -78,6 +78,93 @@
       }
     ]
   },
+  "ActivityRing": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "goal",
+        "required": true,
+        "type": "number",
+        "description": "Doel; de ring is vol op 100 % en loopt daarna een tweede ronde."
+      },
+      {
+        "name": "unit",
+        "required": false,
+        "type": "string",
+        "description": "Tekst bij de waarde in de legende, bv. \"stappen\" of \"kcal\"."
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"red\" | \"green\" | \"blue\" | \"amber\" | \"violet\" | \"accent\"",
+        "description": ""
+      }
+    ]
+  },
+  "ActivityRingsProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "rings",
+        "required": true,
+        "type": "ActivityRing[]",
+        "description": "Van buiten naar binnen."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "140"
+      },
+      {
+        "name": "thickness",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "14"
+      },
+      {
+        "name": "gap",
+        "required": false,
+        "type": "number",
+        "description": "Ruimte tussen de ringen.",
+        "default": "4"
+      },
+      {
+        "name": "legend",
+        "required": false,
+        "type": "boolean",
+        "description": "Legende naast de ringen.",
+        "default": "true"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Inhoud in het midden."
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      }
+    ]
+  },
   "AlertDialogProps": {
     "extends": "",
     "props": [
@@ -1479,6 +1566,112 @@
         "type": "string",
         "description": "",
         "default": "\"Vorige\""
+      }
+    ]
+  },
+  "CartStepperTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "add",
+        "required": true,
+        "type": "(price?: string) => React.ReactNode",
+        "description": "Krijgt de geformatteerde prijs mee (of niets zonder `price`)."
+      },
+      {
+        "name": "inBag",
+        "required": true,
+        "type": "(count: number) => React.ReactNode",
+        "description": "Krijgt het aantal mee."
+      },
+      {
+        "name": "increase",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "decrease",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "CartStepperProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "count",
+        "required": false,
+        "type": "number",
+        "description": "Aantal in het mandje; laat weg voor een eigen telling."
+      },
+      {
+        "name": "defaultCount",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "0"
+      },
+      {
+        "name": "onCountChange",
+        "required": false,
+        "type": "(count: number) => void",
+        "description": ""
+      },
+      {
+        "name": "price",
+        "required": false,
+        "type": "number",
+        "description": "Prijs per stuk; het totaal staat in de stepper."
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"EUR\""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "Hoogste aantal.",
+        "default": "99"
+      },
+      {
+        "name": "settleAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na zoveel ms zonder klikken klapt de stepper dicht tot een bevestiging; 0 = nooit.",
+        "default": "2200"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"amber\" | \"accent\" | \"green\" | \"neutral\"",
+        "description": "",
+        "default": "\"amber\""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<CartStepperTexts>",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "description": ""
       }
     ]
   },
@@ -3307,6 +3500,50 @@
         "required": false,
         "type": "(value: string) => void",
         "description": ""
+      }
+    ]
+  },
+  "CopyPillProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\" | \"children\" | \"onCopy\">",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": "Wat er gekopieerd wordt."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Wat er op de pil staat; standaard de waarde zelf."
+      },
+      {
+        "name": "copiedLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Gekopieerd\""
+      },
+      {
+        "name": "hint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine regel in het wolkje boven de pil.",
+        "default": "\"Klaar om te plakken\""
+      },
+      {
+        "name": "onCopy",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"violet\" | \"blue\" | \"green\"",
+        "description": "",
+        "default": "\"accent\""
       }
     ]
   },
@@ -5871,6 +6108,65 @@
       }
     ]
   },
+  "HoldToDeleteProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\">",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Ingedrukt houden om te verwijderen\""
+      },
+      {
+        "name": "doneLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Verwijderd\""
+      },
+      {
+        "name": "duration",
+        "required": false,
+        "type": "number",
+        "description": "Hoe lang (ms) je moet ingedrukt houden.",
+        "default": "1200"
+      },
+      {
+        "name": "onConfirm",
+        "required": false,
+        "type": "() => void",
+        "description": "Wordt aangeroepen zodra de balk vol is."
+      },
+      {
+        "name": "resetAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel ms de knop terugkeert; 0 = blijft op \"Verwijderd\".",
+        "default": "2200"
+      },
+      {
+        "name": "showPercent",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon het percentage boven de knop tijdens het vasthouden.",
+        "default": "true"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"red\" | \"amber\" | \"accent\"",
+        "description": "",
+        "default": "\"red\""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
   "HoverCardProps": {
     "extends": "",
     "props": [
@@ -6896,6 +7192,89 @@
         "required": false,
         "type": "boolean",
         "description": ""
+      }
+    ]
+  },
+  "LiveSearchProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"size\" | \"onSubmit\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "items",
+        "required": false,
+        "type": "string[]",
+        "description": "Waarin gezocht wordt; het aantal treffers verschijnt in een chip boven het veld.",
+        "default": "[]"
+      },
+      {
+        "name": "count",
+        "required": false,
+        "type": "(query: string) => number",
+        "description": "Of tel zelf: geeft het aantal treffers voor een zoekterm."
+      },
+      {
+        "name": "onSubmit",
+        "required": false,
+        "type": "(query: string, matches: number) => void",
+        "description": "Enter: krijgt de zoekterm en het aantal treffers."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de knop en het veld.",
+        "default": "\"Zoeken\""
+      },
+      {
+        "name": "matchesLabel",
+        "required": false,
+        "type": "(count: number) => React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "foundLabel",
+        "required": false,
+        "type": "(count: number) => React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "clearLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Zoekterm wissen\""
+      },
+      {
+        "name": "width",
+        "required": false,
+        "type": "number",
+        "description": "Breedte van het open veld in px.",
+        "default": "280"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"green\" | \"accent\" | \"blue\"",
+        "description": "",
+        "default": "\"green\""
       }
     ]
   },
@@ -10009,6 +10388,82 @@
       }
     ]
   },
+  "ShareBloomOption": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor schermlezers en in de bevestiging.",
+        "default": "\"Delen\""
+      },
+      {
+        "name": "icon",
+        "required": true,
+        "type": "IconName | React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "() => boolean | void | Promise<boolean | void>",
+        "description": ""
+      }
+    ]
+  },
+  "ShareBloomProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "options",
+        "required": false,
+        "type": "ShareBloomOption[]",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Delen\""
+      },
+      {
+        "name": "closeLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Sluiten\""
+      },
+      {
+        "name": "sentLabel",
+        "required": false,
+        "type": "(option: string) => React.ReactNode",
+        "description": "Krijgt de gekozen optie mee."
+      },
+      {
+        "name": "radius",
+        "required": false,
+        "type": "number",
+        "description": "Afstand van de knoppen tot het midden, in px.",
+        "default": "84"
+      },
+      {
+        "name": "resetAfter",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "2200"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"blue\" | \"accent\" | \"green\" | \"violet\"",
+        "description": "",
+        "default": "\"blue\""
+      }
+    ]
+  },
   "SidebarProps": {
     "extends": "React.HTMLAttributes<HTMLElement>",
     "props": [
@@ -10031,6 +10486,20 @@
         "type": "\"default\" | \"floating\"",
         "description": "\"floating\" maakt er een los paneel van met afgeronde hoeken en een marge rondom.",
         "default": "\"default\""
+      },
+      {
+        "name": "collapsePlacement",
+        "required": false,
+        "type": "\"bottom\" | \"top\"",
+        "description": "Waar de inklapknop staat: onderaan (standaard) of bovenaan naast het merk.",
+        "default": "\"bottom\""
+      },
+      {
+        "name": "backLabel",
+        "required": false,
+        "type": "string",
+        "description": "Tekst voor de knop terug uit een doorklikpaneel.",
+        "default": "\"Terug\""
       }
     ]
   },
@@ -10089,13 +10558,103 @@
         "name": "badge",
         "required": false,
         "type": "React.ReactNode",
-        "description": "Telling of status rechts."
+        "description": "Telling of status rechts; in de ingeklapte rail wordt het een bolletje op het icoon."
+      },
+      {
+        "name": "dot",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont rechts een bolletje (bv. \"nieuw\") zonder getal."
+      },
+      {
+        "name": "tooltip",
+        "required": false,
+        "type": "string",
+        "description": "Tekst in de tooltip van de ingeklapte rail. Standaard de tekst van het item."
+      },
+      {
+        "name": "panel",
+        "required": false,
+        "type": "{ title: React.ReactNode; subtitle?: React.ReactNode; content: React.ReactNode }",
+        "description": "Opent een doorklikpaneel in de sidebar (met een terugknop) in plaats van te navigeren, bv. een lijst berichten."
       },
       {
         "name": "asChild",
         "required": false,
         "type": "boolean",
         "description": ""
+      }
+    ]
+  },
+  "SidebarSwitchProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\" | \"children\">",
+    "props": [
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"Menu sluiten\""
+      },
+      {
+        "name": "checked",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onCheckedChange",
+        "required": false,
+        "type": "(checked: boolean) => void",
+        "description": ""
+      }
+    ]
+  },
+  "SidebarSearchProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"size\">",
+    "props": [
+      {
+        "name": "shortcut",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Sneltoets die rechts getoond wordt, bv. \"⌘K\"."
+      }
+    ]
+  },
+  "SidebarUserProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"name\">",
+    "props": [
+      {
+        "name": "avatar",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Avatar of initialen."
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"x\""
+      },
+      {
+        "name": "detail",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tweede regel, bv. e-mail of gebruikersnaam."
       }
     ]
   },
@@ -10158,9 +10717,386 @@
         "description": ""
       },
       {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"green\" | \"amber\" | \"red\" | \"blue\" | \"violet\"",
+        "description": "Kleur van het bolletje, bv. om projecten te onderscheiden.",
+        "default": "\"surface\""
+      },
+      {
         "name": "asChild",
         "required": false,
         "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
+  "SignInValues": {
+    "extends": "",
+    "props": [
+      {
+        "name": "email",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "password",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "remember",
+        "required": true,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
+  "SignUpValues": {
+    "extends": "",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"mail\""
+      },
+      {
+        "name": "email",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "password",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "SignInCardTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "signInTab",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "signUpTab",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "signInEyebrow",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signInTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signInSub",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUpEyebrow",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUpTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUpSub",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "forgotEyebrow",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "forgotTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "forgotSub",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"mail\""
+      },
+      {
+        "name": "namePlaceholder",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "email",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "emailPlaceholder",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "password",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "passwordPlaceholder",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "confirm",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "confirmPlaceholder",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "forgotLink",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "remember",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "sendReset",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "resetSent",
+        "required": true,
+        "type": "(email: string) => React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "backToSignIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "remembered",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "show",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hide",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "strength",
+        "required": true,
+        "type": "[string, string, string, string]",
+        "description": ""
+      },
+      {
+        "name": "errorRequired",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "errorEmail",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "errorShort",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "errorMatch",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "errorFailed",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "SignInCardProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSubmit\">",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "SignInCardMode",
+        "description": ""
+      },
+      {
+        "name": "defaultMode",
+        "required": false,
+        "type": "SignInCardMode",
+        "description": "",
+        "default": "\"signin\""
+      },
+      {
+        "name": "onModeChange",
+        "required": false,
+        "type": "(mode: SignInCardMode) => void",
+        "description": ""
+      },
+      {
+        "name": "onSignIn",
+        "required": false,
+        "type": "(values: SignInValues) => SignInResult | Promise<SignInResult>",
+        "description": ""
+      },
+      {
+        "name": "onSignUp",
+        "required": false,
+        "type": "(values: SignUpValues) => SignInResult | Promise<SignInResult>",
+        "description": ""
+      },
+      {
+        "name": "onResetPassword",
+        "required": false,
+        "type": "(email: string) => SignInResult | Promise<SignInResult>",
+        "description": ""
+      },
+      {
+        "name": "aside",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Eigen inhoud voor het donkere paneel; laat weg voor het standaardpaneel met lidkaart."
+      },
+      {
+        "name": "hideAside",
+        "required": false,
+        "type": "boolean",
+        "description": "Zet het paneel uit: alleen het formulier."
+      },
+      {
+        "name": "brand",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Merk linksboven in het paneel.",
+        "default": "\"ProjectX\""
+      },
+      {
+        "name": "edition",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Klein label rechtsboven in het paneel, bv. \"Nr. 08\"."
+      },
+      {
+        "name": "headline",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Grote regel onderaan het paneel.",
+        "default": "\"Rustig beginnen.\""
+      },
+      {
+        "name": "tagline",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Gemaakt voor de momenten die tellen.\""
+      },
+      {
+        "name": "cardLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Bovenregel op de lidkaart.",
+        "default": "\"Lid\""
+      },
+      {
+        "name": "cardName",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Naam op de lidkaart tot er een naam wordt getypt.",
+        "default": "\"Welkom\""
+      },
+      {
+        "name": "hideForgot",
+        "required": false,
+        "type": "boolean",
+        "description": "Laat \"Wachtwoord vergeten?\" weg."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<SignInCardTexts>",
         "description": ""
       }
     ]
@@ -10313,6 +11249,148 @@
         "required": false,
         "type": "number",
         "description": "Aantal regels; handig voor tekstblokken."
+      }
+    ]
+  },
+  "SleepSegment": {
+    "extends": "",
+    "props": [
+      {
+        "name": "stage",
+        "required": true,
+        "type": "SleepStage",
+        "description": ""
+      },
+      {
+        "name": "minutes",
+        "required": true,
+        "type": "number",
+        "description": "Duur van dit stuk in minuten. De stukken volgen elkaar op."
+      }
+    ]
+  },
+  "SleepChartProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "segments",
+        "required": true,
+        "type": "SleepSegment[]",
+        "description": "De nacht als opeenvolgende stukken."
+      },
+      {
+        "name": "start",
+        "required": false,
+        "type": "string",
+        "description": "Begin van de nacht, \"23:04\".",
+        "default": "\"23:00\""
+      },
+      {
+        "name": "labels",
+        "required": false,
+        "type": "Partial<Record<SleepStage, string>>",
+        "description": "Namen van de fasen."
+      },
+      {
+        "name": "summary",
+        "required": false,
+        "type": "boolean",
+        "description": "Tegels per fase met totaal en percentage.",
+        "default": "true"
+      },
+      {
+        "name": "overview",
+        "required": false,
+        "type": "boolean",
+        "description": "De nacht als één gekleurde balk onderaan.",
+        "default": "true"
+      },
+      {
+        "name": "height",
+        "required": false,
+        "type": "number",
+        "description": "Hoogte van de grafiek in px.",
+        "default": "168"
+      }
+    ]
+  },
+  "SlideToConfirmProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst in de baan, bv. \"Schuif om te betalen · €48\".",
+        "default": "\"Schuif om te bevestigen\""
+      },
+      {
+        "name": "releaseLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst zodra de knop ver genoeg is: loslaten bevestigt.",
+        "default": "\"Loslaten om te bevestigen\""
+      },
+      {
+        "name": "busyLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Bezig…\""
+      },
+      {
+        "name": "doneLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst na bevestigen, bv. \"Betaald · €48\".",
+        "default": "\"Bevestigd\""
+      },
+      {
+        "name": "errorLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Niet gelukt, probeer opnieuw\""
+      },
+      {
+        "name": "handleLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de schuifknop voor schermlezers; Enter of spatie bevestigt ook.",
+        "default": "\"Schuif om te bevestigen\""
+      },
+      {
+        "name": "onConfirm",
+        "required": false,
+        "type": "() => boolean | void | Promise<boolean | void>",
+        "description": "Doet de actie; `false` of een fout geeft de foutstatus."
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Hoe ver (0–1) je moet schuiven.",
+        "default": "0.9"
+      },
+      {
+        "name": "resetAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel ms de schuif terug naar het begin gaat; 0 = blijft staan.",
+        "default": "0"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"green\" | \"accent\" | \"red\" | \"blue\"",
+        "description": "",
+        "default": "\"green\""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "description": ""
       }
     ]
   },
@@ -11494,6 +12572,64 @@
         "required": false,
         "type": "boolean",
         "description": "Dun balkje dat meeloopt met de teller."
+      }
+    ]
+  },
+  "ThemeSwitchProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\" | \"children\" | \"value\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "checked",
+        "required": false,
+        "type": "boolean",
+        "description": "`true` = donker. Koppel hem aan useTheme() voor het echte thema."
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onCheckedChange",
+        "required": false,
+        "type": "(dark: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "lightLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Licht\""
+      },
+      {
+        "name": "darkLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Donker\""
+      },
+      {
+        "name": "caption",
+        "required": false,
+        "type": "[React.ReactNode, React.ReactNode]",
+        "description": "Kleine titel boven de schakelaar: [licht, donker], bv. [\"Dag\", \"Nacht\"]."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Donkere modus\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
       }
     ]
   },
@@ -12731,6 +13867,149 @@
         "type": "string",
         "description": "",
         "default": "\"Stop met luisteren\""
+      }
+    ]
+  },
+  "VoiceNoteProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "onStart",
+        "required": false,
+        "type": "() => boolean | void | Promise<boolean | void>",
+        "description": "Start de echte opname (bv. MediaRecorder). Geef false terug om niet te starten."
+      },
+      {
+        "name": "onSend",
+        "required": false,
+        "type": "(seconds: number) => void",
+        "description": "Stopt de opname; krijgt de duur in seconden mee."
+      },
+      {
+        "name": "onCancel",
+        "required": false,
+        "type": "() => void",
+        "description": "Annuleren met Escape."
+      },
+      {
+        "name": "maxDuration",
+        "required": false,
+        "type": "number",
+        "description": "Na zoveel seconden stopt en verstuurt hij vanzelf.",
+        "default": "120"
+      },
+      {
+        "name": "level",
+        "required": false,
+        "type": "number",
+        "description": "Geluidsniveau 0–1 van je eigen opname; zonder beweegt de golf vanzelf."
+      },
+      {
+        "name": "recordLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Spraakbericht opnemen\""
+      },
+      {
+        "name": "stopLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Stoppen en versturen\""
+      },
+      {
+        "name": "listeningLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Aan het opnemen\""
+      },
+      {
+        "name": "sentLabel",
+        "required": false,
+        "type": "(duration: string) => React.ReactNode",
+        "description": "Krijgt de duur als \"0:02\" mee."
+      },
+      {
+        "name": "resetAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel ms \"Verzonden\" weer de microfoon wordt.",
+        "default": "2200"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"red\" | \"accent\" | \"violet\"",
+        "description": "",
+        "default": "\"red\""
+      }
+    ]
+  },
+  "VolumeControlProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"type\" | \"size\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "number",
+        "description": "0–100."
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "50"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: number) => void",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst in de balk, bv. \"Volume\" of \"Muziek\".",
+        "default": "\"Volume\""
+      },
+      {
+        "name": "maxHint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine melding boven de balk op 100 %; null = geen.",
+        "default": "\"Maximaal\""
+      },
+      {
+        "name": "muteLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Dempen\""
+      },
+      {
+        "name": "unmuteLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Geluid aan\""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"blue\" | \"violet\" | \"green\"",
+        "description": "",
+        "default": "\"blue\""
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "1"
       }
     ]
   },

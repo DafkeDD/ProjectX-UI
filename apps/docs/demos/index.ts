@@ -4,6 +4,8 @@ import type { ComponentType } from "react";
 
 import AccordionBasic from "./accordion-basic";
 import AccordionCard from "./accordion-card";
+import ActivityringsBasic from "./activityrings-basic";
+import ActivityringsSizes from "./activityrings-sizes";
 import AddtocartBasic from "./addtocart-basic";
 import AgendaViews from "./agenda-views";
 import AlertBasic from "./alert-basic";
@@ -33,6 +35,8 @@ import CardBasic from "./card-basic";
 import CardcarouselDust from "./cardcarousel-dust";
 import CardcarouselFold from "./cardcarousel-fold";
 import CarouselBasic from "./carousel-basic";
+import CartstepperBasic from "./cartstepper-basic";
+import CartstepperTones from "./cartstepper-tones";
 import CategorybarBasic from "./categorybar-basic";
 import ChartBar from "./chart-bar";
 import ChartDonut from "./chart-donut";
@@ -56,6 +60,7 @@ import ContextmenuBasic from "./contextmenu-basic";
 import ContributiongraphBasic from "./contributiongraph-basic";
 import CookieconsentBasic from "./cookieconsent-basic";
 import CopybuttonBasic from "./copybutton-basic";
+import CopypillBasic from "./copypill-basic";
 import CountdownBasic from "./countdown-basic";
 import DatapillBasic from "./datapill-basic";
 import DatatableBasic from "./datatable-basic";
@@ -94,6 +99,8 @@ import GaugeBasic from "./gauge-basic";
 import GaugeGradient from "./gauge-gradient";
 import GlassBasic from "./glass-basic";
 import GlassNorthwind from "./glass-northwind";
+import HolddeleteBasic from "./holddelete-basic";
+import HolddeleteTones from "./holddelete-tones";
 import HovercardBasic from "./hovercard-basic";
 import IconGallery from "./icon-gallery";
 import IconrailBasic from "./iconrail-basic";
@@ -111,6 +118,7 @@ import LayoutBasic from "./layout-basic";
 import LightboxBasic from "./lightbox-basic";
 import LiquiduploadBasic from "./liquidupload-basic";
 import ListRowBasic from "./list-row-basic";
+import LivesearchBasic from "./livesearch-basic";
 import LogoutbuttonBasic from "./logoutbutton-basic";
 import MarkdownBasic from "./markdown-basic";
 import MarkdownToc from "./markdown-toc";
@@ -171,12 +179,21 @@ import SelectRich from "./select-rich";
 import SelectablegridBasic from "./selectablegrid-basic";
 import SendbuttonBasic from "./sendbutton-basic";
 import SeparatorBasic from "./separator-basic";
+import SharebloomBasic from "./sharebloom-basic";
 import SharebuttonBasic from "./sharebutton-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
 import SidebarInverted from "./sidebar-inverted";
+import SidebarRail from "./sidebar-rail";
 import SignatureBasic from "./signature-basic";
+import SigninBasic from "./signin-basic";
+import SigninError from "./signin-error";
+import SigninSolo from "./signin-solo";
 import SkeletonBasic from "./skeleton-basic";
+import SleepchartBasic from "./sleepchart-basic";
+import SleepchartCompact from "./sleepchart-compact";
+import SlideconfirmBasic from "./slideconfirm-basic";
+import SlideconfirmTones from "./slideconfirm-tones";
 import SliderBasic from "./slider-basic";
 import SpinnerBasic from "./spinner-basic";
 import SplitbuttonBasic from "./splitbutton-basic";
@@ -197,6 +214,8 @@ import TextBasic from "./text-basic";
 import TextareaBasic from "./textarea-basic";
 import TextareaCounter from "./textarea-counter";
 import ThemeBasic from "./theme-basic";
+import ThemeswitchBasic from "./themeswitch-basic";
+import ThemeswitchCaption from "./themeswitch-caption";
 import TimefieldBasic from "./timefield-basic";
 import TimelineBasic from "./timeline-basic";
 import TimeslotBasic from "./timeslot-basic";
@@ -212,11 +231,18 @@ import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
+import VoicenoteBasic from "./voicenote-basic";
+import VolumeBasic from "./volume-basic";
+import VoorbeeldAgents from "./voorbeeld-agents";
+import VoorbeeldKnoppen from "./voorbeeld-knoppen";
+import VoorbeeldStudio from "./voorbeeld-studio";
 import WorkspaceBasic from "./workspace-basic";
 
 export const DEMOS: Record<string, ComponentType> = {
   "accordion-basic": AccordionBasic,
   "accordion-card": AccordionCard,
+  "activityrings-basic": ActivityringsBasic,
+  "activityrings-sizes": ActivityringsSizes,
   "addtocart-basic": AddtocartBasic,
   "agenda-views": AgendaViews,
   "alert-basic": AlertBasic,
@@ -246,6 +272,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "cardcarousel-dust": CardcarouselDust,
   "cardcarousel-fold": CardcarouselFold,
   "carousel-basic": CarouselBasic,
+  "cartstepper-basic": CartstepperBasic,
+  "cartstepper-tones": CartstepperTones,
   "categorybar-basic": CategorybarBasic,
   "chart-bar": ChartBar,
   "chart-donut": ChartDonut,
@@ -269,6 +297,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "contributiongraph-basic": ContributiongraphBasic,
   "cookieconsent-basic": CookieconsentBasic,
   "copybutton-basic": CopybuttonBasic,
+  "copypill-basic": CopypillBasic,
   "countdown-basic": CountdownBasic,
   "datapill-basic": DatapillBasic,
   "datatable-basic": DatatableBasic,
@@ -307,6 +336,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "gauge-gradient": GaugeGradient,
   "glass-basic": GlassBasic,
   "glass-northwind": GlassNorthwind,
+  "holddelete-basic": HolddeleteBasic,
+  "holddelete-tones": HolddeleteTones,
   "hovercard-basic": HovercardBasic,
   "icon-gallery": IconGallery,
   "iconrail-basic": IconrailBasic,
@@ -324,6 +355,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "lightbox-basic": LightboxBasic,
   "liquidupload-basic": LiquiduploadBasic,
   "list-row-basic": ListRowBasic,
+  "livesearch-basic": LivesearchBasic,
   "logoutbutton-basic": LogoutbuttonBasic,
   "markdown-basic": MarkdownBasic,
   "markdown-toc": MarkdownToc,
@@ -384,12 +416,21 @@ export const DEMOS: Record<string, ComponentType> = {
   "selectablegrid-basic": SelectablegridBasic,
   "sendbutton-basic": SendbuttonBasic,
   "separator-basic": SeparatorBasic,
+  "sharebloom-basic": SharebloomBasic,
   "sharebutton-basic": SharebuttonBasic,
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
   "sidebar-inverted": SidebarInverted,
+  "sidebar-rail": SidebarRail,
   "signature-basic": SignatureBasic,
+  "signin-basic": SigninBasic,
+  "signin-error": SigninError,
+  "signin-solo": SigninSolo,
   "skeleton-basic": SkeletonBasic,
+  "sleepchart-basic": SleepchartBasic,
+  "sleepchart-compact": SleepchartCompact,
+  "slideconfirm-basic": SlideconfirmBasic,
+  "slideconfirm-tones": SlideconfirmTones,
   "slider-basic": SliderBasic,
   "spinner-basic": SpinnerBasic,
   "splitbutton-basic": SplitbuttonBasic,
@@ -410,6 +451,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "textarea-basic": TextareaBasic,
   "textarea-counter": TextareaCounter,
   "theme-basic": ThemeBasic,
+  "themeswitch-basic": ThemeswitchBasic,
+  "themeswitch-caption": ThemeswitchCaption,
   "timefield-basic": TimefieldBasic,
   "timeline-basic": TimelineBasic,
   "timeslot-basic": TimeslotBasic,
@@ -425,5 +468,10 @@ export const DEMOS: Record<string, ComponentType> = {
   "uploadbutton-real": UploadbuttonReal,
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,
+  "voicenote-basic": VoicenoteBasic,
+  "volume-basic": VolumeBasic,
+  "voorbeeld-agents": VoorbeeldAgents,
+  "voorbeeld-knoppen": VoorbeeldKnoppen,
+  "voorbeeld-studio": VoorbeeldStudio,
   "workspace-basic": WorkspaceBasic,
 };

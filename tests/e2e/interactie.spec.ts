@@ -318,7 +318,7 @@ test.describe("Sidebar zwevend met submenu's", () => {
       await zetVoorkeuren(page, { variant: { framework: "react", style } });
       await page.goto("/docs/componenten/sidebar");
       await wachtOpPagina(page);
-      const nav = page.getByRole("navigation", { name: "Hoofdmenu" });
+      const nav = page.locator(".docs-preview-stage").nth(3).getByRole("navigation", { name: "Hoofdmenu" });
       await nav.scrollIntoViewIfNeeded();
       const producten = nav.getByRole("button", { name: "Producten" });
       const planning = nav.getByRole("button", { name: "Planning" });
@@ -364,6 +364,217 @@ test.describe("PlanCheckout", () => {
       await expect(kaart.getByRole("heading", { name: "Betaling gelukt" })).toBeVisible();
       await kaart.getByRole("button", { name: "Klaar" }).click();
       await expect(page.locator(".docs-preview-stage [role=group][data-state]").first().getByRole("button", { name: /Betalen/ })).toBeVisible();
+    });
+  }
+});
+
+test.describe("Sidebar-rail", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`doorklikpaneel schuift in en de rail toont tooltips (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sidebar");
+      await wachtOpPagina(page);
+      const zijbalk = page.locator(".docs-preview-stage").nth(2).locator("aside");
+      await zijbalk.scrollIntoViewIfNeeded();
+      const breed = (await zijbalk.boundingBox())!.width;
+
+      await zijbalk.getByRole("button", { name: /^Berichten/ }).click();
+      await expect(zijbalk.getByRole("button", { name: "Terug" })).toBeFocused();
+      await expect(zijbalk.getByRole("button", { name: /Clara/ })).toBeInViewport();
+      // Het hoofdmenu is weg en niet meer bereikbaar.
+      await expect(zijbalk.getByRole("button", { name: "Dashboard" })).toBeHidden();
+      await zijbalk.getByRole("button", { name: "Terug" }).click();
+      await expect(zijbalk.getByRole("button", { name: /^Berichten/ })).toBeFocused();
+
+      await zijbalk.getByRole("button", { name: "Zijbalk inklappen" }).click();
+      await expect.poll(async () => (await zijbalk.boundingBox())!.width).toBeLessThan(breed / 2);
+      await zijbalk.getByRole("button", { name: /Activiteit/ }).hover();
+      await expect(page.getByRole("tooltip", { name: "Activiteit" })).toBeVisible();
+      // De schakelaar onderaan blijft binnen de ingeklapte rail (niet afgeknipt).
+      // Niet "in beeld" meten: hoe ver de pagina gescrold is hangt af van het lettertype van de machine.
+      const schakelaar = zijbalk.getByRole("switch", { name: "Nachtmodus" });
+      await expect(schakelaar).toBeVisible();
+      const rail = (await zijbalk.boundingBox())!;
+      const knop = (await schakelaar.boundingBox())!;
+      expect(knop.x).toBeGreaterThanOrEqual(rail.x - 1);
+      expect(knop.x + knop.width).toBeLessThanOrEqual(rail.x + rail.width + 1);
+      expect(knop.y + knop.height).toBeLessThanOrEqual(rail.y + rail.height + 1);
+    });
+  }
+});
+
+test.describe("Knoppen: schuiven, mandje, thema, volume", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`slepen bevestigt pas voorbij de drempel (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/slide-to-confirm");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").first();
+      await stage.scrollIntoViewIfNeeded();
+      const knop = stage.getByRole("button", { name: /Schuif om €48/ });
+      const vak = (await knop.boundingBox())!;
+      const baan = (await stage.locator("[data-state]").first().boundingBox())!;
+      // Halverwege loslaten: de knop veert terug.
+      await page.mouse.move(vak.x + vak.width / 2, vak.y + vak.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(vak.x + baan.width / 2, vak.y + vak.height / 2, { steps: 6 });
+      await page.mouse.up();
+      await expect(stage.locator("[data-state]").first()).toHaveAttribute("data-state", "idle");
+      // Tot het einde: loslaten bevestigt.
+      await page.mouse.move(vak.x + vak.width / 2, vak.y + vak.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(vak.x + baan.width + 20, vak.y + vak.height / 2, { steps: 8 });
+      await expect(stage.getByText("Loslaten om te bevestigen")).toBeVisible();
+      await page.mouse.up();
+      await expect(stage.getByText("Betaald · €48")).toBeVisible({ timeout: 4000 });
+    });
+
+    test(`mandje telt op en klapt dicht; themaschakelaar wisselt het thema (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/cart-stepper");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").first();
+      await stage.getByRole("button", { name: /In het mandje/ }).click();
+      await stage.getByRole("button", { name: "Eén meer" }).click();
+      await expect(stage.getByText(/48,00/)).toBeVisible();
+      await expect(stage.getByRole("button", { name: "2 in je mandje" })).toBeVisible({ timeout: 4000 });
+
+      await page.goto("/docs/componenten/theme-switch");
+      await wachtOpPagina(page);
+      const schakelaar = page.locator(".docs-preview-stage").first().getByRole("switch");
+      const voor = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+      await schakelaar.click();
+      await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme ?? "")).not.toBe(voor);
+    });
+  }
+});
+
+test.describe("SignInCard", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`wisselt tussen aanmelden, account maken en wachtwoord vergeten (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sign-in-card");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage").first();
+      await kaart.getByRole("tab", { name: "Account maken" }).click();
+      await kaart.getByLabel("Volledige naam").fill("John Peeters");
+      await expect(kaart.getByText("John Peeters", { exact: true })).toBeVisible();
+      await kaart.getByRole("tab", { name: "Aanmelden" }).click();
+      await kaart.getByRole("button", { name: "Wachtwoord vergeten?" }).click();
+      await kaart.getByLabel("E-mailadres").fill("clara@studio.be");
+      await kaart.getByRole("button", { name: "Stuur herstellink" }).click();
+      await expect(kaart.getByRole("status")).toContainText("clara@studio.be", { timeout: 4000 });
+      // Paneel en formulier staan naast elkaar op desktop.
+      const paneel = (await kaart.locator("form").boundingBox())!;
+      const geheel = (await kaart.locator("[data-mode]").boundingBox())!;
+      expect(paneel.x).toBeGreaterThan(geheel.x + 100);
+    });
+  }
+});
+
+test.describe("SleepChart en ActivityRings", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`blokken staan in hun rij en de ringen tekenen zich (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sleep-chart");
+      await wachtOpPagina(page);
+      const grafiek = page.locator(".docs-preview-stage").first().getByRole("img");
+      await expect(grafiek).toHaveAttribute("aria-label", /geslapen, 23:04 tot 07:09/);
+      // Elk blok heeft een zichtbare breedte en valt binnen zijn rij (layout, los van de groei-animatie).
+      const blokken = grafiek.locator("[title]");
+      expect(await blokken.count()).toBeGreaterThan(10);
+      const maten = await blokken.evaluateAll((els) =>
+        els.map((e) => {
+          const el = e as HTMLElement;
+          return { breed: el.offsetWidth, rechts: el.offsetLeft + el.offsetWidth, rij: (el.parentElement as HTMLElement).clientWidth };
+        })
+      );
+      for (const m of maten) {
+        expect(m.breed).toBeGreaterThan(2);
+        expect(m.rechts).toBeLessThanOrEqual(m.rij + 1);
+      }
+
+      await page.goto("/docs/componenten/activity-rings");
+      await wachtOpPagina(page);
+      const balk = page.locator(".docs-preview-stage").first().locator("circle[stroke-dasharray]").first();
+      await expect
+        .poll(async () => balk.evaluate((c) => parseFloat(getComputedStyle(c).strokeDashoffset)), { timeout: 4000 })
+        .toBeLessThan(await balk.evaluate((c) => parseFloat(c.getAttribute("stroke-dasharray")!) * 0.2));
+    });
+  }
+});
+
+test.describe("Voorbeeldschermen", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`agents filteren en pauzeren, studio-agenda wisselt van dag (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const agents = page.locator(".docs-preview-stage").first();
+      await agents.getByRole("tab", { name: /^Faalt/ }).click();
+      await expect(agents.getByText("Factuurlezer")).toBeVisible();
+      await expect(agents.getByText("Supportcopiloot")).toHaveCount(0);
+      await agents.getByRole("tab", { name: /^Alle/ }).click();
+      await agents.getByRole("button", { name: "Pauzeren" }).first().click();
+      await expect(agents.getByRole("tab", { name: "Gepauzeerd 2" })).toBeVisible();
+
+      const studio = page.locator(".docs-preview-stage").nth(1);
+      await studio.scrollIntoViewIfNeeded();
+      await expect(studio.getByText("Teamretro van de week")).toBeVisible();
+      await studio.getByRole("button", { name: /^vr/ }).click();
+      await expect(studio.getByText("Sprintplanning")).toBeVisible();
+      await expect(studio.getByText("Teamretro van de week")).toHaveCount(0);
+    });
+  }
+});
+
+test.describe("Knoppenset uit de video", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`ingedrukt houden, delen, zoeken en spraakbericht (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const set = page.locator(".docs-preview-stage").nth(2);
+      await set.scrollIntoViewIfNeeded();
+
+      // Ingedrukt houden: de pil heeft echte ronde hoeken en vult zich tot "Verwijderd".
+      const houd = set.getByRole("button", { name: "Houd vast om te verwijderen" });
+      expect(await houd.evaluate((e) => parseFloat(getComputedStyle(e.parentElement!).borderTopWidth))).toBe(0);
+      // In rust geen rood randje: de vulling kleurt niet onder haar eigen rand.
+      expect(await houd.evaluate((e) => getComputedStyle(e.firstElementChild!).backgroundClip)).toBe("padding-box");
+      // hover() scrolt en wacht tot de knop stilstaat (de pagina scrolt vloeiend).
+      await houd.hover();
+      await page.mouse.down();
+      await expect(set.getByRole("status").filter({ hasText: "Verwijderd" })).toHaveCount(1, { timeout: 3000 });
+      await page.mouse.up();
+
+      // Delen: de opties staan boven de knop.
+      await set.getByRole("button", { name: "Delen" }).click();
+      const knop = (await set.getByRole("button", { name: "Sluiten" }).boundingBox())!;
+      const link = set.getByRole("button", { name: "Link" });
+      await expect(link).toBeVisible();
+      await expect.poll(async () => (await link.boundingBox())!.y).toBeLessThan(knop.y);
+      await link.click();
+      await expect(set.getByRole("button", { name: "Gedeeld via Link" })).toBeVisible();
+
+      // Zoeken: de eerste letter gaat niet verloren.
+      await set.getByRole("button", { name: "Zoeken" }).click();
+      await page.keyboard.type("glas");
+      await expect(set.getByRole("searchbox")).toHaveValue("glas");
+      await expect(set.getByText("3 resultaten").first()).toBeVisible();
+
+      // Spraakbericht: de timer loopt en versturen toont de duur.
+      await set.getByRole("button", { name: "Spraakbericht opnemen" }).click();
+      await expect(set.getByText("0:01").first()).toBeVisible({ timeout: 3000 });
+      await set.getByRole("button", { name: "Stoppen en versturen" }).click();
+      await expect(set.getByText(/Verzonden · 0:0\d/).first()).toBeVisible();
     });
   }
 });

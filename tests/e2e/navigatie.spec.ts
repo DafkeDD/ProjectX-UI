@@ -2,7 +2,7 @@
 import { version } from "../../apps/docs/package.json";
 import { COMPONENTS, expect, test, wachtOpPagina } from "./helpers";
 
-const PAGINAS = ["/", "/docs", "/docs/installatie", "/docs/theming"];
+const PAGINAS = ["/", "/docs", "/docs/installatie", "/docs/theming", "/docs/voorbeelden"];
 
 test.describe("navigatie", () => {
   test("de bovenbalk toont het echte versienummer", async ({ page }) => {

@@ -1,0 +1,63 @@
+/* ============================ ThemeSwitch ============================ */
+.lui-themeswitch-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+.lui-themeswitch-caption { font-size: var(--fs-sm); font-weight: 550; color: var(--text-3); letter-spacing: .01em; }
+
+.lui-themeswitch {
+  --lui-ts-w: 168px; --lui-ts-h: 60px; --lui-ts-knob: 48px;
+  position: relative; overflow: hidden; flex: none;
+  width: var(--lui-ts-w); height: var(--lui-ts-h); padding: 0;
+  border: 1px solid var(--amber-border); border-radius: var(--r-full); cursor: pointer;
+  background: color-mix(in srgb, var(--amber) 16%, var(--surface));
+  box-shadow: var(--sh-sm), inset 0 1px 3px color-mix(in srgb, var(--text) 8%, transparent);
+  font: inherit; font-size: var(--fs-md); font-weight: 650; color: var(--text);
+  transition: background var(--dur-slow) var(--ease), border-color var(--dur-slow) var(--ease);
+}
+.lui-themeswitch-lg { --lui-ts-w: 210px; --lui-ts-h: 72px; --lui-ts-knob: 58px; font-size: var(--fs-lg); }
+.lui-themeswitch:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-themeswitch[data-state="dark"] {
+  background: var(--sidebar-ink); border-color: var(--sidebar-ink-border); color: var(--sidebar-ink-text);
+}
+
+.lui-themeswitch-knob {
+  position: absolute; top: 50%; left: calc((var(--lui-ts-h) - var(--lui-ts-knob)) / 2 - 1px);
+  display: grid; place-items: center; width: var(--lui-ts-knob); height: var(--lui-ts-knob);
+  border-radius: var(--r-full); background: var(--surface); box-shadow: var(--sh-md);
+  transform: translateY(-50%);
+  transition: transform var(--dur-slow) var(--ease-pop), background var(--dur-slow) var(--ease);
+}
+.lui-themeswitch-knob > svg { grid-area: 1 / 1; transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-pop); }
+.lui-themeswitch-sun { color: var(--amber); }
+.lui-themeswitch-moon { color: var(--sidebar-ink-strong); opacity: 0; transform: rotate(-60deg) scale(.5); }
+.lui-themeswitch[data-state="dark"] .lui-themeswitch-knob {
+  transform: translate(calc(var(--lui-ts-w) - var(--lui-ts-h)), -50%);
+  background: var(--sidebar-ink-2);
+}
+.lui-themeswitch[data-state="dark"] .lui-themeswitch-sun { opacity: 0; transform: rotate(90deg) scale(.5); }
+.lui-themeswitch[data-state="dark"] .lui-themeswitch-moon { opacity: 1; transform: none; }
+
+.lui-themeswitch-text {
+  position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap;
+  transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease);
+}
+.lui-themeswitch-text-light { right: 22px; }
+.lui-themeswitch-text-dark { left: 22px; opacity: 0; transform: translate(-12px, -50%); color: var(--sidebar-ink-strong); }
+.lui-themeswitch[data-state="dark"] .lui-themeswitch-text-light { opacity: 0; transform: translate(12px, -50%); }
+.lui-themeswitch[data-state="dark"] .lui-themeswitch-text-dark { opacity: 1; transform: translateY(-50%); }
+
+.lui-themeswitch-stars { position: absolute; inset: 0; pointer-events: none; }
+.lui-themeswitch-stars i {
+  position: absolute; width: 3px; height: 3px; border-radius: var(--r-full); background: var(--sidebar-ink-strong);
+  opacity: 0; transform: scale(0); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease-pop);
+}
+.lui-themeswitch-stars i:nth-child(1) { left: 16%; top: 24%; }
+.lui-themeswitch-stars i:nth-child(2) { left: 30%; top: 70%; width: 2px; height: 2px; }
+.lui-themeswitch-stars i:nth-child(3) { left: 44%; top: 30%; width: 2px; height: 2px; }
+.lui-themeswitch-stars i:nth-child(4) { left: 22%; top: 80%; }
+.lui-themeswitch[data-state="dark"] .lui-themeswitch-stars i { opacity: .8; transform: none; }
+.lui-themeswitch[data-state="dark"] .lui-themeswitch-stars i:nth-child(2) { transition-delay: 80ms; }
+.lui-themeswitch[data-state="dark"] .lui-themeswitch-stars i:nth-child(3) { transition-delay: 160ms; }
+.lui-themeswitch[data-state="dark"] .lui-themeswitch-stars i:nth-child(4) { transition-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-themeswitch, .lui-themeswitch * { transition: none !important; }
+}

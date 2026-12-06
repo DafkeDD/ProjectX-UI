@@ -10,6 +10,7 @@ const START_LINKS = [
   { href: "/docs", key: "intro", icon: "sparkles" as const },
   { href: "/docs/installatie", key: "installation", icon: "download" as const },
   { href: "/docs/theming", key: "theming", icon: "layers" as const },
+  { href: "/docs/voorbeelden", key: "examples", icon: "dashboard" as const },
 ] as const;
 
 /** Categorieën uit de catalogus koppelen aan een vertaalsleutel. */

@@ -1,0 +1,40 @@
+/* ============================ ShareBloom ============================ */
+.lui-bloom { --lui-bloom-tone: var(--blue); position: relative; display: inline-flex; justify-content: center; }
+.lui-bloom-accent { --lui-bloom-tone: var(--accent); }
+.lui-bloom-green { --lui-bloom-tone: var(--green); }
+.lui-bloom-violet { --lui-bloom-tone: var(--violet); }
+
+.lui-bloom-btn {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; min-width: 130px; padding: 0 22px;
+  border: 1px solid var(--border); border-radius: var(--r-full); cursor: pointer;
+  background: var(--surface-2); color: var(--text); box-shadow: var(--sh-xs);
+  font: inherit; font-size: var(--fs-sm); font-weight: 600; white-space: nowrap;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-bloom-btn:hover { background: var(--surface-hover); }
+.lui-bloom-btn:active { transform: scale(.97); }
+.lui-bloom-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-bloom[data-state="sent"] .lui-bloom-btn {
+  background: var(--lui-bloom-tone); border-color: transparent; color: var(--text-inv); cursor: default;
+  animation: lui-bloom-pop .45s var(--ease-pop);
+}
+
+.lui-bloom-options { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.lui-bloom-options[hidden] { display: block; visibility: hidden; }
+.lui-bloom-option {
+  position: absolute; left: -21px; top: -21px; display: grid; place-items: center;
+  width: 42px; height: 42px; padding: 0; border: 1px solid var(--border); border-radius: var(--r-full); cursor: pointer;
+  background: var(--surface); color: var(--text-2); box-shadow: var(--sh-md);
+  opacity: 0; transform: translate(0, 0) scale(.4);
+  transition: transform var(--dur-slow) var(--ease-pop), opacity var(--dur) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.lui-bloom[data-state="open"] .lui-bloom-option { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); }
+.lui-bloom-option:hover { background: var(--lui-bloom-tone); color: var(--text-inv); border-color: transparent; }
+.lui-bloom-option:focus-visible { outline: none; box-shadow: var(--ring); }
+
+@keyframes lui-bloom-pop { 0% { transform: scale(.9); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-bloom * { animation: none !important; transition: none !important; }
+}

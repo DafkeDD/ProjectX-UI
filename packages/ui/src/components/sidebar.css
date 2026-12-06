@@ -95,6 +95,96 @@
 .lui-sidebar-subitem[data-active] { color: var(--accent-active); font-weight: 600; }
 .lui-sidebar-subitem[data-active]::before { background: var(--accent); opacity: 1; transform: scale(1.3); }
 
+/* ---------- Doorklikpaneel (SidebarItem panel) ---------- */
+.lui-sidebar-views { position: relative; flex: 1; min-height: 0; display: grid; }
+.lui-sidebar-view {
+  grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;
+  transition: transform var(--dur-slow) var(--ease), opacity var(--dur-slow) var(--ease), visibility 0s;
+}
+.lui-sidebar-view-panel { transform: translateX(105%); opacity: 0; visibility: hidden; transition-delay: 0s, 0s, var(--dur-slow); }
+.lui-sidebar-views[data-panel] > .lui-sidebar-view-main { transform: translateX(-30%); opacity: 0; visibility: hidden; transition-delay: 0s, 0s, var(--dur-slow); }
+.lui-sidebar-views[data-panel] > .lui-sidebar-view-panel { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+.lui-sidebar-panel-head { display: flex; align-items: center; gap: 10px; padding: 4px 4px 12px; }
+.lui-sidebar-back {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-full);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2); cursor: pointer;
+}
+.lui-sidebar-back:hover { background: var(--surface-3); color: var(--text); }
+.lui-sidebar-back:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-sidebar-panel-titles { display: flex; flex-direction: column; min-width: 0; }
+.lui-sidebar-panel-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.lui-sidebar-panel-sub { font-size: 12px; color: var(--text-3); }
+.lui-sidebar-panel-body { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+
+/* ---------- Inklapknop bovenaan ---------- */
+.lui-sidebar-collapse.lui-sidebar-collapse-top {
+  position: absolute; top: 22px; right: 12px; z-index: 2; width: 28px; height: 28px; padding: 0; margin: 0;
+  justify-content: center; border: 1px solid var(--border); border-radius: var(--r-full); background: var(--surface);
+  box-shadow: var(--sh-xs);
+}
+.lui-sidebar:has(> .lui-sidebar-collapse-top) .lui-sidebar-brand { padding-right: 40px; }
+.lui-sidebar[data-collapsed] .lui-sidebar-collapse-top { position: static; align-self: center; margin-bottom: 8px; }
+.lui-sidebar[data-collapsed]:has(> .lui-sidebar-collapse-top) .lui-sidebar-brand { padding-right: 6px; }
+
+/* ---------- Bolletjes en markeringen ---------- */
+.lui-sidebar-item-icon { position: relative; }
+.lui-sidebar-item-dot { flex: none; width: 7px; height: 7px; border-radius: var(--r-full); background: var(--accent); }
+.lui-sidebar[data-collapsed] .lui-sidebar-item[data-marked] .lui-sidebar-item-icon::after {
+  content: ""; position: absolute; top: -3px; right: -4px; width: 8px; height: 8px; border-radius: var(--r-full);
+  background: var(--accent); box-shadow: 0 0 0 2px var(--surface);
+}
+.lui-sidebar-subitem[data-tone]::before { opacity: 1; }
+.lui-sidebar-subitem[data-tone="accent"]::before { background: var(--accent); }
+.lui-sidebar-subitem[data-tone="green"]::before { background: var(--green); }
+.lui-sidebar-subitem[data-tone="amber"]::before { background: var(--amber); }
+.lui-sidebar-subitem[data-tone="red"]::before { background: var(--red); }
+.lui-sidebar-subitem[data-tone="blue"]::before { background: var(--blue); }
+.lui-sidebar-subitem[data-tone="violet"]::before { background: var(--violet); }
+
+/* ---------- Zoekveld ---------- */
+.lui-sidebar-search {
+  display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; margin: 2px 0 6px;
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); color: var(--text-3);
+  cursor: text;
+}
+.lui-sidebar-search:focus-within { border-color: var(--accent); box-shadow: var(--ring); }
+.lui-sidebar-search svg { flex: none; }
+.lui-sidebar-search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text);
+  font: inherit; font-size: 13.5px;
+}
+.lui-sidebar-search input::-webkit-search-cancel-button { display: none; }
+.lui-sidebar-search-kbd {
+  flex: none; padding: 1px 6px; border: 1px solid var(--border); border-radius: var(--r-xs);
+  background: var(--surface); font-family: var(--mono); font-size: 10.5px; color: var(--text-3);
+}
+
+/* ---------- Schakelaar-rij ---------- */
+.lui-sidebar-switch-track {
+  flex: none; position: relative; width: 32px; height: 18px; border-radius: var(--r-full);
+  background: var(--surface-3); border: 1px solid var(--border); transition: background var(--dur) var(--ease);
+}
+.lui-sidebar-switch-thumb {
+  position: absolute; top: 1px; left: 1px; width: 14px; height: 14px; border-radius: var(--r-full);
+  background: var(--surface); box-shadow: var(--sh-xs); transition: transform var(--dur) var(--ease-pop);
+}
+.lui-sidebar-switch-track[data-on] { background: var(--accent); border-color: var(--accent); }
+.lui-sidebar-switch-track[data-on] .lui-sidebar-switch-thumb { transform: translateX(14px); }
+
+/* ---------- Gebruiker onderaan ---------- */
+.lui-sidebar-user {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; margin-top: 4px;
+  border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.lui-sidebar-user:hover .lui-sidebar-user-name { color: var(--accent-active); }
+.lui-sidebar-user:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-md); }
+.lui-sidebar-user-avatar { flex: none; display: inline-flex; }
+.lui-sidebar-user-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lui-sidebar-user-name { font-size: 13.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; }
+.lui-sidebar-user-detail { font-size: 12px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; }
+.lui-sidebar-user-chevron { flex: none; color: var(--text-3); display: inline-flex; }
+
 /* ---------- Zwevend paneel (variant="floating") ---------- */
 .lui-sidebar[data-variant="floating"] {
   margin: 12px 0 12px 12px; top: 12px; height: calc(100vh - 24px);

@@ -1,0 +1,32 @@
+/* ============================ ActivityRings ============================ */
+.lui-rings { display: inline-flex; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--text); }
+.lui-rings-red { --lui-rings-c: var(--red); }
+.lui-rings-green { --lui-rings-c: var(--green); }
+.lui-rings-blue { --lui-rings-c: var(--blue); }
+.lui-rings-amber { --lui-rings-c: var(--amber); }
+.lui-rings-violet { --lui-rings-c: var(--violet); }
+.lui-rings-accent { --lui-rings-c: var(--accent); }
+
+.lui-rings-figure { position: relative; flex: none; }
+.lui-rings-figure svg { display: block; }
+.lui-rings-track { stroke: color-mix(in srgb, var(--lui-rings-c) 16%, transparent); }
+.lui-rings-bar {
+  stroke: var(--lui-rings-c);
+  transition: stroke-dashoffset 1.1s var(--ease-out);
+}
+.lui-rings-extra { stroke: color-mix(in srgb, var(--lui-rings-c) 70%, var(--text)); }
+.lui-rings-center {
+  position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 0;
+  text-align: center; font-size: var(--fs-sm); color: var(--text-2);
+}
+
+.lui-rings-legend { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); }
+.lui-rings-legend li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
+.lui-rings-dot { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--lui-rings-c); }
+.lui-rings-label { color: var(--text-2); }
+.lui-rings-value { grid-column: 2; font-weight: 650; font-variant-numeric: tabular-nums; }
+.lui-rings-goal { font-weight: 450; color: var(--text-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-rings-bar { transition: none; }
+}

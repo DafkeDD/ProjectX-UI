@@ -15,7 +15,8 @@
     "results": "{count} resultaten",
     "new": "nieuw",
     "updated": "bijgewerkt",
-    "clear": "Zoekterm wissen"
+    "clear": "Zoekterm wissen",
+    "examples": "Voorbeelden"
   },
   "categories": {
     "basis": "Basis",
@@ -195,5 +196,17 @@
     "navigate": "navigeren",
     "choose": "openen",
     "close": "sluiten"
+  },
+  "examples": {
+    "badge": "Voorbeelden",
+    "title": "Voorbeeldschermen",
+    "lead": "Volledige schermen, opgebouwd uit bestaande componenten. Kopieer de code als startpunt voor je eigen app; elk voorbeeld werkt in alle vier de varianten.",
+    "agentsTitle": "AI-agents en tokengebruik",
+    "agentsDesc": "Een beheerscherm voor AI-agents: kosten, runs en slaagpercentage per agent, met filters en pauzeren. Klik op een filter of op Pauzeren.",
+    "studioTitle": "Studio-dashboard",
+    "studioDesc": "Een startscherm voor een creatieve studio: sprint met voortgangsringen, agenda per dag, KPI-tegels en snelle acties. Klik op een dag in de agenda.",
+    "uses": "Gebruikt:",
+    "knoppenTitle": "Knoppenset: negen in één stijl",
+    "knoppenDesc": "Negen interactieve knoppen die samen horen: kopiëren, ingedrukt houden, schuiven om te betalen, spraakbericht, volume, delen, zoeken, mandje en thema. Probeer ze allemaal."
   }
 }

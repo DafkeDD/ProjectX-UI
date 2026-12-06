@@ -170,6 +170,9 @@
 @property --lui-cc-bend { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --lui-cc-from { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --lui-cc-to { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@keyframes lui-cartstep-morph { from { transform: scaleX(.92); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes lui-cartstep-num { from { transform: translateY(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-cartstep-pop { from { transform: translateY(4px); opacity: 1; } to { transform: translateY(-20px); opacity: 0; } }
 @keyframes lui-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes lui-chart-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
 @keyframes lui-chart-draw {
@@ -194,6 +197,7 @@
   from { opacity: 0; transform: translateY(calc(-50% + 14px)); }
   to { opacity: 1; transform: translateY(-50%); }
 }
+@keyframes lui-copypill-pop { 0% { transform: scale(.94); } 60% { transform: scale(1.03); } 100% { transform: none; } }
 @keyframes lui-countdown-roll {
   from { transform: translateY(-70%); opacity: 0; filter: blur(2px); }
   to { transform: none; opacity: 1; filter: none; }
@@ -238,6 +242,7 @@
   75% { transform: translateX(4px); }
 }
 @property --lui-fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes lui-holddel-pop { from { transform: scale(.9); } to { transform: none; } }
 @keyframes lui-hovercard-in {
   from { opacity: 0; transform: translateY(-4px) scale(.985); }
   to { opacity: 1; transform: none; }
@@ -246,6 +251,9 @@
 @keyframes lui-indicator-count { from { transform: translateY(-60%) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-indicator-ping { from { transform: scale(1); opacity: .6; } 80%, to { transform: scale(2.1); opacity: 0; } }
 @keyframes lui-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-livesearch-open { from { width: 46px; opacity: .6; } }
+@keyframes lui-livesearch-chip { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes lui-livesearch-pop { from { transform: scale(.85); } to { transform: none; } }
 @keyframes lui-marquee-x {
   from { transform: translateX(0); }
   to { transform: translateX(calc(-100% - var(--lui-marquee-gap))); }
@@ -307,6 +315,15 @@
   from { opacity: 0; transform: translateY(10px) scale(.96); }
   to { opacity: 1; transform: none; }
 }
+@keyframes lui-bloom-pop { 0% { transform: scale(.9); } 100% { transform: none; } }
+@keyframes lui-signin-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes lui-signin-spin { to { transform: rotate(360deg); } }
+@keyframes lui-sleep-grow { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-slideconfirm-spin { to { transform: rotate(360deg); } }
+@keyframes lui-slideconfirm-in { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-slideconfirm-shake {
+  0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); }
+}
 @keyframes lui-st-check { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
 @keyframes lui-st-ring {
   from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--lui-st-accent) 45%, transparent); }
@@ -347,6 +364,11 @@
   70% { transform: scale(1.25); opacity: 0; }
   100% { transform: scale(1.25); opacity: 0; }
 }
+@keyframes lui-voicenote-bar { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+@keyframes lui-voicenote-blink { 50% { opacity: .35; } }
+@keyframes lui-voicenote-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes lui-voicenote-pop { 0% { transform: scale(.9); } 100% { transform: none; } }
+@keyframes lui-volume-stretch { 0% { transform: none; } 40% { transform: scaleX(1.04); } 100% { transform: none; } }
 @keyframes lui-otpv-caret { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes lui-loader-spin { to { transform: rotate(360deg); } }
 @keyframes lui-morphbtn-spin { to { transform: rotate(360deg); } }

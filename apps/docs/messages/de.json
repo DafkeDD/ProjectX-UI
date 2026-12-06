@@ -15,7 +15,8 @@
     "results": "{count} Treffer",
     "new": "neu",
     "updated": "aktualisiert",
-    "clear": "Suche löschen"
+    "clear": "Suche löschen",
+    "examples": "Beispiele"
   },
   "categories": {
     "basis": "Basis",
@@ -195,5 +196,17 @@
     "navigate": "navigieren",
     "choose": "öffnen",
     "close": "schließen"
+  },
+  "examples": {
+    "badge": "Beispiele",
+    "title": "Beispielseiten",
+    "lead": "Komplette Seiten aus bestehenden Komponenten. Kopiere den Code als Ausgangspunkt für deine eigene App; jedes Beispiel funktioniert in allen vier Varianten.",
+    "agentsTitle": "KI-Agents und Tokenverbrauch",
+    "agentsDesc": "Eine Verwaltungsseite für KI-Agents: Kosten, Läufe und Erfolgsquote pro Agent, mit Filtern und Pausieren. Klicke auf einen Filter oder auf Pausieren.",
+    "studioTitle": "Studio-Dashboard",
+    "studioDesc": "Eine Startseite für ein Kreativstudio: Sprint mit Fortschrittsringen, Tagesagenda, KPI-Kacheln und Schnellaktionen. Klicke auf einen Tag in der Agenda.",
+    "uses": "Verwendet:",
+    "knoppenTitle": "Button-Set: neun in einem Stil",
+    "knoppenDesc": "Neun interaktive Buttons, die zusammengehören: Kopieren, Halten zum Löschen, Wischen zum Bezahlen, Sprachnachricht, Lautstärke, Teilen, Suchen, Warenkorb und Thema. Probiere sie alle aus."
   }
 }

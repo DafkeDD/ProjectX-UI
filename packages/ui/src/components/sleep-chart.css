@@ -1,0 +1,57 @@
+/* ============================ SleepChart ============================ */
+.lui-sleep {
+  --lui-sleep-awake: var(--amber);
+  --lui-sleep-rem: var(--green);
+  --lui-sleep-light: var(--blue);
+  --lui-sleep-deep: var(--violet);
+  display: grid; gap: 14px; width: 100%; color: var(--text);
+}
+.lui-sleep [data-stage="awake"] { --lui-sleep-c: var(--lui-sleep-awake); }
+.lui-sleep [data-stage="rem"] { --lui-sleep-c: var(--lui-sleep-rem); }
+.lui-sleep [data-stage="light"] { --lui-sleep-c: var(--lui-sleep-light); }
+.lui-sleep [data-stage="deep"] { --lui-sleep-c: var(--lui-sleep-deep); }
+
+.lui-sleep-rows { display: grid; grid-template-rows: repeat(4, 1fr); }
+.lui-sleep-row { display: flex; align-items: center; gap: 10px; min-height: 0; }
+.lui-sleep-rowlabel { flex: none; width: 48px; font-size: var(--fs-xs); color: var(--text-3); }
+.lui-sleep-lane { position: relative; flex: 1; height: 100%; border-top: 1px dashed var(--border); }
+.lui-sleep-row:last-child .lui-sleep-lane { border-bottom: 1px dashed var(--border); }
+.lui-sleep-block {
+  position: absolute; top: 22%; bottom: 22%; border-radius: 4px;
+  background: var(--lui-sleep-c);
+  transform-origin: left center; animation: lui-sleep-grow .5s var(--ease-out) both;
+  transition: filter var(--dur-fast) var(--ease);
+}
+.lui-sleep-block:hover { filter: brightness(1.12) saturate(1.1); }
+
+.lui-sleep-axis { display: flex; gap: 10px; margin-top: 6px; }
+.lui-sleep-ticks { position: relative; flex: 1; height: 14px; }
+.lui-sleep-tick {
+  position: absolute; top: 0; transform: translateX(-50%);
+  font-size: 10.5px; color: var(--text-3); font-variant-numeric: tabular-nums;
+}
+
+.lui-sleep-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.lui-sleep-stat {
+  display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-lg);
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.lui-sleep-stat dt {
+  display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-3);
+}
+.lui-sleep-stat dt::before { content: ""; width: 7px; height: 7px; border-radius: var(--r-full); background: var(--lui-sleep-c); }
+.lui-sleep-stat dd { margin: 0; display: flex; align-items: baseline; gap: 6px; font-size: var(--fs-md); font-weight: 650; font-variant-numeric: tabular-nums; }
+.lui-sleep-pct { font-size: var(--fs-xs); font-weight: 500; color: var(--text-3); }
+
+.lui-sleep-line { display: flex; gap: 2px; height: 8px; border-radius: var(--r-full); overflow: hidden; }
+.lui-sleep-line > span { flex-basis: 0; min-width: 2px; background: var(--lui-sleep-c); }
+
+@media (max-width: 480px) {
+  .lui-sleep-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@keyframes lui-sleep-grow { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-sleep-block { animation: none; }
+}

@@ -1,0 +1,52 @@
+/* ============================ HoldToDelete ============================ */
+.lui-holddel { --lui-holddel-tone: var(--red); position: relative; display: inline-flex; flex-direction: column; align-items: center; }
+.lui-holddel-amber { --lui-holddel-tone: var(--amber); }
+.lui-holddel-accent { --lui-holddel-tone: var(--accent); }
+
+.lui-holddel-pct {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  font-size: var(--fs-xs); font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums;
+  opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+.lui-holddel[data-state="holding"] .lui-holddel-pct { opacity: 1; }
+
+.lui-holddel-btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; height: 46px; min-width: 230px; padding: 0 20px 0 6px;
+  border: 1px solid var(--border); border-radius: var(--r-full); cursor: pointer; user-select: none; -webkit-user-select: none;
+  background: var(--surface-2); color: var(--text); box-shadow: var(--sh-xs); touch-action: none;
+  font: inherit; font-size: var(--fs-sm); font-weight: 600;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-holddel-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-holddel-btn:disabled { opacity: .55; cursor: default; }
+.lui-holddel[data-state="holding"] .lui-holddel-btn { transform: scale(.985); }
+
+.lui-holddel-fill {
+  position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(var(--lui-holddel) * 100%);
+  background: color-mix(in srgb, var(--lui-holddel-tone) 24%, transparent);
+  border-right: 2px solid var(--lui-holddel-tone); background-clip: padding-box;
+}
+.lui-holddel[data-state="idle"] .lui-holddel-fill { transition: width var(--dur-slow) var(--ease-out); border-right-color: transparent; }
+
+.lui-holddel-content { display: inline-flex; align-items: center; gap: 10px; flex: 1; }
+.lui-holddel-icon {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--lui-holddel-tone) 14%, var(--surface)); color: var(--lui-holddel-tone);
+  border: 1px solid color-mix(in srgb, var(--lui-holddel-tone) 30%, transparent);
+}
+.lui-holddel-label { flex: 1; text-align: center; white-space: nowrap; }
+
+.lui-holddel[data-state="done"] .lui-holddel-btn {
+  min-width: 0; padding: 0 22px; cursor: default;
+  background: var(--lui-holddel-tone); border-color: transparent; color: var(--text-inv);
+  animation: lui-holddel-pop .45s var(--ease-pop);
+}
+.lui-holddel[data-state="done"] .lui-holddel-content { gap: 8px; }
+.lui-holddel[data-state="done"] .lui-holddel-fill { display: none; }
+
+@keyframes lui-holddel-pop { from { transform: scale(.9); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-holddel * { animation: none !important; transition: none !important; }
+}
