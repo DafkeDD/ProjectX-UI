@@ -395,3 +395,51 @@ test.describe("Sidebar-rail", () => {
     });
   }
 });
+
+test.describe("Knoppen: schuiven, mandje, thema, volume", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`slepen bevestigt pas voorbij de drempel (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/slide-to-confirm");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").first();
+      await stage.scrollIntoViewIfNeeded();
+      const knop = stage.getByRole("button", { name: /Schuif om €48/ });
+      const vak = (await knop.boundingBox())!;
+      const baan = (await stage.locator("[data-state]").first().boundingBox())!;
+      // Halverwege loslaten: de knop veert terug.
+      await page.mouse.move(vak.x + vak.width / 2, vak.y + vak.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(vak.x + baan.width / 2, vak.y + vak.height / 2, { steps: 6 });
+      await page.mouse.up();
+      await expect(stage.locator("[data-state]").first()).toHaveAttribute("data-state", "idle");
+      // Tot het einde: loslaten bevestigt.
+      await page.mouse.move(vak.x + vak.width / 2, vak.y + vak.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(vak.x + baan.width + 20, vak.y + vak.height / 2, { steps: 8 });
+      await expect(stage.getByText("Loslaten om te bevestigen")).toBeVisible();
+      await page.mouse.up();
+      await expect(stage.getByText("Betaald · €48")).toBeVisible({ timeout: 4000 });
+    });
+
+    test(`mandje telt op en klapt dicht; themaschakelaar wisselt het thema (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/cart-stepper");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").first();
+      await stage.getByRole("button", { name: /In het mandje/ }).click();
+      await stage.getByRole("button", { name: "Eén meer" }).click();
+      await expect(stage.getByText(/48,00/)).toBeVisible();
+      await expect(stage.getByRole("button", { name: "2 in je mandje" })).toBeVisible({ timeout: 4000 });
+
+      await page.goto("/docs/componenten/theme-switch");
+      await wachtOpPagina(page);
+      const schakelaar = page.locator(".docs-preview-stage").first().getByRole("switch");
+      const voor = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+      await schakelaar.click();
+      await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme ?? "")).not.toBe(voor);
+    });
+  }
+});

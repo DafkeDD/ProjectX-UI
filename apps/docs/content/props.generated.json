@@ -1482,6 +1482,112 @@
       }
     ]
   },
+  "CartStepperTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "add",
+        "required": true,
+        "type": "(price?: string) => React.ReactNode",
+        "description": "Krijgt de geformatteerde prijs mee (of niets zonder `price`)."
+      },
+      {
+        "name": "inBag",
+        "required": true,
+        "type": "(count: number) => React.ReactNode",
+        "description": "Krijgt het aantal mee."
+      },
+      {
+        "name": "increase",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "decrease",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "CartStepperProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "count",
+        "required": false,
+        "type": "number",
+        "description": "Aantal in het mandje; laat weg voor een eigen telling."
+      },
+      {
+        "name": "defaultCount",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "0"
+      },
+      {
+        "name": "onCountChange",
+        "required": false,
+        "type": "(count: number) => void",
+        "description": ""
+      },
+      {
+        "name": "price",
+        "required": false,
+        "type": "number",
+        "description": "Prijs per stuk; het totaal staat in de stepper."
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"EUR\""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "Hoogste aantal.",
+        "default": "99"
+      },
+      {
+        "name": "settleAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na zoveel ms zonder klikken klapt de stepper dicht tot een bevestiging; 0 = nooit.",
+        "default": "2200"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"amber\" | \"accent\" | \"green\" | \"neutral\"",
+        "description": "",
+        "default": "\"amber\""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<CartStepperTexts>",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
   "CategoryBarSegment": {
     "extends": "",
     "props": [
@@ -10427,6 +10533,86 @@
       }
     ]
   },
+  "SlideToConfirmProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst in de baan, bv. \"Schuif om te betalen · €48\".",
+        "default": "\"Schuif om te bevestigen\""
+      },
+      {
+        "name": "releaseLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst zodra de knop ver genoeg is: loslaten bevestigt.",
+        "default": "\"Loslaten om te bevestigen\""
+      },
+      {
+        "name": "busyLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Bezig…\""
+      },
+      {
+        "name": "doneLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst na bevestigen, bv. \"Betaald · €48\".",
+        "default": "\"Bevestigd\""
+      },
+      {
+        "name": "errorLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Niet gelukt, probeer opnieuw\""
+      },
+      {
+        "name": "handleLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de schuifknop voor schermlezers; Enter of spatie bevestigt ook.",
+        "default": "\"Schuif om te bevestigen\""
+      },
+      {
+        "name": "onConfirm",
+        "required": false,
+        "type": "() => boolean | void | Promise<boolean | void>",
+        "description": "Doet de actie; `false` of een fout geeft de foutstatus."
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Hoe ver (0–1) je moet schuiven.",
+        "default": "0.9"
+      },
+      {
+        "name": "resetAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel ms de schuif terug naar het begin gaat; 0 = blijft staan.",
+        "default": "0"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"green\" | \"accent\" | \"red\" | \"blue\"",
+        "description": "",
+        "default": "\"green\""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
   "SliderProps": {
     "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"type\">",
     "props": [
@@ -11605,6 +11791,64 @@
         "required": false,
         "type": "boolean",
         "description": "Dun balkje dat meeloopt met de teller."
+      }
+    ]
+  },
+  "ThemeSwitchProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\" | \"children\" | \"value\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "checked",
+        "required": false,
+        "type": "boolean",
+        "description": "`true` = donker. Koppel hem aan useTheme() voor het echte thema."
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onCheckedChange",
+        "required": false,
+        "type": "(dark: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "lightLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Licht\""
+      },
+      {
+        "name": "darkLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Donker\""
+      },
+      {
+        "name": "caption",
+        "required": false,
+        "type": "[React.ReactNode, React.ReactNode]",
+        "description": "Kleine titel boven de schakelaar: [licht, donker], bv. [\"Dag\", \"Nacht\"]."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Donkere modus\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
       }
     ]
   },
@@ -12842,6 +13086,72 @@
         "type": "string",
         "description": "",
         "default": "\"Stop met luisteren\""
+      }
+    ]
+  },
+  "VolumeControlProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"type\" | \"size\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "number",
+        "description": "0–100."
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "50"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: number) => void",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst in de balk, bv. \"Volume\" of \"Muziek\".",
+        "default": "\"Volume\""
+      },
+      {
+        "name": "maxHint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine melding boven de balk op 100 %; null = geen.",
+        "default": "\"Maximaal\""
+      },
+      {
+        "name": "muteLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Dempen\""
+      },
+      {
+        "name": "unmuteLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Geluid aan\""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"blue\" | \"violet\" | \"green\"",
+        "description": "",
+        "default": "\"blue\""
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "1"
       }
     ]
   },

@@ -33,6 +33,8 @@ import CardBasic from "./card-basic";
 import CardcarouselDust from "./cardcarousel-dust";
 import CardcarouselFold from "./cardcarousel-fold";
 import CarouselBasic from "./carousel-basic";
+import CartstepperBasic from "./cartstepper-basic";
+import CartstepperTones from "./cartstepper-tones";
 import CategorybarBasic from "./categorybar-basic";
 import ChartBar from "./chart-bar";
 import ChartDonut from "./chart-donut";
@@ -178,6 +180,8 @@ import SidebarInverted from "./sidebar-inverted";
 import SidebarRail from "./sidebar-rail";
 import SignatureBasic from "./signature-basic";
 import SkeletonBasic from "./skeleton-basic";
+import SlideconfirmBasic from "./slideconfirm-basic";
+import SlideconfirmTones from "./slideconfirm-tones";
 import SliderBasic from "./slider-basic";
 import SpinnerBasic from "./spinner-basic";
 import SplitbuttonBasic from "./splitbutton-basic";
@@ -198,6 +202,8 @@ import TextBasic from "./text-basic";
 import TextareaBasic from "./textarea-basic";
 import TextareaCounter from "./textarea-counter";
 import ThemeBasic from "./theme-basic";
+import ThemeswitchBasic from "./themeswitch-basic";
+import ThemeswitchCaption from "./themeswitch-caption";
 import TimefieldBasic from "./timefield-basic";
 import TimelineBasic from "./timeline-basic";
 import TimeslotBasic from "./timeslot-basic";
@@ -213,6 +219,7 @@ import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
+import VolumeBasic from "./volume-basic";
 import WorkspaceBasic from "./workspace-basic";
 
 export const DEMOS: Record<string, ComponentType> = {
@@ -247,6 +254,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "cardcarousel-dust": CardcarouselDust,
   "cardcarousel-fold": CardcarouselFold,
   "carousel-basic": CarouselBasic,
+  "cartstepper-basic": CartstepperBasic,
+  "cartstepper-tones": CartstepperTones,
   "categorybar-basic": CategorybarBasic,
   "chart-bar": ChartBar,
   "chart-donut": ChartDonut,
@@ -392,6 +401,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "sidebar-rail": SidebarRail,
   "signature-basic": SignatureBasic,
   "skeleton-basic": SkeletonBasic,
+  "slideconfirm-basic": SlideconfirmBasic,
+  "slideconfirm-tones": SlideconfirmTones,
   "slider-basic": SliderBasic,
   "spinner-basic": SpinnerBasic,
   "splitbutton-basic": SplitbuttonBasic,
@@ -412,6 +423,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "textarea-basic": TextareaBasic,
   "textarea-counter": TextareaCounter,
   "theme-basic": ThemeBasic,
+  "themeswitch-basic": ThemeswitchBasic,
+  "themeswitch-caption": ThemeswitchCaption,
   "timefield-basic": TimefieldBasic,
   "timeline-basic": TimelineBasic,
   "timeslot-basic": TimeslotBasic,
@@ -427,5 +440,6 @@ export const DEMOS: Record<string, ComponentType> = {
   "uploadbutton-real": UploadbuttonReal,
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,
+  "volume-basic": VolumeBasic,
   "workspace-basic": WorkspaceBasic,
 };

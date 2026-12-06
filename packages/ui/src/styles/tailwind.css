@@ -170,6 +170,9 @@
 @property --lui-cc-bend { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --lui-cc-from { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --lui-cc-to { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@keyframes lui-cartstep-morph { from { transform: scaleX(.92); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes lui-cartstep-num { from { transform: translateY(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-cartstep-pop { from { transform: translateY(4px); opacity: 1; } to { transform: translateY(-20px); opacity: 0; } }
 @keyframes lui-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes lui-chart-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
 @keyframes lui-chart-draw {
@@ -307,6 +310,11 @@
   from { opacity: 0; transform: translateY(10px) scale(.96); }
   to { opacity: 1; transform: none; }
 }
+@keyframes lui-slideconfirm-spin { to { transform: rotate(360deg); } }
+@keyframes lui-slideconfirm-in { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-slideconfirm-shake {
+  0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); }
+}
 @keyframes lui-st-check { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
 @keyframes lui-st-ring {
   from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--lui-st-accent) 45%, transparent); }
@@ -347,6 +355,7 @@
   70% { transform: scale(1.25); opacity: 0; }
   100% { transform: scale(1.25); opacity: 0; }
 }
+@keyframes lui-volume-stretch { 0% { transform: none; } 40% { transform: scaleX(1.04); } 100% { transform: none; } }
 @keyframes lui-otpv-caret { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes lui-loader-spin { to { transform: rotate(360deg); } }
 @keyframes lui-morphbtn-spin { to { transform: rotate(360deg); } }

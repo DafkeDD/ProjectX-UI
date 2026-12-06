@@ -111,6 +111,10 @@ export const ICONS = {
   video: "M23 7l-7 5 7 5V7z M3 5h11a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z",
   checks: "M2 12.5l4.5 4.5L15 8.5 M11 16.5l.5.5L22 6.5",
   hash: "M4 9h16 M4 15h16 M10 3L8 21 M16 3l-2 18",
+  volume: "M11 5L6 9H2v6h4l5 4V5z M15.5 8.5a5 5 0 010 7 M19 5a10 10 0 010 14",
+  volumeLow: "M11 5L6 9H2v6h4l5 4V5z M15.5 8.5a5 5 0 010 7",
+  volumeX: "M11 5L6 9H2v6h4l5 4V5z M22 9l-6 6 M16 9l6 6",
+  bag: "M6 7h12l1 14H5L6 7z M9 7V6a3 3 0 016 0v1",
 } as const;
 
 export type IconName = keyof typeof ICONS;

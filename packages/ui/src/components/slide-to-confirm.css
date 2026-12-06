@@ -1,0 +1,66 @@
+/* ============================ SlideToConfirm ============================ */
+.lui-slideconfirm {
+  --lui-slide-tone: var(--green);
+  width: 100%; max-width: 320px; user-select: none; -webkit-user-select: none;
+}
+.lui-slideconfirm-accent { --lui-slide-tone: var(--accent); }
+.lui-slideconfirm-red { --lui-slide-tone: var(--red); }
+.lui-slideconfirm-blue { --lui-slide-tone: var(--blue); }
+
+.lui-slideconfirm-track {
+  position: relative; container-type: inline-size; overflow: hidden;
+  height: 52px; border-radius: var(--r-full); touch-action: pan-y;
+  background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--sh-xs);
+}
+.lui-slideconfirm-fill {
+  position: absolute; inset: 0 auto 0 0; border-radius: var(--r-full);
+  width: calc(var(--lui-slide) * (100% - 52px) + 50px);
+  background: color-mix(in srgb, var(--lui-slide-tone) 22%, transparent);
+  transition: width var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.lui-slideconfirm-label {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 0 16px 0 56px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-2);
+  white-space: nowrap; pointer-events: none;
+  transition: color var(--dur) var(--ease), padding var(--dur) var(--ease);
+}
+.lui-slideconfirm-handle {
+  position: absolute; top: 3px; left: 3px; z-index: 1;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: var(--r-full); cursor: grab; touch-action: none;
+  background: var(--lui-slide-tone); color: var(--text-inv); box-shadow: var(--sh-sm);
+  transform: translateX(calc(var(--lui-slide) * (100cqw - 52px)));
+  transition: transform var(--dur-slow) var(--ease-pop), opacity var(--dur) var(--ease);
+}
+.lui-slideconfirm-handle:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-slideconfirm-handle:disabled { cursor: default; }
+
+.lui-slideconfirm[data-state="dragging"] .lui-slideconfirm-handle { cursor: grabbing; transition: none; }
+.lui-slideconfirm[data-state="dragging"] .lui-slideconfirm-fill { transition: none; }
+.lui-slideconfirm[data-state="dragging"]:not([data-ready]) .lui-slideconfirm-label { opacity: calc(1 - var(--lui-slide) * 1.8); }
+.lui-slideconfirm[data-ready] .lui-slideconfirm-fill { background: color-mix(in srgb, var(--lui-slide-tone) 40%, transparent); }
+.lui-slideconfirm[data-ready] .lui-slideconfirm-label { color: var(--text); padding: 0 56px 0 16px; }
+
+.lui-slideconfirm[data-state="busy"] .lui-slideconfirm-label { padding: 0 56px 0 16px; color: var(--text); }
+.lui-slideconfirm[data-state="done"] .lui-slideconfirm-fill { width: 100%; background: var(--lui-slide-tone); }
+.lui-slideconfirm[data-state="done"] .lui-slideconfirm-label { padding: 0 16px; color: var(--text-inv); animation: lui-slideconfirm-in .4s var(--ease-pop); }
+.lui-slideconfirm[data-state="done"] .lui-slideconfirm-handle { opacity: 0; }
+.lui-slideconfirm[data-state="error"] .lui-slideconfirm-label { color: var(--red); }
+.lui-slideconfirm[data-state="error"] .lui-slideconfirm-track { animation: lui-slideconfirm-shake .4s var(--ease); }
+.lui-slideconfirm-disabled { opacity: .55; }
+
+.lui-slideconfirm-spin {
+  width: 16px; height: 16px; border-radius: var(--r-full);
+  border: 2px solid color-mix(in srgb, var(--text-inv) 35%, transparent); border-top-color: var(--text-inv);
+  animation: lui-slideconfirm-spin .7s linear infinite;
+}
+
+@keyframes lui-slideconfirm-spin { to { transform: rotate(360deg); } }
+@keyframes lui-slideconfirm-in { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-slideconfirm-shake {
+  0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-slideconfirm * { animation: none !important; transition: none !important; }
+}

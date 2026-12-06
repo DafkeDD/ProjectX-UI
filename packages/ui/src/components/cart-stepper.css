@@ -1,0 +1,63 @@
+/* ============================ CartStepper ============================ */
+.lui-cartstep {
+  --lui-cartstep-tone: var(--amber);
+  position: relative; display: inline-flex; width: 220px; height: 46px;
+}
+.lui-cartstep-accent { --lui-cartstep-tone: var(--accent); }
+.lui-cartstep-green { --lui-cartstep-tone: var(--green); }
+.lui-cartstep-neutral { --lui-cartstep-tone: var(--text); }
+
+.lui-cartstep-main,
+.lui-cartstep-bar {
+  flex: 1; display: flex; align-items: center; height: 100%; border-radius: var(--r-full);
+  font: inherit; font-size: var(--fs-sm); font-weight: 600;
+  animation: lui-cartstep-morph var(--dur-slow) var(--ease-pop);
+}
+.lui-cartstep-main {
+  justify-content: center; gap: 8px; padding: 0 18px; cursor: pointer;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: var(--sh-sm);
+  transition: background var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-cartstep-main:hover { background: var(--surface-hover); }
+.lui-cartstep-main:active { transform: scale(.97); }
+.lui-cartstep-main:focus-visible,
+.lui-cartstep-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-cartstep[data-state="added"] .lui-cartstep-main {
+  background: var(--lui-cartstep-tone); color: var(--text-inv); border-color: transparent;
+}
+.lui-cartstep-main:disabled { opacity: .55; cursor: default; }
+
+.lui-cartstep-bar {
+  justify-content: space-between; padding: 4px;
+  background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--sh-xs);
+}
+.lui-cartstep-btn {
+  display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: var(--r-full); cursor: pointer;
+  background: transparent; color: var(--text-2);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-cartstep-btn:hover { background: var(--surface-3); color: var(--text); }
+.lui-cartstep-btn:active { transform: scale(.9); }
+.lui-cartstep-btn:disabled { opacity: .4; cursor: default; }
+.lui-cartstep-plus { background: var(--lui-cartstep-tone); color: var(--text-inv); }
+.lui-cartstep-plus:hover { background: color-mix(in srgb, var(--lui-cartstep-tone) 85%, var(--text)); color: var(--text-inv); }
+
+.lui-cartstep-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lui-cartstep-num { display: inline-block; animation: lui-cartstep-num var(--dur-slow) var(--ease-pop); }
+.lui-cartstep-total { color: var(--text-2); font-weight: 550; }
+
+.lui-cartstep-pop {
+  position: absolute; right: 12px; top: -4px; pointer-events: none;
+  font-size: 12px; font-weight: 700; color: var(--lui-cartstep-tone);
+  animation: lui-cartstep-pop .7s var(--ease-out) forwards;
+}
+
+@keyframes lui-cartstep-morph { from { transform: scaleX(.92); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes lui-cartstep-num { from { transform: translateY(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-cartstep-pop { from { transform: translateY(4px); opacity: 1; } to { transform: translateY(-20px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-cartstep * { animation: none !important; transition: none !important; }
+  .lui-cartstep-pop { display: none; }
+}
