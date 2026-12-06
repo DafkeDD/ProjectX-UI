@@ -15,7 +15,8 @@
     "results": "{count} résultats",
     "new": "nouveau",
     "updated": "mis à jour",
-    "clear": "Effacer la recherche"
+    "clear": "Effacer la recherche",
+    "examples": "Exemples"
   },
   "categories": {
     "basis": "Base",
@@ -195,5 +196,15 @@
     "navigate": "naviguer",
     "choose": "ouvrir",
     "close": "fermer"
+  },
+  "examples": {
+    "badge": "Exemples",
+    "title": "Écrans d'exemple",
+    "lead": "Des écrans complets, construits avec les composants existants. Copiez le code comme point de départ pour votre application ; chaque exemple fonctionne dans les quatre variantes.",
+    "agentsTitle": "Agents IA et consommation de tokens",
+    "agentsDesc": "Un écran de gestion pour agents IA : coût, exécutions et taux de réussite par agent, avec filtres et pause. Cliquez sur un filtre ou sur Pause.",
+    "studioTitle": "Tableau de bord studio",
+    "studioDesc": "Un écran d'accueil pour un studio créatif : sprint avec anneaux de progression, agenda par jour, tuiles KPI et actions rapides. Cliquez sur un jour de l'agenda.",
+    "uses": "Utilise :"
   }
 }

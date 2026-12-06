@@ -500,3 +500,28 @@ test.describe("SleepChart en ActivityRings", () => {
     });
   }
 });
+
+test.describe("Voorbeeldschermen", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`agents filteren en pauzeren, studio-agenda wisselt van dag (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const agents = page.locator(".docs-preview-stage").first();
+      await agents.getByRole("tab", { name: /^Faalt/ }).click();
+      await expect(agents.getByText("Factuurlezer")).toBeVisible();
+      await expect(agents.getByText("Supportcopiloot")).toHaveCount(0);
+      await agents.getByRole("tab", { name: /^Alle/ }).click();
+      await agents.getByRole("button", { name: "Pauzeren" }).first().click();
+      await expect(agents.getByRole("tab", { name: "Gepauzeerd 2" })).toBeVisible();
+
+      const studio = page.locator(".docs-preview-stage").nth(1);
+      await studio.scrollIntoViewIfNeeded();
+      await expect(studio.getByText("Teamretro van de week")).toBeVisible();
+      await studio.getByRole("button", { name: /^vr/ }).click();
+      await expect(studio.getByText("Sprintplanning")).toBeVisible();
+      await expect(studio.getByText("Teamretro van de week")).toHaveCount(0);
+    });
+  }
+});

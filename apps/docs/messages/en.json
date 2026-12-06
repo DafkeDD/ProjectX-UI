@@ -15,7 +15,8 @@
     "results": "{count} results",
     "new": "new",
     "updated": "updated",
-    "clear": "Clear search"
+    "clear": "Clear search",
+    "examples": "Examples"
   },
   "categories": {
     "basis": "Basics",
@@ -195,5 +196,15 @@
     "navigate": "navigate",
     "choose": "open",
     "close": "close"
+  },
+  "examples": {
+    "badge": "Examples",
+    "title": "Example screens",
+    "lead": "Complete screens built from existing components. Copy the code as a starting point for your own app; every example works in all four variants.",
+    "agentsTitle": "AI agents and token usage",
+    "agentsDesc": "An admin screen for AI agents: cost, runs and success rate per agent, with filters and pausing. Click a filter or Pause.",
+    "studioTitle": "Studio dashboard",
+    "studioDesc": "A home screen for a creative studio: sprint with progress rings, agenda per day, KPI tiles and quick actions. Click a day in the agenda.",
+    "uses": "Uses:"
   }
 }

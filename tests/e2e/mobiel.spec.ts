@@ -25,7 +25,7 @@ test.describe("mobiel", () => {
     });
   }
 
-  for (const pad of ["/", "/docs", "/docs/installatie", "/docs/theming"]) {
+  for (const pad of ["/", "/docs", "/docs/installatie", "/docs/theming", "/docs/voorbeelden"]) {
     test(`pagina ${pad} past in de breedte, ook op een smalle gsm`, async ({ page, fouten }) => {
       void fouten;
       for (const breedte of [412, 360]) {

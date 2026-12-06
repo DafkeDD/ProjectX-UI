@@ -227,6 +227,8 @@ import UploadbuttonReal from "./uploadbutton-real";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
 import VolumeBasic from "./volume-basic";
+import VoorbeeldAgents from "./voorbeeld-agents";
+import VoorbeeldStudio from "./voorbeeld-studio";
 import WorkspaceBasic from "./workspace-basic";
 
 export const DEMOS: Record<string, ComponentType> = {
@@ -455,5 +457,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,
   "volume-basic": VolumeBasic,
+  "voorbeeld-agents": VoorbeeldAgents,
+  "voorbeeld-studio": VoorbeeldStudio,
   "workspace-basic": WorkspaceBasic,
 };
