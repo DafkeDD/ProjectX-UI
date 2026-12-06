@@ -32,6 +32,7 @@ export { Icon, ICONS, ICON_NAMES, type IconName, type IconProps } from "./icons/
 
 /* ---------- Componenten ---------- */
 export * from "./components/accordion";
+export * from "./components/activity-rings";
 export * from "./components/alert";
 export * from "./components/alert-dialog";
 export * from "./components/app-shell";
@@ -150,6 +151,7 @@ export * from "./components/selectable-grid";
 export * from "./components/separator";
 export * from "./components/sidebar";
 export * from "./components/sign-in-card";
+export * from "./components/sleep-chart";
 export * from "./components/slide-to-confirm";
 export * from "./components/signature";
 export * from "./components/skeleton";

@@ -78,6 +78,93 @@
       }
     ]
   },
+  "ActivityRing": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "goal",
+        "required": true,
+        "type": "number",
+        "description": "Doel; de ring is vol op 100 % en loopt daarna een tweede ronde."
+      },
+      {
+        "name": "unit",
+        "required": false,
+        "type": "string",
+        "description": "Tekst bij de waarde in de legende, bv. \"stappen\" of \"kcal\"."
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"red\" | \"green\" | \"blue\" | \"amber\" | \"violet\" | \"accent\"",
+        "description": ""
+      }
+    ]
+  },
+  "ActivityRingsProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "rings",
+        "required": true,
+        "type": "ActivityRing[]",
+        "description": "Van buiten naar binnen."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "140"
+      },
+      {
+        "name": "thickness",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "14"
+      },
+      {
+        "name": "gap",
+        "required": false,
+        "type": "number",
+        "description": "Ruimte tussen de ringen.",
+        "default": "4"
+      },
+      {
+        "name": "legend",
+        "required": false,
+        "type": "boolean",
+        "description": "Legende naast de ringen.",
+        "default": "true"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Inhoud in het midden."
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      }
+    ]
+  },
   "AlertDialogProps": {
     "extends": "",
     "props": [
@@ -10900,6 +10987,68 @@
         "required": false,
         "type": "number",
         "description": "Aantal regels; handig voor tekstblokken."
+      }
+    ]
+  },
+  "SleepSegment": {
+    "extends": "",
+    "props": [
+      {
+        "name": "stage",
+        "required": true,
+        "type": "SleepStage",
+        "description": ""
+      },
+      {
+        "name": "minutes",
+        "required": true,
+        "type": "number",
+        "description": "Duur van dit stuk in minuten. De stukken volgen elkaar op."
+      }
+    ]
+  },
+  "SleepChartProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "segments",
+        "required": true,
+        "type": "SleepSegment[]",
+        "description": "De nacht als opeenvolgende stukken."
+      },
+      {
+        "name": "start",
+        "required": false,
+        "type": "string",
+        "description": "Begin van de nacht, \"23:04\".",
+        "default": "\"23:00\""
+      },
+      {
+        "name": "labels",
+        "required": false,
+        "type": "Partial<Record<SleepStage, string>>",
+        "description": "Namen van de fasen."
+      },
+      {
+        "name": "summary",
+        "required": false,
+        "type": "boolean",
+        "description": "Tegels per fase met totaal en percentage.",
+        "default": "true"
+      },
+      {
+        "name": "overview",
+        "required": false,
+        "type": "boolean",
+        "description": "De nacht als één gekleurde balk onderaan.",
+        "default": "true"
+      },
+      {
+        "name": "height",
+        "required": false,
+        "type": "number",
+        "description": "Hoogte van de grafiek in px.",
+        "default": "168"
       }
     ]
   },

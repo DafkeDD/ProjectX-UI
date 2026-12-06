@@ -887,6 +887,42 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "sleep-chart",
+    name: "SleepChart",
+    description: "Slaapfasen door de nacht: wakker, REM, licht en diep op vier rijen, met tegels per fase en de nacht als één balk.",
+    category: "Data",
+    files: ["sleep-chart.tsx", "sleep-chart.css"],
+    isNew: true,
+    demos: [
+      { key: "sleepchart-basic", title: "Een volledige nacht", description: "Beweeg over een blok voor de tijd en de duur.", align: "center" },
+      { key: "sleepchart-compact", title: "Compact en eigen namen", description: "Zonder tegels, lagere grafiek en Engelse namen via labels.", align: "center" },
+    ],
+    props: ["SleepChartProps", "SleepSegment"],
+    notes: [
+      "Geef de nacht als opeenvolgende stukken (stage + minutes) en een begintijd; de uurmarkeringen en eindtijd volgen daaruit.",
+      "De kleuren komen uit je thema (amber, groen, blauw, violet) en zijn te wijzigen met --lui-sleep-awake, -rem, -light en -deep.",
+      "Schermlezers krijgen één samenvatting: totale slaap, begin en einde, en de duur per fase. formatSleepDuration(452) geeft \"7u 32m\".",
+    ],
+  },
+  {
+    slug: "activity-rings",
+    name: "ActivityRings",
+    description: "Concentrische voortgangsringen zoals in een gezondheidsapp: bewegen, sporten, stappen. Boven het doel loopt een tweede ronde.",
+    category: "Data",
+    files: ["activity-rings.tsx", "activity-rings.css"],
+    isNew: true,
+    demos: [
+      { key: "activityrings-basic", title: "Drie ringen met legende", description: "Sporten zit boven het doel: de ring loopt een tweede ronde.", align: "center" },
+      { key: "activityrings-sizes", title: "Klein en zonder legende", description: "Voor tegels en lijsten; ook één ring met een getal in het midden.", align: "center" },
+    ],
+    props: ["ActivityRingsProps", "ActivityRing"],
+    notes: [
+      "Ringen gaan van buiten naar binnen. size, thickness en gap bepalen de maat; ringen die niet meer passen vallen weg.",
+      "Elke ring tekent zich bij het tonen, kort na elkaar. Met prefers-reduced-motion staan ze meteen goed.",
+      "Zonder legende krijgen schermlezers de waarden als verborgen tekst. Getallen worden opgemaakt met Intl.NumberFormat (locale).",
+    ],
+  },
+  {
     slug: "radar-chart",
     name: "RadarChart",
     description: "Spinnenweb waarin elke reeks een veelhoek over de assen vormt.",

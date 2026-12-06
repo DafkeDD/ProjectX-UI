@@ -4,6 +4,8 @@ import type { ComponentType } from "react";
 
 import AccordionBasic from "./accordion-basic";
 import AccordionCard from "./accordion-card";
+import ActivityringsBasic from "./activityrings-basic";
+import ActivityringsSizes from "./activityrings-sizes";
 import AddtocartBasic from "./addtocart-basic";
 import AgendaViews from "./agenda-views";
 import AlertBasic from "./alert-basic";
@@ -183,6 +185,8 @@ import SigninBasic from "./signin-basic";
 import SigninError from "./signin-error";
 import SigninSolo from "./signin-solo";
 import SkeletonBasic from "./skeleton-basic";
+import SleepchartBasic from "./sleepchart-basic";
+import SleepchartCompact from "./sleepchart-compact";
 import SlideconfirmBasic from "./slideconfirm-basic";
 import SlideconfirmTones from "./slideconfirm-tones";
 import SliderBasic from "./slider-basic";
@@ -228,6 +232,8 @@ import WorkspaceBasic from "./workspace-basic";
 export const DEMOS: Record<string, ComponentType> = {
   "accordion-basic": AccordionBasic,
   "accordion-card": AccordionCard,
+  "activityrings-basic": ActivityringsBasic,
+  "activityrings-sizes": ActivityringsSizes,
   "addtocart-basic": AddtocartBasic,
   "agenda-views": AgendaViews,
   "alert-basic": AlertBasic,
@@ -407,6 +413,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "signin-error": SigninError,
   "signin-solo": SigninSolo,
   "skeleton-basic": SkeletonBasic,
+  "sleepchart-basic": SleepchartBasic,
+  "sleepchart-compact": SleepchartCompact,
   "slideconfirm-basic": SlideconfirmBasic,
   "slideconfirm-tones": SlideconfirmTones,
   "slider-basic": SliderBasic,

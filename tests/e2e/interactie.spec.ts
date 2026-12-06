@@ -467,3 +467,36 @@ test.describe("SignInCard", () => {
     });
   }
 });
+
+test.describe("SleepChart en ActivityRings", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`blokken staan in hun rij en de ringen tekenen zich (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sleep-chart");
+      await wachtOpPagina(page);
+      const grafiek = page.locator(".docs-preview-stage").first().getByRole("img");
+      await expect(grafiek).toHaveAttribute("aria-label", /geslapen, 23:04 tot 07:09/);
+      // Elk blok heeft een zichtbare breedte en valt binnen zijn rij (layout, los van de groei-animatie).
+      const blokken = grafiek.locator("[title]");
+      expect(await blokken.count()).toBeGreaterThan(10);
+      const maten = await blokken.evaluateAll((els) =>
+        els.map((e) => {
+          const el = e as HTMLElement;
+          return { breed: el.offsetWidth, rechts: el.offsetLeft + el.offsetWidth, rij: (el.parentElement as HTMLElement).clientWidth };
+        })
+      );
+      for (const m of maten) {
+        expect(m.breed).toBeGreaterThan(2);
+        expect(m.rechts).toBeLessThanOrEqual(m.rij + 1);
+      }
+
+      await page.goto("/docs/componenten/activity-rings");
+      await wachtOpPagina(page);
+      const balk = page.locator(".docs-preview-stage").first().locator("circle[stroke-dasharray]").first();
+      await expect
+        .poll(async () => balk.evaluate((c) => parseFloat(getComputedStyle(c).strokeDashoffset)), { timeout: 4000 })
+        .toBeLessThan(await balk.evaluate((c) => parseFloat(c.getAttribute("stroke-dasharray")!) * 0.2));
+    });
+  }
+});

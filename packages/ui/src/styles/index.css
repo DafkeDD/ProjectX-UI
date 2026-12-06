@@ -9,6 +9,7 @@
 @import "./base.css";
 
 @import "../components/accordion.css";
+@import "../components/activity-rings.css";
 @import "../components/alert.css";
 @import "../components/alert-dialog.css";
 @import "../components/app-shell.css";
@@ -123,6 +124,7 @@
 @import "../components/separator.css";
 @import "../components/sidebar.css";
 @import "../components/sign-in-card.css";
+@import "../components/sleep-chart.css";
 @import "../components/slide-to-confirm.css";
 @import "../components/signature.css";
 @import "../components/skeleton.css";
