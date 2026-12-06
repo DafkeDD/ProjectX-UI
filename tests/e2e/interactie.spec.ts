@@ -578,3 +578,38 @@ test.describe("Knoppenset uit de video", () => {
     });
   }
 });
+
+/** Elke zijbalk in de docs klapt in tot een compacte rail. */
+test.describe("Zijbalken klappen in", () => {
+  for (const pad of ["/docs/componenten/sidebar", "/docs/componenten/app-shell", "/docs/voorbeelden"]) {
+    test(pad, async ({ page, fouten }) => {
+      void fouten;
+      await page.goto(pad);
+      await wachtOpPagina(page);
+      const zijbalken = page.locator(".docs-preview-stage aside");
+      const aantal = await zijbalken.count();
+      expect(aantal).toBeGreaterThan(0);
+      for (let i = 0; i < aantal; i++) {
+        const zijbalk = zijbalken.nth(i);
+        await zijbalk.evaluate((e) => e.scrollIntoView({ block: "center" }));
+        await zijbalk.getByRole("button", { name: "Zijbalk inklappen" }).click();
+        await expect.poll(async () => (await zijbalk.boundingBox())!.width).toBeLessThan(100);
+        // Niets steekt uit de rail: alles wat nog zichtbaar is, past binnen de rand.
+        // Wacht tot de labels uitgefaded zijn (overgang van de breedte en de doorzichtigheid).
+        const uitsteek = () => zijbalk.evaluate((e) => {
+          const rand = e.getBoundingClientRect();
+          return [...e.querySelectorAll<HTMLElement>("*")].filter((x) => {
+            const r = x.getBoundingClientRect();
+            const stijl = getComputedStyle(x);
+            if (!r.width || stijl.visibility === "hidden" || x.closest("[inert]") || x.closest("[style*='opacity: 0']")) return false;
+            let o: HTMLElement | null = x;
+            while (o && o !== e) { if (getComputedStyle(o).opacity === "0") return false; o = o.parentElement; }
+            return r.right > rand.right + 16;
+          }).length;
+        });
+        await expect.poll(uitsteek, { message: `zijbalk ${i}: iets steekt uit de ingeklapte rail` }).toBe(0);
+        await zijbalk.getByRole("button", { name: "Zijbalk uitklappen" }).click();
+      }
+    });
+  }
+});

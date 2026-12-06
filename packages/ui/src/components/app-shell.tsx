@@ -2,6 +2,7 @@
 import * as React from "react";
 import { cn } from "../lib/cn";
 import { Icon } from "../icons/icon";
+import { useEscapeKey } from "../lib/hooks";
 
 interface ShellContextValue {
   collapsed: boolean;
@@ -31,8 +32,20 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
   ref
 ) {
   const [internal, setInternal] = React.useState(defaultCollapsed);
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [mobileOpen, setMobileOpenState] = React.useState(false);
   const isCollapsed = collapsed ?? internal;
+  // Op mobiel: na het sluiten gaat de focus terug naar de knop die het menu opende.
+  const opener = React.useRef<HTMLElement | null>(null);
+  const setMobileOpen = React.useCallback((open: boolean) => {
+    if (open) opener.current = document.activeElement as HTMLElement | null;
+    setMobileOpenState(open);
+    if (!open && opener.current) {
+      const terug = opener.current;
+      opener.current = null;
+      window.requestAnimationFrame(() => terug.focus());
+    }
+  }, []);
+  useEscapeKey(() => setMobileOpen(false), mobileOpen);
 
   const setCollapsed = (next: boolean) => {
     if (collapsed === undefined) setInternal(next);
@@ -54,6 +67,38 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
         />
       </div>
     </ShellContext.Provider>
+  );
+});
+
+export interface SidebarTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Toegankelijke naam van de knop. */
+  label?: string;
+}
+
+/**
+ * SidebarTrigger — menuknop die de Sidebar op gsm laat inschuiven; op desktop onzichtbaar.
+ * Zet hem in je pagina als je geen Topbar gebruikt (Topbar heeft er al een).
+ */
+export const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(function SidebarTrigger(
+  { label = "Menu openen", className, onClick, children, ...rest },
+  ref
+) {
+  const shell = useShell();
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className={cn("lui-topbar-menu", className)}
+      aria-label={label}
+      aria-expanded={shell.mobileOpen}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) shell.setMobileOpen(true);
+      }}
+      {...rest}
+    >
+      {children ?? <Icon name="menu" size={20} />}
+    </button>
   );
 });
 
@@ -82,6 +127,7 @@ export const Topbar = React.forwardRef<HTMLElement, TopbarProps>(function Topbar
           type="button"
           className="lui-topbar-menu"
           aria-label="Menu openen"
+          aria-expanded={shell.mobileOpen}
           onClick={() => shell.setMobileOpen(true)}
         >
           <Icon name="menu" size={20} />

@@ -47,6 +47,8 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.
+  Elke Sidebar klapt in tot een rail; breed-only inhoud in `SidebarExpandedOnly`. Op gsm schuift hij in via de
+  menuknop van `Topbar`, of `SidebarTrigger` als er geen Topbar is (anders is het menu op gsm onbereikbaar).
 - Aanmeldscherm: `SignInCard` (aanmelden, account maken en wachtwoord vergeten in één kaart, met controle per veld).
   Voor een eigen opbouw: `AuthLayout` + `AuthCard`.
 - Bevestigen of betalen: `SlideToConfirm` (schuif om te bevestigen), `PlanCheckout` (abonnement met opgeslagen kaart),

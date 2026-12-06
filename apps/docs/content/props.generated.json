@@ -311,6 +311,18 @@
       }
     ]
   },
+  "SidebarTriggerProps": {
+    "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Toegankelijke naam van de knop.",
+        "default": "\"Menu openen\""
+      }
+    ]
+  },
   "TopbarProps": {
     "extends": "React.HTMLAttributes<HTMLElement>",
     "props": [

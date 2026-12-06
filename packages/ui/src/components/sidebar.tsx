@@ -35,6 +35,21 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   backLabel?: string;
 }
 
+/** Breekpunt waarop de zijbalk een uitschuifpaneel wordt (zelfde als in sidebar.css). */
+const MOBIEL = "(max-width: 860px)";
+function useMobiel(): boolean {
+  const [mobiel, setMobiel] = React.useState(false);
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const lijst = window.matchMedia(MOBIEL);
+    const zet = () => setMobiel(lijst.matches);
+    zet();
+    lijst.addEventListener?.("change", zet);
+    return () => lijst.removeEventListener?.("change", zet);
+  }, []);
+  return mobiel;
+}
+
 /** Sidebar — vaste navigatiekolom; op mobiel een uitschuifbaar paneel. */
 export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   {
@@ -49,7 +64,14 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
   },
   ref
 ) {
-  const { collapsed, setCollapsed, mobileOpen, setMobileOpen } = useShell();
+  const { collapsed: shellCollapsed, setCollapsed, mobileOpen, setMobileOpen } = useShell();
+  // Op gsm schuift de zijbalk altijd volledig in: daar bestaat geen ingeklapte rail.
+  const mobiel = useMobiel();
+  const collapsed = shellCollapsed && !mobiel;
+  const closeRef = React.useRef<HTMLButtonElement>(null);
+  React.useEffect(() => {
+    if (mobileOpen && mobiel) closeRef.current?.focus();
+  }, [mobileOpen, mobiel]);
   const [panel, setPanel] = React.useState<SidebarPanelState | null>(null);
   const backRef = React.useRef<HTMLButtonElement>(null);
   const returnFocus = React.useRef<HTMLElement | null>(null);
@@ -99,6 +121,7 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
       {...rest}
     >
       <button
+        ref={closeRef}
         type="button"
         className="lui-sidebar-mobile-close"
         aria-label="Menu sluiten"
@@ -462,6 +485,16 @@ export const SidebarSubItem = React.forwardRef<HTMLButtonElement, SidebarSubItem
     />
   );
 });
+
+/**
+ * SidebarExpandedOnly — inhoud die alleen in de brede zijbalk past (een kaartje, een uitleg).
+ * In de ingeklapte rail verdwijnt ze; op gsm staat ze er altijd.
+ */
+export function SidebarExpandedOnly({ children }: { children?: React.ReactNode }) {
+  const sidebar = useSidebar();
+  if (sidebar?.collapsed) return null;
+  return <>{children}</>;
+}
 
 export const SidebarFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function SidebarFooter({ className, ...rest }, ref) {

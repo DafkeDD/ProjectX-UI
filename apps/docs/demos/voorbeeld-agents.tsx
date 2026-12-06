@@ -2,7 +2,7 @@
 import { useState } from "react";
 import {
   AppShell, Avatar, Badge, Button, Card, Content, Icon, PageHeader, Progress, Segmented, Sidebar, SidebarBrand,
-  SidebarFooter, SidebarItem, SidebarNav, SidebarSearch, SidebarSection, SidebarUser,
+  SidebarExpandedOnly, SidebarFooter, SidebarItem, SidebarNav, SidebarSearch, SidebarSection, SidebarTrigger, SidebarUser,
 } from "@projectx/ui";
 
 type Status = "live" | "gepauzeerd" | "faalt";
@@ -49,20 +49,23 @@ export default function Demo() {
             <SidebarItem icon={<Icon name="key" />}>API-sleutels</SidebarItem>
           </SidebarNav>
           <SidebarFooter>
-            <div style={{ padding: 12, borderRadius: "var(--r-lg)", background: "var(--sidebar-ink)", color: "var(--sidebar-ink-text)", display: "grid", gap: 6 }}>
-              <span style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5 }}>
-                <span>Tegoed</span><span>Automatisch bijladen</span>
-              </span>
-              <strong style={{ fontSize: 20, color: "var(--sidebar-ink-strong)" }}>{euro.format(10750)}</strong>
-              <Progress value={72} size="sm" tone="green" aria-label="Tegoed" />
-              <span style={{ fontSize: 11 }}>Genoeg voor ±35 dagen</span>
-            </div>
+            <SidebarExpandedOnly>
+              <div style={{ padding: 12, borderRadius: "var(--r-lg)", background: "var(--sidebar-ink)", color: "var(--sidebar-ink-text)", display: "grid", gap: 6 }}>
+                <span style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5 }}>
+                  <span>Tegoed</span><span>Automatisch bijladen</span>
+                </span>
+                <strong style={{ fontSize: 20, color: "var(--sidebar-ink-strong)" }}>{euro.format(10750)}</strong>
+                <Progress value={72} size="sm" tone="green" aria-label="Tegoed" />
+                <span style={{ fontSize: 11 }}>Genoeg voor ±35 dagen</span>
+              </div>
+            </SidebarExpandedOnly>
             <SidebarUser avatar={<Avatar name="Amara Diallo" size={32} />} name="Amara Diallo" detail="Beheerder" />
           </SidebarFooter>
         </Sidebar>
 
         <div className="lui-shell-main">
           <Content style={{ overflowY: "auto" }} wide>
+            <SidebarTrigger />
             <PageHeader
               title="Agents"
               description={`${telling("live")} live · ${telling("faalt")} faalt · ${euro.format(215)} verbruikt door agents vandaag`}
