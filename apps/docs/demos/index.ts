@@ -231,6 +231,7 @@ import TrackerBasic from "./tracker-basic";
 import TreeBasic from "./tree-basic";
 import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
+import VerifycodeBasic from "./verifycode-basic";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
 import VoicenoteBasic from "./voicenote-basic";
@@ -470,6 +471,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "tree-basic": TreeBasic,
   "uploadbutton-basic": UploadbuttonBasic,
   "uploadbutton-real": UploadbuttonReal,
+  "verifycode-basic": VerifycodeBasic,
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,
   "voicenote-basic": VoicenoteBasic,

@@ -13919,6 +13919,139 @@
       }
     ]
   },
+  "VerifyCodeTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": true,
+        "type": "(destination?: React.ReactNode) => React.ReactNode",
+        "description": "Krijgt de bestemming mee (bv. een gemaskeerd gsm-nummer)."
+      },
+      {
+        "name": "verify",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "verifying",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "wrong",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "doneTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "doneDescription",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "continue",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "noCode",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "resendIn",
+        "required": true,
+        "type": "(time: string) => React.ReactNode",
+        "description": "Krijgt het aantal resterende seconden mee als \"0:30\"."
+      },
+      {
+        "name": "resend",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "VerifyCodeProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "length",
+        "required": false,
+        "type": "number",
+        "description": "Aantal cijfers.",
+        "default": "4"
+      },
+      {
+        "name": "destination",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Waar de code naartoe ging, bv. \"+32 470 ●● ●● 86\"."
+      },
+      {
+        "name": "onVerify",
+        "required": false,
+        "type": "(code: string) => boolean | void | Promise<boolean | void>",
+        "description": "Controleert de code; `false` of een fout = verkeerde code."
+      },
+      {
+        "name": "resendAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel seconden \"opnieuw sturen\" kan.",
+        "default": "30"
+      },
+      {
+        "name": "onResend",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "onContinue",
+        "required": false,
+        "type": "() => void",
+        "description": "Klik op \"Verder\" na een geslaagde controle."
+      },
+      {
+        "name": "autoVerify",
+        "required": false,
+        "type": "boolean",
+        "description": "Controleert vanzelf zodra alle vakjes vol zijn (standaard aan).",
+        "default": "true"
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<VerifyCodeTexts>",
+        "description": ""
+      }
+    ]
+  },
   "VisuallyHiddenProps": {
     "extends": "React.HTMLAttributes<HTMLElement>",
     "props": [

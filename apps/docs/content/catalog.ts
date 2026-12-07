@@ -1951,6 +1951,23 @@ export const COMPONENTS: ComponentEntry[] = [
     props: ["OtpInputProps"],
   },
   {
+    slug: "verify-code",
+    name: "VerifyCode",
+    description: "Kaart om een sms- of mailcode te bevestigen: de knop vult per cijfer, controle en bevestiging.",
+    category: "Formulieren",
+    files: ["verify-code.tsx", "verify-code.css"],
+    dependsOn: ["otp-input"],
+    demos: [{ key: "verifycode-basic", title: "Gsm-nummer bevestigen", description: "De juiste code is 3434; een andere code schudt de vakjes en wist ze." }],
+    props: ["VerifyCodeProps", "VerifyCodeTexts"],
+    notes: [
+      "Zodra alle vakjes vol zijn, roept hij onVerify(code) aan. Geef false terug (of gooi een fout) voor een verkeerde code: de vakjes schudden, worden gewist en de focus gaat terug naar het eerste vakje.",
+      "Tijdens het controleren is de knop bezig (aria-busy) en kan je niets intikken. Daarna gaat de focus naar Verder.",
+      "resendAfter telt af tot je de code opnieuw kan laten sturen; onResend wordt dan aangeroepen en de teller begint opnieuw.",
+      "Alle teksten pas je aan via texts, ook de omschrijving die de bestemming (destination) meekrijgt.",
+    ],
+    isNew: true,
+  },
+  {
     slug: "file-drop",
     name: "FileDrop",
     description: "Sleepzone voor bestanden, met bestandslijst.",

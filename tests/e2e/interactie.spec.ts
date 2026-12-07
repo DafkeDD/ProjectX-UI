@@ -665,3 +665,22 @@ test.describe("SpeedDial radiaal", () => {
     });
   }
 });
+
+test.describe("VerifyCode", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`verkeerde code, dan de juiste code (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/verify-code");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage").first();
+      await kaart.getByRole("textbox").first().click();
+      await page.keyboard.type("1234");
+      await expect(kaart.getByRole("status")).toContainText("klopt niet", { timeout: 4000 });
+      await expect(kaart.getByRole("textbox").first()).toBeFocused();
+      await page.keyboard.type("3434");
+      await expect(kaart.getByRole("group", { name: "Bevestigd" })).toBeVisible({ timeout: 4000 });
+      await expect(kaart.getByRole("button", { name: /Verder/ })).toBeFocused();
+    });
+  }
+});

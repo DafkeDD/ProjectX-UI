@@ -128,6 +128,7 @@ export * from "./components/mockup";
 export * from "./components/navigation-menu";
 export * from "./components/number-field";
 export * from "./components/otp-input";
+export * from "./components/verify-code";
 export * from "./components/pagination";
 export * from "./components/period-nav";
 export * from "./components/phone-input";

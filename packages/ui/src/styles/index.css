@@ -102,6 +102,7 @@
 @import "../components/navigation-menu.css";
 @import "../components/number-field.css";
 @import "../components/otp-input.css";
+@import "../components/verify-code.css";
 @import "../components/pagination.css";
 @import "../components/period-nav.css";
 @import "../components/phone-input.css";
