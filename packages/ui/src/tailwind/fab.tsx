@@ -83,6 +83,17 @@ export interface SpeedDialProps extends Omit<React.HTMLAttributes<HTMLDivElement
   /** Knop die het waaiertje opent. */
   trigger?: React.ReactNode;
   label?: string;
+  /**
+   * "stack" zet de acties in een kolom boven de knop (standaard);
+   * "radial" waaiert ze rondom de knop open, met het label als tooltip.
+   */
+  layout?: "stack" | "radial";
+  /** Radiaal: afstand van het midden tot de acties, in px. */
+  radius?: number;
+  /** Radiaal: hoek van de eerste actie in graden (0 = rechts, -90 = boven). */
+  startAngle?: number;
+  /** Radiaal: over hoeveel graden de acties verdeeld worden; 360 = de hele cirkel. */
+  sweep?: number;
 }
 
 /**
@@ -90,7 +101,10 @@ export interface SpeedDialProps extends Omit<React.HTMLAttributes<HTMLDivElement
  * De acties zet je erin als <SpeedDialAction>.
  */
 export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(function SpeedDial(
-  { open, defaultOpen = false, onOpenChange, position = "bottom-right", trigger, label = "Snelle acties", className, children, ...rest },
+  {
+    open, defaultOpen = false, onOpenChange, position = "bottom-right", trigger, label = "Snelle acties",
+    layout = "stack", radius = 92, startAngle = -90, sweep = 360, className, style, children, ...rest
+  },
   ref
 ) {
   const [isOpen, setIsOpen] = useControllableState<boolean>({
@@ -102,6 +116,21 @@ export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(functi
 
   useOutsideClick([eigen], () => setIsOpen(false), isOpen);
 
+  // Radiaal: elke actie krijgt haar hoek mee als CSS-variabele.
+  const acties =
+    layout === "radial"
+      ? (() => {
+          const lijst = React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<{ style?: React.CSSProperties }>[];
+          const n = lijst.length;
+          const stap = n <= 1 ? 0 : sweep >= 360 ? 360 / n : sweep / (n - 1);
+          return lijst.map((kind, i) =>
+            React.cloneElement(kind, {
+              style: { ...kind.props.style, ["--lui-sd-a" as string]: `${startAngle + i * stap}deg`, ["--lui-sd-i" as string]: i },
+            })
+          );
+        })()
+      : children;
+
   return (
     <div
       ref={(node) => {
@@ -110,21 +139,23 @@ export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(functi
         else if (ref) (ref as React.RefObject<HTMLDivElement | null>).current = node;
       }}
       data-state={isOpen ? "open" : "closed"}
-      className={cn("inline-flex flex-col items-end gap-[12px] [&.ui-fab-bottom-left]:items-start", position !== "static" && `${KLASSEN_FAB_3[String(position)] ?? ""}`, className)}
+      data-layout={layout}
+      className={cn("ui-speeddial inline-flex flex-col items-end gap-[12px] [&.ui-fab-bottom-left]:items-start data-[layout=radial]:relative data-[layout=radial]:inline-grid data-[layout=radial]:place-items-center", position !== "static" && `${KLASSEN_FAB_3[String(position)] ?? ""}`, className)}
+      style={layout === "radial" ? { ...style, ["--lui-sd-r" as string]: `${radius}px` } : style}
       onKeyDown={(event) => {
         if (event.key === "Escape") setIsOpen(false);
       }}
       {...rest}
     >
-      <div className="flex flex-col [align-items:inherit] gap-[10px]" role="menu" aria-label={label} hidden={!isOpen}>
-        {children}
+      <div className="flex flex-col [align-items:inherit] gap-[10px] [.ui-speeddial[data-layout='radial']_&]:absolute [.ui-speeddial[data-layout='radial']_&]:inset-0 [.ui-speeddial[data-layout='radial']_&]:block [.ui-speeddial[data-layout='radial']_&]:pointer-events-none" role="menu" aria-label={label} hidden={!isOpen}>
+        {acties}
       </div>
       {trigger ?? (
         <Fab
           position="static"
           aria-expanded={isOpen}
           aria-label={label}
-          className=""
+          className="[.ui-speeddial[data-layout='radial']_&]:relative [.ui-speeddial[data-layout='radial']_&]:z-[1] [.ui-speeddial[data-layout='radial']_&]:[&_svg]:[transition:transform_var(--dur-slow)_var(--ease-pop)] [.ui-speeddial[data-layout='radial'][data-state='open']_&]:bg-text [.ui-speeddial[data-layout='radial'][data-state='open']_&]:text-bg"
           icon={<Icon name={isOpen ? "x" : "plus"} size={20} />}
           onClick={() => setIsOpen(!isOpen)}
         />
@@ -142,9 +173,9 @@ export interface SpeedDialActionProps extends React.ButtonHTMLAttributes<HTMLBut
 export const SpeedDialAction = React.forwardRef<HTMLButtonElement, SpeedDialActionProps>(
   function SpeedDialAction({ icon, label, className, ...rest }, ref) {
     return (
-      <button ref={ref} type="button" role="menuitem" className={cn("ui-speeddial-actie inline-flex items-center gap-[10px] p-0 border-0 bg-transparent cursor-pointer [animation:lui-speeddial-in_var(--dur)_var(--ease-out)_both] [&_svg]:w-[18px] [&_svg]:h-[18px] motion-reduce:[animation-duration:.01ms]", className)} {...rest}>
-        <span className="py-[5px] px-[10px] rounded-sm bg-surface border border-solid border-border shadow-sm text-[12.5px] font-semibold text-text whitespace-nowrap">{label}</span>
-        <span className="grid place-items-center w-[44px] h-[44px] flex-none rounded-full bg-surface border border-solid border-border shadow-md text-text [transition:background_var(--dur-fast)_var(--ease)] [.ui-speeddial-actie:hover_&]:bg-surface-2 [.ui-speeddial-actie:focus-visible_&]:shadow-ring">{icon}</span>
+      <button ref={ref} type="button" role="menuitem" className={cn("ui-speeddial-actie inline-flex items-center gap-[10px] p-0 border-0 bg-transparent cursor-pointer [animation:lui-speeddial-in_var(--dur)_var(--ease-out)_both] [&_svg]:w-[18px] [&_svg]:h-[18px] [.ui-speeddial[data-layout='radial']_&]:absolute [.ui-speeddial[data-layout='radial']_&]:left-[50%] [.ui-speeddial[data-layout='radial']_&]:top-[50%] [.ui-speeddial[data-layout='radial']_&]:w-[46px] [.ui-speeddial[data-layout='radial']_&]:h-[46px] [.ui-speeddial[data-layout='radial']_&]:m-[-23px_0_0_-23px] [.ui-speeddial[data-layout='radial']_&]:pointer-events-auto [.ui-speeddial[data-layout='radial']_&]:[transform:rotate(var(--lui-sd-a))_translateX(var(--lui-sd-r))_rotate(calc(-1_*_var(--lui-sd-a)))] [.ui-speeddial[data-layout='radial']_&]:[animation:lui-speeddial-rond_var(--dur-slow)_var(--ease-pop)_both] [.ui-speeddial[data-layout='radial']_&]:[animation-delay:calc(var(--lui-sd-i,_0)_*_30ms)] motion-reduce:[animation-duration:.01ms] motion-reduce:[animation-delay:0s] motion-reduce:[.ui-speeddial[data-layout='radial']_&]:[animation-duration:.01ms] motion-reduce:[.ui-speeddial[data-layout='radial']_&]:[animation-delay:0s]", className)} {...rest}>
+        <span className="py-[5px] px-[10px] rounded-sm bg-surface border border-solid border-border shadow-sm text-[12.5px] font-semibold text-text whitespace-nowrap [.ui-speeddial[data-layout='radial']_&]:absolute [.ui-speeddial[data-layout='radial']_&]:left-[50%] [.ui-speeddial[data-layout='radial']_&]:top-[calc(100%_+_6px)] [.ui-speeddial[data-layout='radial']_&]:[translate:-50%_0] [.ui-speeddial[data-layout='radial']_&]:py-[3px] [.ui-speeddial[data-layout='radial']_&]:px-[8px] [.ui-speeddial[data-layout='radial']_&]:text-[11.5px] [.ui-speeddial[data-layout='radial']_&]:opacity-[0] [.ui-speeddial[data-layout='radial']_&]:pointer-events-none [.ui-speeddial[data-layout='radial']_&]:[transition:opacity_var(--dur-fast)_var(--ease)] [.ui-speeddial[data-layout='radial']_.ui-speeddial-actie:hover_&]:opacity-[1] [.ui-speeddial[data-layout='radial']_.ui-speeddial-actie:hover_&]:z-[2] [.ui-speeddial[data-layout='radial']_.ui-speeddial-actie:focus-visible_&]:opacity-[1] [.ui-speeddial[data-layout='radial']_.ui-speeddial-actie:focus-visible_&]:z-[2]">{label}</span>
+        <span className="grid place-items-center w-[44px] h-[44px] flex-none rounded-full bg-surface border border-solid border-border shadow-md text-text [transition:background_var(--dur-fast)_var(--ease)] [.ui-speeddial-actie:hover_&]:bg-surface-2 [.ui-speeddial-actie:focus-visible_&]:shadow-ring [.ui-speeddial[data-layout='radial']_&]:w-[46px] [.ui-speeddial[data-layout='radial']_&]:h-[46px]">{icon}</span>
       </button>
     );
   }

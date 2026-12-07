@@ -340,7 +340,7 @@ test.describe("Sidebar zwevend met submenu's", () => {
       await expect(nav.getByRole("button", { name: "Catalogus", includeHidden: true })).toBeHidden();
       await expect(nav.getByRole("button", { name: "Kalender" })).toBeVisible();
       // De onderste knop past nog in het paneel.
-      await expect(page.getByRole("button", { name: "Instellingen" }).last()).toBeInViewport();
+      await expect(page.locator(".docs-preview-stage").nth(3).getByRole("button", { name: "Instellingen" }).last()).toBeInViewport();
     });
   }
 });
@@ -575,6 +575,269 @@ test.describe("Knoppenset uit de video", () => {
       await expect(set.getByText("0:01").first()).toBeVisible({ timeout: 3000 });
       await set.getByRole("button", { name: "Stoppen en versturen" }).click();
       await expect(set.getByText(/Verzonden · 0:0\d/).first()).toBeVisible();
+    });
+  }
+});
+
+/** Elke zijbalk in de docs klapt in tot een compacte rail. */
+test.describe("Zijbalken klappen in", () => {
+  for (const pad of ["/docs/componenten/sidebar", "/docs/componenten/app-shell", "/docs/voorbeelden"]) {
+    test(pad, async ({ page, fouten }) => {
+      void fouten;
+      await page.goto(pad);
+      await wachtOpPagina(page);
+      // Alleen uitgeklapte zijbalken op desktopbreedte; compact-kaders tonen de gsm-weergave.
+      const aantal = await page
+        .locator(".docs-preview-stage [data-mobile-mode]:not([data-compact]) > aside:not([data-collapsed])")
+        .evaluateAll((lijst) => lijst.map((e, i) => e.setAttribute("data-e2e-zijbalk", String(i))).length);
+      expect(aantal).toBeGreaterThan(0);
+      for (let i = 0; i < aantal; i++) {
+        const zijbalk = page.locator(`[data-e2e-zijbalk="${i}"]`);
+        await zijbalk.evaluate((e) => e.scrollIntoView({ block: "center" }));
+        await zijbalk.getByRole("button", { name: "Zijbalk inklappen" }).click();
+        await expect.poll(async () => (await zijbalk.boundingBox())!.width).toBeLessThan(100);
+        // Niets steekt uit de rail: alles wat nog zichtbaar is, past binnen de rand.
+        // Wacht tot de labels uitgefaded zijn (overgang van de breedte en de doorzichtigheid).
+        const uitsteek = () => zijbalk.evaluate((e) => {
+          const rand = e.getBoundingClientRect();
+          return [...e.querySelectorAll<HTMLElement>("*")].filter((x) => {
+            const r = x.getBoundingClientRect();
+            const stijl = getComputedStyle(x);
+            if (!r.width || stijl.visibility === "hidden" || x.closest("[inert]") || x.closest("[style*='opacity: 0']")) return false;
+            let o: HTMLElement | null = x;
+            while (o && o !== e) { if (getComputedStyle(o).opacity === "0") return false; o = o.parentElement; }
+            return r.right > rand.right + 16;
+          }).length;
+        });
+        await expect.poll(uitsteek, { message: `zijbalk ${i}: iets steekt uit de ingeklapte rail` }).toBe(0);
+        await zijbalk.getByRole("button", { name: "Zijbalk uitklappen" }).click();
+      }
+    });
+  }
+});
+
+test.describe("Sidebar-stijlen", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`overlay, push en reveal op gsm, uitklappen bij hover (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sidebar");
+      await wachtOpPagina(page);
+      for (const mode of ["overlay", "push", "reveal"]) {
+        const shell = page.locator(`.docs-preview-stage [data-compact][data-mobile-mode="${mode}"]`);
+        const zijbalk = shell.locator("aside");
+        const pagina = shell.locator(":scope > div").filter({ has: page.locator("header") });
+        await shell.evaluate((e) => e.scrollIntoView({ block: "center" }));
+        await expect(zijbalk).toBeHidden();
+        const kader = (await shell.boundingBox())!;
+        const voor = (await pagina.boundingBox())!;
+        const menu = shell.getByRole("button", { name: "Menu openen" });
+        await menu.click();
+        await expect(zijbalk).toBeVisible();
+        // Het menu blijft binnen het kader en vult het niet helemaal.
+        await expect.poll(async () => {
+          const z = (await zijbalk.boundingBox())!;
+          return z.x >= kader.x - 1 && z.x + z.width <= kader.x + kader.width + 1 && z.width < kader.width;
+        }, { message: `${mode}: menu binnen het kader` }).toBe(true);
+        if (mode === "push") {
+          await expect.poll(async () => (await pagina.boundingBox())!.x - voor.x, { message: "push duwt de pagina" }).toBeGreaterThan(150);
+        }
+        if (mode === "reveal") {
+          await expect.poll(async () => (await pagina.boundingBox())!.height, { message: "reveal laat de pagina krimpen" }).toBeLessThan(voor.height * 0.9);
+        }
+        if (mode === "overlay") {
+          await expect.poll(async () => (await pagina.boundingBox())!.x).toBe(voor.x);
+          await page.keyboard.press("Escape");
+        } else {
+          // Een tik op de weggeschoven pagina sluit het menu.
+          await pagina.click({ position: { x: 12, y: 200 } });
+        }
+        await expect(menu).toHaveAttribute("aria-expanded", "false");
+        await expect(zijbalk).toBeHidden();
+        await expect.poll(async () => (await pagina.boundingBox())!.x, { message: `${mode}: pagina terug op zijn plaats` }).toBe(voor.x);
+      }
+
+      const stage = page.locator(".docs-preview-stage").filter({ hasText: "Beweeg met de muis" });
+      const rail = stage.locator("aside");
+      await rail.evaluate((e) => e.scrollIntoView({ block: "center" }));
+      await expect.poll(async () => (await rail.boundingBox())!.width).toBeLessThan(100);
+      const kaart = stage.locator("main > div").last();
+      const kaartVoor = (await kaart.boundingBox())!;
+      await rail.hover();
+      await expect.poll(async () => (await rail.boundingBox())!.width, { message: "rail klapt open bij hover" }).toBeGreaterThan(200);
+      // De pagina ernaast verspringt niet.
+      expect((await kaart.boundingBox())!.x).toBe(kaartVoor.x);
+      await page.mouse.move(kaartVoor.x + kaartVoor.width - 5, kaartVoor.y + kaartVoor.height - 5);
+      await expect.poll(async () => (await rail.boundingBox())!.width, { message: "rail klapt dicht bij weggaan" }).toBeLessThan(100);
+    });
+  }
+});
+
+test.describe("AuthSlider", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`het paneel schuift over de kaart en bedekt het andere formulier (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/auth-slider");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage [data-mode]").first();
+      await kaart.evaluate((e) => e.scrollIntoView({ block: "center" }));
+      const titel = kaart.getByRole("heading", { name: "Nieuw hier?" });
+      const vak = (await kaart.boundingBox())!;
+      await expect.poll(async () => (await titel.boundingBox())!.x).toBeGreaterThan(vak.x + vak.width / 2);
+      // Leeg versturen toont de controle per veld.
+      await kaart.getByRole("button", { name: "Aanmelden" }).last().click();
+      await expect(kaart.getByText("Dit veld is verplicht")).toHaveCount(2);
+
+      await kaart.getByRole("button", { name: /Account maken/ }).first().click();
+      await expect(kaart).toHaveAttribute("data-mode", "signup");
+      const welkom = kaart.getByRole("heading", { name: "Welkom terug" });
+      await expect.poll(async () => (await welkom.boundingBox())!.x + (await welkom.boundingBox())!.width).toBeLessThan(vak.x + vak.width / 2);
+      const naam = kaart.getByRole("textbox", { name: "Volledige naam" });
+      await expect(naam).toBeFocused();
+      // Het nieuwe formulier ligt volledig vrij: het paneel overlapt het eerste veld niet.
+      const vrij = () => kaart.evaluate((e) => {
+        let p: HTMLElement | null = [...e.querySelectorAll("h3")].find((h) => h.textContent === "Welkom terug") ?? null;
+        while (p && getComputedStyle(p).position !== "absolute") p = p.parentElement;
+        const veld = [...e.querySelectorAll("input")].find((i) => i.getAttribute("name") === "naam")!;
+        return veld.getBoundingClientRect().left - p!.getBoundingClientRect().right;
+      });
+      await expect.poll(vrij, { message: "het paneel bedekt het eerste veld niet" }).toBeGreaterThanOrEqual(-1);
+      await page.keyboard.press("Shift+Tab");
+      // Terug tabben slaat het bedekte (inerte) aanmeldformulier over.
+      expect(await page.evaluate(() => Boolean(document.activeElement?.closest('[data-side="signin"]')))).toBe(false);
+    });
+  }
+});
+
+test.describe("Reisonderdelen", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`DotMap tekent de route in en DatePriceStrip schuift mee (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/dot-map");
+      await wachtOpPagina(page);
+      const kaart = page.getByRole("img", { name: /Route van Brussel naar Mumbai/ });
+      await kaart.scrollIntoViewIfNeeded();
+      const route = kaart.locator("svg path").nth(1);
+      // Na de animatie is de boog helemaal getekend en loopt hij van Brussel naar Mumbai.
+      await expect.poll(() => route.evaluate((e) => parseFloat(getComputedStyle(e).strokeDashoffset))).toBe(0);
+      const brussel = (await kaart.getByText("Brussel").boundingBox())!;
+      const mumbai = (await kaart.getByText("Mumbai").boundingBox())!;
+      expect(mumbai.x).toBeGreaterThan(brussel.x);
+      expect(mumbai.y).toBeGreaterThan(brussel.y);
+      const boog = (await route.boundingBox())!;
+      expect(boog.width).toBeGreaterThan(80);
+
+      await page.goto("/docs/componenten/date-price-strip");
+      await wachtOpPagina(page);
+      const strook = page.getByRole("radiogroup", { name: "Vertrekdatum" });
+      await strook.scrollIntoViewIfNeeded();
+      const pil = strook.locator(":scope > span").first();
+      const dag = strook.getByRole("radio", { name: /do 17/ });
+      await dag.click();
+      await expect(dag).toHaveAttribute("aria-checked", "true");
+      await expect.poll(async () => Math.abs((await pil.boundingBox())!.x - (await dag.boundingBox())!.x)).toBeLessThan(2);
+      await page.keyboard.press("ArrowRight");
+      const volgende = strook.getByRole("radio", { name: /vr 18/ });
+      await expect(volgende).toBeFocused();
+      await expect(volgende).toHaveAttribute("aria-checked", "true");
+      await expect.poll(async () => Math.abs((await pil.boundingBox())!.x - (await volgende.boundingBox())!.x)).toBeLessThan(2);
+    });
+  }
+
+  test("Reisdashboard: schermen, filters, boeken en kleurthema", async ({ page, fouten }) => {
+    void fouten;
+    await page.goto("/docs/voorbeelden");
+    await wachtOpPagina(page);
+    const app = page.locator(".docs-preview-stage").filter({ hasText: "Aviro" });
+    await app.evaluate((e) => e.scrollIntoView({ block: "start" }));
+    await expect(app.getByRole("region", { name: "Volgende vlucht" })).toBeVisible();
+    await app.getByRole("button", { name: "Vluchten zoeken" }).click();
+    const vluchten = app.getByRole("list", { name: "Vluchten" }).getByRole("listitem");
+    await expect(vluchten).toHaveCount(6);
+    await app.getByRole("button", { name: /Rechtstreeks/ }).click();
+    await expect(vluchten).toHaveCount(3);
+    await app.getByRole("button", { name: /^Boeken: Corvia/ }).click();
+    await expect(app.getByRole("button", { name: /^Geboekt: Corvia/ })).toBeVisible();
+    await app.getByRole("button", { name: "Filters wissen" }).click();
+    await expect(vluchten).toHaveCount(6);
+
+    await app.getByRole("button", { name: /^Instellingen/ }).click();
+    await app.getByRole("radio", { name: "Oceaan" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-palette", "oceaan");
+    await app.getByRole("radio", { name: "DafkeDD" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-palette", "dafkedd");
+  });
+});
+
+test.describe("TabDock", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/tab-dock");
+      await wachtOpPagina(page);
+      const balk = page.getByRole("navigation", { name: "Menu pill" });
+      await balk.scrollIntoViewIfNeeded();
+      const indicator = balk.locator("[aria-hidden='true']").first();
+      const voor = (await indicator.boundingBox())!.x;
+      await balk.getByRole("button", { name: /Profiel/ }).click();
+      await expect(balk.getByRole("button", { name: /Profiel/ })).toHaveAttribute("aria-current", "page");
+      await expect.poll(async () => (await indicator.boundingBox())!.x).toBeGreaterThan(voor + 100);
+      // De opgetilde middenknop steekt boven de balk uit.
+      const midden = page.getByRole("navigation", { name: "Menu plain" });
+      const knop = (await midden.getByRole("button", { name: "Maken" }).boundingBox())!;
+      expect(knop.y).toBeLessThan((await midden.boundingBox())!.y);
+    });
+  }
+});
+
+test.describe("SpeedDial radiaal", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`de acties staan in een cirkel rond de knop (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/fab");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").nth(1);
+      await stage.scrollIntoViewIfNeeded();
+      const knop = stage.getByRole("button", { name: "Iets toevoegen" });
+      await knop.click();
+      const midden = (await knop.boundingBox())!;
+      const mx = midden.x + midden.width / 2, my = midden.y + midden.height / 2;
+      const items = stage.getByRole("menuitem");
+      await expect(items).toHaveCount(6);
+      await page.waitForTimeout(500);
+      for (let i = 0; i < 6; i++) {
+        const vak = (await items.nth(i).boundingBox())!;
+        const afstand = Math.hypot(vak.x + vak.width / 2 - mx, vak.y + vak.height / 2 - my);
+        expect(Math.round(afstand)).toBeGreaterThan(80);
+        expect(Math.round(afstand)).toBeLessThan(104);
+      }
+      // De eerste actie staat bovenaan.
+      expect((await items.first().boundingBox())!.y).toBeLessThan(midden.y - 40);
+      await items.nth(2).click();
+      await expect(stage.getByText("Gekozen: Geluid")).toBeVisible();
+    });
+  }
+});
+
+test.describe("VerifyCode", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`verkeerde code, dan de juiste code (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/verify-code");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage").first();
+      await kaart.getByRole("textbox").first().click();
+      await page.keyboard.type("1234");
+      await expect(kaart.getByRole("status")).toContainText("klopt niet", { timeout: 4000 });
+      await expect(kaart.getByRole("textbox").first()).toBeFocused();
+      await page.keyboard.type("3434");
+      await expect(kaart.getByRole("group", { name: "Bevestigd" })).toBeVisible({ timeout: 4000 });
+      await expect(kaart.getByRole("button", { name: /Verder/ })).toBeFocused();
     });
   }
 });

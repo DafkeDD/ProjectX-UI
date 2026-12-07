@@ -16,6 +16,7 @@ import AreachartBasic from "./areachart-basic";
 import AspectratioBasic from "./aspectratio-basic";
 import AuthCentered from "./auth-centered";
 import AuthSplit from "./auth-split";
+import AuthsliderBasic from "./authslider-basic";
 import AutocompleteBasic from "./autocomplete-basic";
 import AvatarBasic from "./avatar-basic";
 import AvatarUploadBasic from "./avatar-upload-basic";
@@ -66,12 +67,15 @@ import DatapillBasic from "./datapill-basic";
 import DatatableBasic from "./datatable-basic";
 import DatatableUsers from "./datatable-users";
 import DatepickerBasic from "./datepicker-basic";
+import DatepriceBasic from "./dateprice-basic";
 import DeletebuttonBasic from "./deletebutton-basic";
 import DensityBasic from "./density-basic";
 import DialogBasic from "./dialog-basic";
 import DialogForm from "./dialog-form";
 import DockBasic from "./dock-basic";
 import DockRadial from "./dock-radial";
+import DotmapRegion from "./dotmap-region";
+import DotmapRoute from "./dotmap-route";
 import DownloadbuttonBasic from "./downloadbutton-basic";
 import DrawerBasic from "./drawer-basic";
 import DropdownBasic from "./dropdown-basic";
@@ -84,6 +88,7 @@ import EidStatusPhases from "./eid-status-phases";
 import EmptyBasic from "./empty-basic";
 import EntityHeaderBasic from "./entity-header-basic";
 import FabBasic from "./fab-basic";
+import FabRadial from "./fab-radial";
 import FeaturetileBasic from "./featuretile-basic";
 import FieldBasic from "./field-basic";
 import FieldFloating from "./field-floating";
@@ -183,7 +188,9 @@ import SharebloomBasic from "./sharebloom-basic";
 import SharebuttonBasic from "./sharebutton-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
+import SidebarHover from "./sidebar-hover";
 import SidebarInverted from "./sidebar-inverted";
+import SidebarMobileModes from "./sidebar-mobile-modes";
 import SidebarRail from "./sidebar-rail";
 import SignatureBasic from "./signature-basic";
 import SigninBasic from "./signin-basic";
@@ -206,6 +213,7 @@ import SwimlanesBasic from "./swimlanes-basic";
 import SwipeactionsBasic from "./swipeactions-basic";
 import SwipetodeleteBasic from "./swipetodelete-basic";
 import SwitchBasic from "./switch-basic";
+import TabdockStyles from "./tabdock-styles";
 import TableBasic from "./table-basic";
 import TabsBasic from "./tabs-basic";
 import TagsinputBasic from "./tagsinput-basic";
@@ -229,12 +237,14 @@ import TrackerBasic from "./tracker-basic";
 import TreeBasic from "./tree-basic";
 import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
+import VerifycodeBasic from "./verifycode-basic";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
 import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
+import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
 import WorkspaceBasic from "./workspace-basic";
 
@@ -253,6 +263,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "aspectratio-basic": AspectratioBasic,
   "auth-centered": AuthCentered,
   "auth-split": AuthSplit,
+  "authslider-basic": AuthsliderBasic,
   "autocomplete-basic": AutocompleteBasic,
   "avatar-basic": AvatarBasic,
   "avatar-upload-basic": AvatarUploadBasic,
@@ -303,12 +314,15 @@ export const DEMOS: Record<string, ComponentType> = {
   "datatable-basic": DatatableBasic,
   "datatable-users": DatatableUsers,
   "datepicker-basic": DatepickerBasic,
+  "dateprice-basic": DatepriceBasic,
   "deletebutton-basic": DeletebuttonBasic,
   "density-basic": DensityBasic,
   "dialog-basic": DialogBasic,
   "dialog-form": DialogForm,
   "dock-basic": DockBasic,
   "dock-radial": DockRadial,
+  "dotmap-region": DotmapRegion,
+  "dotmap-route": DotmapRoute,
   "downloadbutton-basic": DownloadbuttonBasic,
   "drawer-basic": DrawerBasic,
   "dropdown-basic": DropdownBasic,
@@ -321,6 +335,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "empty-basic": EmptyBasic,
   "entity-header-basic": EntityHeaderBasic,
   "fab-basic": FabBasic,
+  "fab-radial": FabRadial,
   "featuretile-basic": FeaturetileBasic,
   "field-basic": FieldBasic,
   "field-floating": FieldFloating,
@@ -420,7 +435,9 @@ export const DEMOS: Record<string, ComponentType> = {
   "sharebutton-basic": SharebuttonBasic,
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
+  "sidebar-hover": SidebarHover,
   "sidebar-inverted": SidebarInverted,
+  "sidebar-mobile-modes": SidebarMobileModes,
   "sidebar-rail": SidebarRail,
   "signature-basic": SignatureBasic,
   "signin-basic": SigninBasic,
@@ -443,6 +460,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "swipeactions-basic": SwipeactionsBasic,
   "swipetodelete-basic": SwipetodeleteBasic,
   "switch-basic": SwitchBasic,
+  "tabdock-styles": TabdockStyles,
   "table-basic": TableBasic,
   "tabs-basic": TabsBasic,
   "tagsinput-basic": TagsinputBasic,
@@ -466,12 +484,14 @@ export const DEMOS: Record<string, ComponentType> = {
   "tree-basic": TreeBasic,
   "uploadbutton-basic": UploadbuttonBasic,
   "uploadbutton-real": UploadbuttonReal,
+  "verifycode-basic": VerifycodeBasic,
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,
   "voicenote-basic": VoicenoteBasic,
   "volume-basic": VolumeBasic,
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
+  "voorbeeld-reizen": VoorbeeldReizen,
   "voorbeeld-studio": VoorbeeldStudio,
   "workspace-basic": WorkspaceBasic,
 };

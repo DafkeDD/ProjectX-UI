@@ -58,6 +58,13 @@ const keyframeNamen = new Set(
 const zonderCommentaar = (code: string) => code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
 describe("structuur van de Tailwind-varianten", () => {
+  it("bewaart in localStorage onder dezelfde sleutel als de CSS-versie (BUG: het omzetscript maakte er \"\" van)", () => {
+    const sleutel = (pad: string) => [...readFileSync(pad, "utf8").matchAll(/storageKey = "([^"]*)"/g)].map((m) => m[1]);
+    for (const { file, bron } of twFiles) {
+      expect(sleutel(join(twDir, file)), file).toEqual(sleutel(bron));
+    }
+  });
+
   it("elke component met eigen CSS heeft een Tailwind-variant", () => {
     const zonder = readdirSync(join(src, "components"))
       .filter((f) => f.endsWith(".tsx") && existsSync(join(src, "components", f.replace(/\.tsx$/, ".css"))))
@@ -76,10 +83,13 @@ describe("structuur van de Tailwind-varianten", () => {
   it.each(twFiles)("$file gebruikt geen lui-klassen, geen nieuwe hex-kleuren en cn uit tw", ({ file, bron }) => {
     const code = zonderCommentaar(readFileSync(join(twDir, file), "utf8"));
     // Mag wel: --lui-… custom properties, data-lui-… attributen, keyframe-namen en
-    // id-voorvoegsels (`lui-checkbox-${id}`). Klassenamen als "lui-btn" niet.
+    // id-voorvoegsels (`lui-checkbox-${id}`) en opslagsleutels (storageKey = "lui-theme": die moet
+    // gelijk zijn aan de CSS-versie, anders raakt een bewaard thema of cookiekeuze kwijt).
+    // Klassenamen als "lui-btn" niet.
+    const sleutels = new Set([...code.matchAll(/storageKey = "(lui-[a-z-]+)"/g)].map((m) => m[1]));
     const klassen = [...code.matchAll(/(?<![\w-])lui-[a-z][a-z0-9-]*/g)]
       .map((m) => m[0])
-      .filter((naam) => !keyframeNamen.has(naam) && !naam.endsWith("-"));
+      .filter((naam) => !keyframeNamen.has(naam) && !naam.endsWith("-") && !sleutels.has(naam));
     expect(klassen).toEqual([]);
     // Hex-waarden alleen als de bron (tsx of css) ze al had: wit/zwart, kleurkiezer, mockup.
     const bronCss = bron.includes("/motion/") ? join(src, "motion/motion.css") : bron.replace(/\.tsx$/, ".css");

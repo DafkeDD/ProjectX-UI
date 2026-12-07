@@ -2,12 +2,15 @@
 import * as React from "react";
 import { cn } from "../lib/cn";
 import { Icon } from "../icons/icon";
+import { useEscapeKey } from "../lib/hooks";
 
 interface ShellContextValue {
   collapsed: boolean;
   setCollapsed: (collapsed: boolean) => void;
   mobileOpen: boolean;
   setMobileOpen: (open: boolean) => void;
+  /** Gedraagt zich als op gsm, ook op een breed scherm (zie AppShell `compact`). */
+  compact: boolean;
 }
 
 const ShellContext = React.createContext<ShellContextValue | null>(null);
@@ -19,20 +22,56 @@ export function useShell(): ShellContextValue {
   return context;
 }
 
+export type AppShellMobileMode = "overlay" | "push" | "reveal";
+
 export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultCollapsed?: boolean;
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
+  /**
+   * Hoe het menu op gsm binnenkomt:
+   * "overlay" — schuift over de pagina, met een donkere laag erachter (standaard);
+   * "push" — duwt de pagina opzij;
+   * "reveal" — de pagina schuift weg en krimpt, het menu ligt eronder.
+   */
+  mobileMode?: AppShellMobileMode;
+  /**
+   * Toont altijd de gsm-weergave, ook op een breed scherm. Handig voor een voorbeeld in een
+   * kader. Het menu blijft dan binnen de shell.
+   */
+  compact?: boolean;
 }
 
 /** AppShell — layout met vaste zijbalk en scrollende inhoud. */
 export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function AppShell(
-  { defaultCollapsed = false, collapsed, onCollapsedChange, className, children, ...rest },
+  {
+    defaultCollapsed = false,
+    collapsed,
+    onCollapsedChange,
+    mobileMode = "overlay",
+    compact = false,
+    className,
+    children,
+    onClickCapture,
+    ...rest
+  },
   ref
 ) {
   const [internal, setInternal] = React.useState(defaultCollapsed);
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [mobileOpen, setMobileOpenState] = React.useState(false);
   const isCollapsed = collapsed ?? internal;
+  // Op mobiel: na het sluiten gaat de focus terug naar de knop die het menu opende.
+  const opener = React.useRef<HTMLElement | null>(null);
+  const setMobileOpen = React.useCallback((open: boolean) => {
+    if (open) opener.current = document.activeElement as HTMLElement | null;
+    setMobileOpenState(open);
+    if (!open && opener.current) {
+      const terug = opener.current;
+      opener.current = null;
+      window.requestAnimationFrame(() => terug.focus());
+    }
+  }, []);
+  useEscapeKey(() => setMobileOpen(false), mobileOpen);
 
   const setCollapsed = (next: boolean) => {
     if (collapsed === undefined) setInternal(next);
@@ -40,10 +79,22 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
   };
 
   return (
-    <ShellContext.Provider value={{ collapsed: isCollapsed, setCollapsed, mobileOpen, setMobileOpen }}>
+    <ShellContext.Provider value={{ collapsed: isCollapsed, setCollapsed, mobileOpen, setMobileOpen, compact }}>
       <div
         ref={ref}
-        className={cn("lui-shell", isCollapsed && "lui-shell-collapsed", className)}
+        className={cn("lui-shell", isCollapsed && "lui-shell-collapsed", mobileOpen && "lui-shell-open", className)}
+        data-mobile-mode={mobileMode}
+        data-compact={compact ? "" : undefined}
+        onClickCapture={(event) => {
+          onClickCapture?.(event);
+          // Bij "push" en "reveal" ligt er geen laag over de pagina: een klik op de
+          // weggeschoven pagina sluit het menu, zonder dat de klik zelf iets doet.
+          if (!mobileOpen || mobileMode === "overlay") return;
+          if (!(event.target as Element).closest?.(".lui-shell-main")) return;
+          event.preventDefault();
+          event.stopPropagation();
+          setMobileOpen(false);
+        }}
         {...rest}
       >
         {children}
@@ -54,6 +105,38 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
         />
       </div>
     </ShellContext.Provider>
+  );
+});
+
+export interface SidebarTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Toegankelijke naam van de knop. */
+  label?: string;
+}
+
+/**
+ * SidebarTrigger — menuknop die de Sidebar op gsm laat inschuiven; op desktop onzichtbaar.
+ * Zet hem in je pagina als je geen Topbar gebruikt (Topbar heeft er al een).
+ */
+export const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(function SidebarTrigger(
+  { label = "Menu openen", className, onClick, children, ...rest },
+  ref
+) {
+  const shell = useShell();
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className={cn("lui-topbar-menu", className)}
+      aria-label={label}
+      aria-expanded={shell.mobileOpen}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) shell.setMobileOpen(true);
+      }}
+      {...rest}
+    >
+      {children ?? <Icon name="menu" size={20} />}
+    </button>
   );
 });
 
@@ -82,6 +165,7 @@ export const Topbar = React.forwardRef<HTMLElement, TopbarProps>(function Topbar
           type="button"
           className="lui-topbar-menu"
           aria-label="Menu openen"
+          aria-expanded={shell.mobileOpen}
           onClick={() => shell.setMobileOpen(true)}
         >
           <Icon name="menu" size={20} />

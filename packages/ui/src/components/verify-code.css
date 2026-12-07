@@ -1,0 +1,76 @@
+/* ============================ VerifyCode ============================ */
+.lui-verify {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: 100%; max-width: 380px; padding: 28px 26px 22px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--sh-md);
+}
+.lui-verify-mark {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px;
+  border-radius: var(--r-full); background: var(--accent-tint); color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.lui-verify-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.lui-verify-desc { margin-top: 6px; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-2); max-width: 30ch; }
+.lui-verify-desc strong { color: var(--text); font-weight: 650; white-space: nowrap; }
+
+.lui-verify-otp { width: 100%; max-width: 264px; margin-top: 22px; }
+.lui-verify-otp .lui-otp-box { height: 56px; }
+.lui-verify-status { min-height: 18px; margin-top: 8px; font-size: var(--fs-xs); font-weight: 550; color: var(--red); }
+
+.lui-verify-btn {
+  position: relative; overflow: hidden;
+  display: grid; place-items: center; width: 100%; height: 46px; margin-top: 4px; padding: 0 16px;
+  border: 1px solid var(--border); border-radius: var(--r-md); cursor: pointer;
+  background: var(--surface-2); color: var(--text-2);
+  font: inherit; font-size: var(--fs-sm); font-weight: 650;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.lui-verify-btn:disabled { cursor: default; }
+.lui-verify-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+/* De vulling groeit per ingevuld cijfer; ze draagt een kopie van het label in de contrastkleur. */
+.lui-verify-btn-base { display: grid; place-items: center; }
+.lui-verify-btn-fill {
+  position: absolute; inset: -1px; display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-fg);
+  clip-path: inset(0 calc(100% - var(--lui-verify-fill, 0) * 100%) 0 0);
+  transition: clip-path var(--dur-slow) var(--ease-out), background var(--dur) var(--ease);
+}
+.lui-verify-btn:not(:disabled), .lui-verify-btn[aria-busy] { border-color: var(--accent); }
+.lui-verify-btn:not(:disabled):hover .lui-verify-btn-fill { background: var(--accent-hover); }
+.lui-verify[data-state="done"] .lui-verify-btn { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.lui-verify[data-state="done"] .lui-verify-btn:hover { background: var(--accent-hover); }
+.lui-verify-btn-label { display: inline-flex; align-items: center; gap: 8px; }
+.lui-verify-count {
+  padding: 1px 7px; border-radius: var(--r-full); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.lui-verify-spin {
+  width: 14px; height: 14px; border-radius: var(--r-full);
+  border: 2px solid color-mix(in srgb, currentColor 35%, transparent); border-top-color: currentColor;
+  animation: lui-verify-spin .7s linear infinite;
+}
+
+.lui-verify-resend { margin-top: 14px; font-size: var(--fs-xs); color: var(--text-3); }
+.lui-verify-timer { font-variant-numeric: tabular-nums; color: var(--text-2); font-weight: 550; }
+.lui-verify-link {
+  padding: 0; border: 0; background: none; font: inherit; font-weight: 650; color: var(--accent); cursor: pointer;
+}
+.lui-verify-link:hover { text-decoration: underline; }
+.lui-verify-link:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-xs); }
+
+/* Bevestigd: groen vinkje dat even opveert. */
+.lui-verify[data-state="done"] .lui-verify-mark {
+  background: var(--green-tint); color: var(--green); border-color: color-mix(in srgb, var(--green) 30%, transparent);
+  animation: lui-verify-pop .45s var(--ease-pop);
+}
+.lui-verify[data-state="done"] .lui-verify-title,
+.lui-verify[data-state="done"] .lui-verify-desc { animation: lui-verify-in .35s var(--ease-out); }
+
+@keyframes lui-verify-spin { to { transform: rotate(360deg); } }
+@keyframes lui-verify-pop { 0% { transform: scale(.6); } 70% { transform: scale(1.1); } 100% { transform: none; } }
+@keyframes lui-verify-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-verify * { animation: none !important; transition: none !important; }
+}

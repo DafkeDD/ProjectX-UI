@@ -63,6 +63,7 @@
 .lui-page-actions { display: flex; gap: 10px; flex: none; flex-wrap: wrap; }
 
 @media (max-width: 860px) {
+  .lui-shell { --lui-shell-drawer: min(82vw, 300px); }
   .lui-topbar { padding: 0 14px; gap: 12px; }
   .lui-topbar-menu { display: grid; }
   .lui-topbar-search { display: none; }
@@ -72,6 +73,61 @@
   .lui-page-header-row { flex-direction: column; align-items: stretch; }
   .lui-page-title { font-size: 22px; }
   .lui-page-actions > * { flex: 1; justify-content: center; }
+
+  /* push: het menu duwt de pagina opzij. reveal: de pagina schuift weg en krimpt. */
+  .lui-shell[data-mobile-mode="push"] .lui-shell-backdrop,
+  .lui-shell[data-mobile-mode="reveal"] .lui-shell-backdrop { display: none; }
+  .lui-shell[data-mobile-mode="push"] .lui-shell-main,
+  .lui-shell[data-mobile-mode="reveal"] .lui-shell-main {
+    position: relative; z-index: 1; background: var(--bg);
+    transition: transform .26s var(--ease), border-radius .26s var(--ease), box-shadow .26s var(--ease);
+  }
+  .lui-shell[data-mobile-mode="push"].lui-shell-open .lui-shell-main { transform: translateX(var(--lui-shell-drawer)); }
+  .lui-shell[data-mobile-mode="push"] .lui-sidebar { box-shadow: none; }
+  .lui-shell[data-mobile-mode="reveal"] .lui-sidebar { z-index: 0; transform: none; box-shadow: none; border-right: 0; }
+  .lui-shell[data-mobile-mode="reveal"].lui-shell-open .lui-shell-main {
+    transform: translateX(var(--lui-shell-drawer)) scale(.86); transform-origin: left center;
+    border-radius: var(--r-xl); box-shadow: var(--sh-xl); overflow: hidden; cursor: pointer;
+  }
+  .lui-shell[data-mobile-mode="reveal"].lui-shell-open .lui-shell-main > * { pointer-events: none; }
+}
+
+/* compact: altijd de gsm-weergave, ook in een smal kader op een breed scherm. */
+.lui-shell[data-compact] {
+  min-height: 0; overflow: hidden; container-type: inline-size;
+  /* Maakt van de shell het kader voor het vaste menu en de laag erachter. */
+  contain: layout paint;
+}
+.lui-shell[data-compact] { --lui-shell-drawer: min(82cqw, 300px); }
+.lui-shell[data-compact] .lui-topbar { padding: 0 14px; gap: 12px; }
+.lui-shell[data-compact] .lui-topbar-menu { display: grid; }
+.lui-shell[data-compact] .lui-topbar-search { display: none; }
+.lui-shell[data-compact] .lui-content { padding: 20px 16px; }
+.lui-shell[data-compact] .lui-shell-backdrop { display: block; }
+.lui-shell[data-compact] .lui-shell-backdrop-open { opacity: 1; pointer-events: auto; }
+.lui-shell[data-compact] .lui-page-header-row { flex-direction: column; align-items: stretch; }
+.lui-shell[data-compact] .lui-page-title { font-size: 22px; }
+.lui-shell[data-compact] .lui-page-actions > * { flex: 1; justify-content: center; }
+
+/* push: het menu duwt de pagina opzij. reveal: de pagina schuift weg en krimpt. */
+.lui-shell[data-compact][data-mobile-mode="push"] .lui-shell-backdrop,
+.lui-shell[data-compact][data-mobile-mode="reveal"] .lui-shell-backdrop { display: none; }
+.lui-shell[data-compact][data-mobile-mode="push"] .lui-shell-main,
+.lui-shell[data-compact][data-mobile-mode="reveal"] .lui-shell-main {
+  position: relative; z-index: 1; background: var(--bg);
+  transition: transform .26s var(--ease), border-radius .26s var(--ease), box-shadow .26s var(--ease);
+}
+.lui-shell[data-compact][data-mobile-mode="push"].lui-shell-open .lui-shell-main { transform: translateX(var(--lui-shell-drawer)); }
+.lui-shell[data-compact][data-mobile-mode="push"] .lui-sidebar { box-shadow: none; }
+.lui-shell[data-compact][data-mobile-mode="reveal"] .lui-sidebar { z-index: 0; transform: none; box-shadow: none; border-right: 0; }
+.lui-shell[data-compact][data-mobile-mode="reveal"].lui-shell-open .lui-shell-main {
+  transform: translateX(var(--lui-shell-drawer)) scale(.86); transform-origin: left center;
+  border-radius: var(--r-xl); box-shadow: var(--sh-xl); overflow: hidden; cursor: pointer;
+}
+.lui-shell[data-compact][data-mobile-mode="reveal"].lui-shell-open .lui-shell-main > * { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-shell-main { transition: none !important; }
 }
 
 @media (max-width: 480px) {

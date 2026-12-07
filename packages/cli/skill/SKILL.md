@@ -44,16 +44,26 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 
 ## Vaak gevraagd: welk component?
 
+- Kaart met vluchtroutes of bestemmingen: `DotMap` (stippenwereldkaart, pure SVG). Dag kiezen met prijs per dag: `DatePriceStrip`.
+  Volledig reisdashboard als voorbeeld: Voorbeelden → Reisdashboard.
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.
+  Elke Sidebar klapt in tot een rail; breed-only inhoud in `SidebarExpandedOnly`. Op gsm schuift hij in via de
+  menuknop van `Topbar`, of `SidebarTrigger` als er geen Topbar is (anders is het menu op gsm onbereikbaar).
+  Hoe het menu op gsm binnenkomt: `mobileMode` op AppShell (`overlay`, `push`, `reveal`). Rail die bij hover
+  openklapt over de pagina: `expandOnHover` op Sidebar. Gsm-weergave in een kader: `compact` op AppShell.
 - Aanmeldscherm: `SignInCard` (aanmelden, account maken en wachtwoord vergeten in één kaart, met controle per veld).
   Voor een eigen opbouw: `AuthLayout` + `AuthCard`.
+  Aanmelden en account maken naast elkaar met een schuivend accentpaneel: `AuthSlider` (eigen formulieren via `signIn`/`signUp`).
 - Bevestigen of betalen: `SlideToConfirm` (schuif om te bevestigen), `PlanCheckout` (abonnement met opgeslagen kaart),
   `HoldToConfirm` (ingedrukt houden).
 - Verwijderen met een rem erop: `HoldToDelete` (pil vult zich terwijl je vasthoudt, met percentage).
 - Kopiëren, delen, inspreken, zoeken: `CopyPill` (waarde kopiëren met bubbel), `ShareBloom` (deelopties waaieren open),
   `VoiceNote` (opnemen met golf en timer), `LiveSearch` (zoekicoon schuift open tot veld met aantal resultaten).
+- Onderbalk op gsm: `BottomNav` (vast, volle breedte) of `TabDock` (zwevend, 5 stijlen: pill, lift, notch, spotlight, plain + `TabDockAction` middenknop).
+- Snelle acties: `Fab`, `SpeedDial` (kolom) of `SpeedDial layout="radial"` (waaier rondom de knop).
+- Code bevestigen (sms/mail): `VerifyCode` (kaart met vakjes, controle en bevestiging); losse vakjes: `OtpInput`.
 - Webshop: `CartStepper` (mandknop wordt − aantal +), `AddToCartButton` (motion).
 - Licht/donker-schakelaar: `ThemeToggle` (klein icoon) of `ThemeSwitch` (grote zon/maan, koppel aan `useTheme()`).
 - Volume of één waarde in een brede balk: `VolumeControl`; gewone schuifregelaar: `Slider`.

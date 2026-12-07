@@ -57,6 +57,17 @@ export interface SpeedDialProps extends Omit<React.HTMLAttributes<HTMLDivElement
   /** Knop die het waaiertje opent. */
   trigger?: React.ReactNode;
   label?: string;
+  /**
+   * "stack" zet de acties in een kolom boven de knop (standaard);
+   * "radial" waaiert ze rondom de knop open, met het label als tooltip.
+   */
+  layout?: "stack" | "radial";
+  /** Radiaal: afstand van het midden tot de acties, in px. */
+  radius?: number;
+  /** Radiaal: hoek van de eerste actie in graden (0 = rechts, -90 = boven). */
+  startAngle?: number;
+  /** Radiaal: over hoeveel graden de acties verdeeld worden; 360 = de hele cirkel. */
+  sweep?: number;
 }
 
 /**
@@ -64,7 +75,10 @@ export interface SpeedDialProps extends Omit<React.HTMLAttributes<HTMLDivElement
  * De acties zet je erin als <SpeedDialAction>.
  */
 export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(function SpeedDial(
-  { open, defaultOpen = false, onOpenChange, position = "bottom-right", trigger, label = "Snelle acties", className, children, ...rest },
+  {
+    open, defaultOpen = false, onOpenChange, position = "bottom-right", trigger, label = "Snelle acties",
+    layout = "stack", radius = 92, startAngle = -90, sweep = 360, className, style, children, ...rest
+  },
   ref
 ) {
   const [isOpen, setIsOpen] = useControllableState<boolean>({
@@ -76,6 +90,21 @@ export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(functi
 
   useOutsideClick([eigen], () => setIsOpen(false), isOpen);
 
+  // Radiaal: elke actie krijgt haar hoek mee als CSS-variabele.
+  const acties =
+    layout === "radial"
+      ? (() => {
+          const lijst = React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<{ style?: React.CSSProperties }>[];
+          const n = lijst.length;
+          const stap = n <= 1 ? 0 : sweep >= 360 ? 360 / n : sweep / (n - 1);
+          return lijst.map((kind, i) =>
+            React.cloneElement(kind, {
+              style: { ...kind.props.style, ["--lui-sd-a" as string]: `${startAngle + i * stap}deg`, ["--lui-sd-i" as string]: i },
+            })
+          );
+        })()
+      : children;
+
   return (
     <div
       ref={(node) => {
@@ -84,14 +113,16 @@ export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(functi
         else if (ref) (ref as React.RefObject<HTMLDivElement | null>).current = node;
       }}
       data-state={isOpen ? "open" : "closed"}
+      data-layout={layout}
       className={cn("lui-speeddial", position !== "static" && `lui-fab-${position}`, className)}
+      style={layout === "radial" ? { ...style, ["--lui-sd-r" as string]: `${radius}px` } : style}
       onKeyDown={(event) => {
         if (event.key === "Escape") setIsOpen(false);
       }}
       {...rest}
     >
       <div className="lui-speeddial-acties" role="menu" aria-label={label} hidden={!isOpen}>
-        {children}
+        {acties}
       </div>
       {trigger ?? (
         <Fab

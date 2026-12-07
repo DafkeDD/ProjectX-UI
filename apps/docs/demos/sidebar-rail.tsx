@@ -2,7 +2,7 @@
 import { useState } from "react";
 import {
   AppShell, Avatar, Badge, Button, Content, Icon, PageHeader, Sidebar, SidebarBrand, SidebarFooter, SidebarGroup, SidebarItem,
-  SidebarNav, SidebarSearch, SidebarSection, SidebarSubItem, SidebarSwitch, SidebarUser,
+  SidebarNav, SidebarSearch, SidebarSection, SidebarSubItem, SidebarSwitch, SidebarTrigger, SidebarUser,
 } from "@projectx/ui";
 
 const BERICHTEN = [
@@ -84,6 +84,8 @@ export default function Demo() {
 
         <div className="lui-shell-main">
           <Content style={{ overflowY: "auto" }}>
+            {/* Alleen zichtbaar op gsm: schuift de zijbalk in. */}
+            <SidebarTrigger />
             <PageHeader title={actief} description="Klap de rail in met de knop bovenaan; tik op Berichten voor het doorklikpaneel." />
             <Badge tone="accent">Nachtmodus {nacht ? "aan" : "uit"}</Badge>
           </Content>

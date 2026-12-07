@@ -52,6 +52,10 @@ export function Tooltip({
   React.useEffect(() => () => {
     if (timer.current) window.clearTimeout(timer.current);
   }, []);
+  // Wordt de tooltip uitgeschakeld terwijl hij open staat (bv. een rail die openklapt), dan sluit hij.
+  React.useEffect(() => {
+    if (disabled) hide();
+  }, [disabled]);
 
   const child = children as React.ReactElement<Record<string, unknown>>;
   const trigger = React.cloneElement(child, {
@@ -67,7 +71,7 @@ export function Tooltip({
     },
     onFocus: (event: React.FocusEvent) => {
       (child.props.onFocus as ((e: React.FocusEvent) => void) | undefined)?.(event);
-      setOpen(true);
+      if (!disabled) setOpen(true);
     },
     onBlur: (event: React.FocusEvent) => {
       (child.props.onBlur as ((e: React.FocusEvent) => void) | undefined)?.(event);

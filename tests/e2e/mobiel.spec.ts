@@ -167,3 +167,43 @@ test.describe("mobiel", () => {
     await expect.poll(binnenBeeld).toBe(false);
   });
 });
+
+/** Elke zijbalk in de docs: op gsm een menuknop die hem helemaal in beeld schuift, sluiten met de knop of Escape. */
+test.describe("mobiel: zijbalken", () => {
+  for (const pad of ["/docs/componenten/sidebar", "/docs/componenten/app-shell", "/docs/voorbeelden"]) {
+    for (const style of ["css", "tailwind"] as const) {
+      test(`${pad} (${style})`, async ({ page, fouten }) => {
+        void fouten;
+        await zetVoorkeuren(page, { variant: { framework: "react", style } });
+        await page.goto(pad);
+        await wachtOpPagina(page);
+        // Elke shell apart: een voorbeeld kan er meerdere bevatten (bv. drie gsm-kaders).
+        const stages = page.locator(".docs-preview-stage [data-mobile-mode]").filter({ has: page.locator(":scope > aside") });
+        const aantal = await stages.count();
+        expect(aantal).toBeGreaterThan(0);
+        const breed = page.viewportSize()!.width;
+        for (let i = 0; i < aantal; i++) {
+          const stage = stages.nth(i);
+          const zijbalk = stage.locator(":scope > aside");
+          const menu = stage.getByRole("button", { name: "Menu openen" });
+          await menu.scrollIntoViewIfNeeded();
+          await menu.click();
+          const sluit = zijbalk.getByRole("button", { name: "Menu sluiten" });
+          await expect(sluit).toBeFocused();
+          await expect.poll(async () => (await zijbalk.boundingBox())!.x).toBeGreaterThanOrEqual(-1);
+          const vak = (await zijbalk.boundingBox())!;
+          expect(vak.x + vak.width).toBeLessThanOrEqual(breed + 1);
+          await page.keyboard.press("Escape");
+          await expect(menu).toHaveAttribute("aria-expanded", "false");
+          await expect(menu).toBeFocused();
+          // De sluitknop ligt bovenop de inhoud en is echt aanklikbaar.
+          await menu.click();
+          await sluit.click();
+          await expect(menu).toHaveAttribute("aria-expanded", "false");
+          // Dicht is het menu weg: niet meer zichtbaar en niet meer bereikbaar met Tab.
+          await expect(zijbalk).toBeHidden();
+        }
+      });
+    }
+  }
+});

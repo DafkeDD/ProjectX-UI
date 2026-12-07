@@ -308,6 +308,32 @@
         "required": false,
         "type": "(collapsed: boolean) => void",
         "description": ""
+      },
+      {
+        "name": "mobileMode",
+        "required": false,
+        "type": "AppShellMobileMode",
+        "description": "Hoe het menu op gsm binnenkomt: \"overlay\" — schuift over de pagina, met een donkere laag erachter (standaard); \"push\" — duwt de pagina opzij; \"reveal\" — de pagina schuift weg en krimpt, het menu ligt eronder.",
+        "default": "\"overlay\""
+      },
+      {
+        "name": "compact",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont altijd de gsm-weergave, ook op een breed scherm. Handig voor een voorbeeld in een kader. Het menu blijft dan binnen de shell.",
+        "default": "false"
+      }
+    ]
+  },
+  "SidebarTriggerProps": {
+    "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Toegankelijke naam van de knop.",
+        "default": "\"Menu openen\""
       }
     ]
   },
@@ -603,6 +629,113 @@
         "required": false,
         "type": "string",
         "description": "Merkkleur van de aanbieder, bv. de itsme®-oranje."
+      }
+    ]
+  },
+  "AuthSliderTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "signInPanelTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Paneel naast het aanmeldformulier."
+      },
+      {
+        "name": "signInPanelText",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "toSignUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Knop in het paneel die naar \"account maken\" schuift."
+      },
+      {
+        "name": "signUpPanelTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Paneel naast het formulier \"account maken\"."
+      },
+      {
+        "name": "signUpPanelText",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "toSignIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Knop in het paneel die terug naar aanmelden schuift."
+      },
+      {
+        "name": "signInLabel",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "signUpLabel",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "AuthSliderProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": ""
+      },
+      {
+        "name": "defaultMode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": "",
+        "default": "\"signin\""
+      },
+      {
+        "name": "onModeChange",
+        "required": false,
+        "type": "(mode: AuthSliderMode) => void",
+        "description": ""
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Het aanmeldformulier (links)."
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Het formulier om een account te maken (rechts)."
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Klein label bovenaan het paneel, bv. \"Toegang · 01\"."
+      },
+      {
+        "name": "panelFooter",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Regel onderaan het paneel, bv. \"Versleutelde sessie · SSO\"."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<AuthSliderTexts>",
+        "description": ""
       }
     ]
   },
@@ -4119,6 +4252,111 @@
       }
     ]
   },
+  "DatePriceItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Bv. \"vr 18\".",
+        "default": "\"Vertrekdatum\""
+      },
+      {
+        "name": "price",
+        "required": true,
+        "type": "number | null",
+        "description": "Laagste prijs die dag; `null` = geen vluchten (de dag is dan niet te kiezen)."
+      }
+    ]
+  },
+  "DatePriceStripProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "DatePriceItem[]",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "formatPrice",
+        "required": false,
+        "type": "(price: number) => string",
+        "description": "Opmaak van een prijs (standaard euro zonder decimalen)."
+      },
+      {
+        "name": "highlightCheapest",
+        "required": false,
+        "type": "boolean",
+        "description": "Markeert de goedkoopste dag (standaard aan).",
+        "default": "true"
+      },
+      {
+        "name": "onPrevious",
+        "required": false,
+        "type": "() => void",
+        "description": "Pijlen links en rechts om een vorige of volgende reeks dagen te laden."
+      },
+      {
+        "name": "onNext",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "previousLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Vorige dagen\""
+      },
+      {
+        "name": "nextLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Volgende dagen\""
+      },
+      {
+        "name": "cheapestLabel",
+        "required": false,
+        "type": "string",
+        "description": "Tekst bij de goedkoopste dag, voor schermlezers en als titel.",
+        "default": "\"laagste prijs\""
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
   "DialogProps": {
     "extends": "",
     "props": [
@@ -4205,6 +4443,85 @@
         "required": false,
         "type": "boolean",
         "description": "Ook het dir-attribuut op <html> zetten, voor overlays in een Portal."
+      }
+    ]
+  },
+  "DotMapPoint": {
+    "extends": "",
+    "props": [
+      {
+        "name": "lon",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "lat",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Naam naast de stip, bv. \"Londen\"."
+      }
+    ]
+  },
+  "DotMapRoute": {
+    "extends": "",
+    "props": [
+      {
+        "name": "from",
+        "required": true,
+        "type": "DotMapPoint",
+        "description": ""
+      },
+      {
+        "name": "to",
+        "required": true,
+        "type": "DotMapPoint",
+        "description": ""
+      }
+    ]
+  },
+  "DotMapProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "routes",
+        "required": false,
+        "type": "DotMapRoute[]",
+        "description": "Vluchtroutes: een boog van `from` naar `to`, met een stip op beide uiteinden.",
+        "default": "[]"
+      },
+      {
+        "name": "markers",
+        "required": false,
+        "type": "DotMapPoint[]",
+        "description": "Losse stippen, bv. bestemmingen.",
+        "default": "[]"
+      },
+      {
+        "name": "bounds",
+        "required": false,
+        "type": "[number, number, number, number]",
+        "description": "Toont maar een deel van de wereld: [west, zuid, oost, noord] in graden."
+      },
+      {
+        "name": "animated",
+        "required": false,
+        "type": "boolean",
+        "description": "Tekent de routes in en laat de eindpunten kloppen (standaard aan).",
+        "default": "true"
+      },
+      {
+        "name": "dotSize",
+        "required": false,
+        "type": "number",
+        "description": "Straal van een stip, als deel van een vakje (0–0,5).",
+        "default": "0.3"
       }
     ]
   },
@@ -5122,6 +5439,34 @@
         "type": "string",
         "description": "",
         "default": "\"Snelle acties\""
+      },
+      {
+        "name": "layout",
+        "required": false,
+        "type": "\"stack\" | \"radial\"",
+        "description": "\"stack\" zet de acties in een kolom boven de knop (standaard); \"radial\" waaiert ze rondom de knop open, met het label als tooltip.",
+        "default": "\"stack\""
+      },
+      {
+        "name": "radius",
+        "required": false,
+        "type": "number",
+        "description": "Radiaal: afstand van het midden tot de acties, in px.",
+        "default": "92"
+      },
+      {
+        "name": "startAngle",
+        "required": false,
+        "type": "number",
+        "description": "Radiaal: hoek van de eerste actie in graden (0 = rechts, -90 = boven).",
+        "default": "-90"
+      },
+      {
+        "name": "sweep",
+        "required": false,
+        "type": "number",
+        "description": "Radiaal: over hoeveel graden de acties verdeeld worden; 360 = de hele cirkel.",
+        "default": "360"
       }
     ]
   },
@@ -10500,6 +10845,13 @@
         "type": "string",
         "description": "Tekst voor de knop terug uit een doorklikpaneel.",
         "default": "\"Terug\""
+      },
+      {
+        "name": "expandOnHover",
+        "required": false,
+        "type": "boolean",
+        "description": "Een ingeklapte rail klapt tijdelijk open zolang de muis of de focus erin staat. Hij schuift dan over de pagina heen, zonder die te verplaatsen.",
+        "default": "false"
       }
     ]
   },
@@ -12113,6 +12465,78 @@
         "type": "\"left\" | \"right\"",
         "description": "Label links van de schakelaar in plaats van rechts.",
         "default": "\"right\""
+      }
+    ]
+  },
+  "TabDockProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "TabDockVariant",
+        "description": "Hoe het actieve item eruit springt: \"pill\" — een pil schuift mee naar het actieve item; \"lift\" — het icoon stuitert in een bol boven de balk uit; \"notch\" — de rand bolt op boven het actieve item; \"spotlight\" — een lichtbundel valt van de bovenrand op het item; \"plain\" — alleen de kleur verandert.",
+        "default": "\"pill\""
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "TabDockItemProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\">",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "React.ReactNode | true",
+        "description": "Telling of stip op het icoon; `true` toont een stip."
+      }
+    ]
+  },
+  "TabDockActionProps": {
+    "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor schermlezers, bv. \"Nieuw bericht\".",
+        "default": "\"Navigatie\""
       }
     ]
   },
@@ -13803,6 +14227,139 @@
         "name": "onSelect",
         "required": false,
         "type": "(value: string) => void",
+        "description": ""
+      }
+    ]
+  },
+  "VerifyCodeTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": true,
+        "type": "(destination?: React.ReactNode) => React.ReactNode",
+        "description": "Krijgt de bestemming mee (bv. een gemaskeerd gsm-nummer)."
+      },
+      {
+        "name": "verify",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "verifying",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "wrong",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "doneTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "doneDescription",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "continue",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "noCode",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "resendIn",
+        "required": true,
+        "type": "(time: string) => React.ReactNode",
+        "description": "Krijgt het aantal resterende seconden mee als \"0:30\"."
+      },
+      {
+        "name": "resend",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "VerifyCodeProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "length",
+        "required": false,
+        "type": "number",
+        "description": "Aantal cijfers.",
+        "default": "4"
+      },
+      {
+        "name": "destination",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Waar de code naartoe ging, bv. \"+32 470 ●● ●● 86\"."
+      },
+      {
+        "name": "onVerify",
+        "required": false,
+        "type": "(code: string) => boolean | void | Promise<boolean | void>",
+        "description": "Controleert de code; `false` of een fout = verkeerde code."
+      },
+      {
+        "name": "resendAfter",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel seconden \"opnieuw sturen\" kan.",
+        "default": "30"
+      },
+      {
+        "name": "onResend",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "onContinue",
+        "required": false,
+        "type": "() => void",
+        "description": "Klik op \"Verder\" na een geslaagde controle."
+      },
+      {
+        "name": "autoVerify",
+        "required": false,
+        "type": "boolean",
+        "description": "Controleert vanzelf zodra alle vakjes vol zijn (standaard aan).",
+        "default": "true"
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<VerifyCodeTexts>",
         "description": ""
       }
     ]
