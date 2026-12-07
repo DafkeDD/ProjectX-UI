@@ -635,3 +635,33 @@ test.describe("TabDock", () => {
     });
   }
 });
+
+test.describe("SpeedDial radiaal", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`de acties staan in een cirkel rond de knop (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/fab");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").nth(1);
+      await stage.scrollIntoViewIfNeeded();
+      const knop = stage.getByRole("button", { name: "Iets toevoegen" });
+      await knop.click();
+      const midden = (await knop.boundingBox())!;
+      const mx = midden.x + midden.width / 2, my = midden.y + midden.height / 2;
+      const items = stage.getByRole("menuitem");
+      await expect(items).toHaveCount(6);
+      await page.waitForTimeout(500);
+      for (let i = 0; i < 6; i++) {
+        const vak = (await items.nth(i).boundingBox())!;
+        const afstand = Math.hypot(vak.x + vak.width / 2 - mx, vak.y + vak.height / 2 - my);
+        expect(Math.round(afstand)).toBeGreaterThan(80);
+        expect(Math.round(afstand)).toBeLessThan(104);
+      }
+      // De eerste actie staat bovenaan.
+      expect((await items.first().boundingBox())!.y).toBeLessThan(midden.y - 40);
+      await items.nth(2).click();
+      await expect(stage.getByText("Gekozen: Geluid")).toBeVisible();
+    });
+  }
+});

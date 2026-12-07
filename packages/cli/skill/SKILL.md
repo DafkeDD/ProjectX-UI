@@ -57,6 +57,7 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 - Kopiëren, delen, inspreken, zoeken: `CopyPill` (waarde kopiëren met bubbel), `ShareBloom` (deelopties waaieren open),
   `VoiceNote` (opnemen met golf en timer), `LiveSearch` (zoekicoon schuift open tot veld met aantal resultaten).
 - Onderbalk op gsm: `BottomNav` (vast, volle breedte) of `TabDock` (zwevend, 5 stijlen: pill, lift, notch, spotlight, plain + `TabDockAction` middenknop).
+- Snelle acties: `Fab`, `SpeedDial` (kolom) of `SpeedDial layout="radial"` (waaier rondom de knop).
 - Webshop: `CartStepper` (mandknop wordt − aantal +), `AddToCartButton` (motion).
 - Licht/donker-schakelaar: `ThemeToggle` (klein icoon) of `ThemeSwitch` (grote zon/maan, koppel aan `useTheme()`).
 - Volume of één waarde in een brede balk: `VolumeControl`; gewone schuifregelaar: `Slider`.

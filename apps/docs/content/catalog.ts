@@ -1766,12 +1766,17 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Navigatie",
     files: ["fab.tsx", "fab.css"],
     dependsOn: ["button"],
-    demos: [{ key: "fab-basic", title: "Knop en waaier", description: "Links een gewone Fab, rechts een SpeedDial die openklapt.", align: "block" }],
+    demos: [
+      { key: "fab-basic", title: "Knop en waaier", description: "Links een gewone Fab, rechts een SpeedDial die openklapt.", align: "block" },
+      { key: "fab-radial", title: "Radiaal actiemenu", description: "layout=\"radial\": de acties waaieren rondom de knop open; het label verschijnt bij hover of focus.", align: "block", isNew: true },
+    ],
     props: ["FabProps", "SpeedDialProps", "SpeedDialActionProps"],
     notes: [
       "Standaard hangt de knop vast rechtsonder, met ruimte voor de iOS-homebalk. Met position static zet je hem gewoon in de stroom.",
       "Een Fab hoort één actie te zijn; heb je er meer, gebruik dan SpeedDial.",
+      "layout=\"radial\" zet de acties in een cirkel rond de knop. radius kiest de afstand, startAngle en sweep het stuk van de cirkel (bv. startAngle={-180} sweep={90} voor een kwartcirkel in een hoek rechtsonder).",
     ],
+    isUpdated: true,
   },
   {
     slug: "app-shell",

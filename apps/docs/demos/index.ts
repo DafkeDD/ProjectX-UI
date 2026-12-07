@@ -84,6 +84,7 @@ import EidStatusPhases from "./eid-status-phases";
 import EmptyBasic from "./empty-basic";
 import EntityHeaderBasic from "./entity-header-basic";
 import FabBasic from "./fab-basic";
+import FabRadial from "./fab-radial";
 import FeaturetileBasic from "./featuretile-basic";
 import FieldBasic from "./field-basic";
 import FieldFloating from "./field-floating";
@@ -322,6 +323,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "empty-basic": EmptyBasic,
   "entity-header-basic": EntityHeaderBasic,
   "fab-basic": FabBasic,
+  "fab-radial": FabRadial,
   "featuretile-basic": FeaturetileBasic,
   "field-basic": FieldBasic,
   "field-floating": FieldFloating,

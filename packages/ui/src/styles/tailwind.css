@@ -232,6 +232,10 @@
   0%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } 60% { transform: translateY(3px); }
 }
 @keyframes lui-empty-halo { 0% { opacity: .0; transform: scale(1); } 40% { opacity: .7; } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes lui-speeddial-rond {
+  from { opacity: 0; transform: rotate(var(--lui-sd-a)) translateX(0) rotate(calc(-1 * var(--lui-sd-a))) scale(.4); }
+  to { opacity: 1; transform: rotate(var(--lui-sd-a)) translateX(var(--lui-sd-r)) rotate(calc(-1 * var(--lui-sd-a))); }
+}
 @keyframes lui-speeddial-in {
   from { opacity: 0; transform: translateY(8px) scale(.96); }
   to { opacity: 1; transform: none; }

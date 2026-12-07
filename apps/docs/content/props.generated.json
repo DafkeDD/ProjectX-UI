@@ -5134,6 +5134,34 @@
         "type": "string",
         "description": "",
         "default": "\"Snelle acties\""
+      },
+      {
+        "name": "layout",
+        "required": false,
+        "type": "\"stack\" | \"radial\"",
+        "description": "\"stack\" zet de acties in een kolom boven de knop (standaard); \"radial\" waaiert ze rondom de knop open, met het label als tooltip.",
+        "default": "\"stack\""
+      },
+      {
+        "name": "radius",
+        "required": false,
+        "type": "number",
+        "description": "Radiaal: afstand van het midden tot de acties, in px.",
+        "default": "92"
+      },
+      {
+        "name": "startAngle",
+        "required": false,
+        "type": "number",
+        "description": "Radiaal: hoek van de eerste actie in graden (0 = rechts, -90 = boven).",
+        "default": "-90"
+      },
+      {
+        "name": "sweep",
+        "required": false,
+        "type": "number",
+        "description": "Radiaal: over hoeveel graden de acties verdeeld worden; 360 = de hele cirkel.",
+        "default": "360"
       }
     ]
   },
