@@ -308,6 +308,20 @@
         "required": false,
         "type": "(collapsed: boolean) => void",
         "description": ""
+      },
+      {
+        "name": "mobileMode",
+        "required": false,
+        "type": "AppShellMobileMode",
+        "description": "Hoe het menu op gsm binnenkomt: \"overlay\" — schuift over de pagina, met een donkere laag erachter (standaard); \"push\" — duwt de pagina opzij; \"reveal\" — de pagina schuift weg en krimpt, het menu ligt eronder.",
+        "default": "\"overlay\""
+      },
+      {
+        "name": "compact",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont altijd de gsm-weergave, ook op een breed scherm. Handig voor een voorbeeld in een kader. Het menu blijft dan binnen de shell.",
+        "default": "false"
       }
     ]
   },
@@ -10540,6 +10554,13 @@
         "type": "string",
         "description": "Tekst voor de knop terug uit een doorklikpaneel.",
         "default": "\"Terug\""
+      },
+      {
+        "name": "expandOnHover",
+        "required": false,
+        "type": "boolean",
+        "description": "Een ingeklapte rail klapt tijdelijk open zolang de muis of de focus erin staat. Hij schuift dan over de pagina heen, zonder die te verplaatsen.",
+        "default": "false"
       }
     ]
   },

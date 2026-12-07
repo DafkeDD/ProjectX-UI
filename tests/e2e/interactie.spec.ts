@@ -340,7 +340,7 @@ test.describe("Sidebar zwevend met submenu's", () => {
       await expect(nav.getByRole("button", { name: "Catalogus", includeHidden: true })).toBeHidden();
       await expect(nav.getByRole("button", { name: "Kalender" })).toBeVisible();
       // De onderste knop past nog in het paneel.
-      await expect(page.getByRole("button", { name: "Instellingen" }).last()).toBeInViewport();
+      await expect(page.locator(".docs-preview-stage").nth(3).getByRole("button", { name: "Instellingen" }).last()).toBeInViewport();
     });
   }
 });
@@ -586,11 +586,13 @@ test.describe("Zijbalken klappen in", () => {
       void fouten;
       await page.goto(pad);
       await wachtOpPagina(page);
-      const zijbalken = page.locator(".docs-preview-stage aside");
-      const aantal = await zijbalken.count();
+      // Alleen uitgeklapte zijbalken op desktopbreedte; compact-kaders tonen de gsm-weergave.
+      const aantal = await page
+        .locator(".docs-preview-stage [data-mobile-mode]:not([data-compact]) > aside:not([data-collapsed])")
+        .evaluateAll((lijst) => lijst.map((e, i) => e.setAttribute("data-e2e-zijbalk", String(i))).length);
       expect(aantal).toBeGreaterThan(0);
       for (let i = 0; i < aantal; i++) {
-        const zijbalk = zijbalken.nth(i);
+        const zijbalk = page.locator(`[data-e2e-zijbalk="${i}"]`);
         await zijbalk.evaluate((e) => e.scrollIntoView({ block: "center" }));
         await zijbalk.getByRole("button", { name: "Zijbalk inklappen" }).click();
         await expect.poll(async () => (await zijbalk.boundingBox())!.width).toBeLessThan(100);
@@ -610,6 +612,63 @@ test.describe("Zijbalken klappen in", () => {
         await expect.poll(uitsteek, { message: `zijbalk ${i}: iets steekt uit de ingeklapte rail` }).toBe(0);
         await zijbalk.getByRole("button", { name: "Zijbalk uitklappen" }).click();
       }
+    });
+  }
+});
+
+test.describe("Sidebar-stijlen", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`overlay, push en reveal op gsm, uitklappen bij hover (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/sidebar");
+      await wachtOpPagina(page);
+      for (const mode of ["overlay", "push", "reveal"]) {
+        const shell = page.locator(`.docs-preview-stage [data-compact][data-mobile-mode="${mode}"]`);
+        const zijbalk = shell.locator("aside");
+        const pagina = shell.locator(":scope > div").filter({ has: page.locator("header") });
+        await shell.evaluate((e) => e.scrollIntoView({ block: "center" }));
+        await expect(zijbalk).toBeHidden();
+        const kader = (await shell.boundingBox())!;
+        const voor = (await pagina.boundingBox())!;
+        const menu = shell.getByRole("button", { name: "Menu openen" });
+        await menu.click();
+        await expect(zijbalk).toBeVisible();
+        // Het menu blijft binnen het kader en vult het niet helemaal.
+        await expect.poll(async () => {
+          const z = (await zijbalk.boundingBox())!;
+          return z.x >= kader.x - 1 && z.x + z.width <= kader.x + kader.width + 1 && z.width < kader.width;
+        }, { message: `${mode}: menu binnen het kader` }).toBe(true);
+        if (mode === "push") {
+          await expect.poll(async () => (await pagina.boundingBox())!.x - voor.x, { message: "push duwt de pagina" }).toBeGreaterThan(150);
+        }
+        if (mode === "reveal") {
+          await expect.poll(async () => (await pagina.boundingBox())!.height, { message: "reveal laat de pagina krimpen" }).toBeLessThan(voor.height * 0.9);
+        }
+        if (mode === "overlay") {
+          await expect.poll(async () => (await pagina.boundingBox())!.x).toBe(voor.x);
+          await page.keyboard.press("Escape");
+        } else {
+          // Een tik op de weggeschoven pagina sluit het menu.
+          await pagina.click({ position: { x: 12, y: 200 } });
+        }
+        await expect(menu).toHaveAttribute("aria-expanded", "false");
+        await expect(zijbalk).toBeHidden();
+        await expect.poll(async () => (await pagina.boundingBox())!.x, { message: `${mode}: pagina terug op zijn plaats` }).toBe(voor.x);
+      }
+
+      const stage = page.locator(".docs-preview-stage").filter({ hasText: "Beweeg met de muis" });
+      const rail = stage.locator("aside");
+      await rail.evaluate((e) => e.scrollIntoView({ block: "center" }));
+      await expect.poll(async () => (await rail.boundingBox())!.width).toBeLessThan(100);
+      const kaart = stage.locator("main > div").last();
+      const kaartVoor = (await kaart.boundingBox())!;
+      await rail.hover();
+      await expect.poll(async () => (await rail.boundingBox())!.width, { message: "rail klapt open bij hover" }).toBeGreaterThan(200);
+      // De pagina ernaast verspringt niet.
+      expect((await kaart.boundingBox())!.x).toBe(kaartVoor.x);
+      await page.mouse.move(kaartVoor.x + kaartVoor.width - 5, kaartVoor.y + kaartVoor.height - 5);
+      await expect.poll(async () => (await rail.boundingBox())!.width, { message: "rail klapt dicht bij weggaan" }).toBeLessThan(100);
     });
   }
 });

@@ -184,7 +184,9 @@ import SharebloomBasic from "./sharebloom-basic";
 import SharebuttonBasic from "./sharebutton-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
+import SidebarHover from "./sidebar-hover";
 import SidebarInverted from "./sidebar-inverted";
+import SidebarMobileModes from "./sidebar-mobile-modes";
 import SidebarRail from "./sidebar-rail";
 import SignatureBasic from "./signature-basic";
 import SigninBasic from "./signin-basic";
@@ -424,7 +426,9 @@ export const DEMOS: Record<string, ComponentType> = {
   "sharebutton-basic": SharebuttonBasic,
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
+  "sidebar-hover": SidebarHover,
   "sidebar-inverted": SidebarInverted,
+  "sidebar-mobile-modes": SidebarMobileModes,
   "sidebar-rail": SidebarRail,
   "signature-basic": SignatureBasic,
   "signin-basic": SigninBasic,

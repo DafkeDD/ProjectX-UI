@@ -9,6 +9,8 @@ interface ShellContextValue {
   setCollapsed: (collapsed: boolean) => void;
   mobileOpen: boolean;
   setMobileOpen: (open: boolean) => void;
+  /** Gedraagt zich als op gsm, ook op een breed scherm (zie AppShell `compact`). */
+  compact: boolean;
 }
 
 const ShellContext = React.createContext<ShellContextValue | null>(null);
@@ -20,15 +22,39 @@ export function useShell(): ShellContextValue {
   return context;
 }
 
+export type AppShellMobileMode = "overlay" | "push" | "reveal";
+
 export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultCollapsed?: boolean;
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
+  /**
+   * Hoe het menu op gsm binnenkomt:
+   * "overlay" — schuift over de pagina, met een donkere laag erachter (standaard);
+   * "push" — duwt de pagina opzij;
+   * "reveal" — de pagina schuift weg en krimpt, het menu ligt eronder.
+   */
+  mobileMode?: AppShellMobileMode;
+  /**
+   * Toont altijd de gsm-weergave, ook op een breed scherm. Handig voor een voorbeeld in een
+   * kader. Het menu blijft dan binnen de shell.
+   */
+  compact?: boolean;
 }
 
 /** AppShell — layout met vaste zijbalk en scrollende inhoud. */
 export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function AppShell(
-  { defaultCollapsed = false, collapsed, onCollapsedChange, className, children, ...rest },
+  {
+    defaultCollapsed = false,
+    collapsed,
+    onCollapsedChange,
+    mobileMode = "overlay",
+    compact = false,
+    className,
+    children,
+    onClickCapture,
+    ...rest
+  },
   ref
 ) {
   const [internal, setInternal] = React.useState(defaultCollapsed);
@@ -53,10 +79,22 @@ export const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(function
   };
 
   return (
-    <ShellContext.Provider value={{ collapsed: isCollapsed, setCollapsed, mobileOpen, setMobileOpen }}>
+    <ShellContext.Provider value={{ collapsed: isCollapsed, setCollapsed, mobileOpen, setMobileOpen, compact }}>
       <div
         ref={ref}
-        className={cn("lui-shell", isCollapsed && "lui-shell-collapsed", className)}
+        className={cn("lui-shell", isCollapsed && "lui-shell-collapsed", mobileOpen && "lui-shell-open", className)}
+        data-mobile-mode={mobileMode}
+        data-compact={compact ? "" : undefined}
+        onClickCapture={(event) => {
+          onClickCapture?.(event);
+          // Bij "push" en "reveal" ligt er geen laag over de pagina: een klik op de
+          // weggeschoven pagina sluit het menu, zonder dat de klik zelf iets doet.
+          if (!mobileOpen || mobileMode === "overlay") return;
+          if (!(event.target as Element).closest?.(".lui-shell-main")) return;
+          event.preventDefault();
+          event.stopPropagation();
+          setMobileOpen(false);
+        }}
         {...rest}
       >
         {children}

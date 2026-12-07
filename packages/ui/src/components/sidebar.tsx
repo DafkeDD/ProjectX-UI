@@ -33,21 +33,27 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   collapsePlacement?: "bottom" | "top";
   /** Tekst voor de knop terug uit een doorklikpaneel. */
   backLabel?: string;
+  /**
+   * Een ingeklapte rail klapt tijdelijk open zolang de muis of de focus erin staat.
+   * Hij schuift dan over de pagina heen, zonder die te verplaatsen.
+   */
+  expandOnHover?: boolean;
 }
 
 /** Breekpunt waarop de zijbalk een uitschuifpaneel wordt (zelfde als in sidebar.css). */
 const MOBIEL = "(max-width: 860px)";
-function useMobiel(): boolean {
+function useMobiel(compact = false): boolean {
   const [mobiel, setMobiel] = React.useState(false);
   React.useEffect(() => {
+    if (compact) return setMobiel(true);
     if (typeof window.matchMedia !== "function") return;
     const lijst = window.matchMedia(MOBIEL);
     const zet = () => setMobiel(lijst.matches);
     zet();
     lijst.addEventListener?.("change", zet);
     return () => lijst.removeEventListener?.("change", zet);
-  }, []);
-  return mobiel;
+  }, [compact]);
+  return compact || mobiel;
 }
 
 /** Sidebar — vaste navigatiekolom; op mobiel een uitschuifbaar paneel. */
@@ -58,16 +64,34 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
     variant = "default",
     collapsePlacement = "bottom",
     backLabel = "Terug",
+    expandOnHover = false,
     className,
     children,
+    onMouseEnter,
+    onMouseLeave,
+    onFocus,
+    onBlur,
+    onPointerDown,
     ...rest
   },
   ref
 ) {
-  const { collapsed: shellCollapsed, setCollapsed, mobileOpen, setMobileOpen } = useShell();
+  const { collapsed: shellCollapsed, setCollapsed, mobileOpen, setMobileOpen, compact } = useShell();
   // Op gsm schuift de zijbalk altijd volledig in: daar bestaat geen ingeklapte rail.
-  const mobiel = useMobiel();
-  const collapsed = shellCollapsed && !mobiel;
+  const mobiel = useMobiel(compact);
+  // Uitklappen bij hover: een ingeklapte rail kijkt even open over de pagina.
+  const [peek, setPeek] = React.useState(false);
+  const peekTimer = React.useRef<number | undefined>(undefined);
+  // Focus na een muisklik telt niet: alleen toetsenbordfocus houdt de rail open.
+  const viaMuis = React.useRef(false);
+  const toetsFocus = React.useRef(false);
+  const kanPeeken = expandOnHover && shellCollapsed && !mobiel;
+  React.useEffect(() => {
+    if (!kanPeeken) setPeek(false);
+  }, [kanPeeken]);
+  React.useEffect(() => () => window.clearTimeout(peekTimer.current), []);
+  const peeking = kanPeeken && peek;
+  const collapsed = shellCollapsed && !mobiel && !peeking;
   const closeRef = React.useRef<HTMLButtonElement>(null);
   React.useEffect(() => {
     if (mobileOpen && mobiel) closeRef.current?.focus();
@@ -102,12 +126,12 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
     <button
       type="button"
       className={cn("lui-sidebar-collapse", collapsePlacement === "top" && "lui-sidebar-collapse-top")}
-      aria-label={collapsed ? "Zijbalk uitklappen" : "Zijbalk inklappen"}
+      aria-label={collapsed ? "Zijbalk uitklappen" : peeking ? "Zijbalk vastzetten" : "Zijbalk inklappen"}
       aria-expanded={!collapsed}
-      onClick={() => setCollapsed(!collapsed)}
+      onClick={() => setCollapsed(peeking ? false : !collapsed)}
     >
-      <Icon name={collapsed ? "chevronsRight" : "chevronsLeft"} size={collapsePlacement === "top" ? 15 : 17} />
-      {collapsePlacement === "bottom" && <span className="lui-sidebar-label">Inklappen</span>}
+      <Icon name={collapsed || peeking ? "chevronsRight" : "chevronsLeft"} size={collapsePlacement === "top" ? 15 : 17} />
+      {collapsePlacement === "bottom" && <span className="lui-sidebar-label">{peeking ? "Vastzetten" : "Inklappen"}</span>}
     </button>
   );
 
@@ -116,6 +140,35 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
       ref={ref}
       className={cn("lui-sidebar", mobileOpen && "lui-sidebar-open", className)}
       data-collapsed={collapsed ? "" : undefined}
+      data-peek={peeking ? "" : undefined}
+      onMouseEnter={(event) => {
+        onMouseEnter?.(event);
+        if (!kanPeeken) return;
+        window.clearTimeout(peekTimer.current);
+        peekTimer.current = window.setTimeout(() => setPeek(true), 120);
+      }}
+      onMouseLeave={(event) => {
+        onMouseLeave?.(event);
+        window.clearTimeout(peekTimer.current);
+        // Blijft open zolang er met het toetsenbord in gewerkt wordt.
+        if (!(toetsFocus.current && event.currentTarget.contains(document.activeElement))) setPeek(false);
+      }}
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
+        viaMuis.current = true;
+        window.setTimeout(() => (viaMuis.current = false), 0);
+      }}
+      onFocus={(event) => {
+        onFocus?.(event);
+        toetsFocus.current = !viaMuis.current;
+        if (kanPeeken && toetsFocus.current) setPeek(true);
+      }}
+      onBlur={(event) => {
+        onBlur?.(event);
+        if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+        toetsFocus.current = false;
+        setPeek(false);
+      }}
       data-tone={tone === "inverted" ? "inverted" : undefined}
       data-variant={variant === "floating" ? "floating" : undefined}
       {...rest}

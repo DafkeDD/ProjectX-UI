@@ -49,6 +49,8 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.
   Elke Sidebar klapt in tot een rail; breed-only inhoud in `SidebarExpandedOnly`. Op gsm schuift hij in via de
   menuknop van `Topbar`, of `SidebarTrigger` als er geen Topbar is (anders is het menu op gsm onbereikbaar).
+  Hoe het menu op gsm binnenkomt: `mobileMode` op AppShell (`overlay`, `push`, `reveal`). Rail die bij hover
+  openklapt over de pagina: `expandOnHover` op Sidebar. Gsm-weergave in een kader: `compact` op AppShell.
 - Aanmeldscherm: `SignInCard` (aanmelden, account maken en wachtwoord vergeten in één kaart, met controle per veld).
   Voor een eigen opbouw: `AuthLayout` + `AuthCard`.
 - Bevestigen of betalen: `SlideToConfirm` (schuif om te bevestigen), `PlanCheckout` (abonnement met opgeslagen kaart),

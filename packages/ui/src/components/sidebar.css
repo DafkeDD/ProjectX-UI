@@ -205,17 +205,26 @@
 
 .lui-sidebar-mobile-close { display: none; }
 
+/* ---------- Uitklappen bij hover (expandOnHover) ---------- */
+/* De rail klapt open over de pagina: de negatieve marge houdt de plaats op 76px. */
+.lui-sidebar[data-peek] {
+  margin-right: calc(76px - var(--lui-rail-w)); z-index: var(--z-drawer); box-shadow: var(--sh-xl);
+  transition: width .22s var(--ease), margin .22s var(--ease);
+}
+.lui-sidebar[data-variant="floating"][data-peek] { margin-right: calc(76px - var(--lui-rail-w)); }
+
 @media (max-width: 860px) {
   .lui-sidebar {
-    --lui-rail-w: min(82vw, 300px);
-    position: fixed; top: 0; left: 0; height: 100dvh; z-index: var(--z-drawer);
-    transform: translateX(-100%); transition: transform .26s var(--ease);
+    --lui-rail-w: var(--lui-shell-drawer, min(82vw, 300px));
+    position: fixed; top: 0; bottom: 0; left: 0; height: auto; z-index: var(--z-drawer);
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform .26s var(--ease), visibility 0s .26s;
     box-shadow: var(--sh-xl);
   }
-  .lui-sidebar[data-collapsed] { --lui-rail-w: min(82vw, 300px); }
+  .lui-sidebar[data-collapsed] { --lui-rail-w: var(--lui-shell-drawer, min(82vw, 300px)); }
   .lui-sidebar[data-collapsed] .lui-sidebar-label { opacity: 1; pointer-events: auto; }
   .lui-sidebar[data-collapsed] .lui-sidebar-section { height: auto; padding: 14px 12px 6px; }
-  .lui-sidebar-open { transform: none; }
+  .lui-sidebar-open { transform: none; visibility: visible; transition: transform .26s var(--ease); }
   .lui-sidebar-collapse { display: none; }
   .lui-sidebar-mobile-close {
     display: grid; place-items: center; position: absolute; top: 14px; right: 12px; z-index: 3;
@@ -225,10 +234,36 @@
   .lui-sidebar-mobile-close:hover { background: var(--surface-3); color: var(--text); }
   /* Het zwevende paneel staat 12px van de rand: schuif het daar ook helemaal voorbij. */
   .lui-sidebar[data-variant="floating"] {
-    margin: 0; top: 12px; left: 12px; height: calc(100dvh - 24px); transform: translateX(calc(-100% - 24px));
+    margin: 0; top: 12px; bottom: 12px; left: 12px; height: auto; transform: translateX(calc(-100% - 24px));
   }
   .lui-sidebar[data-variant="floating"].lui-sidebar-open { transform: none; }
 }
+
+/* Dezelfde gsm-weergave binnen een AppShell met `compact`. */
+.lui-shell[data-compact] .lui-sidebar {
+  --lui-rail-w: var(--lui-shell-drawer, min(82vw, 300px));
+  position: fixed; top: 0; bottom: 0; left: 0; height: auto; z-index: var(--z-drawer);
+  transform: translateX(-100%); visibility: hidden;
+  transition: transform .26s var(--ease), visibility 0s .26s;
+  box-shadow: var(--sh-xl);
+}
+.lui-shell[data-compact] .lui-sidebar[data-collapsed] { --lui-rail-w: var(--lui-shell-drawer, min(82vw, 300px)); }
+.lui-shell[data-compact] .lui-sidebar[data-collapsed] .lui-sidebar-label { opacity: 1; pointer-events: auto; }
+.lui-shell[data-compact] .lui-sidebar[data-collapsed] .lui-sidebar-section { height: auto; padding: 14px 12px 6px; }
+.lui-shell[data-compact] .lui-sidebar-open { transform: none; visibility: visible; transition: transform .26s var(--ease); }
+.lui-shell[data-compact] .lui-sidebar-collapse { display: none; }
+.lui-shell[data-compact] .lui-sidebar-mobile-close {
+  display: grid; place-items: center; position: absolute; top: 14px; right: 12px; z-index: 3;
+  width: 34px; height: 34px; border: none; background: transparent;
+  color: var(--text-3); border-radius: var(--r-sm); cursor: pointer;
+}
+.lui-shell[data-compact] .lui-sidebar-mobile-close:hover { background: var(--surface-3); color: var(--text); }
+
+/* Het zwevende paneel staat 12px van de rand: schuif het daar ook helemaal voorbij. */
+.lui-shell[data-compact] .lui-sidebar[data-variant="floating"] {
+  margin: 0; top: 12px; bottom: 12px; left: 12px; height: auto; transform: translateX(calc(-100% - 24px));
+}
+.lui-shell[data-compact] .lui-sidebar[data-variant="floating"].lui-sidebar-open { transform: none; }
 
 /* ---------- Donkere variant (tone="inverted") ---------- */
 .lui-sidebar[data-tone="inverted"] {

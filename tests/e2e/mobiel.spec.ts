@@ -177,13 +177,14 @@ test.describe("mobiel: zijbalken", () => {
         await zetVoorkeuren(page, { variant: { framework: "react", style } });
         await page.goto(pad);
         await wachtOpPagina(page);
-        const stages = page.locator(".docs-preview-stage").filter({ has: page.locator("aside") });
+        // Elke shell apart: een voorbeeld kan er meerdere bevatten (bv. drie gsm-kaders).
+        const stages = page.locator(".docs-preview-stage [data-mobile-mode]").filter({ has: page.locator(":scope > aside") });
         const aantal = await stages.count();
         expect(aantal).toBeGreaterThan(0);
         const breed = page.viewportSize()!.width;
         for (let i = 0; i < aantal; i++) {
           const stage = stages.nth(i);
-          const zijbalk = stage.locator("aside");
+          const zijbalk = stage.locator(":scope > aside");
           const menu = stage.getByRole("button", { name: "Menu openen" });
           await menu.scrollIntoViewIfNeeded();
           await menu.click();
@@ -199,7 +200,8 @@ test.describe("mobiel: zijbalken", () => {
           await menu.click();
           await sluit.click();
           await expect(menu).toHaveAttribute("aria-expanded", "false");
-          await expect.poll(async () => (await zijbalk.boundingBox())!.x + (await zijbalk.boundingBox())!.width).toBeLessThanOrEqual(1);
+          // Dicht is het menu weg: niet meer zichtbaar en niet meer bereikbaar met Tab.
+          await expect(zijbalk).toBeHidden();
         }
       });
     }

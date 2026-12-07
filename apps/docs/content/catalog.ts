@@ -1729,6 +1729,8 @@ export const COMPONENTS: ComponentEntry[] = [
       { key: "sidebar-inverted", title: "Donkere rail", description: "tone=\"inverted\" — kleuren afgeleid van het ProjectX UI-accent, werkt in beide thema's.", align: "block" },
       { key: "sidebar-rail", title: "Inklapbare rail met doorklikpaneel", description: "collapsePlacement=\"top\", SidebarSearch, tooltips in de rail, een paneel achter Berichten, gekleurde subitems en SidebarUser. Zonder Topbar: SidebarTrigger opent hem op gsm.", align: "block" },
       { key: "sidebar-floating", title: "Zwevend met submenu's", description: "variant=\"floating\" met SidebarGroup en SidebarSubItem; accordion op SidebarNav houdt één groep open.", align: "block" },
+      { key: "sidebar-mobile-modes", title: "Drie manieren om in te schuiven op gsm", description: "mobileMode op AppShell: \"overlay\" schuift over de pagina, \"push\" duwt ze opzij, \"reveal\" laat de pagina wegschuiven en krimpen. compact toont de gsm-weergave in een kader.", align: "block" },
+      { key: "sidebar-hover", title: "Uitklappen bij hover", description: "expandOnHover: de ingeklapte rail klapt open over de pagina zolang de muis of de toetsenbordfocus erin staat.", align: "block" },
     ],
     props: ["SidebarProps", "SidebarTriggerProps", "SidebarItemProps", "SidebarNavProps", "SidebarGroupProps", "SidebarSubItemProps", "SidebarSearchProps", "SidebarSwitchProps", "SidebarUserProps"],
     notes: [
@@ -1739,6 +1741,9 @@ export const COMPONENTS: ComponentEntry[] = [
       "panel={{ title, subtitle, content }} op een SidebarItem schuift een doorklikpaneel in met een terugknop. De focus gaat naar de terugknop en daarna terug naar het item; het verborgen deel is inert.",
       "Elke Sidebar klapt in tot een compacte rail van 76px. Inhoud die alleen breed past (een tegoedkaartje, uitleg) zet je in SidebarExpandedOnly: die verdwijnt in de rail.",
       "Op gsm (onder 860px) schuift de zijbalk altijd volledig in, ook als hij op desktop ingeklapt stond. Open hem met de menuknop van Topbar, of zet SidebarTrigger in je pagina als je geen Topbar hebt. Escape of de sluitknop sluit hem en de focus gaat terug naar de menuknop.",
+      "Kies met mobileMode op AppShell hoe het menu op gsm binnenkomt: overlay (standaard), push of reveal. Bij push en reveal sluit een tik op de weggeschoven pagina het menu, zonder dat die tik iets op de pagina indrukt.",
+      "expandOnHover op Sidebar laat een ingeklapte rail tijdelijk openklappen over de pagina; de inhoud ernaast verspringt niet. Met de muis sluit hij bij het weggaan, met het toetsenbord zodra de focus de rail verlaat.",
+      "AppShell compact toont altijd de gsm-weergave, binnen de shell zelf. Handig voor een voorbeeld in een kader of een smal paneel.",
     ],
     isUpdated: true,
   },
@@ -1786,6 +1791,11 @@ export const COMPONENTS: ComponentEntry[] = [
     files: ["app-shell.tsx", "app-shell.css"],
     demos: [{ key: "appshell-basic", title: "Volledige shell", align: "block" }],
     props: ["AppShellProps", "TopbarProps", "PageHeaderProps"],
+    notes: [
+      "mobileMode bepaalt hoe het menu op gsm binnenkomt: \"overlay\" (standaard), \"push\" of \"reveal\". Zie de Sidebar-pagina voor de drie naast elkaar.",
+      "compact toont altijd de gsm-weergave binnen de shell zelf, ook op een breed scherm.",
+    ],
+    isUpdated: true,
   },
   {
     slug: "aspect-ratio",
