@@ -15,6 +15,8 @@ interface SidebarContextValue {
   collapsed: boolean;
   setCollapsed: (collapsed: boolean) => void;
   openPanel: (panel: SidebarPanelState) => void;
+  /** Sluit het uitschuifmenu op gsm, bv. na een klik op een bestemming. */
+  closeMobile: () => void;
 }
 const SidebarContext = React.createContext<SidebarContextValue | null>(null);
 const useSidebar = () => React.useContext(SidebarContext);
@@ -120,7 +122,13 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
     if (collapsed) setPanel(null);
   }, [collapsed]);
 
-  const context = React.useMemo(() => ({ collapsed, setCollapsed, openPanel }), [collapsed, setCollapsed, openPanel]);
+  const closeMobile = React.useCallback(() => {
+    if (mobiel && mobileOpen) setMobileOpen(false);
+  }, [mobiel, mobileOpen, setMobileOpen]);
+  const context = React.useMemo(
+    () => ({ collapsed, setCollapsed, openPanel, closeMobile }),
+    [collapsed, setCollapsed, openPanel, closeMobile]
+  );
 
   const collapseButton = !hideCollapse && (
     <button
@@ -306,7 +314,10 @@ export const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>
       className={cn("lui-sidebar-item", className)}
       onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
         onClick?.(event);
-        if (panel && !event.defaultPrevented) sidebar?.openPanel(panel);
+        if (event.defaultPrevented) return;
+        // Een bestemming kiezen sluit het menu op gsm; een doorklikpaneel blijft erin openen.
+        if (panel) sidebar?.openPanel(panel);
+        else sidebar?.closeMobile();
       }}
       {...rest}
     >
@@ -522,14 +533,19 @@ export interface SidebarSubItemProps extends React.ButtonHTMLAttributes<HTMLButt
 
 /** SidebarSubItem — item binnen een SidebarGroup, met een bolletje in plaats van een icoon. */
 export const SidebarSubItem = React.forwardRef<HTMLButtonElement, SidebarSubItemProps>(function SidebarSubItem(
-  { active, tone, asChild, className, ...rest },
+  { active, tone, asChild, className, onClick, ...rest },
   ref
 ) {
+  const sidebar = useSidebar();
   const Comp = (asChild ? Slot : "button") as React.ElementType;
   return (
     <Comp
       ref={ref}
       type={asChild ? undefined : "button"}
+      onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) sidebar?.closeMobile();
+      }}
       aria-current={active ? "page" : undefined}
       data-active={active ? "" : undefined}
       data-tone={tone}

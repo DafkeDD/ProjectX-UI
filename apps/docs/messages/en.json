@@ -207,6 +207,8 @@
     "studioDesc": "A home screen for a creative studio: sprint with progress rings, agenda per day, KPI tiles and quick actions. Click a day in the agenda.",
     "uses": "Uses:",
     "knoppenTitle": "Button set: nine in one style",
-    "knoppenDesc": "Nine interactive buttons that belong together: copy, hold to delete, slide to pay, voice note, volume, share, search, cart and theme. Try them all."
+    "knoppenDesc": "Nine interactive buttons that belong together: copy, hold to delete, slide to pay, voice note, volume, share, search, cart and theme. Try them all.",
+    "reizenTitle": "Travel dashboard",
+    "reizenDesc": "A travel app with a world map and route, wallet, flight search by day with prices and filters, and settings where theme, colour theme and density change straight away. Click Flights or Settings in the sidebar."
   }
 }

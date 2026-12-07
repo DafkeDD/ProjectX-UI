@@ -4252,6 +4252,111 @@
       }
     ]
   },
+  "DatePriceItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Bv. \"vr 18\".",
+        "default": "\"Vertrekdatum\""
+      },
+      {
+        "name": "price",
+        "required": true,
+        "type": "number | null",
+        "description": "Laagste prijs die dag; `null` = geen vluchten (de dag is dan niet te kiezen)."
+      }
+    ]
+  },
+  "DatePriceStripProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "DatePriceItem[]",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "formatPrice",
+        "required": false,
+        "type": "(price: number) => string",
+        "description": "Opmaak van een prijs (standaard euro zonder decimalen)."
+      },
+      {
+        "name": "highlightCheapest",
+        "required": false,
+        "type": "boolean",
+        "description": "Markeert de goedkoopste dag (standaard aan).",
+        "default": "true"
+      },
+      {
+        "name": "onPrevious",
+        "required": false,
+        "type": "() => void",
+        "description": "Pijlen links en rechts om een vorige of volgende reeks dagen te laden."
+      },
+      {
+        "name": "onNext",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "previousLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Vorige dagen\""
+      },
+      {
+        "name": "nextLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Volgende dagen\""
+      },
+      {
+        "name": "cheapestLabel",
+        "required": false,
+        "type": "string",
+        "description": "Tekst bij de goedkoopste dag, voor schermlezers en als titel.",
+        "default": "\"laagste prijs\""
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
   "DialogProps": {
     "extends": "",
     "props": [
@@ -4338,6 +4443,85 @@
         "required": false,
         "type": "boolean",
         "description": "Ook het dir-attribuut op <html> zetten, voor overlays in een Portal."
+      }
+    ]
+  },
+  "DotMapPoint": {
+    "extends": "",
+    "props": [
+      {
+        "name": "lon",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "lat",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Naam naast de stip, bv. \"Londen\"."
+      }
+    ]
+  },
+  "DotMapRoute": {
+    "extends": "",
+    "props": [
+      {
+        "name": "from",
+        "required": true,
+        "type": "DotMapPoint",
+        "description": ""
+      },
+      {
+        "name": "to",
+        "required": true,
+        "type": "DotMapPoint",
+        "description": ""
+      }
+    ]
+  },
+  "DotMapProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "routes",
+        "required": false,
+        "type": "DotMapRoute[]",
+        "description": "Vluchtroutes: een boog van `from` naar `to`, met een stip op beide uiteinden.",
+        "default": "[]"
+      },
+      {
+        "name": "markers",
+        "required": false,
+        "type": "DotMapPoint[]",
+        "description": "Losse stippen, bv. bestemmingen.",
+        "default": "[]"
+      },
+      {
+        "name": "bounds",
+        "required": false,
+        "type": "[number, number, number, number]",
+        "description": "Toont maar een deel van de wereld: [west, zuid, oost, noord] in graden."
+      },
+      {
+        "name": "animated",
+        "required": false,
+        "type": "boolean",
+        "description": "Tekent de routes in en laat de eindpunten kloppen (standaard aan).",
+        "default": "true"
+      },
+      {
+        "name": "dotSize",
+        "required": false,
+        "type": "number",
+        "description": "Straal van een stip, als deel van een vakje (0–0,5).",
+        "default": "0.3"
       }
     ]
   },

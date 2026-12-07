@@ -1,0 +1,46 @@
+/* ============================ DatePriceStrip ============================ */
+.lui-dps {
+  --lui-dps-x: 0px; --lui-dps-w: 0px;
+  display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-full); box-shadow: var(--sh-sm);
+}
+.lui-dps-list {
+  position: relative; flex: 1; min-width: 0; display: flex; gap: 2px;
+  overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.lui-dps-list::-webkit-scrollbar { display: none; }
+.lui-dps-indicator {
+  position: absolute; z-index: 0; top: 0; bottom: 0; left: var(--lui-dps-x); width: var(--lui-dps-w);
+  border-radius: var(--r-full); background: var(--accent); pointer-events: none;
+  transition: left var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out);
+}
+.lui-dps-day {
+  position: relative; z-index: 1; flex: 1 0 84px; scroll-snap-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 10px;
+  border: 0; border-radius: var(--r-full); background: transparent; cursor: pointer;
+  font: inherit; color: var(--text-2); transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.lui-dps-day:hover:not([aria-checked="true"]):not(:disabled) { background: var(--surface-3); color: var(--text); }
+.lui-dps-day:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-dps-day:disabled { cursor: default; opacity: .5; }
+.lui-dps-day[aria-checked="true"] { color: var(--accent-fg); }
+.lui-dps-label { font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.lui-dps-price { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); transition: color var(--dur) var(--ease); }
+.lui-dps-day[aria-checked="true"] .lui-dps-price { color: var(--accent-fg); }
+/* De goedkoopste dag: groene prijs met een stipje erboven. */
+.lui-dps-day[data-cheapest]:not([aria-checked="true"]) .lui-dps-price { color: var(--green); }
+.lui-dps-day[data-cheapest]::before {
+  content: ""; position: absolute; top: 5px; left: 50%; translate: -50% 0;
+  width: 5px; height: 5px; border-radius: var(--r-full); background: var(--green);
+}
+.lui-dps-day[data-cheapest][aria-checked="true"]::before { background: var(--accent-fg); }
+.lui-dps-arrow {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--r-full); background: var(--surface); color: var(--text-2); cursor: pointer;
+}
+.lui-dps-arrow:hover { background: var(--surface-3); color: var(--text); }
+.lui-dps-arrow:focus-visible { outline: none; box-shadow: var(--ring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-dps-indicator, .lui-dps-day, .lui-dps-price { transition: none; }
+}

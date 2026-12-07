@@ -44,6 +44,8 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 
 ## Vaak gevraagd: welk component?
 
+- Kaart met vluchtroutes of bestemmingen: `DotMap` (stippenwereldkaart, pure SVG). Dag kiezen met prijs per dag: `DatePriceStrip`.
+  Volledig reisdashboard als voorbeeld: Voorbeelden → Reisdashboard.
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.

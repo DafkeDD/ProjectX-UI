@@ -207,6 +207,8 @@
     "studioDesc": "Eine Startseite für ein Kreativstudio: Sprint mit Fortschrittsringen, Tagesagenda, KPI-Kacheln und Schnellaktionen. Klicke auf einen Tag in der Agenda.",
     "uses": "Verwendet:",
     "knoppenTitle": "Button-Set: neun in einem Stil",
-    "knoppenDesc": "Neun interaktive Buttons, die zusammengehören: Kopieren, Halten zum Löschen, Wischen zum Bezahlen, Sprachnachricht, Lautstärke, Teilen, Suchen, Warenkorb und Thema. Probiere sie alle aus."
+    "knoppenDesc": "Neun interaktive Buttons, die zusammengehören: Kopieren, Halten zum Löschen, Wischen zum Bezahlen, Sprachnachricht, Lautstärke, Teilen, Suchen, Warenkorb und Thema. Probiere sie alle aus.",
+    "reizenTitle": "Reise-Dashboard",
+    "reizenDesc": "Eine Reise-App mit Weltkarte und Route, Wallet, Flugsuche pro Tag mit Preisen und Filtern sowie Einstellungen, in denen Thema, Farbthema und Dichte sofort wechseln. Klicke in der Seitenleiste auf Flüge oder Einstellungen."
   }
 }

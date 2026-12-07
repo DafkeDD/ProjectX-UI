@@ -67,12 +67,15 @@ import DatapillBasic from "./datapill-basic";
 import DatatableBasic from "./datatable-basic";
 import DatatableUsers from "./datatable-users";
 import DatepickerBasic from "./datepicker-basic";
+import DatepriceBasic from "./dateprice-basic";
 import DeletebuttonBasic from "./deletebutton-basic";
 import DensityBasic from "./density-basic";
 import DialogBasic from "./dialog-basic";
 import DialogForm from "./dialog-form";
 import DockBasic from "./dock-basic";
 import DockRadial from "./dock-radial";
+import DotmapRegion from "./dotmap-region";
+import DotmapRoute from "./dotmap-route";
 import DownloadbuttonBasic from "./downloadbutton-basic";
 import DrawerBasic from "./drawer-basic";
 import DropdownBasic from "./dropdown-basic";
@@ -241,6 +244,7 @@ import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
+import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
 import WorkspaceBasic from "./workspace-basic";
 
@@ -310,12 +314,15 @@ export const DEMOS: Record<string, ComponentType> = {
   "datatable-basic": DatatableBasic,
   "datatable-users": DatatableUsers,
   "datepicker-basic": DatepickerBasic,
+  "dateprice-basic": DatepriceBasic,
   "deletebutton-basic": DeletebuttonBasic,
   "density-basic": DensityBasic,
   "dialog-basic": DialogBasic,
   "dialog-form": DialogForm,
   "dock-basic": DockBasic,
   "dock-radial": DockRadial,
+  "dotmap-region": DotmapRegion,
+  "dotmap-route": DotmapRoute,
   "downloadbutton-basic": DownloadbuttonBasic,
   "drawer-basic": DrawerBasic,
   "dropdown-basic": DropdownBasic,
@@ -484,6 +491,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "volume-basic": VolumeBasic,
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
+  "voorbeeld-reizen": VoorbeeldReizen,
   "voorbeeld-studio": VoorbeeldStudio,
   "workspace-basic": WorkspaceBasic,
 };

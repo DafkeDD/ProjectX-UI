@@ -207,6 +207,8 @@
     "studioDesc": "Een startscherm voor een creatieve studio: sprint met voortgangsringen, agenda per dag, KPI-tegels en snelle acties. Klik op een dag in de agenda.",
     "uses": "Gebruikt:",
     "knoppenTitle": "Knoppenset: negen in één stijl",
-    "knoppenDesc": "Negen interactieve knoppen die samen horen: kopiëren, ingedrukt houden, schuiven om te betalen, spraakbericht, volume, delen, zoeken, mandje en thema. Probeer ze allemaal."
+    "knoppenDesc": "Negen interactieve knoppen die samen horen: kopiëren, ingedrukt houden, schuiven om te betalen, spraakbericht, volume, delen, zoeken, mandje en thema. Probeer ze allemaal.",
+    "reizenTitle": "Reisdashboard",
+    "reizenDesc": "Een reisapp met wereldkaart en route, portefeuille, vluchten zoeken per dag met prijzen en filters, en instellingen waarin je thema, kleurthema en dichtheid meteen wisselt. Klik op Vluchten of Instellingen in de zijbalk."
   }
 }

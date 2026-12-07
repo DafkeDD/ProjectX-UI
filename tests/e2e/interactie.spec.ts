@@ -710,6 +710,67 @@ test.describe("AuthSlider", () => {
   }
 });
 
+test.describe("Reisonderdelen", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`DotMap tekent de route in en DatePriceStrip schuift mee (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/dot-map");
+      await wachtOpPagina(page);
+      const kaart = page.getByRole("img", { name: /Route van Brussel naar Mumbai/ });
+      await kaart.scrollIntoViewIfNeeded();
+      const route = kaart.locator("svg path").nth(1);
+      // Na de animatie is de boog helemaal getekend en loopt hij van Brussel naar Mumbai.
+      await expect.poll(() => route.evaluate((e) => parseFloat(getComputedStyle(e).strokeDashoffset))).toBe(0);
+      const brussel = (await kaart.getByText("Brussel").boundingBox())!;
+      const mumbai = (await kaart.getByText("Mumbai").boundingBox())!;
+      expect(mumbai.x).toBeGreaterThan(brussel.x);
+      expect(mumbai.y).toBeGreaterThan(brussel.y);
+      const boog = (await route.boundingBox())!;
+      expect(boog.width).toBeGreaterThan(80);
+
+      await page.goto("/docs/componenten/date-price-strip");
+      await wachtOpPagina(page);
+      const strook = page.getByRole("radiogroup", { name: "Vertrekdatum" });
+      await strook.scrollIntoViewIfNeeded();
+      const pil = strook.locator(":scope > span").first();
+      const dag = strook.getByRole("radio", { name: /do 17/ });
+      await dag.click();
+      await expect(dag).toHaveAttribute("aria-checked", "true");
+      await expect.poll(async () => Math.abs((await pil.boundingBox())!.x - (await dag.boundingBox())!.x)).toBeLessThan(2);
+      await page.keyboard.press("ArrowRight");
+      const volgende = strook.getByRole("radio", { name: /vr 18/ });
+      await expect(volgende).toBeFocused();
+      await expect(volgende).toHaveAttribute("aria-checked", "true");
+      await expect.poll(async () => Math.abs((await pil.boundingBox())!.x - (await volgende.boundingBox())!.x)).toBeLessThan(2);
+    });
+  }
+
+  test("Reisdashboard: schermen, filters, boeken en kleurthema", async ({ page, fouten }) => {
+    void fouten;
+    await page.goto("/docs/voorbeelden");
+    await wachtOpPagina(page);
+    const app = page.locator(".docs-preview-stage").filter({ hasText: "Aviro" });
+    await app.evaluate((e) => e.scrollIntoView({ block: "start" }));
+    await expect(app.getByRole("region", { name: "Volgende vlucht" })).toBeVisible();
+    await app.getByRole("button", { name: "Vluchten zoeken" }).click();
+    const vluchten = app.getByRole("list", { name: "Vluchten" }).getByRole("listitem");
+    await expect(vluchten).toHaveCount(6);
+    await app.getByRole("button", { name: /Rechtstreeks/ }).click();
+    await expect(vluchten).toHaveCount(3);
+    await app.getByRole("button", { name: /^Boeken: Corvia/ }).click();
+    await expect(app.getByRole("button", { name: /^Geboekt: Corvia/ })).toBeVisible();
+    await app.getByRole("button", { name: "Filters wissen" }).click();
+    await expect(vluchten).toHaveCount(6);
+
+    await app.getByRole("button", { name: /^Instellingen/ }).click();
+    await app.getByRole("radio", { name: "Oceaan" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-palette", "oceaan");
+    await app.getByRole("radio", { name: "DafkeDD" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-palette", "dafkedd");
+  });
+});
+
 test.describe("TabDock", () => {
   for (const style of ["css", "tailwind"] as const) {
     test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {

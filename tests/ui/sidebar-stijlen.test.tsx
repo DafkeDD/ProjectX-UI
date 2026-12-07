@@ -55,6 +55,46 @@ describe.each([
     expect(klik).toHaveBeenCalledTimes(1);
   });
 
+  it("een bestemming kiezen sluit het menu op gsm; een doorklikpaneel niet", () => {
+    zetScherm(true);
+    render(
+      <Shell.AppShell>
+        <S.Sidebar aria-label="Zijbalk">
+          <S.SidebarItem>Dashboard</S.SidebarItem>
+          <S.SidebarItem panel={{ title: "Berichten", content: <p>Leeg</p> }}>Berichten</S.SidebarItem>
+          <S.SidebarGroup label="Projecten" defaultOpen>
+            <S.SidebarSubItem>Reels</S.SidebarSubItem>
+          </S.SidebarGroup>
+        </S.Sidebar>
+        <Shell.SidebarTrigger />
+      </Shell.AppShell>
+    );
+    const menu = screen.getByRole("button", { name: "Menu openen" });
+    fireEvent.click(menu);
+    fireEvent.click(screen.getByRole("button", { name: /Berichten/ }));
+    expect(menu.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Terug" }));
+    fireEvent.click(screen.getByRole("button", { name: /Dashboard/ }));
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(menu);
+    fireEvent.click(screen.getByRole("button", { name: "Reels" }));
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("op desktop sluit een klik niets (er is geen uitschuifmenu)", () => {
+    zetScherm(false);
+    const klik = vi.fn();
+    render(
+      <Shell.AppShell>
+        <S.Sidebar aria-label="Zijbalk">
+          <S.SidebarItem onClick={klik}>Dashboard</S.SidebarItem>
+        </S.Sidebar>
+      </Shell.AppShell>
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Dashboard/ }));
+    expect(klik).toHaveBeenCalledTimes(1);
+  });
+
   it("overlay (standaard) laat klikken in de pagina door; de laag erachter sluit", () => {
     zetScherm(true);
     const klik = vi.fn();

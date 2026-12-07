@@ -637,6 +637,23 @@ export const COMPONENTS: ComponentEntry[] = [
     props: ["DatePickerProps", "DateRangePickerProps"],
   },
   {
+    slug: "date-price-strip",
+    name: "DatePriceStrip",
+    description: "Strook met dagen en de laagste prijs per dag; de gekozen dag krijgt een schuivende pil.",
+    category: "Datum & planning",
+    files: ["date-price-strip.tsx", "date-price-strip.css"],
+    isNew: true,
+    demos: [
+      { key: "dateprice-basic", title: "Vertrekdag kiezen", description: "Klik een dag of gebruik de pijltoetsen. De goedkoopste dag is groen; een dag zonder vluchten is niet te kiezen. De pijlen laden een andere week.", align: "center" },
+    ],
+    props: ["DatePriceStripProps", "DatePriceItem"],
+    notes: [
+      "Een radiogroep: één dag tegelijk, pijltoetsen en Home/End wisselen van dag, Tab springt in één keer naar de gekozen dag.",
+      "price: null betekent geen vluchten: de dag toont een streepje en is niet te kiezen.",
+      "formatPrice past de opmaak aan (standaard euro zonder decimalen); onPrevious en onNext tonen pijlen voor een andere reeks dagen.",
+    ],
+  },
+  {
     slug: "time-field",
     name: "TimeField",
     description: "Tijd invoeren met slimme parsing, stappen en tijdslotsuggesties.",
@@ -884,6 +901,25 @@ export const COMPONENTS: ComponentEntry[] = [
       "sweep bepaalt hoeveel graden de boog beslaat: 180 is een halve cirkel, 220 de klassieke meter.",
       "gradient geeft de boog een kleurverloop (true, of een eigen lijst kleuren); knob zet een rond knopje op het einde van de waarde.",
       "Dezelfde drempellogica als Meter, zodat een dashboard met beide er consistent uitziet.",
+    ],
+  },
+  {
+    slug: "dot-map",
+    name: "DotMap",
+    description: "Wereldkaart in stippen met vluchtroutes die zich intekenen en kloppende bestemmingen.",
+    category: "Data",
+    files: ["dot-map.tsx", "dot-map.css"],
+    isNew: true,
+    demos: [
+      { key: "dotmap-route", title: "Route naar een bestemming", description: "Kies een bestemming: de boog tekent zich opnieuw in.", align: "center" },
+      { key: "dotmap-region", title: "Ingezoomd op een donker paneel", description: "bounds toont alleen Europa en Azië; twee routes na elkaar.", align: "center" },
+    ],
+    props: ["DotMapProps", "DotMapPoint", "DotMapRoute"],
+    notes: [
+      "Pure SVG met een ingebouwd landmasker van 3° per stip: geen kaartbibliotheek of data van buitenaf.",
+      "De stippen nemen de tekstkleur (currentColor) over; routes en eindpunten gebruiken --accent. Pas aan met --lui-dotmap-dot, --lui-dotmap-route en --lui-dotmap-ring.",
+      "Coördinaten in graden (lon, lat). bounds=[west, zuid, oost, noord] zoomt in op een deel van de wereld.",
+      "Geef role=\"img\" en een aria-label mee die de route beschrijft; de kaart zelf is decoratief. Met reduced motion staan de routes meteen getekend.",
     ],
   },
   {
@@ -1744,6 +1780,7 @@ export const COMPONENTS: ComponentEntry[] = [
       "Kies met mobileMode op AppShell hoe het menu op gsm binnenkomt: overlay (standaard), push of reveal. Bij push en reveal sluit een tik op de weggeschoven pagina het menu, zonder dat die tik iets op de pagina indrukt.",
       "expandOnHover op Sidebar laat een ingeklapte rail tijdelijk openklappen over de pagina; de inhoud ernaast verspringt niet. Met de muis sluit hij bij het weggaan, met het toetsenbord zodra de focus de rail verlaat.",
       "AppShell compact toont altijd de gsm-weergave, binnen de shell zelf. Handig voor een voorbeeld in een kader of een smal paneel.",
+      "Op gsm sluit een klik op een SidebarItem of SidebarSubItem het menu, zodat je meteen de gekozen pagina ziet. Een item met panel opent zijn doorklikpaneel in het menu; event.preventDefault() in je eigen onClick houdt het menu open.",
     ],
     isUpdated: true,
   },

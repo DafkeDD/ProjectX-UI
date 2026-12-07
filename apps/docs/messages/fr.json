@@ -207,6 +207,8 @@
     "studioDesc": "Un écran d'accueil pour un studio créatif : sprint avec anneaux de progression, agenda par jour, tuiles KPI et actions rapides. Cliquez sur un jour de l'agenda.",
     "uses": "Utilise :",
     "knoppenTitle": "Jeu de boutons : neuf dans un même style",
-    "knoppenDesc": "Neuf boutons interactifs qui vont ensemble : copier, maintenir pour supprimer, glisser pour payer, note vocale, volume, partager, rechercher, panier et thème. Essayez-les tous."
+    "knoppenDesc": "Neuf boutons interactifs qui vont ensemble : copier, maintenir pour supprimer, glisser pour payer, note vocale, volume, partager, rechercher, panier et thème. Essayez-les tous.",
+    "reizenTitle": "Tableau de bord voyage",
+    "reizenDesc": "Une appli de voyage avec carte du monde et itinéraire, portefeuille, recherche de vols par jour avec prix et filtres, et des réglages où thème, palette et densité changent aussitôt. Cliquez sur Vols ou Réglages dans la barre latérale."
   }
 }

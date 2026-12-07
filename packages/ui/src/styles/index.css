@@ -58,8 +58,10 @@
 @import "../components/data-pill.css";
 @import "../components/data-table.css";
 @import "../components/date-picker.css";
+@import "../components/date-price-strip.css";
 @import "../components/dialog.css";
 @import "../components/direction.css";
+@import "../components/dot-map.css";
 @import "../components/drawer.css";
 @import "../components/dropdown-menu.css";
 @import "../components/eid-card.css";
