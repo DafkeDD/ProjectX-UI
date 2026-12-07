@@ -1,0 +1,84 @@
+/* ============================ AuthSlider ============================ */
+.lui-authslider {
+  --lui-authslider-slant: 56px;
+  width: 100%; max-width: 860px; container-type: inline-size;
+}
+.lui-authslider-inner {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 460px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--sh-md);
+}
+.lui-authslider-side {
+  grid-row: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 36px 34px;
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease-out);
+}
+/* De schuine rand van het paneel valt over de naad: houd daar extra ruimte vrij. */
+.lui-authslider-side[data-side="signin"] { grid-column: 1; padding-right: calc(18px + var(--lui-authslider-slant)); }
+.lui-authslider-side[data-side="signup"] { grid-column: 2; padding-left: calc(18px + var(--lui-authslider-slant)); }
+.lui-authslider-side:not([data-open]) { opacity: 0; }
+.lui-authslider-side[data-side="signin"]:not([data-open]) { transform: translateX(24px); }
+.lui-authslider-side[data-side="signup"]:not([data-open]) { transform: translateX(-24px); }
+
+/* Het paneel is iets breder dan de helft; de schuine rand valt over de naad. */
+.lui-authslider-panel {
+  position: absolute; z-index: 1; top: 0; bottom: 0; left: 0;
+  width: calc(50% + var(--lui-authslider-slant));
+  display: flex; flex-direction: column; padding: 22px 34px 22px calc(34px + var(--lui-authslider-slant));
+  background: var(--accent); color: var(--accent-fg);
+  transform: translateX(calc(100% - 2 * var(--lui-authslider-slant)));
+  clip-path: polygon(var(--lui-authslider-slant) 0, 100% 0, 100% 100%, 0 100%);
+  transition: transform .62s var(--ease-out), clip-path .62s var(--ease-out), padding .62s var(--ease-out);
+}
+.lui-authslider[data-mode="signup"] .lui-authslider-panel {
+  transform: none; padding: 22px calc(34px + var(--lui-authslider-slant)) 22px 34px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--lui-authslider-slant)) 100%, 0 100%);
+}
+.lui-authslider-badge {
+  align-self: flex-start; padding: 4px 10px; border-radius: var(--r-full);
+  font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid color-mix(in srgb, var(--accent-fg) 35%, transparent);
+  background: color-mix(in srgb, var(--accent-fg) 10%, transparent);
+}
+.lui-authslider[data-mode="signin"] .lui-authslider-badge { align-self: flex-end; }
+.lui-authslider-copy { flex: 1; display: grid; align-items: center; }
+.lui-authslider-copy-item {
+  grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 300px;
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease-out), visibility 0s var(--dur-slow);
+}
+.lui-authslider-copy-item:not([data-active]) { opacity: 0; visibility: hidden; transform: translateY(8px); }
+.lui-authslider-copy-item[data-active] { transition-delay: .18s, .18s, 0s; }
+.lui-authslider-title { font-size: 26px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; color: var(--accent-fg); }
+.lui-authslider-text { font-size: var(--fs-sm); line-height: 1.5; color: color-mix(in srgb, var(--accent-fg) 86%, transparent); }
+.lui-authslider-switch {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; margin-top: 6px; padding: 0 16px;
+  border: 0; border-radius: var(--r-md); cursor: pointer;
+  background: var(--surface); color: var(--accent-active); font: inherit; font-size: var(--fs-sm); font-weight: 650;
+  transition: transform var(--dur) var(--ease-pop), background var(--dur) var(--ease);
+}
+.lui-authslider-switch:hover { transform: translateY(-1px); background: var(--surface-2); }
+.lui-authslider-switch:active { transform: scale(.97); }
+.lui-authslider-switch:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-fg) 55%, transparent); }
+.lui-authslider-footer { font-size: 11.5px; color: color-mix(in srgb, var(--accent-fg) 75%, transparent); }
+
+/* Smal: het paneel wordt een band bovenaan en alleen het actieve formulier staat eronder. */
+@container (max-width: 620px) {
+  .lui-authslider-inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
+  .lui-authslider-side,
+  .lui-authslider-side[data-side="signin"],
+  .lui-authslider-side[data-side="signup"] { grid-column: 1; grid-row: 2; padding: 24px 22px; }
+  .lui-authslider-side:not([data-open]) { display: none; }
+  .lui-authslider-side[data-open] { animation: lui-authslider-in var(--dur-slow) var(--ease-out); }
+  .lui-authslider-panel,
+  .lui-authslider[data-mode="signup"] .lui-authslider-panel {
+    position: relative; grid-row: 1; width: auto; transform: none; padding: 20px 22px 30px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 0 100%);
+  }
+  .lui-authslider-badge,
+  .lui-authslider[data-mode="signin"] .lui-authslider-badge { align-self: flex-start; margin-bottom: 10px; }
+  .lui-authslider-title { font-size: 21px; }
+  .lui-authslider-footer { margin-top: 14px; }
+}
+@keyframes lui-authslider-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-authslider * { transition: none !important; animation: none !important; }
+}

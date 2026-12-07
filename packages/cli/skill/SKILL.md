@@ -53,6 +53,7 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
   openklapt over de pagina: `expandOnHover` op Sidebar. Gsm-weergave in een kader: `compact` op AppShell.
 - Aanmeldscherm: `SignInCard` (aanmelden, account maken en wachtwoord vergeten in één kaart, met controle per veld).
   Voor een eigen opbouw: `AuthLayout` + `AuthCard`.
+  Aanmelden en account maken naast elkaar met een schuivend accentpaneel: `AuthSlider` (eigen formulieren via `signIn`/`signUp`).
 - Bevestigen of betalen: `SlideToConfirm` (schuif om te bevestigen), `PlanCheckout` (abonnement met opgeslagen kaart),
   `HoldToConfirm` (ingedrukt houden).
 - Verwijderen met een rem erop: `HoldToDelete` (pil vult zich terwijl je vasthoudt, met percentage).

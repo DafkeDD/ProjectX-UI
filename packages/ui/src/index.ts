@@ -38,6 +38,7 @@ export * from "./components/alert-dialog";
 export * from "./components/app-shell";
 export * from "./components/area-chart";
 export * from "./components/auth-layout";
+export * from "./components/auth-slider";
 export * from "./components/aspect-ratio";
 export * from "./components/autocomplete";
 export * from "./components/avatar-upload";

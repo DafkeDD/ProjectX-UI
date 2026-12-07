@@ -1884,6 +1884,23 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "auth-slider",
+    name: "AuthSlider",
+    description: "Aanmelden en account maken naast elkaar, met een schuin gekleurd paneel dat over de kaart schuift.",
+    category: "Layout",
+    files: ["auth-slider.tsx", "auth-slider.css"],
+    isNew: true,
+    demos: [
+      { key: "authslider-basic", title: "Schuivend paneel", description: "Klik op Account maken in het paneel. Leeg versturen toont de controle per veld; Google en GitHub tonen een demomelding.", align: "block" },
+    ],
+    props: ["AuthSliderProps", "AuthSliderTexts"],
+    notes: [
+      "Je levert zelf de twee formulieren via signIn en signUp (bv. met Field, Input en Button); AuthSlider regelt het schuiven.",
+      "mode (signin, signup) werkt controlled of uncontrolled. Na het wisselen krijgt het eerste veld van het geopende formulier de focus; het bedekte formulier is inert.",
+      "Het paneel gebruikt het accent van het thema, zonder verloop of glans. Onder 620 px breed wordt het een band bovenaan en staat alleen het actieve formulier eronder (container query).",
+    ],
+  },
+  {
     slug: "auth-layout",
     name: "AuthLayout",
     description: "Aanmeldscherm: merkpaneel, kaart, scheiding en SSO-knoppen.",

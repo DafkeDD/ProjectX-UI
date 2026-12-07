@@ -673,6 +673,43 @@ test.describe("Sidebar-stijlen", () => {
   }
 });
 
+test.describe("AuthSlider", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`het paneel schuift over de kaart en bedekt het andere formulier (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/auth-slider");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage [data-mode]").first();
+      await kaart.evaluate((e) => e.scrollIntoView({ block: "center" }));
+      const titel = kaart.getByRole("heading", { name: "Nieuw hier?" });
+      const vak = (await kaart.boundingBox())!;
+      await expect.poll(async () => (await titel.boundingBox())!.x).toBeGreaterThan(vak.x + vak.width / 2);
+      // Leeg versturen toont de controle per veld.
+      await kaart.getByRole("button", { name: "Aanmelden" }).last().click();
+      await expect(kaart.getByText("Dit veld is verplicht")).toHaveCount(2);
+
+      await kaart.getByRole("button", { name: /Account maken/ }).first().click();
+      await expect(kaart).toHaveAttribute("data-mode", "signup");
+      const welkom = kaart.getByRole("heading", { name: "Welkom terug" });
+      await expect.poll(async () => (await welkom.boundingBox())!.x + (await welkom.boundingBox())!.width).toBeLessThan(vak.x + vak.width / 2);
+      const naam = kaart.getByRole("textbox", { name: "Volledige naam" });
+      await expect(naam).toBeFocused();
+      // Het nieuwe formulier ligt volledig vrij: het paneel overlapt het eerste veld niet.
+      const vrij = () => kaart.evaluate((e) => {
+        let p: HTMLElement | null = [...e.querySelectorAll("h3")].find((h) => h.textContent === "Welkom terug") ?? null;
+        while (p && getComputedStyle(p).position !== "absolute") p = p.parentElement;
+        const veld = [...e.querySelectorAll("input")].find((i) => i.getAttribute("name") === "naam")!;
+        return veld.getBoundingClientRect().left - p!.getBoundingClientRect().right;
+      });
+      await expect.poll(vrij, { message: "het paneel bedekt het eerste veld niet" }).toBeGreaterThanOrEqual(-1);
+      await page.keyboard.press("Shift+Tab");
+      // Terug tabben slaat het bedekte (inerte) aanmeldformulier over.
+      expect(await page.evaluate(() => Boolean(document.activeElement?.closest('[data-side="signin"]')))).toBe(false);
+    });
+  }
+});
+
 test.describe("TabDock", () => {
   for (const style of ["css", "tailwind"] as const) {
     test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {

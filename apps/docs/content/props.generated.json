@@ -632,6 +632,113 @@
       }
     ]
   },
+  "AuthSliderTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "signInPanelTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Paneel naast het aanmeldformulier."
+      },
+      {
+        "name": "signInPanelText",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "toSignUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Knop in het paneel die naar \"account maken\" schuift."
+      },
+      {
+        "name": "signUpPanelTitle",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Paneel naast het formulier \"account maken\"."
+      },
+      {
+        "name": "signUpPanelText",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "toSignIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Knop in het paneel die terug naar aanmelden schuift."
+      },
+      {
+        "name": "signInLabel",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "signUpLabel",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "AuthSliderProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": ""
+      },
+      {
+        "name": "defaultMode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": "",
+        "default": "\"signin\""
+      },
+      {
+        "name": "onModeChange",
+        "required": false,
+        "type": "(mode: AuthSliderMode) => void",
+        "description": ""
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Het aanmeldformulier (links)."
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Het formulier om een account te maken (rechts)."
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Klein label bovenaan het paneel, bv. \"Toegang · 01\"."
+      },
+      {
+        "name": "panelFooter",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Regel onderaan het paneel, bv. \"Versleutelde sessie · SSO\"."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<AuthSliderTexts>",
+        "description": ""
+      }
+    ]
+  },
   "AutocompleteOption": {
     "extends": "",
     "props": [
