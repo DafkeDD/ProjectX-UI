@@ -458,7 +458,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "Een selectiekolom maak je met een gewone Checkbox in de eerste cel — zo blijft de logica bij jou.",
       "stack maakt de tabel gsm-vriendelijk: op een plek van 560px of smaller wordt elke rij een kaartje met de cellen onder elkaar. Geef elke TableCell een label met de kolomnaam; de cel zonder label wordt de titel van het kaartje. De kolomkoppen (en dus het sorteren) zijn dan verborgen: bied op gsm eventueel een aparte sorteerkeuze aan.",
     ],
-    isUpdated: true,
   },
   {
     slug: "dialog",
@@ -528,6 +527,7 @@ export const COMPONENTS: ComponentEntry[] = [
     files: ["tooltip.tsx", "tooltip.css"],
     demos: [{ key: "tooltip-basic", title: "Vier zijden" }],
     props: ["TooltipProps"],
+    isUpdated: true,
   },
   {
     slug: "dropdown-menu",
@@ -928,7 +928,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Slaapfasen door de nacht: wakker, REM, licht en diep op vier rijen, met tegels per fase en de nacht als één balk.",
     category: "Data",
     files: ["sleep-chart.tsx", "sleep-chart.css"],
-    isNew: true,
     demos: [
       { key: "sleepchart-basic", title: "Een volledige nacht", description: "Beweeg over een blok voor de tijd en de duur.", align: "center" },
       { key: "sleepchart-compact", title: "Compact en eigen namen", description: "Zonder tegels, lagere grafiek en Engelse namen via labels.", align: "center" },
@@ -946,7 +945,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Concentrische voortgangsringen zoals in een gezondheidsapp: bewegen, sporten, stappen. Boven het doel loopt een tweede ronde.",
     category: "Data",
     files: ["activity-rings.tsx", "activity-rings.css"],
-    isNew: true,
     demos: [
       { key: "activityrings-basic", title: "Drie ringen met legende", description: "Sporten zit boven het doel: de ring loopt een tweede ronde.", align: "center" },
       { key: "activityrings-sizes", title: "Klein en zonder legende", description: "Voor tegels en lijsten; ook één ring met een getal in het midden.", align: "center" },
@@ -1285,6 +1283,7 @@ export const COMPONENTS: ComponentEntry[] = [
       "De balk verschijnt pas na het monteren, zodat hij niet flitst bij iemand die allang gekozen heeft.",
       "Werkt de opslag niet (privémodus), dan geldt de keuze gewoon voor dit bezoek — het component valt niet om.",
     ],
+    isUpdated: true,
   },
   {
     slug: "signature",
@@ -1810,7 +1809,7 @@ export const COMPONENTS: ComponentEntry[] = [
     dependsOn: ["button"],
     demos: [
       { key: "fab-basic", title: "Knop en waaier", description: "Links een gewone Fab, rechts een SpeedDial die openklapt.", align: "block" },
-      { key: "fab-radial", title: "Radiaal actiemenu", description: "layout=\"radial\": de acties waaieren rondom de knop open; het label verschijnt bij hover of focus.", align: "block", isNew: true },
+      { key: "fab-radial", title: "Radiaal actiemenu", description: "layout=\"radial\": de acties waaieren rondom de knop open; het label verschijnt bij hover of focus.", align: "block" },
     ],
     props: ["FabProps", "SpeedDialProps", "SpeedDialActionProps"],
     notes: [
@@ -1904,7 +1903,6 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Layout",
     files: ["sign-in-card.tsx", "sign-in-card.css"],
     dependsOn: ["field", "input", "checkbox", "segmented"],
-    isNew: true,
     demos: [
       { key: "signin-basic", title: "Aanmelden en account maken", description: "Wissel tussen de tabs, typ je naam bij Account maken of klik op Wachtwoord vergeten.", align: "block" },
       { key: "signin-error", title: "Foutmelding van de server", description: "onSignIn geeft een tekst terug; die verschijnt onder het formulier. Leeg versturen toont de controle per veld.", align: "block" },
@@ -1972,7 +1970,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Rond vergrootglas dat openschuift tot een zoekveld; een chip telt de treffers en Enter bevestigt \"3 gevonden\".",
     category: "Formulieren",
     files: ["live-search.tsx", "live-search.css"],
-    isNew: true,
     demos: [{ key: "livesearch-basic", title: "Zoeken in een lijst", description: "Klik op het vergrootglas en typ bv. \"glas\"; Enter bevestigt.", align: "center" }],
     props: ["LiveSearchProps"],
     notes: [
@@ -1987,7 +1984,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Brede volumebalk: sleep over de hele pil, klik op het icoon om te dempen. Op 100 % rekt de balk even uit.",
     category: "Formulieren",
     files: ["volume-control.tsx", "volume-control.css"],
-    isNew: true,
     demos: [{ key: "volume-basic", title: "Volume en tonen", description: "Sleep, gebruik de pijltjestoetsen of klik op het luidsprekertje.", align: "center" }],
     props: ["VolumeControlProps"],
     notes: [
@@ -2128,7 +2124,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Grote schakelaar tussen licht en donker: de zon op een warme baan, de maan op een nachtbaan met sterren.",
     category: "Layout",
     files: ["theme-switch.tsx", "theme-switch.css"],
-    isNew: true,
     demos: [
       { key: "themeswitch-basic", title: "Gekoppeld aan het thema", description: "Schakelt het echte thema van deze site via useTheme().", align: "center" },
       { key: "themeswitch-caption", title: "Met titel en groot", description: "caption toont een titel boven de schakelaar, size=\"lg\" maakt hem groter.", align: "center" },
@@ -2155,6 +2150,7 @@ export const COMPONENTS: ComponentEntry[] = [
       "Plaats ThemeScript in je head zodat het opgeslagen thema al vóór de eerste paint staat — geen witte flits bij het laden.",
       "De dichtheid staat in één token: --density. Elke hoogte en padding in de library is calc(Npx * var(--density)), dus compact en ruim werken meteen door in alle componenten.",
     ],
+    isUpdated: true,
   },
   {
     slug: "motion-drawer",
@@ -2216,7 +2212,6 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Motion",
     files: ["plan-checkout.tsx", "plan-checkout.css"],
     dependsOn: ["copy-button"],
-    isNew: true,
     demos: [
       { key: "plancheckout-basic", title: "Betalen en ontvangstbewijs", description: "Druk op Betalen; de demo lukt altijd en begint opnieuw met Klaar.", align: "center" },
       { key: "plancheckout-error", title: "Mislukte betaling", description: "onPay geeft false terug: de knop schudt en er verschijnt een melding.", align: "center" },
@@ -2235,7 +2230,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Houd de knop ingedrukt om te verwijderen: hij vult zich met een percentage erboven en eindigt op \"Verwijderd\".",
     category: "Motion",
     files: ["hold-to-delete.tsx", "hold-to-delete.css"],
-    isNew: true,
     demos: [
       { key: "holddelete-basic", title: "Ingedrukt houden", description: "Houd de knop vast met muis, vinger, Enter of spatie. Loslaten voor het einde laat hem teruglopen.", align: "center" },
       { key: "holddelete-tones", title: "Tonen en duur", description: "Amber met 2 s, en accent zonder percentage.", align: "center" },
@@ -2253,7 +2247,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Link of code als pil: klik en hij kopieert, er stijgt een wolkje met de waarde op en de pil wordt \"Gekopieerd\".",
     category: "Motion",
     files: ["copy-pill.tsx", "copy-pill.css"],
-    isNew: true,
     demos: [{ key: "copypill-basic", title: "Link en code kopiëren", description: "Klik op een pil.", align: "center" }],
     props: ["CopyPillProps"],
     notes: [
@@ -2267,7 +2260,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Ronde microfoonknop die openschuift tot een opnamebalk met golf en timer; nog een klik verstuurt \"Verzonden · 0:02\".",
     category: "Motion",
     files: ["voice-note.tsx", "voice-note.css"],
-    isNew: true,
     demos: [{ key: "voicenote-basic", title: "Spraakbericht opnemen", description: "Klik op de microfoon, wacht een paar seconden en klik opnieuw. Escape annuleert.", align: "center" }],
     props: ["VoiceNoteProps"],
     notes: [
@@ -2282,7 +2274,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Deelknop die openbloeit: de opties waaieren in een boog boven de knop uit, daarna \"Gedeeld via …\".",
     category: "Motion",
     files: ["share-bloom.tsx", "share-bloom.css"],
-    isNew: true,
     demos: [{ key: "sharebloom-basic", title: "Delen", description: "Klik op Delen en kies een optie. Escape of Sluiten klapt dicht.", align: "center" }],
     props: ["ShareBloomProps", "ShareBloomOption"],
     notes: [
@@ -2297,7 +2288,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Schuif de knop naar rechts om te bevestigen, zoals \"Schuif om te betalen\". Loslaten voorbij de drempel bevestigt.",
     category: "Motion",
     files: ["slide-to-confirm.tsx", "slide-to-confirm.css"],
-    isNew: true,
     demos: [
       { key: "slideconfirm-basic", title: "Schuif om te betalen", description: "Sleep de knop naar rechts; de demo zet zich na 2,5 s terug.", align: "center" },
       { key: "slideconfirm-tones", title: "Tonen en foutstatus", description: "Rood om te verwijderen; de blauwe mislukt altijd.", align: "center" },
@@ -2316,7 +2306,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "\"In het mandje\" wordt een stepper met − en + en het totaal; even niets doen en hij klapt dicht tot \"3 in je mandje\".",
     category: "Motion",
     files: ["cart-stepper.tsx", "cart-stepper.css"],
-    isNew: true,
     demos: [
       { key: "cartstepper-basic", title: "Mandje met totaal", description: "Klik, tel op en wacht even: de stepper klapt dicht.", align: "center" },
       { key: "cartstepper-tones", title: "Tonen en zonder prijs", description: "Accent, groen en neutraal; de laatste zonder prijs en zonder dichtklappen.", align: "center" },
@@ -2530,7 +2519,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "highlightLines licht regels op, lineNumbers zet er nummers bij en wrap breekt lange regels af.",
       "De kopieerknop heet standaard \"Code kopiëren\" en daarna \"Gekopieerd\". Op een site in een andere taal geef je copyLabel en copiedLabel mee, bv. copyLabel=\"Copy code\".",
     ],
-    isUpdated: true,
   },
   {
     slug: "markdown",
@@ -2554,7 +2542,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "Externe links openen in een nieuw tabblad (externalNewTab={false} zet dat uit). Een afbeelding met titel, ![alt](pad \"Titel\"), wordt een figuur met onderschrift.",
       "Veilig: ruwe HTML wordt gewone tekst en javascript:-links krijgen geen href. Met resolveUrl zet je relatieve paden om.",
     ],
-    isNew: true,
   },
   {
     slug: "navigation-menu",
