@@ -7,7 +7,7 @@ It works like shadcn/ui — same composition, same copy-paste approach — but *
 of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `packages/ui/src`.
 
 ```
-186 components · 4 languages · 6 themes · 3 densities · 0 UI dependencies in the core
+187 components · 4 languages · 6 themes · 3 densities · 0 UI dependencies in the core
 ```
 
 | Category | Count | For |
@@ -16,7 +16,7 @@ of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `pac
 | Forms | 32 | Input, Select, Combobox, LiveSearch, Toggle, Rating, Fieldset, RichEditor … |
 | Overlays | 14 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
 | Data | 34 | Table, Chart, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
-| Navigation | 17 | Tabs, Sidebar, BottomNav, Menubar, Fab, Collapsible, FilterPanel … |
+| Navigation | 18 | Tabs, Sidebar, BottomNav, TabDock, Menubar, Fab, Collapsible, FilterPanel … |
 | Dates & scheduling | 9 | Calendar, WeekSchedule, ResourceColumns, Swimlanes … |
 | Layout | 20 | AppShell, SignInCard, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
 | Feedback | 6 | Alert, EmptyState, Indicator, Confetti, PulseDot |
@@ -54,7 +54,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 The library
 │  │  └─ src/
-│  │     ├─ components/   163 components (.tsx + .css per component)
+│  │     ├─ components/   164 components (.tsx + .css per component)
 │  │     ├─ motion/       23 components behind @projectx/ui/motion (optional)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positioning, dates
 │  │     ├─ icons/        in-house icon set (one path per glyph)
@@ -268,7 +268,7 @@ Every component page on the docs site has two switches: **React / HTML** and
 **Basics** — Button, Badge, Chip, Avatar, Card, Text, Separator, Kbd, Skeleton, Spinner, CopyButton, Icon
 **Forms** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, FileDrop, RichEditor, Composer, VoiceButton, VolumeControl, AvatarUpload, SwatchPicker
 **Overlays** — Dialog, AlertDialog (+ useConfirm), Drawer, Popover, HoverCard, DropdownMenu, ContextMenu, Tooltip, Command, Toast, ModalProvider (imperative)
-**Navigation** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, Fab (+ SpeedDial), FilterPanel
+**Navigation** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, TabDock, Fab (+ SpeedDial), FilterPanel
 **Dates & scheduling** — Calendar, DatePicker, DateRangePicker, TimeField, TimeRangeField, PeriodNav
 **Calendar views** — WeekSchedule (time grid), ResourceColumns, Swimlanes, TimeSlotList — one data model
 **Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), SleepChart, ActivityRings, Progress

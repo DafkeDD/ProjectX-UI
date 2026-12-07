@@ -613,3 +613,25 @@ test.describe("Zijbalken klappen in", () => {
     });
   }
 });
+
+test.describe("TabDock", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/tab-dock");
+      await wachtOpPagina(page);
+      const balk = page.getByRole("navigation", { name: "Menu pill" });
+      await balk.scrollIntoViewIfNeeded();
+      const indicator = balk.locator("[aria-hidden='true']").first();
+      const voor = (await indicator.boundingBox())!.x;
+      await balk.getByRole("button", { name: /Profiel/ }).click();
+      await expect(balk.getByRole("button", { name: /Profiel/ })).toHaveAttribute("aria-current", "page");
+      await expect.poll(async () => (await indicator.boundingBox())!.x).toBeGreaterThan(voor + 100);
+      // De opgetilde middenknop steekt boven de balk uit.
+      const midden = page.getByRole("navigation", { name: "Menu plain" });
+      const knop = (await midden.getByRole("button", { name: "Maken" }).boundingBox())!;
+      expect(knop.y).toBeLessThan((await midden.boundingBox())!.y);
+    });
+  }
+});

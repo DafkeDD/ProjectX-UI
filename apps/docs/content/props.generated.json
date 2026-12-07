@@ -12128,6 +12128,78 @@
       }
     ]
   },
+  "TabDockProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "TabDockVariant",
+        "description": "Hoe het actieve item eruit springt: \"pill\" — een pil schuift mee naar het actieve item; \"lift\" — het icoon stuitert in een bol boven de balk uit; \"notch\" — de rand bolt op boven het actieve item; \"spotlight\" — een lichtbundel valt van de bovenrand op het item; \"plain\" — alleen de kleur verandert.",
+        "default": "\"pill\""
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "TabDockItemProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\">",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "React.ReactNode | true",
+        "description": "Telling of stip op het icoon; `true` toont een stip."
+      }
+    ]
+  },
+  "TabDockActionProps": {
+    "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor schermlezers, bv. \"Nieuw bericht\".",
+        "default": "\"Navigatie\""
+      }
+    ]
+  },
   "TableProps": {
     "extends": "React.TableHTMLAttributes<HTMLTableElement>",
     "props": [

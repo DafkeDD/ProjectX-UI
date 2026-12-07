@@ -1602,6 +1602,24 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "tab-dock",
+    name: "TabDock",
+    description: "Zwevende onderbalk met icoon en label; de aanduiding schuift mee, in vijf stijlen.",
+    category: "Navigatie",
+    files: ["tab-dock.tsx", "tab-dock.css"],
+    demos: [
+      { key: "tabdock-styles", title: "Vijf stijlen", description: "pill, lift, notch, spotlight en plain met een opgetilde middenknop. Klik de items aan.", align: "block" },
+    ],
+    props: ["TabDockProps", "TabDockItemProps", "TabDockActionProps"],
+    notes: [
+      "De aanduiding meet het actieve item en schuift erheen; bij een andere breedte meet hij opnieuw.",
+      "TabDockAction is een ronde hoofdknop die boven het midden uitsteekt, bv. Maken of Nieuw. Hij hoort niet bij de tabs, dus geef hem een eigen label.",
+      "Pijltjes links en rechts lopen door de items; het actieve item heeft aria-current=\"page\".",
+      "Voor een vaste balk over de hele breedte onderaan op gsm: BottomNav.",
+    ],
+    isNew: true,
+  },
+  {
     slug: "page-transition",
     name: "PageTransition",
     description: "Nieuwe inhoud komt binnen met een korte vervaging, zoals bij een paginawissel.",

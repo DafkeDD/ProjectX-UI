@@ -206,6 +206,7 @@ import SwimlanesBasic from "./swimlanes-basic";
 import SwipeactionsBasic from "./swipeactions-basic";
 import SwipetodeleteBasic from "./swipetodelete-basic";
 import SwitchBasic from "./switch-basic";
+import TabdockStyles from "./tabdock-styles";
 import TableBasic from "./table-basic";
 import TabsBasic from "./tabs-basic";
 import TagsinputBasic from "./tagsinput-basic";
@@ -443,6 +444,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "swipeactions-basic": SwipeactionsBasic,
   "swipetodelete-basic": SwipetodeleteBasic,
   "switch-basic": SwitchBasic,
+  "tabdock-styles": TabdockStyles,
   "table-basic": TableBasic,
   "tabs-basic": TabsBasic,
   "tagsinput-basic": TagsinputBasic,
