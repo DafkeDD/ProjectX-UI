@@ -290,6 +290,8 @@
 }
 @keyframes lui-pagetr-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lui-pagetr-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes lui-pattern-schud { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes lui-pattern-pop { 50% { transform: scale(1.2); } }
 @keyframes lui-plancheck-spin { to { transform: rotate(360deg); } }
 @keyframes lui-plancheck-drift {
   from { background-position: 0 0, 0 0, 0 0, 0 0; filter: blur(18px) hue-rotate(0deg); }
@@ -311,6 +313,7 @@
 }
 @keyframes lui-progress-sheen { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
 @keyframes lui-progress-ring { from { stroke-dashoffset: var(--lui-circ); } }
+@keyframes lui-ptr-spin { to { transform: rotate(360deg); } }
 @keyframes lui-pulse {
   0% { opacity: .55; transform: scale(1); }
   70% { opacity: 0; transform: scale(2.4); }
@@ -375,6 +378,10 @@
 }
 @keyframes lui-tour-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lui-tracker-in { from { transform: scaleY(.2); opacity: 0; } }
+@keyframes lui-typing-hop { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes lui-typing-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-undo-tel { to { stroke-dashoffset: 1; } }
+@keyframes lui-undo-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
 @keyframes lui-verify-spin { to { transform: rotate(360deg); } }
 @keyframes lui-verify-pop { 0% { transform: scale(.6); } 70% { transform: scale(1.1); } 100% { transform: none; } }
 @keyframes lui-verify-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

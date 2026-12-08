@@ -819,6 +819,80 @@ test.describe("Micro-interacties", () => {
       expect(schuin).toBeGreaterThan(2);
       await expect.poll(() => wortel.evaluate((e) => (e as HTMLElement).style.getPropertyValue("--lui-vs-tilt"))).toBe("0deg");
     });
+
+    test(`deel 2: trekken, sorteren, patroon en typballon (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/pull-to-refresh");
+      await wachtOpPagina(page);
+      const eerste = page.getByText("Nieuwe reactie op je ontwerp").first();
+      await eerste.scrollIntoViewIfNeeded();
+      const b = (await eerste.boundingBox())!;
+      await page.mouse.move(b.x + 40, b.y + 10);
+      await page.mouse.down();
+      await page.mouse.move(b.x + 40, b.y + 80, { steps: 6 });
+      await page.mouse.move(b.x + 40, b.y + 180, { steps: 6 });
+      // De lijst zakt mee met de vinger.
+      expect((await eerste.boundingBox())!.y).toBeGreaterThan(b.y + 40);
+      await page.mouse.up();
+      await expect(page.getByText("Nieuw bericht 1").first()).toBeVisible();
+
+      await page.goto("/docs/componenten/sortable-list");
+      await wachtOpPagina(page);
+      const lijst = page.getByRole("list", { name: "Taken" }).first();
+      await lijst.scrollIntoViewIfNeeded();
+      const greep = lijst.getByRole("button", { name: "Ontwerp nakijken verplaatsen" });
+      const g = (await greep.boundingBox())!;
+      const rij = (await lijst.getByRole("listitem").nth(1).boundingBox())!.y - (await lijst.getByRole("listitem").first().boundingBox())!.y;
+      await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2 + rij * 2.2, { steps: 10 });
+      await page.mouse.up();
+      await expect(lijst.getByRole("listitem")).toHaveText(["Teksten vertalendi", "Release voorbereidenwo", "Ontwerp nakijkenma", "Klant terugbellendo", "Facturen versturenvr"]);
+      // Met het toetsenbord terug naar boven.
+      await lijst.getByRole("button", { name: "Ontwerp nakijken verplaatsen" }).focus();
+      await page.keyboard.press("Space");
+      await page.keyboard.press("ArrowUp");
+      await page.keyboard.press("ArrowUp");
+      await page.keyboard.press("Space");
+      await expect(lijst.getByRole("listitem").first()).toHaveText("Ontwerp nakijkenma");
+
+      await page.goto("/docs/componenten/pattern-lock");
+      await wachtOpPagina(page);
+      const slot = page.getByRole("group", { name: "Ontgrendelpatroon" }).first();
+      await slot.scrollIntoViewIfNeeded();
+      const punt = async (n: number) => {
+        const r = (await slot.getByRole("button", { name: `Punt ${n}` }).boundingBox())!;
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      };
+      const veeg = async (punten: number[]) => {
+        const start = await punt(punten[0]);
+        await page.mouse.move(start.x, start.y);
+        await page.mouse.down();
+        for (const n of punten.slice(1)) {
+          const q = await punt(n);
+          await page.mouse.move(q.x, q.y, { steps: 6 });
+        }
+        await page.mouse.up();
+      };
+      await veeg([1, 2, 3, 6]);
+      await expect(slot).toHaveAttribute("data-state", "error");
+      await expect(slot).toHaveAttribute("data-state", "idle");
+      await veeg([1, 4, 7, 8, 9]);
+      await expect(slot).toHaveAttribute("data-state", "success");
+
+      await page.goto("/docs/componenten/typing-bubble");
+      await wachtOpPagina(page);
+      await expect(page.getByRole("img", { name: "Aan het typen…" }).first()).toBeVisible();
+      const antwoord = page.getByText(/Over 5 minuten/).first();
+      await expect(antwoord).toBeVisible();
+      // De ballon rekt uit tot het hele bericht erin past.
+      await expect.poll(async () => {
+        const ballon = antwoord.locator("xpath=..");
+        return (await ballon.boundingBox())!.width - (await antwoord.boundingBox())!.width;
+      }).toBeGreaterThanOrEqual(-1);
+    });
   }
 });
 

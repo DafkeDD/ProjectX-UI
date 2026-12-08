@@ -7,7 +7,7 @@ Werkt zoals shadcn/ui — dezelfde compositie, dezelfde copy-paste-aanpak — ma
 code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/src`.
 
 ```
-196 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
+201 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
 ```
 
 | Categorie | Aantal | Waarvoor |
@@ -20,7 +20,7 @@ code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/
 | Datum & planning | 10 | Calendar, DatePriceStrip, WeekSchedule, ResourceColumns, Swimlanes … |
 | Layout | 21 | AppShell, SignInCard, AuthSlider, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
 | Feedback | 6 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 34 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … meestal achter het optionele `@projectx/ui/motion` |
+| Motion | 39 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … meestal achter het optionele `@projectx/ui/motion` |
 | AI | 4 | PromptInput, StreamingText, ToolCall, Citations |
 | eID | 4 | EidStatus, EidCard, EidPinDialog, EidReaderPicker (Belgische eID) |
 
@@ -54,7 +54,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 De library
 │  │  └─ src/
-│  │     ├─ components/   173 componenten (.tsx + .css per component)
+│  │     ├─ components/   178 componenten (.tsx + .css per component)
 │  │     ├─ motion/       23 componenten achter @projectx/ui/motion (optioneel)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positionering, datums
 │  │     ├─ icons/        eigen icon set (één path per glyph)

@@ -47,7 +47,9 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 - Kaart met vluchtroutes of bestemmingen: `DotMap` (stippenwereldkaart, pure SVG). Dag kiezen met prijs per dag: `DatePriceStrip`.
   Volledig reisdashboard als voorbeeld: Voorbeelden → Reisdashboard.
 - Kleine micro-interacties: `NotificationBell` (bel die rinkelt), `LiquidTabs` (druppeltabs), `DynamicIsland` (pil die openklapt),
-  `VelocitySlider` (wolkje helt mee), `ReactionPicker` (emoji-reacties).
+  `VelocitySlider` (wolkje helt mee), `ReactionPicker` (emoji-reacties), `PullToRefresh` (trekken om te verversen),
+  `UndoCountdown` (verwijderen met bedenktijd), `SortableList` (rijen slepen), `PatternLock` (ontgrendelpatroon),
+  `TypingBubble` (puntjes die uitrekken tot bericht).
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.

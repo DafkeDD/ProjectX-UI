@@ -35,7 +35,10 @@
 @import "../components/floating-tab-bar.css";
 @import "../components/liquid-tabs.css";
 @import "../components/notification-bell.css";
+@import "../components/pattern-lock.css";
+@import "../components/pull-to-refresh.css";
 @import "../components/reaction-picker.css";
+@import "../components/sortable-list.css";
 @import "../components/tab-dock.css";
 @import "../components/markdown.css";
 @import "../components/page-transition.css";
@@ -109,6 +112,8 @@
 @import "../components/navigation-menu.css";
 @import "../components/number-field.css";
 @import "../components/otp-input.css";
+@import "../components/typing-bubble.css";
+@import "../components/undo-countdown.css";
 @import "../components/velocity-slider.css";
 @import "../components/verify-code.css";
 @import "../components/pagination.css";

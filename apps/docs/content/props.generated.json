@@ -8674,6 +8674,77 @@
       }
     ]
   },
+  "PatternLockTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "dot",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "done",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "clear",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "tooShort",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "success",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "error",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "PatternLockProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "onComplete",
+        "required": false,
+        "type": "(pattern: number[]) => boolean | void | Promise<boolean | void>",
+        "description": "Krijgt de punten (0–8, rij per rij) en zegt of het patroon juist is. Mag een belofte teruggeven."
+      },
+      {
+        "name": "minLength",
+        "required": false,
+        "type": "number",
+        "description": "Minimum aantal punten.",
+        "default": "4"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PatternLockTexts>",
+        "description": "Teksten; {n} wordt het nummer van het punt, {min} het minimum."
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
   "PeriodNavProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -9391,6 +9462,38 @@
         "type": "string",
         "description": "",
         "default": "\"Bericht\""
+      }
+    ]
+  },
+  "PullToRefreshProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "onRefresh",
+        "required": true,
+        "type": "() => void | Promise<unknown>",
+        "description": "Wordt aangeroepen na ver genoeg trekken; zolang de belofte loopt, draait het rondje."
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Hoe ver (px) je moet trekken voor een verversing.",
+        "default": "64"
+      },
+      {
+        "name": "refreshLabel",
+        "required": false,
+        "type": "string",
+        "description": "Tekst voor schermlezers en de knop die alleen met het toetsenbord verschijnt.",
+        "default": "\"Verversen\""
+      },
+      {
+        "name": "refreshingLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Bezig met verversen…\""
       }
     ]
   },
@@ -12001,6 +12104,101 @@
       }
     ]
   },
+  "SortableItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Sorteerbare lijst\""
+      },
+      {
+        "name": "meta",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine tekst rechts, bv. een datum."
+      }
+    ]
+  },
+  "SortableListProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLUListElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "items",
+        "required": false,
+        "type": "SortableItem[]",
+        "description": ""
+      },
+      {
+        "name": "defaultItems",
+        "required": false,
+        "type": "SortableItem[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "onItemsChange",
+        "required": false,
+        "type": "(items: SortableItem[]) => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<SortableListTexts>",
+        "description": "Teksten voor schermlezers. {label}, {pos} en {total} worden ingevuld."
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "SortableListTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "handle",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "lifted",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "moved",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "dropped",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "cancelled",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
   "SpinnerProps": {
     "extends": "React.SVGProps<SVGSVGElement>",
     "props": [
@@ -14419,6 +14617,89 @@
         "required": false,
         "type": "(value: string) => void",
         "description": ""
+      }
+    ]
+  },
+  "TypingBubbleProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "typing",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont drie springende puntjes in plaats van het bericht.",
+        "default": "false"
+      },
+      {
+        "name": "side",
+        "required": false,
+        "type": "\"me\" | \"them\"",
+        "description": "Eigen bericht (rechts, accentkleur) of van de ander (links).",
+        "default": "\"them\""
+      },
+      {
+        "name": "typingLabel",
+        "required": false,
+        "type": "string",
+        "description": "Tekst voor schermlezers terwijl er getypt wordt.",
+        "default": "\"Aan het typen…\""
+      }
+    ]
+  },
+  "UndoCountdownProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Wat er verwijderd wordt, bv. \"Report.pdf\"."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "duration",
+        "required": false,
+        "type": "number",
+        "description": "Seconden om ongedaan te maken.",
+        "default": "5"
+      },
+      {
+        "name": "onDelete",
+        "required": false,
+        "type": "() => void",
+        "description": "Na het aftellen: nu echt verwijderen."
+      },
+      {
+        "name": "onUndo",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "deleteLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Verwijderen\""
+      },
+      {
+        "name": "deletedLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Verwijderd\""
+      },
+      {
+        "name": "undoLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Ongedaan maken\""
       }
     ]
   },

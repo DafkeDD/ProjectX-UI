@@ -153,6 +153,7 @@ import OtpverificationOrbit from "./otpverification-orbit";
 import OtpverificationVerify from "./otpverification-verify";
 import PagetransitionBasic from "./pagetransition-basic";
 import PaginationBasic from "./pagination-basic";
+import PatternlockBasic from "./patternlock-basic";
 import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
 import PeriodnavBasic from "./periodnav-basic";
@@ -163,6 +164,7 @@ import PopoverBasic from "./popover-basic";
 import ProgressBasic from "./progress-basic";
 import PromptinputBasic from "./promptinput-basic";
 import PublishbuttonBasic from "./publishbutton-basic";
+import PulltorefreshBasic from "./pulltorefresh-basic";
 import PulsedotBasic from "./pulsedot-basic";
 import QrBasic from "./qr-basic";
 import RadarchartBasic from "./radarchart-basic";
@@ -206,6 +208,7 @@ import SleepchartCompact from "./sleepchart-compact";
 import SlideconfirmBasic from "./slideconfirm-basic";
 import SlideconfirmTones from "./slideconfirm-tones";
 import SliderBasic from "./slider-basic";
+import SortableBasic from "./sortable-basic";
 import SpinnerBasic from "./spinner-basic";
 import SplitbuttonBasic from "./splitbutton-basic";
 import StatBasic from "./stat-basic";
@@ -239,6 +242,8 @@ import TooltipBasic from "./tooltip-basic";
 import TourBasic from "./tour-basic";
 import TrackerBasic from "./tracker-basic";
 import TreeBasic from "./tree-basic";
+import TypingbubbleBasic from "./typingbubble-basic";
+import UndoBasic from "./undo-basic";
 import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
 import VelocitysliderBasic from "./velocityslider-basic";
@@ -405,6 +410,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "otpverification-verify": OtpverificationVerify,
   "pagetransition-basic": PagetransitionBasic,
   "pagination-basic": PaginationBasic,
+  "patternlock-basic": PatternlockBasic,
   "paymentcheckout-basic": PaymentcheckoutBasic,
   "paymentcheckout-real": PaymentcheckoutReal,
   "periodnav-basic": PeriodnavBasic,
@@ -415,6 +421,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "progress-basic": ProgressBasic,
   "promptinput-basic": PromptinputBasic,
   "publishbutton-basic": PublishbuttonBasic,
+  "pulltorefresh-basic": PulltorefreshBasic,
   "pulsedot-basic": PulsedotBasic,
   "qr-basic": QrBasic,
   "radarchart-basic": RadarchartBasic,
@@ -458,6 +465,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "slideconfirm-basic": SlideconfirmBasic,
   "slideconfirm-tones": SlideconfirmTones,
   "slider-basic": SliderBasic,
+  "sortable-basic": SortableBasic,
   "spinner-basic": SpinnerBasic,
   "splitbutton-basic": SplitbuttonBasic,
   "stat-basic": StatBasic,
@@ -491,6 +499,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "tour-basic": TourBasic,
   "tracker-basic": TrackerBasic,
   "tree-basic": TreeBasic,
+  "typingbubble-basic": TypingbubbleBasic,
+  "undo-basic": UndoBasic,
   "uploadbutton-basic": UploadbuttonBasic,
   "uploadbutton-real": UploadbuttonReal,
   "velocityslider-basic": VelocitysliderBasic,
