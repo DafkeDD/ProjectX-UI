@@ -2,7 +2,7 @@
   "name": "pattern-lock",
   "title": "PatternLock",
   "description": "Ontgrendel met een patroon: veeg over de 3×3 punten, groen bij juist en rood schudden bij fout.",
-  "category": "Formulieren",
+  "category": "Motion",
   "dependencies": [],
   "requires": [],
   "files": [

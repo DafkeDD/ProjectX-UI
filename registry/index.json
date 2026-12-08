@@ -2267,7 +2267,7 @@
       "name": "notification-bell",
       "title": "NotificationBell",
       "description": "Belknop met teller: bij een nieuwe melding slingert de bel en springt het bolletje op.",
-      "category": "Feedback",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2280,7 +2280,7 @@
       "name": "liquid-tabs",
       "title": "LiquidTabs",
       "description": "Iconentabs met een bolletje dat als een druppel naar het gekozen item vloeit.",
-      "category": "Navigatie",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2293,7 +2293,7 @@
       "name": "dynamic-island",
       "title": "DynamicIsland",
       "description": "Donkere pil die openklapt tot een kaartje met hoes, titel en een actie, zoals wat er nu speelt.",
-      "category": "Feedback",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2306,7 +2306,7 @@
       "name": "velocity-slider",
       "title": "VelocitySlider",
       "description": "Schuifregelaar met een wolkje dat meehelt met hoe snel je sleept en daarna terugveert.",
-      "category": "Formulieren",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2319,7 +2319,7 @@
       "name": "reaction-picker",
       "title": "ReactionPicker",
       "description": "Reageer op een bericht: een lade met emoji springt open en je keuze wordt een chip met teller.",
-      "category": "Formulieren",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2332,7 +2332,7 @@
       "name": "pull-to-refresh",
       "title": "PullToRefresh",
       "description": "Trek een lijst naar beneden: een rondje vult zich en voorbij de drempel ververst hij.",
-      "category": "Layout",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2345,7 +2345,7 @@
       "name": "undo-countdown",
       "title": "UndoCountdown",
       "description": "Verwijderen met een aftelring: binnen enkele seconden kun je het nog ongedaan maken.",
-      "category": "Feedback",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2358,7 +2358,7 @@
       "name": "sortable-list",
       "title": "SortableList",
       "description": "Sleep rijen aan het greepje naar een nieuwe plek; de andere rijen schuiven vloeiend opzij.",
-      "category": "Data",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2371,7 +2371,7 @@
       "name": "pattern-lock",
       "title": "PatternLock",
       "description": "Ontgrendel met een patroon: veeg over de 3×3 punten, groen bij juist en rood schudden bij fout.",
-      "category": "Formulieren",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2384,7 +2384,7 @@
       "name": "typing-bubble",
       "title": "TypingBubble",
       "description": "Chatballon die eerst puntjes toont en dan vloeiend uitrekt tot het echte bericht.",
-      "category": "Data",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2397,7 +2397,7 @@
       "name": "tilt-card",
       "title": "TiltCard",
       "description": "Kaart die in 3D meekantelt met de muis en daarna terugveert, zonder glans.",
-      "category": "Basis",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2410,7 +2410,7 @@
       "name": "long-press-menu",
       "title": "LongPressMenu",
       "description": "Hou een tegel ingedrukt: een rand vult zich en een menu met acties springt open.",
-      "category": "Overlays",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2423,7 +2423,7 @@
       "name": "battery-charge",
       "title": "BatteryCharge",
       "description": "Batterij die zich vult tot de waarde, met een meelopende teller en een bliksem tijdens het laden.",
-      "category": "Data",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2436,7 +2436,7 @@
       "name": "streak-counter",
       "title": "StreakCounter",
       "description": "Vlammetje met het aantal dagen op rij; bij een nieuwe dag springt de vlam op en rolt het getal.",
-      "category": "Data",
+      "category": "Motion",
       "dependencies": [],
       "requires": [],
       "files": [

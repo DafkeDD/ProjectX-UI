@@ -2,7 +2,7 @@
   "name": "battery-charge",
   "title": "BatteryCharge",
   "description": "Batterij die zich vult tot de waarde, met een meelopende teller en een bliksem tijdens het laden.",
-  "category": "Data",
+  "category": "Motion",
   "dependencies": [],
   "requires": [],
   "files": [

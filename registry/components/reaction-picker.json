@@ -2,7 +2,7 @@
   "name": "reaction-picker",
   "title": "ReactionPicker",
   "description": "Reageer op een bericht: een lade met emoji springt open en je keuze wordt een chip met teller.",
-  "category": "Formulieren",
+  "category": "Motion",
   "dependencies": [],
   "requires": [],
   "files": [

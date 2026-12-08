@@ -2,7 +2,7 @@
   "name": "streak-counter",
   "title": "StreakCounter",
   "description": "Vlammetje met het aantal dagen op rij; bij een nieuwe dag springt de vlam op en rolt het getal.",
-  "category": "Data",
+  "category": "Motion",
   "dependencies": [],
   "requires": [],
   "files": [

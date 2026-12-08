@@ -2,7 +2,7 @@
   "name": "tilt-card",
   "title": "TiltCard",
   "description": "Kaart die in 3D meekantelt met de muis en daarna terugveert, zonder glans.",
-  "category": "Basis",
+  "category": "Motion",
   "dependencies": [],
   "requires": [],
   "files": [

@@ -2,7 +2,7 @@
   "name": "velocity-slider",
   "title": "VelocitySlider",
   "description": "Schuifregelaar met een wolkje dat meehelt met hoe snel je sleept en daarna terugveert.",
-  "category": "Formulieren",
+  "category": "Motion",
   "dependencies": [],
   "requires": [],
   "files": [
