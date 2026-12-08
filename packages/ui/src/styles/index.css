@@ -27,11 +27,15 @@
 @import "../components/calendar.css";
 @import "../components/carousel.css";
 @import "../components/card-carousel.css";
+@import "../components/dynamic-island.css";
 @import "../components/glass.css";
 @import "../components/icon-rail.css";
 @import "../components/feature-tile.css";
 @import "../components/chat.css";
 @import "../components/floating-tab-bar.css";
+@import "../components/liquid-tabs.css";
+@import "../components/notification-bell.css";
+@import "../components/reaction-picker.css";
 @import "../components/tab-dock.css";
 @import "../components/markdown.css";
 @import "../components/page-transition.css";
@@ -105,6 +109,7 @@
 @import "../components/navigation-menu.css";
 @import "../components/number-field.css";
 @import "../components/otp-input.css";
+@import "../components/velocity-slider.css";
 @import "../components/verify-code.css";
 @import "../components/pagination.css";
 @import "../components/period-nav.css";

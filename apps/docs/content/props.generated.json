@@ -4724,6 +4724,66 @@
       }
     ]
   },
+  "DynamicIslandProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "expanded",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultExpanded",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onExpandedChange",
+        "required": false,
+        "type": "(expanded: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "art",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Hoes, icoon of avatar links. Ingeklapt wordt het een klein vierkantje."
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "action",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Knop rechts in de uitgeklapte stand, bv. \"volgende nummer\"."
+      },
+      {
+        "name": "activity",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Wat rechts in de ingeklapte pil staat; standaard een bewegend geluidsgolfje."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers van de knop die openklapt."
+      }
+    ]
+  },
   "EditableProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\" | \"onSubmit\">",
     "props": [
@@ -7421,6 +7481,60 @@
       }
     ]
   },
+  "LiquidTabsProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "LiquidTabProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\" | \"children\">",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor schermlezers en als tooltip, bv. \"Ontdekken\".",
+        "default": "\"Navigatie\""
+      }
+    ]
+  },
   "RowListProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -8310,6 +8424,39 @@
         "required": false,
         "type": "React.ReactNode",
         "description": ""
+      }
+    ]
+  },
+  "NotificationBellProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\">",
+    "props": [
+      {
+        "name": "count",
+        "required": false,
+        "type": "number",
+        "description": "Aantal nieuwe meldingen. Stijgt het, dan rinkelt de bel en springt het bolletje op.",
+        "default": "0"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "Hoger dan dit toont \"99+\".",
+        "default": "99"
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers; het aantal komt er vanzelf bij.",
+        "default": "\"Meldingen\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
       }
     ]
   },
@@ -9601,6 +9748,50 @@
         "type": "string",
         "description": "",
         "default": "\"Beoordeling\""
+      }
+    ]
+  },
+  "ReactionPickerProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "options",
+        "required": false,
+        "type": "string[]",
+        "description": "De reacties in het lade, bv. emoji."
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string[]",
+        "description": "Jouw eigen reacties (controlled)."
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string[]) => void",
+        "description": ""
+      },
+      {
+        "name": "counts",
+        "required": false,
+        "type": "Record<string, number>",
+        "description": "Reacties van anderen, per reactie het aantal. Jouw keuze komt er telkens één bij.",
+        "default": "{}"
+      },
+      {
+        "name": "addLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van de knop die het lade opent.",
+        "default": "\"Reactie toevoegen\""
       }
     ]
   },
@@ -14228,6 +14419,76 @@
         "required": false,
         "type": "(value: string) => void",
         "description": ""
+      }
+    ]
+  },
+  "VelocitySliderProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"type\" | \"min\" | \"max\" | \"step\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "50"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: number) => void",
+        "description": ""
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "0"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "100"
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "1"
+      },
+      {
+        "name": "startIcon",
+        "required": false,
+        "type": "React.ReactNode | null",
+        "description": "Icoon links en rechts; `null` verbergt het. Een klik erop zet de waarde op min of max."
+      },
+      {
+        "name": "endIcon",
+        "required": false,
+        "type": "React.ReactNode | null",
+        "description": ""
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "(value: number) => string",
+        "description": "Opmaak van het getal in het wolkje."
+      },
+      {
+        "name": "tilt",
+        "required": false,
+        "type": "number",
+        "description": "Hoe sterk het wolkje meehelt met de snelheid (graden per eenheid per 10 ms).",
+        "default": "1.4"
       }
     ]
   },

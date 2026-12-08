@@ -23,6 +23,7 @@ import AvatarUploadBasic from "./avatar-upload-basic";
 import BadgeTones from "./badge-tones";
 import BadgeUsage from "./badge-usage";
 import BarlistBasic from "./barlist-basic";
+import BellBasic from "./bell-basic";
 import BottomnavBasic from "./bottomnav-basic";
 import BottomnavBubble from "./bottomnav-bubble";
 import BreadcrumbBasic from "./breadcrumb-basic";
@@ -115,12 +116,14 @@ import InputAffix from "./input-affix";
 import InputBasic from "./input-basic";
 import InputgroupBasic from "./inputgroup-basic";
 import InviewBasic from "./inview-basic";
+import IslandBasic from "./island-basic";
 import KanbanBasic from "./kanban-basic";
 import KbdBasic from "./kbd-basic";
 import KeyvalueBasic from "./keyvalue-basic";
 import LabelBasic from "./label-basic";
 import LayoutBasic from "./layout-basic";
 import LightboxBasic from "./lightbox-basic";
+import LiquidtabsBasic from "./liquidtabs-basic";
 import LiquiduploadBasic from "./liquidupload-basic";
 import ListRowBasic from "./list-row-basic";
 import LivesearchBasic from "./livesearch-basic";
@@ -166,6 +169,7 @@ import RadarchartBasic from "./radarchart-basic";
 import RadioBasic from "./radio-basic";
 import RadioCards from "./radio-cards";
 import RatingBasic from "./rating-basic";
+import ReactionsBasic from "./reactions-basic";
 import RelativetimeBasic from "./relativetime-basic";
 import ReorderBasic from "./reorder-basic";
 import ResizableBasic from "./resizable-basic";
@@ -237,6 +241,7 @@ import TrackerBasic from "./tracker-basic";
 import TreeBasic from "./tree-basic";
 import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
+import VelocitysliderBasic from "./velocityslider-basic";
 import VerifycodeBasic from "./verifycode-basic";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
@@ -270,6 +275,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "badge-tones": BadgeTones,
   "badge-usage": BadgeUsage,
   "barlist-basic": BarlistBasic,
+  "bell-basic": BellBasic,
   "bottomnav-basic": BottomnavBasic,
   "bottomnav-bubble": BottomnavBubble,
   "breadcrumb-basic": BreadcrumbBasic,
@@ -362,12 +368,14 @@ export const DEMOS: Record<string, ComponentType> = {
   "input-basic": InputBasic,
   "inputgroup-basic": InputgroupBasic,
   "inview-basic": InviewBasic,
+  "island-basic": IslandBasic,
   "kanban-basic": KanbanBasic,
   "kbd-basic": KbdBasic,
   "keyvalue-basic": KeyvalueBasic,
   "label-basic": LabelBasic,
   "layout-basic": LayoutBasic,
   "lightbox-basic": LightboxBasic,
+  "liquidtabs-basic": LiquidtabsBasic,
   "liquidupload-basic": LiquiduploadBasic,
   "list-row-basic": ListRowBasic,
   "livesearch-basic": LivesearchBasic,
@@ -413,6 +421,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "radio-basic": RadioBasic,
   "radio-cards": RadioCards,
   "rating-basic": RatingBasic,
+  "reactions-basic": ReactionsBasic,
   "relativetime-basic": RelativetimeBasic,
   "reorder-basic": ReorderBasic,
   "resizable-basic": ResizableBasic,
@@ -484,6 +493,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "tree-basic": TreeBasic,
   "uploadbutton-basic": UploadbuttonBasic,
   "uploadbutton-real": UploadbuttonReal,
+  "velocityslider-basic": VelocitysliderBasic,
   "verifycode-basic": VerifycodeBasic,
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,

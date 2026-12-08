@@ -228,6 +228,7 @@
 @keyframes lui-drawer-left-out { from { transform: none; } to { transform: translateX(-100%); } }
 @keyframes lui-drawer-top-out { from { transform: none; } to { transform: translateY(-100%); } }
 @keyframes lui-drawer-bottom-out { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes lui-island-eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
 @keyframes lui-eid-card-in { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }
 @keyframes lui-eid-pin-key { from { transform: rotate(-40deg) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-eid-status-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -270,6 +271,12 @@
   to { transform: translateY(calc(-100% - var(--lui-marquee-gap))); }
 }
 @keyframes lui-message-in { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes lui-bell-ring {
+  0% { transform: rotate(0); } 12% { transform: rotate(22deg); } 26% { transform: rotate(-18deg); }
+  40% { transform: rotate(13deg); } 54% { transform: rotate(-9deg); } 68% { transform: rotate(5deg); }
+  82% { transform: rotate(-2deg); } 100% { transform: rotate(0); }
+}
+@keyframes lui-bell-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: none; } }
 @keyframes lui-otp-shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-6px); }
@@ -310,6 +317,8 @@
   100% { opacity: 0; transform: scale(2.4); }
 }
 @keyframes lui-radar-grow { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-reactions-tray { from { opacity: 0; transform: scale(.6) translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes lui-reactions-pop { 0% { opacity: 0; transform: scale(.3); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: none; } }
 @keyframes lui-sf-float {
   0% { opacity: 0; transform: translateY(6px) scale(.6); }
   25% { opacity: .55; }

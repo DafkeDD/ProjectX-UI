@@ -1,0 +1,32 @@
+/* ============================ NotificationBell ============================ */
+.lui-bell {
+  position: relative; display: grid; place-items: center; flex: none;
+  width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: var(--r-lg);
+  background: var(--surface-2); color: var(--text); cursor: pointer;
+  transition: background var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-bell[data-size="sm"] { width: 34px; height: 34px; border-radius: var(--r-md); }
+.lui-bell[data-size="lg"] { width: 56px; height: 56px; border-radius: var(--r-xl); }
+.lui-bell:hover { background: var(--surface-3); }
+.lui-bell:active { transform: scale(.94); }
+.lui-bell:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-bell-icon { display: grid; place-items: center; transform-origin: 50% 2px; }
+.lui-bell-icon[data-ring] { animation: lui-bell-ring .9s var(--ease-out); }
+.lui-bell-badge {
+  position: absolute; top: -6px; right: -6px; display: grid; place-items: center;
+  min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r-full);
+  background: var(--red); color: var(--text-inv); box-shadow: 0 0 0 2px var(--surface);
+  font-size: 11px; font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.lui-bell-badge[data-pop] { animation: lui-bell-pop .45s var(--ease-pop); }
+
+@keyframes lui-bell-ring {
+  0% { transform: rotate(0); } 12% { transform: rotate(22deg); } 26% { transform: rotate(-18deg); }
+  40% { transform: rotate(13deg); } 54% { transform: rotate(-9deg); } 68% { transform: rotate(5deg); }
+  82% { transform: rotate(-2deg); } 100% { transform: rotate(0); }
+}
+@keyframes lui-bell-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-bell-icon[data-ring], .lui-bell-badge[data-pop] { animation: none; }
+}

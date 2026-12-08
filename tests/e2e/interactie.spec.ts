@@ -771,6 +771,57 @@ test.describe("Reisonderdelen", () => {
   });
 });
 
+test.describe("Micro-interacties", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`deel 1: druppeltabs, eiland, snelheidsschuif (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/liquid-tabs");
+      await wachtOpPagina(page);
+      const tabs = page.getByRole("tablist", { name: "Hoofdmenu" });
+      await tabs.scrollIntoViewIfNeeded();
+      const druppel = tabs.locator(":scope > span").first();
+      const profiel = tabs.getByRole("tab", { name: "Profiel" });
+      await profiel.click();
+      // Halverwege is de druppel uitgerekt: breder dan één tab.
+      await page.waitForTimeout(150);
+      const tussen = (await druppel.boundingBox())!.width;
+      expect(tussen).toBeGreaterThan((await profiel.boundingBox())!.width + 10);
+      await expect.poll(async () => Math.abs((await druppel.boundingBox())!.x - (await profiel.boundingBox())!.x)).toBeLessThan(2);
+
+      await page.goto("/docs/componenten/dynamic-island");
+      await wachtOpPagina(page);
+      const eiland = page.getByRole("button", { name: /Nu speelt Tides/ });
+      await eiland.scrollIntoViewIfNeeded();
+      const klein = (await eiland.boundingBox())!.height;
+      await eiland.click();
+      await expect.poll(async () => (await eiland.boundingBox())!.height).toBeGreaterThan(klein + 20);
+      await page.getByRole("button", { name: "Volgend nummer" }).click();
+      await expect(page.getByRole("button", { name: /Nu speelt Dusk/ })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect.poll(async () => (await page.getByRole("button", { name: /Nu speelt Dusk/ }).boundingBox())!.height).toBeLessThan(klein + 2);
+
+      await page.goto("/docs/componenten/velocity-slider");
+      await wachtOpPagina(page);
+      const slider = page.getByRole("slider", { name: "Volume" });
+      await slider.scrollIntoViewIfNeeded();
+      const vak = (await slider.boundingBox())!;
+      const wortel = slider.locator("xpath=ancestor::div[2]");
+      await page.mouse.move(vak.x + vak.width * 0.2, vak.y + vak.height / 2);
+      await page.mouse.down();
+      let schuin = 0;
+      for (let i = 1; i <= 8; i++) {
+        await page.mouse.move(vak.x + vak.width * (0.2 + i * 0.08), vak.y + vak.height / 2);
+        schuin = Math.max(schuin, Math.abs(parseFloat(await wortel.evaluate((e) => (e as HTMLElement).style.getPropertyValue("--lui-vs-tilt")))));
+      }
+      await page.mouse.up();
+      expect(schuin).toBeGreaterThan(2);
+      await expect.poll(() => wortel.evaluate((e) => (e as HTMLElement).style.getPropertyValue("--lui-vs-tilt"))).toBe("0deg");
+    });
+  }
+});
+
 test.describe("TabDock", () => {
   for (const style of ["css", "tailwind"] as const) {
     test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {
