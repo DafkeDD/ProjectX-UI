@@ -125,13 +125,18 @@ test.describe("CardCarousel", () => {
         return meet(el.querySelector("[data-active]")!);
       }, schaduw.toString());
       expect(rust.shadow === "none" ? 0 : rust.opacity).toBe(0);
+      // Animaties op kwart snelheid: zo vallen er ook op een trage CI-runner genoeg frames
+      // in het korte laatste stuk van de overgang.
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send("Animation.enable");
+      await cdp.send("Animation.setPlaybackRate", { playbackRate: 0.25 });
       await carrousel.getByRole("button", { name: "Volgende kaart" }).click();
       // Onderweg, terwijl de stroken de kaart vervangen, staat er wel een schaduw onder.
       const onderweg = await carrousel.evaluate(async (el, fn) => {
         const meet = new Function(`return (${fn})`)() as typeof schaduw;
         const uit: number[] = [];
         const start = performance.now();
-        while (performance.now() - start < 900) {
+        while (performance.now() - start < 3600) {
           await new Promise(requestAnimationFrame);
           const actief = el.querySelector<HTMLElement>("[data-active]")!;
           const kaartWeg = getComputedStyle(actief.firstElementChild!).opacity === "0";
