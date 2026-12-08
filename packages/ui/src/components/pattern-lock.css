@@ -13,7 +13,7 @@
 .lui-pattern[data-state="success"] .lui-pattern-lock { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); animation: lui-pattern-pop .4s var(--ease-pop); }
 .lui-pattern[data-state="error"] .lui-pattern-lock { color: var(--red); }
 .lui-pattern-grid {
-  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: 192px; aspect-ratio: 1;
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: var(--lui-pattern-size, 192px); aspect-ratio: 1;
   touch-action: none; user-select: none; cursor: crosshair;
 }
 .lui-pattern[data-state="error"] .lui-pattern-grid { animation: lui-pattern-schud .4s var(--ease); }

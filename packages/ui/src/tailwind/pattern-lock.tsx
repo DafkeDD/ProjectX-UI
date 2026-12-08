@@ -116,7 +116,7 @@ export const PatternLock = React.forwardRef<HTMLDivElement, PatternLockProps>(fu
       </span>
       <div
         ref={veld}
-        className="relative grid grid-cols-[repeat(3,_1fr)] w-[192px] aspect-[1] [touch-action:none] select-none [cursor:crosshair] [.ui-pattern[data-state='error']_&]:[animation:lui-pattern-schud_.4s_var(--ease)] motion-reduce:[animation:none]!"
+        className="relative grid grid-cols-[repeat(3,_1fr)] [width:var(--lui-pattern-size,_192px)] aspect-[1] [touch-action:none] select-none [cursor:crosshair] [.ui-pattern[data-state='error']_&]:[animation:lui-pattern-schud_.4s_var(--ease)] motion-reduce:[animation:none]!"
         onPointerDown={(event) => {
           if (event.button > 0 || vergrendeld) return;
           event.preventDefault();

@@ -209,6 +209,8 @@
     "knoppenTitle": "Button set: nine in one style",
     "knoppenDesc": "Nine interactive buttons that belong together: copy, hold to delete, slide to pay, voice note, volume, share, search, cart and theme. Try them all.",
     "reizenTitle": "Travel dashboard",
-    "reizenDesc": "A travel app with a world map and route, wallet, flight search by day with prices and filters, and settings where theme, colour theme and density change straight away. Click Flights or Settings in the sidebar."
+    "reizenDesc": "A travel app with a world map and route, wallet, flight search by day with prices and filters, and settings where theme, colour theme and density change straight away. Click Flights or Settings in the sidebar.",
+    "microTitle": "Micro-interactions: twenty small moments",
+    "microDesc": "Twenty small interactions in one grid: from a ringing bell and liquid tabs to a pattern lock, a long-press menu and swipe to delete. All flat, no gloss. Try them all."
   }
 }

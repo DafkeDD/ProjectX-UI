@@ -258,6 +258,7 @@ import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
+import VoorbeeldMicro from "./voorbeeld-micro";
 import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
 import WorkspaceBasic from "./workspace-basic";
@@ -519,6 +520,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "volume-basic": VolumeBasic,
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
+  "voorbeeld-micro": VoorbeeldMicro,
   "voorbeeld-reizen": VoorbeeldReizen,
   "voorbeeld-studio": VoorbeeldStudio,
   "workspace-basic": WorkspaceBasic,

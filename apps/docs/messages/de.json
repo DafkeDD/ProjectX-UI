@@ -209,6 +209,8 @@
     "knoppenTitle": "Button-Set: neun in einem Stil",
     "knoppenDesc": "Neun interaktive Buttons, die zusammengehören: Kopieren, Halten zum Löschen, Wischen zum Bezahlen, Sprachnachricht, Lautstärke, Teilen, Suchen, Warenkorb und Thema. Probiere sie alle aus.",
     "reizenTitle": "Reise-Dashboard",
-    "reizenDesc": "Eine Reise-App mit Weltkarte und Route, Wallet, Flugsuche pro Tag mit Preisen und Filtern sowie Einstellungen, in denen Thema, Farbthema und Dichte sofort wechseln. Klicke in der Seitenleiste auf Flüge oder Einstellungen."
+    "reizenDesc": "Eine Reise-App mit Weltkarte und Route, Wallet, Flugsuche pro Tag mit Preisen und Filtern sowie Einstellungen, in denen Thema, Farbthema und Dichte sofort wechseln. Klicke in der Seitenleiste auf Flüge oder Einstellungen.",
+    "microTitle": "Mikrointeraktionen: zwanzig kleine Momente",
+    "microDesc": "Zwanzig kleine Interaktionen in einem Raster: von einer klingelnden Glocke und fließenden Tabs bis zu Entsperrmuster, Long-Press-Menü und Wischen zum Löschen. Alles flach, ohne Glanz. Probiere sie alle aus."
   }
 }

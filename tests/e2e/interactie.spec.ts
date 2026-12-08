@@ -939,6 +939,29 @@ test.describe("Micro-interacties", () => {
       await page.getByRole("button", { name: "Dag voltooid" }).first().click();
       await expect(page.getByRole("img", { name: "5 dagen op rij" }).first()).toBeVisible();
     });
+
+    test(`voorbeeldpagina met alle 20 in een raster (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const titels = [
+        "Accordeon", "Bel die rinkelt", "Vloeiende tabs", "Dynamisch eiland", "Snelheidsschuif", "Spraakbericht", "Reactie kiezen",
+        "Meldingen stapelen", "Trekken om te verversen", "Slepen om te ordenen", "Ontgrendelpatroon", "Aftellen met ongedaan maken",
+        "Schuif om te bevestigen", "Typballon", "Kantelkaart", "Vasthoudmenu", "Batterij laden", "Reeks met vlam", "Commandopalet",
+        "Vegen om te verwijderen",
+      ];
+      for (const t of titels) await expect(page.getByText(t, { exact: true }).first()).toBeAttached();
+      const eerste = page.getByText("Accordeon", { exact: true }).first();
+      await eerste.scrollIntoViewIfNeeded();
+      // Een raster: meerdere tegels naast elkaar op desktop.
+      const y = (await eerste.boundingBox())!.y;
+      const tweede = (await page.getByText("Bel die rinkelt", { exact: true }).first().boundingBox())!;
+      expect(Math.abs(tweede.y - y)).toBeLessThan(2);
+      // De bel in het raster werkt echt.
+      await page.getByRole("button", { name: "Meldingen, 2 nieuw" }).first().click();
+      await expect(page.getByRole("button", { name: "Meldingen, 3 nieuw" }).first()).toBeVisible();
+    });
   }
 });
 

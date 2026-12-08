@@ -2392,6 +2392,7 @@ export const COMPONENTS: ComponentEntry[] = [
       "onComplete krijgt de punten (0 tot 8) en geeft true of false terug, ook als belofte.",
       "Elk punt is een knop: met het toetsenbord kies je ze één voor één en druk je op Ontgrendelen.",
       "Minder dan minLength punten telt als fout.",
+      "De grootte van het raster zet je met de CSS-variabele --lui-pattern-size (standaard 192px).",
     ],
   },
   {
