@@ -2,7 +2,7 @@
   "name": "undo-countdown",
   "title": "UndoCountdown",
   "description": "Verwijderen met een aftelring: binnen enkele seconden kun je het nog ongedaan maken.",
-  "category": "Motion",
+  "category": "Feedback",
   "dependencies": [],
   "requires": [],
   "files": [

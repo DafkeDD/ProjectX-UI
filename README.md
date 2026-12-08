@@ -12,15 +12,15 @@ of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `pac
 
 | Category | Count | For |
 | --- | --- | --- |
-| Basics | 15 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
-| Forms | 34 | Input, Select, Combobox, LiveSearch, VerifyCode, Toggle, Rating, Fieldset, RichEditor … |
-| Overlays | 14 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
-| Data | 37 | Table, Chart, DotMap, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
+| Basics | 16 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
+| Forms | 36 | Input, Select, Combobox, LiveSearch, VerifyCode, Toggle, Rating, Fieldset, RichEditor … |
+| Overlays | 15 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
+| Data | 39 | Table, Chart, DotMap, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
 | Navigation | 19 | Tabs, Sidebar, BottomNav, TabDock, Menubar, Fab, Collapsible, FilterPanel … |
 | Dates & scheduling | 10 | Calendar, DatePriceStrip, WeekSchedule, ResourceColumns, Swimlanes … |
-| Layout | 21 | AppShell, SignInCard, AuthSlider, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
-| Feedback | 6 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 41 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … mostly behind the optional `@projectx/ui/motion` |
+| Layout | 22 | AppShell, SignInCard, AuthSlider, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
+| Feedback | 9 | Alert, EmptyState, Indicator, Confetti, PulseDot |
+| Motion | 31 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … mostly behind the optional `@projectx/ui/motion` |
 | AI | 4 | PromptInput, StreamingText, ToolCall, Citations |
 | eID | 4 | EidStatus, EidCard, EidPinDialog, EidReaderPicker (Belgian eID) |
 

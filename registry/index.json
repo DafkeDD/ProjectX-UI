@@ -2267,7 +2267,7 @@
       "name": "notification-bell",
       "title": "NotificationBell",
       "description": "Belknop met teller: bij een nieuwe melding slingert de bel en springt het bolletje op.",
-      "category": "Motion",
+      "category": "Feedback",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2293,7 +2293,7 @@
       "name": "dynamic-island",
       "title": "DynamicIsland",
       "description": "Donkere pil die openklapt tot een kaartje met hoes, titel en een actie, zoals wat er nu speelt.",
-      "category": "Motion",
+      "category": "Feedback",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2319,7 +2319,7 @@
       "name": "reaction-picker",
       "title": "ReactionPicker",
       "description": "Reageer op een bericht: een lade met emoji springt open en je keuze wordt een chip met teller.",
-      "category": "Motion",
+      "category": "Formulieren",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2332,7 +2332,7 @@
       "name": "pull-to-refresh",
       "title": "PullToRefresh",
       "description": "Trek een lijst naar beneden: een rondje vult zich en voorbij de drempel ververst hij.",
-      "category": "Motion",
+      "category": "Layout",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2345,7 +2345,7 @@
       "name": "undo-countdown",
       "title": "UndoCountdown",
       "description": "Verwijderen met een aftelring: binnen enkele seconden kun je het nog ongedaan maken.",
-      "category": "Motion",
+      "category": "Feedback",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2358,7 +2358,7 @@
       "name": "sortable-list",
       "title": "SortableList",
       "description": "Sleep rijen aan het greepje naar een nieuwe plek; de andere rijen schuiven vloeiend opzij.",
-      "category": "Motion",
+      "category": "Data",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2371,7 +2371,7 @@
       "name": "pattern-lock",
       "title": "PatternLock",
       "description": "Ontgrendel met een patroon: veeg over de 3×3 punten, groen bij juist en rood schudden bij fout.",
-      "category": "Motion",
+      "category": "Formulieren",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2384,7 +2384,7 @@
       "name": "typing-bubble",
       "title": "TypingBubble",
       "description": "Chatballon die eerst puntjes toont en dan vloeiend uitrekt tot het echte bericht.",
-      "category": "Motion",
+      "category": "Data",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2397,7 +2397,7 @@
       "name": "tilt-card",
       "title": "TiltCard",
       "description": "Kaart die in 3D meekantelt met de muis en daarna terugveert, zonder glans.",
-      "category": "Motion",
+      "category": "Basis",
       "dependencies": [],
       "requires": [],
       "files": [
@@ -2410,7 +2410,7 @@
       "name": "long-press-menu",
       "title": "LongPressMenu",
       "description": "Hou een tegel ingedrukt: een rand vult zich en een menu met acties springt open.",
-      "category": "Motion",
+      "category": "Overlays",
       "dependencies": [],
       "requires": [],
       "files": [

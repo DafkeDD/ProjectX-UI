@@ -2245,7 +2245,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "notification-bell",
     name: "NotificationBell",
     description: "Belknop met teller: bij een nieuwe melding slingert de bel en springt het bolletje op.",
-    category: "Motion",
+    category: "Feedback",
     files: ["notification-bell.tsx", "notification-bell.css"],
     isNew: true,
     demos: [
@@ -2279,7 +2279,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "dynamic-island",
     name: "DynamicIsland",
     description: "Donkere pil die openklapt tot een kaartje met hoes, titel en een actie, zoals wat er nu speelt.",
-    category: "Motion",
+    category: "Feedback",
     files: ["dynamic-island.tsx", "dynamic-island.css"],
     isNew: true,
     demos: [
@@ -2313,7 +2313,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "reaction-picker",
     name: "ReactionPicker",
     description: "Reageer op een bericht: een lade met emoji springt open en je keuze wordt een chip met teller.",
-    category: "Motion",
+    category: "Formulieren",
     files: ["reaction-picker.tsx", "reaction-picker.css"],
     isNew: true,
     demos: [
@@ -2330,7 +2330,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "pull-to-refresh",
     name: "PullToRefresh",
     description: "Trek een lijst naar beneden: een rondje vult zich en voorbij de drempel ververst hij.",
-    category: "Motion",
+    category: "Layout",
     files: ["pull-to-refresh.tsx", "pull-to-refresh.css"],
     isNew: true,
     demos: [
@@ -2347,7 +2347,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "undo-countdown",
     name: "UndoCountdown",
     description: "Verwijderen met een aftelring: binnen enkele seconden kun je het nog ongedaan maken.",
-    category: "Motion",
+    category: "Feedback",
     files: ["undo-countdown.tsx", "undo-countdown.css"],
     isNew: true,
     demos: [
@@ -2364,7 +2364,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "sortable-list",
     name: "SortableList",
     description: "Sleep rijen aan het greepje naar een nieuwe plek; de andere rijen schuiven vloeiend opzij.",
-    category: "Motion",
+    category: "Data",
     files: ["sortable-list.tsx", "sortable-list.css"],
     isNew: true,
     demos: [
@@ -2381,7 +2381,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "pattern-lock",
     name: "PatternLock",
     description: "Ontgrendel met een patroon: veeg over de 3×3 punten, groen bij juist en rood schudden bij fout.",
-    category: "Motion",
+    category: "Formulieren",
     files: ["pattern-lock.tsx", "pattern-lock.css"],
     isNew: true,
     demos: [
@@ -2399,7 +2399,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "typing-bubble",
     name: "TypingBubble",
     description: "Chatballon die eerst puntjes toont en dan vloeiend uitrekt tot het echte bericht.",
-    category: "Motion",
+    category: "Data",
     files: ["typing-bubble.tsx", "typing-bubble.css"],
     isNew: true,
     demos: [
@@ -2416,7 +2416,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "tilt-card",
     name: "TiltCard",
     description: "Kaart die in 3D meekantelt met de muis en daarna terugveert, zonder glans.",
-    category: "Motion",
+    category: "Basis",
     files: ["tilt-card.tsx", "tilt-card.css"],
     isNew: true,
     demos: [
@@ -2433,7 +2433,7 @@ export const COMPONENTS: ComponentEntry[] = [
     slug: "long-press-menu",
     name: "LongPressMenu",
     description: "Hou een tegel ingedrukt: een rand vult zich en een menu met acties springt open.",
-    category: "Motion",
+    category: "Overlays",
     files: ["long-press-menu.tsx", "long-press-menu.css"],
     isNew: true,
     demos: [

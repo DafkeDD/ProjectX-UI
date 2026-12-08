@@ -2,7 +2,7 @@
   "name": "notification-bell",
   "title": "NotificationBell",
   "description": "Belknop met teller: bij een nieuwe melding slingert de bel en springt het bolletje op.",
-  "category": "Motion",
+  "category": "Feedback",
   "dependencies": [],
   "requires": [],
   "files": [

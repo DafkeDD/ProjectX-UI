@@ -2,7 +2,7 @@
   "name": "pull-to-refresh",
   "title": "PullToRefresh",
   "description": "Trek een lijst naar beneden: een rondje vult zich en voorbij de drempel ververst hij.",
-  "category": "Motion",
+  "category": "Layout",
   "dependencies": [],
   "requires": [],
   "files": [

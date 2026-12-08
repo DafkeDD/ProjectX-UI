@@ -2,7 +2,7 @@
   "name": "long-press-menu",
   "title": "LongPressMenu",
   "description": "Hou een tegel ingedrukt: een rand vult zich en een menu met acties springt open.",
-  "category": "Motion",
+  "category": "Overlays",
   "dependencies": [],
   "requires": [],
   "files": [

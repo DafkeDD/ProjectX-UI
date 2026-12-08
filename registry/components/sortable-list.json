@@ -2,7 +2,7 @@
   "name": "sortable-list",
   "title": "SortableList",
   "description": "Sleep rijen aan het greepje naar een nieuwe plek; de andere rijen schuiven vloeiend opzij.",
-  "category": "Motion",
+  "category": "Data",
   "dependencies": [],
   "requires": [],
   "files": [
