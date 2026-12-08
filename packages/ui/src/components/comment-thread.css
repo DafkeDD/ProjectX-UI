@@ -1,0 +1,33 @@
+/* ============================ CommentThread ============================ */
+.lui-comments { display: grid; gap: 16px; width: 100%; max-width: 460px; color: var(--text); font-size: var(--fs-sm); }
+.lui-comments-form { display: flex; gap: 10px; align-items: flex-start; }
+.lui-comments-avatar {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; overflow: hidden;
+  background: var(--accent-tint); color: var(--accent-active); font-size: 12px; font-weight: 750;
+}
+.lui-comments-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lui-comments-box { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.lui-comments-input {
+  width: 100%; min-height: 64px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-md);
+  background: var(--surface); color: var(--text); font: inherit; resize: vertical; outline: none; box-sizing: border-box;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.lui-comments-input:focus { border-color: var(--accent); box-shadow: var(--ring); }
+.lui-comments-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.lui-comments-btn {
+  height: 30px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface);
+  color: var(--text-2); font: inherit; font-size: 12.5px; font-weight: 650; cursor: pointer; transition: background var(--dur-fast), opacity var(--dur-fast);
+}
+.lui-comments-btn[data-primary] { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
+.lui-comments-btn:disabled { opacity: .45; cursor: default; }
+.lui-comments-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-comments-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lui-comment { display: flex; gap: 10px; }
+.lui-comment[data-new] { animation: lui-comment-in .4s var(--ease-out); }
+.lui-comment-body { min-width: 0; }
+.lui-comment-head { margin: 0 0 2px; display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+.lui-comment-head span { font-size: 12px; color: var(--text-3); }
+.lui-comment-text { line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
+
+@keyframes lui-comment-in { from { opacity: 0; transform: translateY(-8px); background: var(--accent-tint); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lui-comment[data-new] { animation: none; } }

@@ -1,0 +1,54 @@
+/* ============================ SharePanel ============================ */
+.lui-share { display: grid; gap: 12px; width: 100%; max-width: 440px; color: var(--text); font-size: var(--fs-sm); }
+.lui-share-title { margin: 0; font-size: 15px; font-weight: 700; }
+.lui-share-invite { display: flex; gap: 8px; }
+.lui-share-combo { position: relative; flex: 1; min-width: 0; }
+.lui-share-input {
+  width: 100%; height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--r-md);
+  background: var(--surface); color: var(--text); font: inherit; outline: none; box-sizing: border-box;
+}
+.lui-share-input:focus { border-color: var(--accent); box-shadow: var(--ring); }
+.lui-share-suggest {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 10; margin: 0; padding: 4px; list-style: none;
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--sh-md);
+  animation: lui-share-in .16s var(--ease-out);
+}
+.lui-share-suggest li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--r-sm); cursor: pointer; }
+.lui-share-suggest li[aria-selected="true"] { background: var(--surface-2); }
+.lui-share-suggest small { margin-left: auto; color: var(--text-3); }
+.lui-share-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid var(--border);
+  border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: 650; cursor: pointer;
+  transition: background var(--dur-fast), opacity var(--dur-fast);
+}
+.lui-share-btn[data-primary] { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
+.lui-share-btn[data-primary]:hover:not(:disabled) { background: var(--accent-hover); }
+.lui-share-btn[data-done] { background: var(--green); border-color: var(--green); }
+.lui-share-btn:disabled { opacity: .5; cursor: default; }
+.lui-share-btn:focus-visible, .lui-share-select:focus-visible, .lui-share-remove:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-share-sub { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--text-3); }
+.lui-share-members { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lui-share-member { display: flex; align-items: center; gap: 10px; padding: 4px 0; animation: lui-share-in .25s var(--ease-out); }
+.lui-share-avatar {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; overflow: hidden;
+  background: var(--accent-tint); color: var(--accent-active); font-size: 11px; font-weight: 750;
+}
+.lui-share-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lui-share-name { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lui-share-select {
+  height: 28px; padding: 0 6px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface);
+  color: var(--text-2); font: inherit; font-size: 12.5px; cursor: pointer;
+}
+.lui-share-remove {
+  display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--text-3); cursor: pointer;
+}
+.lui-share-remove:hover { background: var(--surface-2); color: var(--red); }
+.lui-share-link { display: grid; gap: 8px; margin-top: 4px; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); }
+.lui-share-link-row { display: flex; align-items: center; gap: 8px; color: var(--text-2); }
+.lui-share-url { flex: 1; font-size: 12.5px; color: var(--text-2); }
+
+@keyframes lui-share-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lui-share-suggest, .lui-share-member { animation: none; }
+}

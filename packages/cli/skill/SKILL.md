@@ -57,6 +57,7 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 - `ProfileCard` (profiel met volgknop, cijfers en tabjes). `useToast()` heeft `loading`, `update` en `promise`; `BottomNav`
   heeft extra `indicator`-stijlen (dot, underline, tile, expand, solid), `floating` en een `fab`-item.
 - `DotMatrix` (stippenraster met waarde per bolletje, bv. omzet per dag); `CategoryBar` met `interactive` geeft tooltips per stuk.
+- `SharePanel` (delen met personen, rol per persoon, link-toegang en kopiëren), `CommentThread` (reacties met tekstvak, Ctrl+Enter verstuurt), `PricingCard` in een `PricingGrid` (`featured` licht één plan uit), en `Tree` met `onMove(bron, doel)` voor slepen of Ctrl+X/Ctrl+V naar mappen (`folder` op een lege map).
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.

@@ -59,6 +59,7 @@ import ComboboxBasic from "./combobox-basic";
 import CombochartBasic from "./combochart-basic";
 import CommandBasic from "./command-basic";
 import CommandSearch from "./command-search";
+import CommentsBasic from "./comments-basic";
 import ComposerBasic from "./composer-basic";
 import ConfettiBasic from "./confetti-basic";
 import ContextmenuBasic from "./contextmenu-basic";
@@ -170,6 +171,7 @@ import PhoneinputBasic from "./phoneinput-basic";
 import PlancheckoutBasic from "./plancheckout-basic";
 import PlancheckoutError from "./plancheckout-error";
 import PopoverBasic from "./popover-basic";
+import PricingBasic from "./pricing-basic";
 import ProfilecardBasic from "./profilecard-basic";
 import ProgressBasic from "./progress-basic";
 import PromptinputBasic from "./promptinput-basic";
@@ -202,6 +204,7 @@ import SendbuttonBasic from "./sendbutton-basic";
 import SeparatorBasic from "./separator-basic";
 import SharebloomBasic from "./sharebloom-basic";
 import SharebuttonBasic from "./sharebutton-basic";
+import SharepanelBasic from "./sharepanel-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
 import SidebarHover from "./sidebar-hover";
@@ -255,6 +258,7 @@ import TooltipBasic from "./tooltip-basic";
 import TourBasic from "./tour-basic";
 import TrackerBasic from "./tracker-basic";
 import TreeBasic from "./tree-basic";
+import TreeMove from "./tree-move";
 import TypingbubbleBasic from "./typingbubble-basic";
 import UndoBasic from "./undo-basic";
 import UploadbuttonBasic from "./uploadbutton-basic";
@@ -330,6 +334,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "combochart-basic": CombochartBasic,
   "command-basic": CommandBasic,
   "command-search": CommandSearch,
+  "comments-basic": CommentsBasic,
   "composer-basic": ComposerBasic,
   "confetti-basic": ConfettiBasic,
   "contextmenu-basic": ContextmenuBasic,
@@ -441,6 +446,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "plancheckout-basic": PlancheckoutBasic,
   "plancheckout-error": PlancheckoutError,
   "popover-basic": PopoverBasic,
+  "pricing-basic": PricingBasic,
   "profilecard-basic": ProfilecardBasic,
   "progress-basic": ProgressBasic,
   "promptinput-basic": PromptinputBasic,
@@ -473,6 +479,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "separator-basic": SeparatorBasic,
   "sharebloom-basic": SharebloomBasic,
   "sharebutton-basic": SharebuttonBasic,
+  "sharepanel-basic": SharepanelBasic,
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
   "sidebar-hover": SidebarHover,
@@ -526,6 +533,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "tour-basic": TourBasic,
   "tracker-basic": TrackerBasic,
   "tree-basic": TreeBasic,
+  "tree-move": TreeMove,
   "typingbubble-basic": TypingbubbleBasic,
   "undo-basic": UndoBasic,
   "uploadbutton-basic": UploadbuttonBasic,

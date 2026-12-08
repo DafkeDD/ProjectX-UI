@@ -3248,6 +3248,70 @@
       }
     ]
   },
+  "CommentItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "author",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "avatar",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "time",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Bv. \"5 dagen geleden\"."
+      },
+      {
+        "name": "text",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "CommentThreadProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"onSubmit\">",
+    "props": [
+      {
+        "name": "comments",
+        "required": true,
+        "type": "CommentItem[]",
+        "description": ""
+      },
+      {
+        "name": "onSubmit",
+        "required": false,
+        "type": "(text: string) => void",
+        "description": "Wordt aangeroepen met de tekst; voeg zelf de reactie toe aan comments."
+      },
+      {
+        "name": "user",
+        "required": false,
+        "type": "{ name: string; avatar?: string }",
+        "description": "Wie er schrijft (voor de foto naast het tekstvak)."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<{ label: string; placeholder: string; reset: string; submit: string }>",
+        "description": ""
+      }
+    ]
+  },
   "ComposerProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSubmit\">",
     "props": [
@@ -9559,6 +9623,67 @@
       }
     ]
   },
+  "PricingCardProps": {
+    "extends": "React.HTMLAttributes<HTMLElement>",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"check\""
+      },
+      {
+        "name": "price",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Prijs zoals hij getoond wordt, bv. \"€ 54,99\"."
+      },
+      {
+        "name": "period",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Bv. \"/ maand\"."
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "badge",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Klein label rechtsboven, bv. \"Populair\"."
+      },
+      {
+        "name": "featured",
+        "required": false,
+        "type": "boolean",
+        "description": "Uitgelicht plan: donker vlak en iets groter."
+      },
+      {
+        "name": "features",
+        "required": false,
+        "type": "React.ReactNode[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "action",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Hoofdknop en eventueel een tweede knop."
+      },
+      {
+        "name": "secondaryAction",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
   "ProfileCardStat": {
     "extends": "",
     "props": [
@@ -11596,6 +11721,192 @@
         "type": "\"blue\" | \"accent\" | \"green\" | \"violet\"",
         "description": "",
         "default": "\"blue\""
+      }
+    ]
+  },
+  "SharePerson": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"share\""
+      },
+      {
+        "name": "email",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "avatar",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "ShareMember": {
+    "extends": "SharePerson",
+    "props": [
+      {
+        "name": "role",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"combobox\""
+      }
+    ]
+  },
+  "ShareRole": {
+    "extends": "",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"Link\""
+      }
+    ]
+  },
+  "SharePanelTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "share",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "sharedWith",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "anyone",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "copy",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "copied",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "remove",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "roleOf",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "noAccess",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "SharePanelProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "members",
+        "required": true,
+        "type": "ShareMember[]",
+        "description": "Wie er al toegang heeft."
+      },
+      {
+        "name": "onMembersChange",
+        "required": true,
+        "type": "(members: ShareMember[]) => void",
+        "description": ""
+      },
+      {
+        "name": "people",
+        "required": false,
+        "type": "SharePerson[]",
+        "description": "Wie je kunt uitnodigen (wordt gefilterd tijdens het typen).",
+        "default": "[]"
+      },
+      {
+        "name": "roles",
+        "required": false,
+        "type": "ShareRole[]",
+        "description": ""
+      },
+      {
+        "name": "defaultRole",
+        "required": false,
+        "type": "string",
+        "description": "Rol die een nieuwe persoon krijgt."
+      },
+      {
+        "name": "link",
+        "required": false,
+        "type": "string",
+        "description": "Deellink en wat iedereen met de link mag."
+      },
+      {
+        "name": "linkRole",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"none\""
+      },
+      {
+        "name": "onLinkRoleChange",
+        "required": false,
+        "type": "(role: string) => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<SharePanelTexts>",
+        "description": ""
       }
     ]
   },
@@ -15152,6 +15463,18 @@
         "required": false,
         "type": "boolean",
         "description": ""
+      },
+      {
+        "name": "onMove",
+        "required": false,
+        "type": "(source: string, target: string) => void",
+        "description": "Maakt items versleepbaar naar een map. Krijgt het verplaatste item en de doelmap; jij past de data aan. Met het toetsenbord: Ctrl+X knipt, Ctrl+V op een map plakt."
+      },
+      {
+        "name": "moveTexts",
+        "required": false,
+        "type": "Partial<{ cut: string; moved: string; cancelled: string }>",
+        "description": "Teksten voor schermlezers bij verplaatsen; {item} en {map} worden ingevuld."
       }
     ]
   },
@@ -15193,6 +15516,12 @@
         "required": false,
         "type": "(value: string) => void",
         "description": ""
+      },
+      {
+        "name": "folder",
+        "required": false,
+        "type": "boolean",
+        "description": "Lege map die toch iets mag ontvangen bij slepen (takken met kinderen kunnen dat altijd)."
       }
     ]
   },

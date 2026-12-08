@@ -1051,6 +1051,42 @@ test.describe("Video 9", () => {
       await stuk.hover();
       await expect(stuk).toContainText("Dynamische inhoud");
     });
+    test(`deel D: slepen in Tree, delen, reacties en prijzen (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/tree");
+      await wachtOpPagina(page);
+      const boom = page.getByRole("tree", { name: "Projectbestanden" });
+      await boom.scrollIntoViewIfNeeded();
+      const publicMap = boom.getByRole("treeitem", { name: /^public/ });
+      await boom.getByText("main.tsx", { exact: true }).dragTo(publicMap.locator("[data-tree-value]").first());
+      await expect(publicMap.getByRole("treeitem", { name: /main\.tsx/ })).toBeVisible();
+      // Met het toetsenbord: knippen en plakken.
+      await boom.locator('[data-tree-value="package"]').focus();
+      await page.keyboard.press("Control+x");
+      await boom.locator('[data-tree-value="public"]').focus();
+      await page.keyboard.press("Control+v");
+      await expect(publicMap.getByRole("treeitem", { name: /package\.json/ })).toBeVisible();
+
+      await page.goto("/docs/componenten/share-panel");
+      await wachtOpPagina(page);
+      const zoek = page.getByRole("combobox", { name: "Naam of e-mailadres" }).first();
+      await zoek.fill("lotte");
+      await zoek.press("Enter");
+      await expect(page.getByRole("combobox", { name: "Rol van Lotte Claes" }).first()).toBeVisible();
+
+      await page.goto("/docs/componenten/comment-thread");
+      await wachtOpPagina(page);
+      const vak = page.getByLabel("Schrijf een reactie…").first();
+      await vak.fill("Top, ik doe mee!");
+      await vak.press("Control+Enter");
+      await expect(page.getByRole("region", { name: "Reacties" }).first().locator("li").first()).toContainText("Top, ik doe mee!");
+
+      await page.goto("/docs/componenten/pricing-card");
+      await wachtOpPagina(page);
+      await expect(page.getByRole("article", { name: "Zakelijk" }).first()).toHaveAttribute("data-featured", "");
+    });
   }
 });
 
