@@ -270,10 +270,12 @@ import VoiceBasic from "./voice-basic";
 import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
 import VoorbeeldAgents from "./voorbeeld-agents";
+import VoorbeeldAssistent from "./voorbeeld-assistent";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
 import VoorbeeldMicro from "./voorbeeld-micro";
 import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
+import VoorbeeldTeam from "./voorbeeld-team";
 import WorkspaceBasic from "./workspace-basic";
 
 export const DEMOS: Record<string, ComponentType> = {
@@ -545,9 +547,11 @@ export const DEMOS: Record<string, ComponentType> = {
   "voicenote-basic": VoicenoteBasic,
   "volume-basic": VolumeBasic,
   "voorbeeld-agents": VoorbeeldAgents,
+  "voorbeeld-assistent": VoorbeeldAssistent,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
   "voorbeeld-micro": VoorbeeldMicro,
   "voorbeeld-reizen": VoorbeeldReizen,
   "voorbeeld-studio": VoorbeeldStudio,
+  "voorbeeld-team": VoorbeeldTeam,
   "workspace-basic": WorkspaceBasic,
 };

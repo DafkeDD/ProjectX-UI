@@ -211,6 +211,10 @@
     "reizenTitle": "Reise-Dashboard",
     "reizenDesc": "Eine Reise-App mit Weltkarte und Route, Wallet, Flugsuche pro Tag mit Preisen und Filtern sowie Einstellungen, in denen Thema, Farbthema und Dichte sofort wechseln. Klicke in der Seitenleiste auf Flüge oder Einstellungen.",
     "microTitle": "Mikrointeraktionen: zwanzig kleine Momente",
-    "microDesc": "Zwanzig kleine Interaktionen in einem Raster: von einer klingelnden Glocke und fließenden Tabs bis zu Entsperrmuster, Long-Press-Menü und Wischen zum Löschen. Alles flach, ohne Glanz. Probiere sie alle aus."
+    "microDesc": "Zwanzig kleine Interaktionen in einem Raster: von einer klingelnden Glocke und fließenden Tabs bis zu Entsperrmuster, Long-Press-Menü und Wischen zum Löschen. Alles flach, ohne Glanz. Probiere sie alle aus.",
+    "teamTitle": "Team: doppelte Seitenleiste und Entwicklerliste",
+    "teamDesc": "Eine schmale Symbolleiste mit einem zweiten Bereich für Teams, daneben eine Entwicklerliste mit Suche, Filterchips und Ladeplatzhaltern. Wechseln Sie zwischen Karten und einer sortierbaren Tabelle oder klappen Sie den Bereich ein.",
+    "assistentTitle": "KI-Assistent",
+    "assistentDesc": "Ein Chat mit einem Assistenten, der zuerst nachdenkt, dann zeigt, was er nachgeschlagen hat, und seine Antwort einströmen lässt. Wählen Sie einen Vorschlag oder stellen Sie eine eigene Frage."
   }
 }

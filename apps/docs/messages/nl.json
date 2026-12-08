@@ -211,6 +211,10 @@
     "reizenTitle": "Reisdashboard",
     "reizenDesc": "Een reisapp met wereldkaart en route, portefeuille, vluchten zoeken per dag met prijzen en filters, en instellingen waarin je thema, kleurthema en dichtheid meteen wisselt. Klik op Vluchten of Instellingen in de zijbalk.",
     "microTitle": "Micro-interacties: twintig kleine momenten",
-    "microDesc": "Twintig kleine interacties in één raster: van een bel die rinkelt en vloeiende tabs tot een ontgrendelpatroon, een vasthoudmenu en vegen om te verwijderen. Alles effen, zonder glans. Probeer ze allemaal."
+    "microDesc": "Twintig kleine interacties in één raster: van een bel die rinkelt en vloeiende tabs tot een ontgrendelpatroon, een vasthoudmenu en vegen om te verwijderen. Alles effen, zonder glans. Probeer ze allemaal.",
+    "teamTitle": "Team: dubbele zijbalk en ontwikkelaarslijst",
+    "teamDesc": "Een smalle icoonbalk met een tweede paneel voor teams, en daarnaast een lijst ontwikkelaars met zoeken, filterchips en laadplaatsjes. Wissel tussen kaarten en een sorteerbare tabel, of klap het paneel in.",
+    "assistentTitle": "AI-assistent",
+    "assistentDesc": "Een chat met een assistent die eerst nadenkt, dan toont wat hij opzocht en zijn antwoord laat binnenstromen. Kies een voorstel of typ zelf een vraag."
   }
 }

@@ -1087,6 +1087,37 @@ test.describe("Video 9", () => {
       await wachtOpPagina(page);
       await expect(page.getByRole("article", { name: "Zakelijk" }).first()).toHaveAttribute("data-featured", "");
     });
+    test(`voorbeelden: team en AI-assistent (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+
+      const lijst = page.getByRole("region", { name: "Ontwikkelaars" });
+      await lijst.scrollIntoViewIfNeeded();
+      await expect(lijst).toContainText("9 van 9");
+      await lijst.getByRole("button", { name: /^Backend/ }).click();
+      await expect(lijst).toContainText("2 van 9");
+      await lijst.getByRole("tab", { name: "Tabel" }).click();
+      await expect(lijst.getByRole("row")).toHaveCount(3);
+      await lijst.getByRole("combobox", { name: "Zoek ontwikkelaars" }).fill("kafka");
+      await expect(lijst).toContainText("1 van 9");
+      // Het tweede paneel klapt in en weer uit.
+      const knop = page.getByRole("button", { name: "Paneel verbergen" });
+      await knop.click();
+      await expect(page.getByRole("navigation", { name: "Teams" })).toHaveCount(0);
+      await page.getByRole("button", { name: "Paneel tonen" }).click();
+      await page.getByRole("navigation", { name: "Teams" }).getByRole("button", { name: /Mobiel/ }).click();
+      await expect(page.getByRole("navigation", { name: "Teams" }).getByRole("button", { name: /Mobiel/ })).toHaveAttribute("aria-current", "page");
+
+      const chat = page.getByRole("region", { name: "Assistent" });
+      await chat.scrollIntoViewIfNeeded();
+      await chat.getByRole("button", { name: "Welke facturen staan nog open?" }).click();
+      await chat.getByRole("textbox").first().press("Enter");
+      await expect(chat.getByRole("log")).toContainText("Welke facturen staan nog open?");
+      await expect(chat.getByRole("log")).toContainText("zoek_facturen", { timeout: 5000 });
+      await expect(chat.getByRole("log")).toContainText("vriendelijke herinnering", { timeout: 8000 });
+    });
   }
 });
 
