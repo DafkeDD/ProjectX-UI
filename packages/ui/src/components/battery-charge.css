@@ -1,0 +1,39 @@
+/* ============================ BatteryCharge ============================ */
+.lui-battery {
+  --lui-battery-kleur: var(--accent); --lui-battery-h: 56px; --lui-battery-w: 116px;
+  display: inline-flex; align-items: center; gap: 3px; color: var(--text);
+}
+.lui-battery[data-size="sm"] { --lui-battery-h: 30px; --lui-battery-w: 64px; }
+.lui-battery[data-size="lg"] { --lui-battery-h: 76px; --lui-battery-w: 156px; }
+.lui-battery[data-level="low"] { --lui-battery-kleur: var(--red); }
+.lui-battery[data-level="full"] { --lui-battery-kleur: var(--green); }
+.lui-battery-body {
+  position: relative; display: grid; place-items: center; width: var(--lui-battery-w); height: var(--lui-battery-h);
+  border-radius: calc(var(--lui-battery-h) * .3); background: var(--surface-2); border: 2px solid var(--border); overflow: hidden;
+}
+.lui-battery-fill {
+  position: absolute; inset: 0 auto 0 0; width: var(--lui-battery-p); background: var(--lui-battery-kleur);
+  transition: width .7s var(--ease-out), background var(--dur) var(--ease);
+}
+.lui-battery[data-charging] .lui-battery-fill { animation: lui-battery-puls 1.6s var(--ease) infinite; }
+.lui-battery-text {
+  position: relative; display: inline-flex; align-items: center; gap: 2px;
+  font-size: calc(var(--lui-battery-h) * .4); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+  color: var(--text); transition: color var(--dur) var(--ease);
+}
+.lui-battery[data-covered] .lui-battery-text { color: var(--accent-fg); }
+.lui-battery-text small { font-size: .55em; font-weight: 700; margin-top: .25em; }
+.lui-battery-bolt { animation: lui-battery-bolt .5s var(--ease-pop); }
+.lui-battery-cap {
+  width: calc(var(--lui-battery-h) * .12); height: calc(var(--lui-battery-h) * .38);
+  border-radius: 0 4px 4px 0; background: var(--border-strong);
+}
+.lui-battery[data-level="full"] .lui-battery-cap { background: var(--green); }
+
+@keyframes lui-battery-puls { 50% { opacity: .78; } }
+@keyframes lui-battery-bolt { from { transform: scale(0) rotate(-20deg); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-battery-fill { transition: none; animation: none !important; }
+  .lui-battery-bolt { animation: none; }
+}

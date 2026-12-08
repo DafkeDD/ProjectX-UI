@@ -7,7 +7,7 @@ It works like shadcn/ui — same composition, same copy-paste approach — but *
 of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `packages/ui/src`.
 
 ```
-201 components · 4 languages · 6 themes · 3 densities · 0 UI dependencies in the core
+205 components · 4 languages · 6 themes · 3 densities · 0 UI dependencies in the core
 ```
 
 | Category | Count | For |
@@ -15,12 +15,12 @@ of code from shadcn, Radix, Headless UI, cva or clsx**. Everything lives in `pac
 | Basics | 15 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
 | Forms | 34 | Input, Select, Combobox, LiveSearch, VerifyCode, Toggle, Rating, Fieldset, RichEditor … |
 | Overlays | 14 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
-| Data | 35 | Table, Chart, DotMap, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
+| Data | 37 | Table, Chart, DotMap, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
 | Navigation | 19 | Tabs, Sidebar, BottomNav, TabDock, Menubar, Fab, Collapsible, FilterPanel … |
 | Dates & scheduling | 10 | Calendar, DatePriceStrip, WeekSchedule, ResourceColumns, Swimlanes … |
 | Layout | 21 | AppShell, SignInCard, AuthSlider, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
 | Feedback | 6 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 39 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … mostly behind the optional `@projectx/ui/motion` |
+| Motion | 41 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … mostly behind the optional `@projectx/ui/motion` |
 | AI | 4 | PromptInput, StreamingText, ToolCall, Citations |
 | eID | 4 | EidStatus, EidCard, EidPinDialog, EidReaderPicker (Belgian eID) |
 
@@ -54,7 +54,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 The library
 │  │  └─ src/
-│  │     ├─ components/   178 components (.tsx + .css per component)
+│  │     ├─ components/   182 components (.tsx + .css per component)
 │  │     ├─ motion/       23 components behind @projectx/ui/motion (optional)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positioning, dates
 │  │     ├─ icons/        in-house icon set (one path per glyph)
@@ -271,7 +271,7 @@ Every component page on the docs site has two switches: **React / HTML** and
 **Navigation** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, TabDock, Fab (+ SpeedDial), FilterPanel, LiquidTabs
 **Dates & scheduling** — Calendar, DatePicker, DateRangePicker, TimeField, TimeRangeField, PeriodNav, DatePriceStrip
 **Calendar views** — WeekSchedule (time grid), ResourceColumns, Swimlanes, TimeSlotList — one data model
-**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), SleepChart, ActivityRings, DotMap, Progress
+**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), SleepChart, ActivityRings, DotMap, Progress, BatteryCharge, StreakCounter
 **Feedback** — Alert, EmptyState, Indicator, PulseDot, ConfettiBurst
 **Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, SignInCard, AuthSlider, Stack/Row/Grid, Theme (+ DensityToggle, ThemeSwitch)
 **Motion (CSS)** — SlideToConfirm, HoldToDelete, CopyPill, VoiceNote, ShareBloom, CartStepper, PlanCheckout

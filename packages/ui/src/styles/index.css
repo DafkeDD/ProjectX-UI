@@ -21,6 +21,7 @@
 @import "../components/avatar.css";
 @import "../components/badge.css";
 @import "../components/bar-list.css";
+@import "../components/battery-charge.css";
 @import "../components/bottom-nav.css";
 @import "../components/breadcrumb.css";
 @import "../components/button.css";
@@ -34,11 +35,13 @@
 @import "../components/chat.css";
 @import "../components/floating-tab-bar.css";
 @import "../components/liquid-tabs.css";
+@import "../components/long-press-menu.css";
 @import "../components/notification-bell.css";
 @import "../components/pattern-lock.css";
 @import "../components/pull-to-refresh.css";
 @import "../components/reaction-picker.css";
 @import "../components/sortable-list.css";
+@import "../components/streak-counter.css";
 @import "../components/tab-dock.css";
 @import "../components/markdown.css";
 @import "../components/page-transition.css";
@@ -112,6 +115,7 @@
 @import "../components/navigation-menu.css";
 @import "../components/number-field.css";
 @import "../components/otp-input.css";
+@import "../components/tilt-card.css";
 @import "../components/typing-bubble.css";
 @import "../components/undo-countdown.css";
 @import "../components/velocity-slider.css";

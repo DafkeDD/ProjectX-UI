@@ -1163,6 +1163,52 @@
       }
     ]
   },
+  "BatteryChargeProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "description": "Lading van 0 tot 100."
+      },
+      {
+        "name": "charging",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont het bliksemschichtje en een zachte puls.",
+        "default": "false"
+      },
+      {
+        "name": "low",
+        "required": false,
+        "type": "number",
+        "description": "Onder deze waarde kleurt de batterij rood.",
+        "default": "20"
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers; {value} wordt het percentage.",
+        "default": "\"Batterij {value}%\""
+      },
+      {
+        "name": "chargingLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"aan het laden\""
+      }
+    ]
+  },
   "BottomNavProps": {
     "extends": "React.HTMLAttributes<HTMLElement>",
     "props": [
@@ -7776,6 +7822,71 @@
       }
     ]
   },
+  "LongPressMenuItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "danger",
+        "required": false,
+        "type": "boolean",
+        "description": "Rood, voor iets als verwijderen."
+      }
+    ]
+  },
+  "LongPressMenuProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "De inhoud van de tegel (bv. een afbeelding of icoon)."
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "LongPressMenuItem[]",
+        "description": ""
+      },
+      {
+        "name": "delay",
+        "required": false,
+        "type": "number",
+        "description": "Hoe lang (ms) je moet vasthouden.",
+        "default": "450"
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam van de tegel voor schermlezers."
+      },
+      {
+        "name": "onPress",
+        "required": false,
+        "type": "() => void",
+        "description": "Wordt aangeroepen bij een korte klik."
+      }
+    ]
+  },
   "MarkdownProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
     "props": [
@@ -12545,6 +12656,37 @@
       }
     ]
   },
+  "StreakCounterProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "count",
+        "required": true,
+        "type": "number",
+        "description": "Aantal dagen op rij."
+      },
+      {
+        "name": "days",
+        "required": false,
+        "type": "boolean[]",
+        "description": "Bolletjes voor de laatste dagen: true = gehaald. Standaard de laatste 5 volgens count."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers; {count} wordt het aantal.",
+        "default": "\"{count} dagen op rij\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
+      }
+    ]
+  },
   "StreamingTextProps": {
     "extends": "React.HTMLAttributes<HTMLSpanElement>",
     "props": [
@@ -13530,6 +13672,25 @@
         "type": "\"sm\" | \"md\"",
         "description": "",
         "default": "\"md\""
+      }
+    ]
+  },
+  "TiltCardProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "Maximale kanteling in graden.",
+        "default": "12"
+      },
+      {
+        "name": "scale",
+        "required": false,
+        "type": "number",
+        "description": "Hoeveel de kaart naar voren komt tijdens het kantelen (1 = niet).",
+        "default": "1.03"
       }
     ]
   },

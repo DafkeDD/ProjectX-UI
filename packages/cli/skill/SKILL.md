@@ -49,7 +49,8 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 - Kleine micro-interacties: `NotificationBell` (bel die rinkelt), `LiquidTabs` (druppeltabs), `DynamicIsland` (pil die openklapt),
   `VelocitySlider` (wolkje helt mee), `ReactionPicker` (emoji-reacties), `PullToRefresh` (trekken om te verversen),
   `UndoCountdown` (verwijderen met bedenktijd), `SortableList` (rijen slepen), `PatternLock` (ontgrendelpatroon),
-  `TypingBubble` (puntjes die uitrekken tot bericht).
+  `TypingBubble` (puntjes die uitrekken tot bericht), `TiltCard` (kantelt mee, zonder glans), `LongPressMenu` (vasthouden
+  opent menu), `BatteryCharge` (batterij die vult), `StreakCounter` (vlam met dagen op rij).
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.

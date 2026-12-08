@@ -893,6 +893,52 @@ test.describe("Micro-interacties", () => {
         return (await ballon.boundingBox())!.width - (await antwoord.boundingBox())!.width;
       }).toBeGreaterThanOrEqual(-1);
     });
+
+    test(`deel 3: kantelkaart, vasthoudmenu, batterij en reeks (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/tilt-card");
+      await wachtOpPagina(page);
+      const naam = page.getByText("ProjectX", { exact: true }).first();
+      await naam.scrollIntoViewIfNeeded();
+      const kaart = naam.locator("xpath=../..");
+      const k = (await kaart.boundingBox())!;
+      await page.mouse.move(k.x + k.width - 5, k.y + k.height - 5, { steps: 4 });
+      await expect.poll(() => kaart.evaluate((e) => getComputedStyle(e).transform)).not.toBe("none");
+      await page.mouse.move(k.x + k.width + 200, k.y - 100, { steps: 4 });
+      await expect.poll(() => kaart.evaluate((e) => (e as HTMLElement).style.getPropertyValue("--lui-tilt-y"))).toBe("0deg");
+
+      await page.goto("/docs/componenten/long-press-menu");
+      await wachtOpPagina(page);
+      const tegel = page.getByRole("button", { name: "Vakantiefoto" }).first();
+      await tegel.scrollIntoViewIfNeeded();
+      const t = (await tegel.boundingBox())!;
+      await page.mouse.move(t.x + t.width / 2, t.y + t.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(150);
+      await expect(page.getByRole("menu")).toHaveCount(0);
+      await page.waitForTimeout(500);
+      await page.mouse.up();
+      await expect(page.getByRole("menu", { name: "Vakantiefoto" })).toBeVisible();
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Enter");
+      await expect(page.getByText("Bewerken", { exact: true })).toBeVisible();
+      await expect(page.getByRole("menu")).toHaveCount(0);
+
+      await page.goto("/docs/componenten/battery-charge");
+      await wachtOpPagina(page);
+      const bat = page.getByRole("img", { name: /^Batterij 15%/ }).first();
+      await bat.scrollIntoViewIfNeeded();
+      await page.getByRole("button", { name: "Opladen" }).first().click();
+      await expect(page.getByRole("img", { name: "Batterij 100%, aan het laden" }).first()).toHaveAttribute("data-level", "full");
+      await expect(page.getByRole("img", { name: "Batterij 100%, aan het laden" }).first()).toContainText("100");
+
+      await page.goto("/docs/componenten/streak-counter");
+      await wachtOpPagina(page);
+      await page.getByRole("button", { name: "Dag voltooid" }).first().click();
+      await expect(page.getByRole("img", { name: "5 dagen op rij" }).first()).toBeVisible();
+    });
   }
 });
 

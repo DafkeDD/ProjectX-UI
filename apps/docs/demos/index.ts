@@ -23,6 +23,7 @@ import AvatarUploadBasic from "./avatar-upload-basic";
 import BadgeTones from "./badge-tones";
 import BadgeUsage from "./badge-usage";
 import BarlistBasic from "./barlist-basic";
+import BatteryBasic from "./battery-basic";
 import BellBasic from "./bell-basic";
 import BottomnavBasic from "./bottomnav-basic";
 import BottomnavBubble from "./bottomnav-bubble";
@@ -128,6 +129,7 @@ import LiquiduploadBasic from "./liquidupload-basic";
 import ListRowBasic from "./list-row-basic";
 import LivesearchBasic from "./livesearch-basic";
 import LogoutbuttonBasic from "./logoutbutton-basic";
+import LongpressBasic from "./longpress-basic";
 import MarkdownBasic from "./markdown-basic";
 import MarkdownToc from "./markdown-toc";
 import MarqueeBasic from "./marquee-basic";
@@ -214,6 +216,7 @@ import SplitbuttonBasic from "./splitbutton-basic";
 import StatBasic from "./stat-basic";
 import StepperBasic from "./stepper-basic";
 import SteptrackerBasic from "./steptracker-basic";
+import StreakBasic from "./streak-basic";
 import StreamingtextBasic from "./streamingtext-basic";
 import SwatchBasic from "./swatch-basic";
 import SwimlanesBasic from "./swimlanes-basic";
@@ -231,6 +234,7 @@ import TextareaCounter from "./textarea-counter";
 import ThemeBasic from "./theme-basic";
 import ThemeswitchBasic from "./themeswitch-basic";
 import ThemeswitchCaption from "./themeswitch-caption";
+import TiltcardBasic from "./tiltcard-basic";
 import TimefieldBasic from "./timefield-basic";
 import TimelineBasic from "./timeline-basic";
 import TimeslotBasic from "./timeslot-basic";
@@ -280,6 +284,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "badge-tones": BadgeTones,
   "badge-usage": BadgeUsage,
   "barlist-basic": BarlistBasic,
+  "battery-basic": BatteryBasic,
   "bell-basic": BellBasic,
   "bottomnav-basic": BottomnavBasic,
   "bottomnav-bubble": BottomnavBubble,
@@ -385,6 +390,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "list-row-basic": ListRowBasic,
   "livesearch-basic": LivesearchBasic,
   "logoutbutton-basic": LogoutbuttonBasic,
+  "longpress-basic": LongpressBasic,
   "markdown-basic": MarkdownBasic,
   "markdown-toc": MarkdownToc,
   "marquee-basic": MarqueeBasic,
@@ -471,6 +477,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "stat-basic": StatBasic,
   "stepper-basic": StepperBasic,
   "steptracker-basic": SteptrackerBasic,
+  "streak-basic": StreakBasic,
   "streamingtext-basic": StreamingtextBasic,
   "swatch-basic": SwatchBasic,
   "swimlanes-basic": SwimlanesBasic,
@@ -488,6 +495,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "theme-basic": ThemeBasic,
   "themeswitch-basic": ThemeswitchBasic,
   "themeswitch-caption": ThemeswitchCaption,
+  "tiltcard-basic": TiltcardBasic,
   "timefield-basic": TimefieldBasic,
   "timeline-basic": TimelineBasic,
   "timeslot-basic": TimeslotBasic,
