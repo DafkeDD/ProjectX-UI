@@ -965,6 +965,44 @@ test.describe("Micro-interacties", () => {
   }
 });
 
+test.describe("Video 9", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`deel A: hamburgers, wachtwoord, paginering en dialoog (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/menu-toggle");
+      await wachtOpPagina(page);
+      const pijl = page.getByRole("button", { name: "Menu (arrow)" }).first();
+      await pijl.click();
+      await expect(pijl).toHaveAttribute("aria-expanded", "true");
+
+      await page.goto("/docs/componenten/password-strength");
+      await wachtOpPagina(page);
+      await page.getByLabel("Wachtwoord", { exact: true }).first().fill("Zomer2026!");
+      await expect(page.getByRole("meter", { name: "Sterkte" }).first()).toHaveAttribute("aria-valuetext", "Sterk");
+
+      await page.goto("/docs/componenten/pagination");
+      await wachtOpPagina(page);
+      const dots = page.getByRole("navigation", { name: "Paginering dots" });
+      await dots.scrollIntoViewIfNeeded();
+      await dots.getByRole("button", { name: "Pagina 5" }).click();
+      await expect(dots.getByRole("button", { name: "Pagina 5" })).toHaveAttribute("aria-current", "page");
+      const stappen = page.getByRole("navigation", { name: "Paginering steps" });
+      await stappen.getByRole("button", { name: "Volgende pagina" }).click();
+      await expect(stappen.getByRole("button", { name: "4" })).toHaveAttribute("aria-current", "page");
+
+      await page.goto("/docs/componenten/dialog");
+      await wachtOpPagina(page);
+      await page.getByRole("button", { name: "7. Ontvouwen" }).click();
+      const venster = page.getByRole("dialog", { name: "Ontvouwen" });
+      await expect(venster).toHaveAttribute("data-animation", "unfold");
+      await page.keyboard.press("Escape");
+      await expect(venster).toHaveCount(0);
+    });
+  }
+});
+
 test.describe("TabDock", () => {
   for (const style of ["css", "tailwind"] as const) {
     test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {

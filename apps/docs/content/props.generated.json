@@ -4465,6 +4465,13 @@
         "required": false,
         "type": "boolean",
         "description": "Klik op de overlay sluit niet."
+      },
+      {
+        "name": "animation",
+        "required": false,
+        "type": "DialogAnimation",
+        "description": "Hoe het venster verschijnt en verdwijnt.",
+        "default": "\"default\""
       }
     ]
   },
@@ -8018,6 +8025,51 @@
       }
     ]
   },
+  "MenuToggleProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "(open: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "MenuToggleVariant",
+        "description": "Hoe de drie streepjes veranderen als het menu opengaat.",
+        "default": "\"cross\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers; open/dicht volgt uit aria-expanded.",
+        "default": "\"Menu\""
+      }
+    ]
+  },
   "MenubarProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -8750,7 +8802,8 @@
         "name": "page",
         "required": true,
         "type": "number",
-        "description": ""
+        "description": "",
+        "default": "\"\""
       },
       {
         "name": "pageCount",
@@ -8782,6 +8835,107 @@
         "required": false,
         "type": "React.ReactNode",
         "description": "Tekst links, bv. \"1–10 van 84\"."
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "PaginationVariant",
+        "description": "Stijl: classic (standaard), pills, bordered, track (streepje onder), segmented (één balk), dots (bolletjes), progress (balk met 3 / 5) of steps (genummerde stappen met lijnen).",
+        "default": "\"classic\""
+      }
+    ]
+  },
+  "PasswordRule": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "test",
+        "required": true,
+        "type": "(value: string) => boolean",
+        "description": ""
+      }
+    ]
+  },
+  "PasswordStrengthTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "intro",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "strength",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "levels",
+        "required": true,
+        "type": "[string, string, string, string]",
+        "description": ""
+      },
+      {
+        "name": "show",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hide",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "PasswordStrengthProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "rules",
+        "required": false,
+        "type": "PasswordRule[]",
+        "description": "Eigen regels; standaard hoofd- en kleine letters, cijfer, speciaal teken en 8 tekens."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PasswordStrengthTexts>",
+        "description": ""
       }
     ]
   },

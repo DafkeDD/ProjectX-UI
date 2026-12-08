@@ -72,6 +72,7 @@ import DatepickerBasic from "./datepicker-basic";
 import DatepriceBasic from "./dateprice-basic";
 import DeletebuttonBasic from "./deletebutton-basic";
 import DensityBasic from "./density-basic";
+import DialogAnimations from "./dialog-animations";
 import DialogBasic from "./dialog-basic";
 import DialogForm from "./dialog-form";
 import DockBasic from "./dock-basic";
@@ -135,6 +136,7 @@ import MarkdownToc from "./markdown-toc";
 import MarqueeBasic from "./marquee-basic";
 import MasonryBasic from "./masonry-basic";
 import MenubarBasic from "./menubar-basic";
+import MenutoggleBasic from "./menutoggle-basic";
 import MessagethreadBasic from "./messagethread-basic";
 import MeterBasic from "./meter-basic";
 import MockupBasic from "./mockup-basic";
@@ -155,6 +157,8 @@ import OtpverificationOrbit from "./otpverification-orbit";
 import OtpverificationVerify from "./otpverification-verify";
 import PagetransitionBasic from "./pagetransition-basic";
 import PaginationBasic from "./pagination-basic";
+import PaginationStyles from "./pagination-styles";
+import PasswordstrengthBasic from "./passwordstrength-basic";
 import PatternlockBasic from "./patternlock-basic";
 import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
@@ -334,6 +338,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "dateprice-basic": DatepriceBasic,
   "deletebutton-basic": DeletebuttonBasic,
   "density-basic": DensityBasic,
+  "dialog-animations": DialogAnimations,
   "dialog-basic": DialogBasic,
   "dialog-form": DialogForm,
   "dock-basic": DockBasic,
@@ -397,6 +402,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "marquee-basic": MarqueeBasic,
   "masonry-basic": MasonryBasic,
   "menubar-basic": MenubarBasic,
+  "menutoggle-basic": MenutoggleBasic,
   "messagethread-basic": MessagethreadBasic,
   "meter-basic": MeterBasic,
   "mockup-basic": MockupBasic,
@@ -417,6 +423,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "otpverification-verify": OtpverificationVerify,
   "pagetransition-basic": PagetransitionBasic,
   "pagination-basic": PaginationBasic,
+  "pagination-styles": PaginationStyles,
+  "passwordstrength-basic": PasswordstrengthBasic,
   "patternlock-basic": PatternlockBasic,
   "paymentcheckout-basic": PaymentcheckoutBasic,
   "paymentcheckout-real": PaymentcheckoutReal,

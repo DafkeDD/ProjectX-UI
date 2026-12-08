@@ -7,20 +7,20 @@ Werkt zoals shadcn/ui — dezelfde compositie, dezelfde copy-paste-aanpak — ma
 code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/src`.
 
 ```
-205 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
+207 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
 ```
 
 | Categorie | Aantal | Waarvoor |
 | --- | --- | --- |
 | Basis | 15 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
-| Formulieren | 33 | Input, Select, Combobox, LiveSearch, VerifyCode, Toggle, Rating, Fieldset, RichEditor … |
+| Formulieren | 34 | Input, Select, Combobox, LiveSearch, VerifyCode, Toggle, Rating, Fieldset, RichEditor … |
 | Overlays | 14 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
 | Data | 35 | Table, Chart, DotMap, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
 | Navigatie | 18 | Tabs, Sidebar, BottomNav, TabDock, Menubar, Fab, Collapsible, FilterPanel … |
 | Datum & planning | 10 | Calendar, DatePriceStrip, WeekSchedule, ResourceColumns, Swimlanes … |
 | Layout | 21 | AppShell, SignInCard, AuthSlider, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
 | Feedback | 6 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 45 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … meestal achter het optionele `@projectx/ui/motion` |
+| Motion | 46 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … meestal achter het optionele `@projectx/ui/motion` |
 | AI | 4 | PromptInput, StreamingText, ToolCall, Citations |
 | eID | 4 | EidStatus, EidCard, EidPinDialog, EidReaderPicker (Belgische eID) |
 
@@ -54,7 +54,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 De library
 │  │  └─ src/
-│  │     ├─ components/   182 componenten (.tsx + .css per component)
+│  │     ├─ components/   184 componenten (.tsx + .css per component)
 │  │     ├─ motion/       23 componenten achter @projectx/ui/motion (optioneel)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positionering, datums
 │  │     ├─ icons/        eigen icon set (één path per glyph)
@@ -267,7 +267,7 @@ Elke componentpagina op de docs-site heeft twee schakelaars: **React / HTML** en
 ## Componenten
 
 **Basis** — Button, Badge, Chip, Avatar, Card, Text, Separator, Kbd, Skeleton, Spinner, CopyButton, Icon
-**Formulieren** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, VerifyCode, FileDrop, RichEditor, Composer, VoiceButton, VolumeControl, AvatarUpload, SwatchPicker, VelocitySlider
+**Formulieren** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, VerifyCode, FileDrop, RichEditor, Composer, VoiceButton, VolumeControl, AvatarUpload, SwatchPicker, VelocitySlider, PasswordStrength
 **Overlays** — Dialog, AlertDialog (+ useConfirm), Drawer, Popover, HoverCard, DropdownMenu, ContextMenu, Tooltip, Command, Toast, ModalProvider (imperatief)
 **Navigatie** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, TabDock, Fab (+ SpeedDial), FilterPanel, LiquidTabs
 **Datum & planning** — Calendar, DatePicker, DateRangePicker, TimeField, TimeRangeField, PeriodNav, DatePriceStrip

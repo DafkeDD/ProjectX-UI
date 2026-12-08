@@ -36,7 +36,9 @@
 @import "../components/floating-tab-bar.css";
 @import "../components/liquid-tabs.css";
 @import "../components/long-press-menu.css";
+@import "../components/menu-toggle.css";
 @import "../components/notification-bell.css";
+@import "../components/password-strength.css";
 @import "../components/pattern-lock.css";
 @import "../components/pull-to-refresh.css";
 @import "../components/reaction-picker.css";

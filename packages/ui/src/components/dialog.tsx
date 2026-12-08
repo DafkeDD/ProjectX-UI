@@ -100,11 +100,15 @@ export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement>
   hideClose?: boolean;
   /** Klik op de overlay sluit niet. */
   static?: boolean;
+  /** Hoe het venster verschijnt en verdwijnt. */
+  animation?: DialogAnimation;
 }
+
+export type DialogAnimation = "default" | "fade" | "slide-up" | "scale" | "swing" | "flip" | "blur" | "unfold" | "rotate";
 
 export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
   function DialogContent(
-    { size = "md", hideClose, static: isStatic, className, children, ...rest },
+    { size = "md", hideClose, static: isStatic, animation = "default", className, children, ...rest },
     ref
   ) {
     const { open, setOpen, titleId, descriptionId } = useDialog("DialogContent");
@@ -153,6 +157,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
             aria-describedby={descriptionId}
             tabIndex={-1}
             data-state={state}
+            data-animation={animation === "default" ? undefined : animation}
             className={cn("lui-dialog", `lui-dialog-${size}`, className)}
             {...rest}
           >

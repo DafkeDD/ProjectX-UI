@@ -433,8 +433,15 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Paginanavigatie met ellipsis en samenvatting.",
     category: "Navigatie",
     files: ["pagination.tsx", "pagination.css"],
-    demos: [{ key: "pagination-basic", title: "Standaard", align: "block" }],
+    demos: [
+      { key: "pagination-basic", title: "Standaard", align: "block" },
+      { key: "pagination-styles", title: "Acht stijlen", description: "classic, pills, bordered, track, segmented, dots, progress en steps.", align: "block" },
+    ],
     props: ["PaginationProps"],
+    notes: [
+      "variant kiest de stijl; alle stijlen blijven een nav met knoppen en aria-current op de huidige pagina.",
+      "dots en steps tonen elke pagina tot 12; daarboven komt er een ellipsis.",
+    ],
   },
   {
     slug: "stepper",
@@ -469,8 +476,10 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: [
       { key: "dialog-basic", title: "Standaard" },
       { key: "dialog-form", title: "Met formulier" },
+      { key: "dialog-animations", title: "Acht animaties", description: "Kies hoe het venster verschijnt: fade, slide-up, scale, swing, flip, blur, unfold of rotate." },
     ],
     props: ["DialogProps", "DialogContentProps"],
+    notes: ["animation op DialogContent kiest hoe het venster opent en sluit. Met reduced motion valt alles weg."],
   },
   {
     slug: "alert-dialog",
@@ -2478,6 +2487,40 @@ export const COMPONENTS: ComponentEntry[] = [
       "Zonder days kleuren de bolletjes vanzelf volgens count (maximaal 5).",
       "Bij count 0 is de vlam grijs.",
       "Twee effen kleuren in de vlam, geen gloed.",
+    ],
+  },
+  {
+    slug: "menu-toggle",
+    name: "MenuToggle",
+    description: "Hamburgerknop die in zes stijlen animeert: kruisje, draaien, pijl, samenknijpen, streep of om beurten.",
+    category: "Motion",
+    files: ["menu-toggle.tsx", "menu-toggle.css"],
+    isNew: true,
+    demos: [
+      { key: "menutoggle-basic", title: "Zes hamburgers", description: "Klik op elke knop.", align: "center" },
+    ],
+    props: ["MenuToggleProps"],
+    notes: [
+      "Een gewone knop met aria-expanded; koppel aria-controls aan het menu dat hij opent.",
+      "open werkt controlled of uncontrolled, net als de andere componenten.",
+      "Puur CSS op drie streepjes, in de accentkleur; met reduced motion springt hij meteen.",
+    ],
+  },
+  {
+    slug: "password-strength",
+    name: "PasswordStrength",
+    description: "Wachtwoordveld met oogje, regels die afvinken en een sterktebalk van rood naar groen.",
+    category: "Formulieren",
+    files: ["password-strength.tsx", "password-strength.css"],
+    isNew: true,
+    demos: [
+      { key: "passwordstrength-basic", title: "Nieuw wachtwoord", description: "Typ bv. Zomer2026! en kijk hoe de regels afvinken.", align: "center" },
+    ],
+    props: ["PasswordStrengthProps"],
+    notes: [
+      "De regels en sterkte hangen via aria-describedby aan het veld; de sterkte is een role=meter.",
+      "Eigen regels geef je mee als rules: [{ label, test }].",
+      "Het oogje is een schakelknop (aria-pressed) die het wachtwoord toont of verbergt.",
     ],
   },
   {

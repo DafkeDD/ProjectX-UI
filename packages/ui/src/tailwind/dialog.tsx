@@ -116,11 +116,15 @@ export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement>
   hideClose?: boolean;
   /** Klik op de overlay sluit niet. */
   static?: boolean;
+  /** Hoe het venster verschijnt en verdwijnt. */
+  animation?: DialogAnimation;
 }
+
+export type DialogAnimation = "default" | "fade" | "slide-up" | "scale" | "swing" | "flip" | "blur" | "unfold" | "rotate";
 
 export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
   function DialogContent(
-    { size = "md", hideClose, static: isStatic, className, children, ...rest },
+    { size = "md", hideClose, static: isStatic, animation = "default", className, children, ...rest },
     ref
   ) {
     const { open, setOpen, titleId, descriptionId } = useDialog("DialogContent");
@@ -137,7 +141,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
     return (
       <Portal>
         <div
-          className="fixed inset-0 z-[var(--z-overlay)] grid place-items-center p-[24px] bg-overlay [animation:lui-overlay-in_.15s_var(--ease)_both] max-[560px]:p-[14px] data-[state=closed]:[animation:lui-overlay-out_.16s_var(--ease)_both] motion-reduce:[animation-duration:.01ms] motion-reduce:data-[state=closed]:[animation-duration:.01ms]"
+          className="fixed inset-0 z-[var(--z-overlay)] grid place-items-center p-[24px] bg-overlay [animation:lui-overlay-in_.15s_var(--ease)_both] max-[560px]:p-[14px] data-[state=closed]:[animation:lui-overlay-out_.16s_var(--ease)_both] motion-reduce:[animation-duration:.01ms]! motion-reduce:data-[state=closed]:[animation-duration:.01ms]!"
           data-state={state}
           onMouseDown={(event) => {
             if (event.target !== event.currentTarget) return;
@@ -169,7 +173,8 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
             aria-describedby={descriptionId}
             tabIndex={-1}
             data-state={state}
-            className={cn("relative bg-surface border border-solid border-border rounded-xl shadow-xl w-full max-w-[calc(100vw_-_48px)] max-h-[calc(100vh_-_48px)] flex flex-col overflow-hidden [animation:lui-dialog-in_.22s_var(--ease-out)_both] data-[state=closed]:[animation:lui-dialog-out_.16s_var(--ease)_both] motion-reduce:[animation-duration:.01ms] motion-reduce:data-[state=closed]:[animation-duration:.01ms]", `${KLASSEN_DIALOG[String(size)] ?? ""}`, className)}
+            data-animation={animation === "default" ? undefined : animation}
+            className={cn("relative bg-surface border border-solid border-border rounded-xl shadow-xl w-full max-w-[calc(100vw_-_48px)] max-h-[calc(100vh_-_48px)] flex flex-col overflow-hidden [animation:lui-dialog-in_.22s_var(--ease-out)_both] data-[state=closed]:[animation:lui-dialog-out_.16s_var(--ease)_both] data-[animation=fade]:[animation:lui-dlg-fade-in_.3s_var(--ease-out)_both] [&[data-animation='fade'][data-state='closed']]:[animation:lui-dlg-fade-out_.2s_var(--ease)_both] data-[animation=slide-up]:[animation:lui-dlg-slide-up-in_.3s_var(--ease-out)_both] [&[data-animation='slide-up'][data-state='closed']]:[animation:lui-dlg-slide-up-out_.2s_var(--ease)_both] data-[animation=scale]:[animation:lui-dlg-scale-in_.45s_var(--ease-pop)_both] [&[data-animation='scale'][data-state='closed']]:[animation:lui-dlg-scale-out_.2s_var(--ease)_both] data-[animation=swing]:[animation:lui-dlg-swing-in_.45s_var(--ease-pop)_both] [&[data-animation='swing'][data-state='closed']]:[animation:lui-dlg-swing-out_.2s_var(--ease)_both] data-[animation=flip]:[animation:lui-dlg-flip-in_.45s_var(--ease-pop)_both] [&[data-animation='flip'][data-state='closed']]:[animation:lui-dlg-flip-out_.2s_var(--ease)_both] data-[animation=blur]:[animation:lui-dlg-blur-in_.3s_var(--ease-out)_both] [&[data-animation='blur'][data-state='closed']]:[animation:lui-dlg-blur-out_.2s_var(--ease)_both] data-[animation=unfold]:[animation:lui-dlg-unfold-in_.45s_var(--ease-pop)_both] [&[data-animation='unfold'][data-state='closed']]:[animation:lui-dlg-unfold-out_.2s_var(--ease)_both] data-[animation=rotate]:[animation:lui-dlg-rotate-in_.45s_var(--ease-pop)_both] [&[data-animation='rotate'][data-state='closed']]:[animation:lui-dlg-rotate-out_.2s_var(--ease)_both] motion-reduce:[animation-duration:.01ms]! motion-reduce:data-[state=closed]:[animation-duration:.01ms]! motion-reduce:data-[animation]:[animation-duration:.01ms]!", `${KLASSEN_DIALOG[String(size)] ?? ""}`, className)}
             {...rest}
           >
             {!hideClose && (
