@@ -1886,6 +1886,12 @@
         "required": false,
         "type": "string",
         "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Extra uitleg in de tooltip (met interactive)."
       }
     ]
   },
@@ -1940,6 +1946,12 @@
         "required": false,
         "type": "number",
         "description": "Totaal waartegen gerekend wordt; standaard de som van de segmenten."
+      },
+      {
+        "name": "interactive",
+        "required": false,
+        "type": "boolean",
+        "description": "Segmenten krijgen een tooltip bij hover of focus, en zijn met Tab bereikbaar."
       }
     ]
   },
@@ -4587,6 +4599,62 @@
         "type": "number",
         "description": "Straal van een stip, als deel van een vakje (0–0,5).",
         "default": "0.3"
+      }
+    ]
+  },
+  "DotMatrixProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "data",
+        "required": true,
+        "type": "number[]",
+        "description": "Eén waarde per bolletje, bv. omzet per dag."
+      },
+      {
+        "name": "columns",
+        "required": false,
+        "type": "number",
+        "description": "Aantal kolommen; de rijen volgen vanzelf.",
+        "default": "31"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "Hoogste waarde voor de schaal; standaard het maximum van data."
+      },
+      {
+        "name": "levels",
+        "required": false,
+        "type": "number",
+        "description": "Aantal kleurtrappen (zonder de lege).",
+        "default": "4"
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor schermlezers, bv. \"Omzet september\"."
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "(value: number) => string",
+        "description": "Opmaak van een waarde in de tooltip en de samenvatting."
+      },
+      {
+        "name": "itemLabel",
+        "required": false,
+        "type": "(index: number) => string",
+        "description": "Tekst bij een bolletje in de tooltip; krijgt de index."
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
       }
     ]
   },

@@ -42,6 +42,7 @@ import CarouselBasic from "./carousel-basic";
 import CartstepperBasic from "./cartstepper-basic";
 import CartstepperTones from "./cartstepper-tones";
 import CategorybarBasic from "./categorybar-basic";
+import CategorybarUsage from "./categorybar-usage";
 import ChartBar from "./chart-bar";
 import ChartDonut from "./chart-donut";
 import ChatBasic from "./chat-basic";
@@ -80,6 +81,7 @@ import DockBasic from "./dock-basic";
 import DockRadial from "./dock-radial";
 import DotmapRegion from "./dotmap-region";
 import DotmapRoute from "./dotmap-route";
+import DotmatrixBasic from "./dotmatrix-basic";
 import DownloadbuttonBasic from "./downloadbutton-basic";
 import DrawerBasic from "./drawer-basic";
 import DropdownBasic from "./dropdown-basic";
@@ -311,6 +313,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "cartstepper-basic": CartstepperBasic,
   "cartstepper-tones": CartstepperTones,
   "categorybar-basic": CategorybarBasic,
+  "categorybar-usage": CategorybarUsage,
   "chart-bar": ChartBar,
   "chart-donut": ChartDonut,
   "chat-basic": ChatBasic,
@@ -349,6 +352,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "dock-radial": DockRadial,
   "dotmap-region": DotmapRegion,
   "dotmap-route": DotmapRoute,
+  "dotmatrix-basic": DotmatrixBasic,
   "downloadbutton-basic": DownloadbuttonBasic,
   "drawer-basic": DrawerBasic,
   "dropdown-basic": DropdownBasic,

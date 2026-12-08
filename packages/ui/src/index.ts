@@ -52,6 +52,7 @@ export * from "./components/button";
 export * from "./components/calendar";
 export * from "./components/carousel";
 export * from "./components/card-carousel";
+export * from "./components/dot-matrix";
 export * from "./components/dynamic-island";
 export * from "./components/glass";
 export * from "./components/icon-rail";

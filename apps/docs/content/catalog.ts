@@ -864,9 +864,13 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Eén balk in gekleurde stukken, met een wijzer op een waarde.",
     category: "Data",
     files: ["category-bar.tsx", "category-bar.css"],
-    demos: [{ key: "categorybar-basic", title: "Verdeling met wijzer", align: "block" }],
+    demos: [
+      { key: "categorybar-basic", title: "Verdeling met wijzer", align: "block" },
+      { key: "categorybar-usage", title: "Verbruikskaart met tooltips", description: "Met interactive krijgt elk stuk een tooltip bij hover of Tab." },
+    ],
     props: ["CategoryBarProps", "CategoryBarSegment"],
     notes: [
+      "interactive maakt elk stuk bereikbaar met Tab en toont label, aandeel en description in een tooltip.",
       "Segmenten mogen gewone getallen zijn; de verhouding wordt zelf berekend.",
       "marker rekent tegen hetzelfde totaal, dus je geeft er een absolute waarde in, geen percentage.",
     ],
@@ -2545,6 +2549,23 @@ export const COMPONENTS: ComponentEntry[] = [
       "Zonder avatar komen de initialen; zonder cover een effen vlak in de accenttint.",
       "De volgknop is een schakelknop (aria-pressed), controlled of uncontrolled via following.",
       "De tabjes zijn echte tabs: pijltoetsen links en rechts wisselen.",
+    ],
+  },
+  {
+    slug: "dot-matrix",
+    name: "DotMatrix",
+    description: "Raster van bolletjes waarvan de kleur de waarde toont, zoals omzet per dag; hover toont de waarde.",
+    category: "Data",
+    files: ["dot-matrix.tsx", "dot-matrix.css"],
+    isNew: true,
+    demos: [
+      { key: "dotmatrix-basic", title: "Omzet per dag", description: "Beweeg over de bolletjes of focus een raster en gebruik de pijltoetsen.", align: "center" },
+    ],
+    props: ["DotMatrixProps"],
+    notes: [
+      "Effen kleurtrappen (levels) in de kleur van --lui-dm-kleur, standaard groen. Geen gloed.",
+      "Het raster is één tabstop; pijltoetsen, Home en End lopen door de waarden en de naam leest de waarde voor.",
+      "columns bepaalt de breedte; met 31 kolommen is één rij een maand.",
     ],
   },
   {

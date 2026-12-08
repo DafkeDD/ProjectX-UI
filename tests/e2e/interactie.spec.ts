@@ -1029,6 +1029,28 @@ test.describe("Video 9", () => {
       await kaart.getByRole("tab", { name: "Vaardigheden" }).click();
       await expect(kaart.getByRole("tabpanel")).toContainText("MLOps");
     });
+
+    test(`deel C: stippenraster en verbruiksbalk (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/dot-matrix");
+      await wachtOpPagina(page);
+      const raster = page.getByRole("group", { name: /^Verkoop September/ }).getByRole("img");
+      await raster.focus();
+      await page.keyboard.press("ArrowRight");
+      await expect(raster).toHaveAttribute("aria-label", /^Abonnementen, 1 september: €/);
+      const vak = (await raster.boundingBox())!;
+      await page.mouse.move(vak.x + 3, vak.y + 3);
+      await expect(page.getByRole("group", { name: /^Verkoop September/ })).toContainText("Abonnementen, 1 september");
+
+      await page.goto("/docs/componenten/category-bar");
+      await wachtOpPagina(page);
+      const stuk = page.getByRole("img", { name: /^Niet cachebaar/ });
+      await stuk.scrollIntoViewIfNeeded();
+      await stuk.hover();
+      await expect(stuk).toContainText("Dynamische inhoud");
+    });
   }
 });
 

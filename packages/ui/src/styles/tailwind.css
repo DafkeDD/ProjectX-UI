@@ -176,6 +176,7 @@
 @keyframes lui-cartstep-morph { from { transform: scaleX(.92); opacity: .4; } to { transform: none; opacity: 1; } }
 @keyframes lui-cartstep-num { from { transform: translateY(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-cartstep-pop { from { transform: translateY(4px); opacity: 1; } to { transform: translateY(-20px); opacity: 0; } }
+@keyframes lui-catbar-tip { from { opacity: 0; translate: -50% 4px; } }
 @keyframes lui-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes lui-chart-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
 @keyframes lui-chart-draw {
