@@ -1000,6 +1000,35 @@ test.describe("Video 9", () => {
       await page.keyboard.press("Escape");
       await expect(venster).toHaveCount(0);
     });
+
+    test(`deel B: toast laden, menubalk-stijlen en profielkaart (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/toast");
+      await wachtOpPagina(page);
+      await page.getByRole("button", { name: "Synchroniseren" }).click();
+      await expect(page.getByText("Gegevens synchroniseren…")).toBeVisible();
+      await expect(page.getByText("Alles is gesynchroniseerd")).toBeVisible();
+
+      await page.goto("/docs/componenten/bottom-nav");
+      await wachtOpPagina(page);
+      const uitrek = page.getByRole("navigation", { name: "Menu expand" });
+      await uitrek.scrollIntoViewIfNeeded();
+      const profiel = uitrek.getByRole("button", { name: "Profiel" });
+      const smal = (await profiel.boundingBox())!.width;
+      await profiel.click();
+      await expect(profiel).toHaveAttribute("aria-current", "page");
+      await expect.poll(async () => (await profiel.boundingBox())!.width).toBeGreaterThan(smal + 20);
+
+      await page.goto("/docs/componenten/profile-card");
+      await wachtOpPagina(page);
+      const kaart = page.getByRole("article", { name: "Joke Wouters" }).first();
+      await kaart.getByRole("button", { name: "Volgen" }).click();
+      await expect(kaart.getByRole("button", { name: "Volgend" })).toHaveAttribute("aria-pressed", "true");
+      await kaart.getByRole("tab", { name: "Vaardigheden" }).click();
+      await expect(kaart.getByRole("tabpanel")).toContainText("MLOps");
+    });
   }
 });
 

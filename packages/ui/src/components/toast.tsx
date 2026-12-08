@@ -15,6 +15,8 @@ export interface ToastOptions {
   duration?: number;
   icon?: React.ReactNode;
   action?: { label: string; onClick: () => void };
+  /** Toont een draaiend rondje en blijft staan tot je hem bijwerkt (zie toast.loading en toast.promise). */
+  loading?: boolean;
 }
 
 export interface ToastItem extends ToastOptions {
@@ -23,11 +25,14 @@ export interface ToastItem extends ToastOptions {
   leaving?: boolean;
   /** Levensduur in ms (0 = blijft staan); stuurt het tijdsbalkje aan. */
   life?: number;
+  /** Telt op bij elke update, zodat het tijdsbalkje opnieuw begint. */
+  versie?: number;
 }
 
 interface ToastContextValue {
   toasts: ToastItem[];
   push: (options: ToastOptions) => string;
+  update: (id: string, options: Partial<ToastOptions>) => void;
   dismiss: (id: string) => void;
   pause: () => void;
   resume: () => void;
@@ -82,19 +87,39 @@ export function ToastProvider({
     );
   }, []);
 
+  const startKlok = React.useCallback(
+    (id: string, life: number) => {
+      const oud = klokken.current.get(id);
+      if (oud) window.clearTimeout(oud.timer);
+      klokken.current.delete(id);
+      if (life <= 0) return;
+      const klok: Klok = { timer: 0, start: Date.now(), remaining: life };
+      if (!gepauzeerd.current) klok.timer = window.setTimeout(() => dismiss(id), life);
+      klokken.current.set(id, klok);
+    },
+    [dismiss]
+  );
+
   const push = React.useCallback(
     (options: ToastOptions) => {
       const id = `lui-toast-${Math.random().toString(36).slice(2, 10)}`;
-      const life = options.duration ?? duration;
-      setToasts((prev) => [...prev, { ...options, id, life }].slice(-max));
-      if (life > 0) {
-        const klok: Klok = { timer: 0, start: Date.now(), remaining: life };
-        if (!gepauzeerd.current) klok.timer = window.setTimeout(() => dismiss(id), life);
-        klokken.current.set(id, klok);
-      }
+      const life = options.loading ? 0 : options.duration ?? duration;
+      setToasts((prev) => [...prev, { ...options, id, life, versie: 0 }].slice(-max));
+      startKlok(id, life);
       return id;
     },
-    [max, duration, dismiss]
+    [max, duration, startKlok]
+  );
+
+  const update = React.useCallback(
+    (id: string, options: Partial<ToastOptions>) => {
+      const life = options.loading ? 0 : options.duration ?? duration;
+      setToasts((prev) =>
+        prev.map((toast) => (toast.id === id ? { ...toast, loading: false, ...options, life, versie: (toast.versie ?? 0) + 1 } : toast))
+      );
+      startKlok(id, life);
+    },
+    [duration, startKlok]
   );
 
   const pause = React.useCallback(() => {
@@ -127,7 +152,7 @@ export function ToastProvider({
   }, []);
 
   return (
-    <ToastContext.Provider value={{ toasts, push, dismiss, pause, resume }}>
+    <ToastContext.Provider value={{ toasts, push, update, dismiss, pause, resume }}>
       {children}
       <Toaster position={position} />
     </ToastContext.Provider>
@@ -185,6 +210,8 @@ function ToastCard({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => vo
     <div
       ref={ref}
       data-state={toast.leaving ? "closed" : "open"}
+      data-loading={toast.loading ? "" : undefined}
+      aria-busy={toast.loading || undefined}
       className={cn("lui-toast", `lui-toast-${tone}`)}
       role="status"
       style={toast.life ? ({ "--lui-toast-life": `${toast.life}ms` } as React.CSSProperties) : undefined}
@@ -217,7 +244,7 @@ function ToastCard({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => vo
       }}
     >
       <span className="lui-toast-icon">
-        {toast.icon ?? <Icon name={TONE_ICON[tone]} size={15} />}
+        {toast.loading ? <Icon name="loader" size={15} /> : toast.icon ?? <Icon name={TONE_ICON[tone]} size={15} />}
       </span>
       <div className="lui-toast-body">
         <div className="lui-toast-title">{toast.title}</div>
@@ -238,7 +265,7 @@ function ToastCard({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => vo
       <button type="button" className="lui-toast-close" aria-label="Sluiten" onClick={onDismiss}>
         <Icon name="x" size={14} />
       </button>
-      {toast.life ? <span className="lui-toast-timer" aria-hidden="true" /> : null}
+      {toast.life ? <span key={toast.versie} className="lui-toast-timer" aria-hidden="true" /> : null}
     </div>
   );
 }
@@ -249,6 +276,15 @@ export interface ToastApi {
   error: (title: React.ReactNode, options?: Omit<ToastOptions, "title" | "tone">) => string;
   warning: (title: React.ReactNode, options?: Omit<ToastOptions, "title" | "tone">) => string;
   info: (title: React.ReactNode, options?: Omit<ToastOptions, "title" | "tone">) => string;
+  /** Melding met een draaiend rondje; werk hem later bij met update. */
+  loading: (title: React.ReactNode, options?: Omit<ToastOptions, "title" | "loading">) => string;
+  /** Past een bestaande melding aan (titel, toon, …) en start zijn klok opnieuw. */
+  update: (id: string, options: Partial<ToastOptions>) => void;
+  /** Toont "bezig", en daarna succes of fout zodra de belofte klaar is. */
+  promise: <T>(
+    promise: Promise<T>,
+    texts: { loading: React.ReactNode; success: React.ReactNode | ((value: T) => React.ReactNode); error: React.ReactNode | ((error: unknown) => React.ReactNode) }
+  ) => Promise<T>;
   dismiss: (id: string) => void;
 }
 
@@ -263,6 +299,16 @@ export function useToast(): ToastApi {
     api.error = (title, options) => context.push({ ...options, title, tone: "red" });
     api.warning = (title, options) => context.push({ ...options, title, tone: "amber" });
     api.info = (title, options) => context.push({ ...options, title, tone: "blue" });
+    api.loading = (title, options) => context.push({ ...options, title, loading: true });
+    api.update = context.update;
+    api.promise = (promise, texts) => {
+      const id = context.push({ title: texts.loading, loading: true });
+      promise.then(
+        (value) => context.update(id, { title: typeof texts.success === "function" ? (texts.success as (v: unknown) => React.ReactNode)(value) : texts.success, tone: "green" }),
+        (error) => context.update(id, { title: typeof texts.error === "function" ? (texts.error as (e: unknown) => React.ReactNode)(error) : texts.error, tone: "red" })
+      );
+      return promise;
+    };
     api.dismiss = context.dismiss;
     return api;
   }, [context]);

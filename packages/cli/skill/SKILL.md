@@ -54,6 +54,8 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 - `MenuToggle` (hamburger in 6 animaties), `PasswordStrength` (wachtwoord met regels en sterktebalk). `Pagination` heeft
   `variant` (classic, pills, bordered, track, segmented, dots, progress, steps) en `DialogContent` heeft `animation`
   (fade, slide-up, scale, swing, flip, blur, unfold, rotate).
+- `ProfileCard` (profiel met volgknop, cijfers en tabjes). `useToast()` heeft `loading`, `update` en `promise`; `BottomNav`
+  heeft extra `indicator`-stijlen (dot, underline, tile, expand, solid), `floating` en een `fab`-item.
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.

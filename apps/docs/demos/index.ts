@@ -27,6 +27,7 @@ import BatteryBasic from "./battery-basic";
 import BellBasic from "./bell-basic";
 import BottomnavBasic from "./bottomnav-basic";
 import BottomnavBubble from "./bottomnav-bubble";
+import BottomnavStyles from "./bottomnav-styles";
 import BreadcrumbBasic from "./breadcrumb-basic";
 import ButtonAschild from "./button-aschild";
 import ButtonSizes from "./button-sizes";
@@ -167,6 +168,7 @@ import PhoneinputBasic from "./phoneinput-basic";
 import PlancheckoutBasic from "./plancheckout-basic";
 import PlancheckoutError from "./plancheckout-error";
 import PopoverBasic from "./popover-basic";
+import ProfilecardBasic from "./profilecard-basic";
 import ProgressBasic from "./progress-basic";
 import PromptinputBasic from "./promptinput-basic";
 import PublishbuttonBasic from "./publishbutton-basic";
@@ -243,6 +245,7 @@ import TimefieldBasic from "./timefield-basic";
 import TimelineBasic from "./timeline-basic";
 import TimeslotBasic from "./timeslot-basic";
 import ToastBasic from "./toast-basic";
+import ToastStates from "./toast-states";
 import ToggleBasic from "./toggle-basic";
 import ToolbarBasic from "./toolbar-basic";
 import ToolcallBasic from "./toolcall-basic";
@@ -293,6 +296,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "bell-basic": BellBasic,
   "bottomnav-basic": BottomnavBasic,
   "bottomnav-bubble": BottomnavBubble,
+  "bottomnav-styles": BottomnavStyles,
   "breadcrumb-basic": BreadcrumbBasic,
   "button-aschild": ButtonAschild,
   "button-sizes": ButtonSizes,
@@ -433,6 +437,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "plancheckout-basic": PlancheckoutBasic,
   "plancheckout-error": PlancheckoutError,
   "popover-basic": PopoverBasic,
+  "profilecard-basic": ProfilecardBasic,
   "progress-basic": ProgressBasic,
   "promptinput-basic": PromptinputBasic,
   "publishbutton-basic": PublishbuttonBasic,
@@ -509,6 +514,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "timeline-basic": TimelineBasic,
   "timeslot-basic": TimeslotBasic,
   "toast-basic": ToastBasic,
+  "toast-states": ToastStates,
   "toggle-basic": ToggleBasic,
   "toolbar-basic": ToolbarBasic,
   "toolcall-basic": ToolcallBasic,

@@ -571,9 +571,13 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Tijdelijke melding met toon, actie en automatische sluiting.",
     category: "Overlays",
     files: ["toast.tsx", "toast.css"],
-    demos: [{ key: "toast-basic", title: "Tonen" }],
-    props: ["ToastOptions", "ToastProviderProps"],
+    demos: [
+      { key: "toast-basic", title: "Tonen" },
+      { key: "toast-states", title: "Laden, bijwerken en ongedaan maken", description: "toast.promise toont eerst een draaiend rondje en daarna het resultaat." },
+    ],
+    props: ["ToastOptions", "ToastProviderProps", "ToastApi"],
     notes: [
+      "toast.loading() blijft staan tot je hem bijwerkt met toast.update(id, …); toast.promise(belofte, { loading, success, error }) doet dat vanzelf.",
       "Zet ToastProvider één keer rond je app; daarna roep je overal useToast() aan.",
       "Meldingen pauzeren zolang je erover hovert of er focus in staat; het balkje onderaan toont hoe lang de melding nog blijft. Opzij vegen sluit hem.",
     ],
@@ -1801,12 +1805,15 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: [
       { key: "bottomnav-basic", title: "Vier bestemmingen", description: "Tik om te wisselen; de teller zit op het icoon." },
       { key: "bottomnav-bubble", title: "Bubbel-indicator", align: "block" },
+      { key: "bottomnav-styles", title: "Zes stijlen", description: "Stipje, onderlijn, getint vlak, uitrekkende tab, actieknop in het midden en een effen balk. Alles zwevend met floating.", align: "block" },
     ],
     props: ["BottomNavProps", "BottomNavItemProps"],
     notes: [
       "Verschijnt onder 860px breed. Met always toon je hem altijd, bijvoorbeeld in een telefoonvoorbeeld.",
       "Geef je pagina onderaan evenveel padding als de hoogte van de balk, anders valt de laatste inhoud eronder.",
       "indicator=\"bubble\" tilt het actieve icoon in een gekleurde bol boven de balk uit; \"line\" houdt het streepje en \"none\" laat beide weg.",
+      "Meer stijlen: dot, underline, tile, expand (actief item rekt uit met label) en solid (hele balk in accentkleur). Allemaal effen, zonder glans of verloop.",
+      "floating maakt er een zwevende, afgeronde balk van. fab op een BottomNavItem geeft een ronde actieknop die boven de balk uitsteekt.",
     ],
   },
   {
@@ -2521,6 +2528,23 @@ export const COMPONENTS: ComponentEntry[] = [
       "De regels en sterkte hangen via aria-describedby aan het veld; de sterkte is een role=meter.",
       "Eigen regels geef je mee als rules: [{ label, test }].",
       "Het oogje is een schakelknop (aria-pressed) die het wachtwoord toont of verbergt.",
+    ],
+  },
+  {
+    slug: "profile-card",
+    name: "ProfileCard",
+    description: "Profielkaart met banner, foto, volgknop, cijfers, info en tabjes voor ervaring of vaardigheden.",
+    category: "Data",
+    files: ["profile-card.tsx", "profile-card.css"],
+    isNew: true,
+    demos: [
+      { key: "profilecard-basic", title: "Mentorprofiel", description: "Klik op Volgen en wissel van tab.", align: "center" },
+    ],
+    props: ["ProfileCardProps", "ProfileCardStat", "ProfileCardTab"],
+    notes: [
+      "Zonder avatar komen de initialen; zonder cover een effen vlak in de accenttint.",
+      "De volgknop is een schakelknop (aria-pressed), controlled of uncontrolled via following.",
+      "De tabjes zijn echte tabs: pijltoetsen links en rechts wisselen.",
     ],
   },
   {

@@ -64,6 +64,7 @@ export * from "./components/menu-toggle";
 export * from "./components/notification-bell";
 export * from "./components/password-strength";
 export * from "./components/pattern-lock";
+export * from "./components/profile-card";
 export * from "./components/pull-to-refresh";
 export * from "./components/reaction-picker";
 export * from "./components/sortable-list";

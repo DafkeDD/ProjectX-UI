@@ -1228,9 +1228,15 @@
       {
         "name": "indicator",
         "required": false,
-        "type": "\"line\" | \"bubble\" | \"none\"",
-        "description": "Hoe het actieve item eruit springt: \"line\" is het streepje erboven, \"bubble\" tilt het icoon in een gekleurde bol boven de balk uit.",
+        "type": "\"line\" | \"bubble\" | \"dot\" | \"underline\" | \"tile\" | \"expand\" | \"solid\" | \"none\"",
+        "description": "Hoe het actieve item eruit springt: \"line\" is het streepje erboven, \"bubble\" tilt het icoon in een gekleurde bol boven de balk uit, \"dot\" zet een stipje onder het label, \"underline\" een streep onder het label, \"tile\" een getint vlak achter het item, \"expand\" rekt het actieve item uit tot een pil met label (de rest toont alleen iconen) en \"solid\" kleurt de hele balk in de accentkleur met een witte pil.",
         "default": "\"line\""
+      },
+      {
+        "name": "floating",
+        "required": false,
+        "type": "boolean",
+        "description": "Zwevende balk met afgeronde hoeken in plaats van vast tegen de onderrand."
       }
     ]
   },
@@ -1260,6 +1266,12 @@
         "required": false,
         "type": "boolean",
         "description": ""
+      },
+      {
+        "name": "fab",
+        "required": false,
+        "type": "boolean",
+        "description": "Ronde actieknop in het midden die boven de balk uitsteekt (bv. \"Nieuw\")."
       }
     ]
   },
@@ -9479,6 +9491,157 @@
       }
     ]
   },
+  "ProfileCardStat": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "ProfileCardTab": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "content",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "ProfileCardProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"title\" | \"about\">",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"check\""
+      },
+      {
+        "name": "handle",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "avatar",
+        "required": false,
+        "type": "string",
+        "description": "Foto-URL; zonder foto komen de initialen."
+      },
+      {
+        "name": "verified",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "cover",
+        "required": false,
+        "type": "string | React.ReactNode",
+        "description": "Banner bovenaan: een afbeelding-URL of eigen inhoud. Standaard een effen vlak."
+      },
+      {
+        "name": "stats",
+        "required": false,
+        "type": "ProfileCardStat[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "about",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "location",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "links",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine links of iconen onder de tekst."
+      },
+      {
+        "name": "tabs",
+        "required": false,
+        "type": "ProfileCardTab[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "defaultTab",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "action",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Knop onderaan, bv. \"Afspraak maken\"."
+      },
+      {
+        "name": "following",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultFollowing",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onFollowingChange",
+        "required": false,
+        "type": "(following: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "hideFollow",
+        "required": false,
+        "type": "boolean",
+        "description": "Laat de volgknop weg."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<{ follow: string; following: string; about: string; verified: string }>",
+        "description": ""
+      }
+    ]
+  },
   "ProgressProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -14160,6 +14323,12 @@
         "required": false,
         "type": "{ label: string; onClick: () => void }",
         "description": ""
+      },
+      {
+        "name": "loading",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont een draaiend rondje en blijft staan tot je hem bijwerkt (zie toast.loading en toast.promise)."
       }
     ]
   },
@@ -14183,6 +14352,12 @@
         "required": false,
         "type": "number",
         "description": "Levensduur in ms (0 = blijft staan); stuurt het tijdsbalkje aan."
+      },
+      {
+        "name": "versie",
+        "required": false,
+        "type": "number",
+        "description": "Telt op bij elke update, zodat het tijdsbalkje opnieuw begint."
       }
     ]
   },
@@ -14244,6 +14419,24 @@
         "required": true,
         "type": "(title: React.ReactNode, options?: Omit<ToastOptions, \"title\" | \"tone\">) => string",
         "description": ""
+      },
+      {
+        "name": "loading",
+        "required": true,
+        "type": "(title: React.ReactNode, options?: Omit<ToastOptions, \"title\" | \"loading\">) => string",
+        "description": "Melding met een draaiend rondje; werk hem later bij met update."
+      },
+      {
+        "name": "update",
+        "required": true,
+        "type": "(id: string, options: Partial<ToastOptions>) => void",
+        "description": "Past een bestaande melding aan (titel, toon, …) en start zijn klok opnieuw."
+      },
+      {
+        "name": "promise",
+        "required": true,
+        "type": "<T>( promise: Promise<T>, texts: { loading: React.ReactNode; success: React.ReactNode | ((value: T) => React.ReactNode); error: React.ReactNode | ((error: unknown) => React.ReactNode) } ) => Promise<T>",
+        "description": "Toont \"bezig\", en daarna succes of fout zodra de belofte klaar is."
       },
       {
         "name": "dismiss",

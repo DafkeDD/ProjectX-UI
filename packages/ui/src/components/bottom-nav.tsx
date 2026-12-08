@@ -10,9 +10,14 @@ export interface BottomNavProps extends React.HTMLAttributes<HTMLElement> {
   safeArea?: boolean;
   /**
    * Hoe het actieve item eruit springt: "line" is het streepje erboven,
-   * "bubble" tilt het icoon in een gekleurde bol boven de balk uit.
+   * "bubble" tilt het icoon in een gekleurde bol boven de balk uit, "dot" zet een stipje
+   * onder het label, "underline" een streep onder het label, "tile" een getint vlak achter
+   * het item, "expand" rekt het actieve item uit tot een pil met label (de rest toont alleen
+   * iconen) en "solid" kleurt de hele balk in de accentkleur met een witte pil.
    */
-  indicator?: "line" | "bubble" | "none";
+  indicator?: "line" | "bubble" | "dot" | "underline" | "tile" | "expand" | "solid" | "none";
+  /** Zwevende balk met afgeronde hoeken in plaats van vast tegen de onderrand. */
+  floating?: boolean;
 }
 
 /**
@@ -21,7 +26,7 @@ export interface BottomNavProps extends React.HTMLAttributes<HTMLElement> {
  * zodat de laatste inhoud niet onder de balk verdwijnt.
  */
 export const BottomNav = React.forwardRef<HTMLElement, BottomNavProps>(function BottomNav(
-  { always, safeArea = true, indicator = "line", className, children, ...rest },
+  { always, safeArea = true, indicator = "line", floating, className, children, ...rest },
   ref
 ) {
   return (
@@ -31,6 +36,7 @@ export const BottomNav = React.forwardRef<HTMLElement, BottomNavProps>(function 
       data-always={always ? "" : undefined}
       data-safe={safeArea ? "" : undefined}
       data-indicator={indicator}
+      data-floating={floating ? "" : undefined}
       {...rest}
     >
       {children}
@@ -44,10 +50,12 @@ export interface BottomNavItemProps extends React.ButtonHTMLAttributes<HTMLButto
   /** Telling of stip rechtsboven het icoon. `true` toont een stip. */
   badge?: React.ReactNode | true;
   asChild?: boolean;
+  /** Ronde actieknop in het midden die boven de balk uitsteekt (bv. "Nieuw"). */
+  fab?: boolean;
 }
 
 export const BottomNavItem = React.forwardRef<HTMLButtonElement, BottomNavItemProps>(function BottomNavItem(
-  { icon, active, badge, asChild, className, children, ...rest },
+  { icon, active, badge, asChild, fab, className, children, ...rest },
   ref
 ) {
   const Comp = (asChild ? Slot : "button") as React.ElementType;
@@ -59,6 +67,7 @@ export const BottomNavItem = React.forwardRef<HTMLButtonElement, BottomNavItemPr
       type={asChild ? undefined : "button"}
       aria-current={active ? "page" : undefined}
       data-active={active ? "" : undefined}
+      data-fab={fab ? "" : undefined}
       className={cn("lui-bottomnav-item", className)}
       {...rest}
     >
