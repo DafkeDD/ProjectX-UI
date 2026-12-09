@@ -1,0 +1,35 @@
+/* ============================ PricingCard ============================ */
+.lui-price-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; align-items: center; width: 100%;
+}
+.lui-price {
+  display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--border); border-radius: var(--r-xl);
+  background: var(--surface); color: var(--text); transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease);
+}
+.lui-price:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.lui-price[data-featured] {
+  background: var(--sidebar-ink); border-color: var(--sidebar-ink); color: var(--sidebar-ink-strong); padding-block: 28px;
+}
+.lui-price-name, .lui-price-amount strong { color: inherit; }
+.lui-price[data-featured] :is(.lui-price-name, .lui-price-amount, .lui-price-amount strong, .lui-price-desc, .lui-price-features) { color: var(--sidebar-ink-strong); }
+.lui-price[data-featured] .lui-price-desc, .lui-price[data-featured] .lui-price-amount span { opacity: .82; }
+.lui-price-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lui-price-name { margin: 0; font-size: 14px; font-weight: 650; }
+.lui-price-badge {
+  padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-size: 11px; font-weight: 750;
+}
+.lui-price-amount { margin: 0; display: flex; align-items: baseline; gap: 4px; }
+.lui-price-amount strong { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.lui-price-amount span { font-size: 13px; opacity: .7; }
+.lui-price-desc { margin: 0; font-size: 13px; opacity: .75; }
+.lui-price-actions { display: grid; gap: 8px; }
+.lui-price-actions > * { width: 100%; }
+.lui-price-features { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--border); display: grid; gap: 8px; font-size: 13px; }
+.lui-price[data-featured] .lui-price-features { border-top-color: color-mix(in srgb, currentColor 18%, transparent); }
+.lui-price-features li { display: flex; align-items: flex-start; gap: 8px; }
+.lui-price-features svg { flex: none; margin-top: 2px; color: var(--green); }
+.lui-price[data-featured] .lui-price-features svg { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-price, .lui-price:hover { transition: none; transform: none; }
+}

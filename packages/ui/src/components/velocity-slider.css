@@ -1,0 +1,58 @@
+/* ============================ VelocitySlider ============================ */
+.lui-vslider {
+  --lui-vs-p: 50%; --lui-vs-tilt: 0deg;
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 160px; padding-top: 34px;
+}
+.lui-vslider[data-disabled] { opacity: .5; }
+.lui-vslider-end {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0;
+  border: 0; border-radius: var(--r-full); background: transparent; color: var(--text-2); cursor: pointer;
+}
+.lui-vslider-end:hover:not(:disabled) { background: var(--surface-3); color: var(--text); }
+.lui-vslider-end:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-vslider-track { position: relative; flex: 1; height: 22px; display: flex; align-items: center; }
+.lui-vslider-track::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 6px; border-radius: var(--r-full); background: var(--surface-3);
+}
+.lui-vslider-fill {
+  position: absolute; left: 0; width: var(--lui-vs-p); height: 6px; border-radius: var(--r-full); background: var(--accent);
+}
+/* Het wolkje: helt mee met de snelheid en veert terug. */
+.lui-vslider-bubble {
+  position: absolute; bottom: calc(100% + 6px); left: var(--lui-vs-p);
+  min-width: 34px; padding: 3px 8px; border-radius: var(--r-md);
+  background: var(--accent); color: var(--accent-fg); text-align: center;
+  font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.3;
+  transform: translateX(-50%) rotate(var(--lui-vs-tilt)) scale(.85); transform-origin: 50% 130%;
+  opacity: 0; pointer-events: none;
+  transition: transform .35s var(--ease-pop), opacity var(--dur) var(--ease);
+}
+.lui-vslider-bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; margin-left: -4px;
+  background: inherit; transform: rotate(45deg); border-radius: 1px;
+}
+.lui-vslider-track:hover .lui-vslider-bubble,
+.lui-vslider-track:focus-within .lui-vslider-bubble,
+.lui-vslider-track:active .lui-vslider-bubble { opacity: 1; transform: translateX(-50%) rotate(var(--lui-vs-tilt)); }
+.lui-vslider-input {
+  position: relative; z-index: 1; width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+}
+.lui-vslider-input:disabled { cursor: default; }
+.lui-vslider-input:focus { outline: none; }
+.lui-vslider-input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: var(--r-full);
+  background: var(--surface); border: 2px solid var(--accent); box-shadow: var(--sh-sm);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.lui-vslider-input::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: var(--r-full);
+  background: var(--surface); border: 2px solid var(--accent); box-shadow: var(--sh-sm);
+}
+.lui-vslider-input:active::-webkit-slider-thumb { transform: scale(1.15); }
+.lui-vslider-input:focus-visible::-webkit-slider-thumb { box-shadow: var(--ring); }
+.lui-vslider-input:focus-visible::-moz-range-thumb { box-shadow: var(--ring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-vslider-bubble { transition: opacity var(--dur) var(--ease); --lui-vs-tilt: 0deg; }
+}

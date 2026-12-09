@@ -83,6 +83,22 @@ describe("library-structuur", () => {
     expect(readme).toContain(`motion/       ${motion} ${woord}`);
   });
 
+  it.each([
+    ["README.md", { Basis: "Basics", Formulieren: "Forms", Navigatie: "Navigation", "Datum & planning": "Dates & scheduling" } as Record<string, string>],
+    ["README.nl.md", {} as Record<string, string>],
+  ])("de categorietabel in %s klopt met de catalogus", (bestand, vertaling) => {
+    const readme = readFileSync(join(src, "../../..", bestand), "utf8");
+    const registry = JSON.parse(readFileSync(join(src, "../../../registry/index.json"), "utf8"));
+    const aantal: Record<string, number> = {};
+    for (const c of registry.components) aantal[c.category] = (aantal[c.category] ?? 0) + 1;
+    for (const [categorie, n] of Object.entries(aantal)) {
+      const kop = vertaling[categorie] ?? categorie;
+      const regel = readme.split("\n").find((r) => r.startsWith(`| ${kop} | `));
+      expect(regel, `${bestand}: ${kop}`).toBeDefined();
+      expect(regel!.split("|")[2].trim(), `${bestand}: ${kop}`).toBe(String(n));
+    }
+  });
+
   it("de Engelse en Nederlandse README verwijzen naar elkaar en hebben dezelfde hoofdstukken", () => {
     const en = readFileSync(join(src, "../../../README.md"), "utf8");
     const nl = readFileSync(join(src, "../../../README.nl.md"), "utf8");

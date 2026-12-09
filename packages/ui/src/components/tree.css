@@ -28,3 +28,10 @@
 .lui-tree-row[data-selected] .lui-tree-icon { color: var(--accent); }
 .lui-tree-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lui-tree-trailing { margin-inline-start: auto; font-size: var(--fs-xs); color: var(--text-3); }
+
+/* ---------- Slepen en verplaatsen (onMove) ---------- */
+.lui-tree-row[draggable="true"] { -webkit-user-drag: element; }
+.lui-tree-row[data-dragging], .lui-tree-row[data-cut] { opacity: .45; }
+.lui-tree-row[data-cut] .lui-tree-label { text-decoration: underline dashed; text-underline-offset: 3px; }
+.lui-tree-row[data-drop] { background: var(--accent-tint); box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent-active); }
+.lui-tree-row[data-drop] .lui-tree-icon { color: var(--accent); }

@@ -1,0 +1,36 @@
+/* ============================ PullToRefresh ============================ */
+.lui-ptr { --lui-ptr-y: 0px; --lui-ptr-p: 0; position: relative; overflow: hidden; }
+.lui-ptr-scroll { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-x pan-down; max-height: inherit; height: 100%; }
+.lui-ptr-content {
+  transform: translateY(var(--lui-ptr-y));
+  transition: transform .35s var(--ease-pop);
+}
+.lui-ptr[data-state="pulling"] .lui-ptr-content { transition: none; user-select: none; }
+.lui-ptr-indicator {
+  position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: var(--lui-ptr-y);
+  display: grid; place-items: center; pointer-events: none;
+  transition: height .35s var(--ease-pop);
+}
+.lui-ptr[data-state="pulling"] .lui-ptr-indicator { transition: none; }
+.lui-ptr-spinner {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-full);
+  background: var(--surface); color: var(--text-3); box-shadow: var(--sh-sm); border: 1px solid var(--border);
+  opacity: var(--lui-ptr-p); transform: rotate(calc(var(--lui-ptr-p) * 300deg)) scale(calc(.6 + var(--lui-ptr-p) * .4));
+}
+.lui-ptr-spinner[data-ready] { color: var(--accent); border-color: var(--accent-border); }
+.lui-ptr[data-state="refreshing"] .lui-ptr-spinner { color: var(--accent); opacity: 1; animation: lui-ptr-spin .8s linear infinite; }
+/* Alleen zichtbaar met het toetsenbord. */
+.lui-ptr-key {
+  position: absolute; z-index: 2; top: 6px; left: 50%; display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-full);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transform: translate(-50%, -150%); opacity: 0;
+}
+.lui-ptr-key:focus-visible { outline: none; box-shadow: var(--ring); transform: translate(-50%, 0); opacity: 1; }
+
+@keyframes lui-ptr-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-ptr-content, .lui-ptr-indicator { transition: none; }
+  .lui-ptr[data-state="refreshing"] .lui-ptr-spinner { animation: none; }
+}

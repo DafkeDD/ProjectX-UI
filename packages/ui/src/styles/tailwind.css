@@ -168,12 +168,15 @@
 }
 @keyframes lui-authslider-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes lui-badge-ping { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }
+@keyframes lui-battery-puls { 50% { opacity: .78; } }
+@keyframes lui-battery-bolt { from { transform: scale(0) rotate(-20deg); } to { transform: none; } }
 @property --lui-cc-bend { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --lui-cc-from { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --lui-cc-to { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @keyframes lui-cartstep-morph { from { transform: scaleX(.92); opacity: .4; } to { transform: none; opacity: 1; } }
 @keyframes lui-cartstep-num { from { transform: translateY(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-cartstep-pop { from { transform: translateY(4px); opacity: 1; } to { transform: translateY(-20px); opacity: 0; } }
+@keyframes lui-catbar-tip { from { opacity: 0; translate: -50% 4px; } }
 @keyframes lui-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes lui-chart-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
 @keyframes lui-chart-draw {
@@ -192,6 +195,7 @@
   from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
   to { box-shadow: 0 0 0 7px transparent; }
 }
+@keyframes lui-comment-in { from { opacity: 0; transform: translateY(-8px); background: var(--accent-tint); } to { opacity: 1; transform: none; } }
 @keyframes lui-contrib-in { from { transform: scale(.2); opacity: 0; } }
 @keyframes lui-cookies-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes lui-cookies-in-center {
@@ -218,6 +222,22 @@
   from { opacity: 1; transform: none; }
   to { opacity: 0; transform: translateY(6px) scale(.98); }
 }
+@keyframes lui-dlg-fade-in { from { opacity: 0; } }
+@keyframes lui-dlg-fade-out { to { opacity: 0; } }
+@keyframes lui-dlg-slide-up-in { from { opacity: 0; transform: translateY(60px); } }
+@keyframes lui-dlg-slide-up-out { to { opacity: 0; transform: translateY(40px); } }
+@keyframes lui-dlg-scale-in { from { opacity: 0; transform: scale(.6); } }
+@keyframes lui-dlg-scale-out { to { opacity: 0; transform: scale(.85); } }
+@keyframes lui-dlg-swing-in { from { opacity: 0; transform: perspective(900px) rotateX(-70deg); transform-origin: 50% 0; } }
+@keyframes lui-dlg-swing-out { to { opacity: 0; transform: perspective(900px) rotateX(-50deg); transform-origin: 50% 0; } }
+@keyframes lui-dlg-flip-in { from { opacity: 0; transform: perspective(900px) rotateY(90deg); } }
+@keyframes lui-dlg-flip-out { to { opacity: 0; transform: perspective(900px) rotateY(-70deg); } }
+@keyframes lui-dlg-blur-in { from { opacity: 0; filter: blur(14px); transform: scale(1.04); } }
+@keyframes lui-dlg-blur-out { to { opacity: 0; filter: blur(10px); } }
+@keyframes lui-dlg-unfold-in { from { opacity: 0; transform: scaleY(.04) scaleX(.4); } }
+@keyframes lui-dlg-unfold-out { to { opacity: 0; transform: scaleY(.04); } }
+@keyframes lui-dlg-rotate-in { from { opacity: 0; transform: rotate(-12deg) scale(.7); } }
+@keyframes lui-dlg-rotate-out { to { opacity: 0; transform: rotate(8deg) scale(.8); } }
 @keyframes lui-dotmap-draw { to { stroke-dashoffset: 0; } }
 @keyframes lui-dotmap-ping { 0% { opacity: .9; transform: scale(.6); } 80%, 100% { opacity: 0; transform: scale(1.8); } }
 @keyframes lui-drawer-right { from { transform: translateX(100%); } to { transform: none; } }
@@ -228,6 +248,7 @@
 @keyframes lui-drawer-left-out { from { transform: none; } to { transform: translateX(-100%); } }
 @keyframes lui-drawer-top-out { from { transform: none; } to { transform: translateY(-100%); } }
 @keyframes lui-drawer-bottom-out { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes lui-island-eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
 @keyframes lui-eid-card-in { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }
 @keyframes lui-eid-pin-key { from { transform: rotate(-40deg) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-eid-status-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -261,6 +282,9 @@
 @keyframes lui-livesearch-open { from { width: 46px; opacity: .6; } }
 @keyframes lui-livesearch-chip { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
 @keyframes lui-livesearch-pop { from { transform: scale(.85); } to { transform: none; } }
+@keyframes lui-lpm-vul { to { clip-path: inset(0 0 0 0); } }
+@keyframes lui-lpm-open { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes lui-lpm-item { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes lui-marquee-x {
   from { transform: translateX(0); }
   to { transform: translateX(calc(-100% - var(--lui-marquee-gap))); }
@@ -270,6 +294,12 @@
   to { transform: translateY(calc(-100% - var(--lui-marquee-gap))); }
 }
 @keyframes lui-message-in { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes lui-bell-ring {
+  0% { transform: rotate(0); } 12% { transform: rotate(22deg); } 26% { transform: rotate(-18deg); }
+  40% { transform: rotate(13deg); } 54% { transform: rotate(-9deg); } 68% { transform: rotate(5deg); }
+  82% { transform: rotate(-2deg); } 100% { transform: rotate(0); }
+}
+@keyframes lui-bell-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: none; } }
 @keyframes lui-otp-shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-6px); }
@@ -283,6 +313,8 @@
 }
 @keyframes lui-pagetr-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lui-pagetr-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes lui-pattern-schud { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes lui-pattern-pop { 50% { transform: scale(1.2); } }
 @keyframes lui-plancheck-spin { to { transform: rotate(360deg); } }
 @keyframes lui-plancheck-drift {
   from { background-position: 0 0, 0 0, 0 0, 0 0; filter: blur(18px) hue-rotate(0deg); }
@@ -298,18 +330,22 @@
 @keyframes lui-plancheck-shake {
   0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); }
 }
+@keyframes lui-profile-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes lui-progress-slide {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(365%); }
 }
 @keyframes lui-progress-sheen { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
 @keyframes lui-progress-ring { from { stroke-dashoffset: var(--lui-circ); } }
+@keyframes lui-ptr-spin { to { transform: rotate(360deg); } }
 @keyframes lui-pulse {
   0% { opacity: .55; transform: scale(1); }
   70% { opacity: 0; transform: scale(2.4); }
   100% { opacity: 0; transform: scale(2.4); }
 }
 @keyframes lui-radar-grow { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-reactions-tray { from { opacity: 0; transform: scale(.6) translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes lui-reactions-pop { 0% { opacity: 0; transform: scale(.3); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: none; } }
 @keyframes lui-sf-float {
   0% { opacity: 0; transform: translateY(6px) scale(.6); }
   25% { opacity: .55; }
@@ -323,6 +359,7 @@
   to { opacity: 1; transform: none; }
 }
 @keyframes lui-bloom-pop { 0% { transform: scale(.9); } 100% { transform: none; } }
+@keyframes lui-share-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 @keyframes lui-signin-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes lui-signin-spin { to { transform: rotate(360deg); } }
 @keyframes lui-sleep-grow { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -341,6 +378,8 @@
 }
 @keyframes lui-st-sub { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 @keyframes lui-st-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@keyframes lui-streak-flam { 0% { transform: scale(1); } 35% { transform: scale(1.3, 1.4) translateY(-4px); } 60% { transform: scale(.94, .9); } 100% { transform: none; } }
+@keyframes lui-streak-rol { from { transform: translateY(45%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes lui-thinking-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
 @keyframes lui-timeline-line { from { transform: scaleY(0); } }
@@ -355,6 +394,7 @@
   from { opacity: 1; transform: none; max-height: 200px; }
   to { opacity: 0; transform: translateX(12px) scale(.97); max-height: 0; }
 }
+@keyframes lui-toast-spin { to { transform: rotate(360deg); } }
 @keyframes lui-toolcall-spin { to { transform: rotate(360deg); } }
 @keyframes lui-tooltip-in {
   from { opacity: 0; transform: scale(.94); }
@@ -366,6 +406,10 @@
 }
 @keyframes lui-tour-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lui-tracker-in { from { transform: scaleY(.2); opacity: 0; } }
+@keyframes lui-typing-hop { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes lui-typing-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-undo-tel { to { stroke-dashoffset: 1; } }
+@keyframes lui-undo-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
 @keyframes lui-verify-spin { to { transform: rotate(360deg); } }
 @keyframes lui-verify-pop { 0% { transform: scale(.6); } 70% { transform: scale(1.1); } 100% { transform: none; } }
 @keyframes lui-verify-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

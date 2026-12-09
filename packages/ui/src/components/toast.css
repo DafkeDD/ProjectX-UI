@@ -88,3 +88,10 @@
 @media (prefers-reduced-motion: reduce) {
   .lui-toast, .lui-toast[data-state="closed"] { animation-duration: .01ms; }
 }
+
+/* Laden: draaiend rondje, geen tijdsbalkje */
+.lui-toast[data-loading] .lui-toast-icon svg { animation: lui-toast-spin .9s linear infinite; }
+@keyframes lui-toast-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .lui-toast[data-loading] .lui-toast-icon svg { animation-duration: 2.4s; }
+}

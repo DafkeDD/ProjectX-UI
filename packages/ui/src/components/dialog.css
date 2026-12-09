@@ -58,7 +58,41 @@
   to { opacity: 0; transform: translateY(6px) scale(.98); }
 }
 
+/* ---------- Animaties (animation-prop) ---------- */
+.lui-dialog[data-animation="fade"] { animation: lui-dlg-fade-in .3s var(--ease-out) both; }
+.lui-dialog[data-animation="fade"][data-state="closed"] { animation: lui-dlg-fade-out .2s var(--ease) both; }
+@keyframes lui-dlg-fade-in { from { opacity: 0; } }
+@keyframes lui-dlg-fade-out { to { opacity: 0; } }
+.lui-dialog[data-animation="slide-up"] { animation: lui-dlg-slide-up-in .3s var(--ease-out) both; }
+.lui-dialog[data-animation="slide-up"][data-state="closed"] { animation: lui-dlg-slide-up-out .2s var(--ease) both; }
+@keyframes lui-dlg-slide-up-in { from { opacity: 0; transform: translateY(60px); } }
+@keyframes lui-dlg-slide-up-out { to { opacity: 0; transform: translateY(40px); } }
+.lui-dialog[data-animation="scale"] { animation: lui-dlg-scale-in .45s var(--ease-pop) both; }
+.lui-dialog[data-animation="scale"][data-state="closed"] { animation: lui-dlg-scale-out .2s var(--ease) both; }
+@keyframes lui-dlg-scale-in { from { opacity: 0; transform: scale(.6); } }
+@keyframes lui-dlg-scale-out { to { opacity: 0; transform: scale(.85); } }
+.lui-dialog[data-animation="swing"] { animation: lui-dlg-swing-in .45s var(--ease-pop) both; }
+.lui-dialog[data-animation="swing"][data-state="closed"] { animation: lui-dlg-swing-out .2s var(--ease) both; }
+@keyframes lui-dlg-swing-in { from { opacity: 0; transform: perspective(900px) rotateX(-70deg); transform-origin: 50% 0; } }
+@keyframes lui-dlg-swing-out { to { opacity: 0; transform: perspective(900px) rotateX(-50deg); transform-origin: 50% 0; } }
+.lui-dialog[data-animation="flip"] { animation: lui-dlg-flip-in .45s var(--ease-pop) both; }
+.lui-dialog[data-animation="flip"][data-state="closed"] { animation: lui-dlg-flip-out .2s var(--ease) both; }
+@keyframes lui-dlg-flip-in { from { opacity: 0; transform: perspective(900px) rotateY(90deg); } }
+@keyframes lui-dlg-flip-out { to { opacity: 0; transform: perspective(900px) rotateY(-70deg); } }
+.lui-dialog[data-animation="blur"] { animation: lui-dlg-blur-in .3s var(--ease-out) both; }
+.lui-dialog[data-animation="blur"][data-state="closed"] { animation: lui-dlg-blur-out .2s var(--ease) both; }
+@keyframes lui-dlg-blur-in { from { opacity: 0; filter: blur(14px); transform: scale(1.04); } }
+@keyframes lui-dlg-blur-out { to { opacity: 0; filter: blur(10px); } }
+.lui-dialog[data-animation="unfold"] { animation: lui-dlg-unfold-in .45s var(--ease-pop) both; }
+.lui-dialog[data-animation="unfold"][data-state="closed"] { animation: lui-dlg-unfold-out .2s var(--ease) both; }
+@keyframes lui-dlg-unfold-in { from { opacity: 0; transform: scaleY(.04) scaleX(.4); } }
+@keyframes lui-dlg-unfold-out { to { opacity: 0; transform: scaleY(.04); } }
+.lui-dialog[data-animation="rotate"] { animation: lui-dlg-rotate-in .45s var(--ease-pop) both; }
+.lui-dialog[data-animation="rotate"][data-state="closed"] { animation: lui-dlg-rotate-out .2s var(--ease) both; }
+@keyframes lui-dlg-rotate-in { from { opacity: 0; transform: rotate(-12deg) scale(.7); } }
+@keyframes lui-dlg-rotate-out { to { opacity: 0; transform: rotate(8deg) scale(.8); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .lui-dialog, .lui-dialog[data-state="closed"],
-  .lui-overlay, .lui-overlay[data-state="closed"] { animation-duration: .01ms; }
+  .lui-dialog, .lui-dialog[data-state="closed"], .lui-dialog[data-animation],
+  .lui-overlay, .lui-overlay[data-state="closed"] { animation-duration: .01ms !important; }
 }

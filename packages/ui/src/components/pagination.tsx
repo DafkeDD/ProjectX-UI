@@ -13,17 +13,32 @@ export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>,
   showLabels?: boolean;
   /** Tekst links, bv. "1–10 van 84". */
   summary?: React.ReactNode;
+  /**
+   * Stijl: classic (standaard), pills, bordered, track (streepje onder), segmented (één balk),
+   * dots (bolletjes), progress (balk met 3 / 5) of steps (genummerde stappen met lijnen).
+   */
+  variant?: PaginationVariant;
 }
+
+export type PaginationVariant = "classic" | "pills" | "bordered" | "track" | "segmented" | "dots" | "progress" | "steps";
 
 /** Pagination — paginanavigatie met ellipsis. */
 export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagination(
-  { page, pageCount, onPageChange, siblings = 1, showLabels, summary, className, ...rest },
+  { page, pageCount, onPageChange, siblings = 1, showLabels, summary, variant = "classic", className, style, ...rest },
   ref
 ) {
-  const pages = buildRange(page, pageCount, siblings);
+  const alles = variant === "dots" || variant === "steps";
+  const pages = variant === "progress" ? [] : alles && pageCount <= 12 ? Array.from({ length: pageCount }, (_, i) => i + 1) : buildRange(page, pageCount, siblings);
 
   return (
-    <nav ref={ref} aria-label="Paginering" className={cn("lui-pagination", className)} {...rest}>
+    <nav
+      ref={ref}
+      aria-label="Paginering"
+      className={cn("lui-pagination", className)}
+      data-variant={variant}
+      style={{ ...style, ["--lui-pg-p" as string]: pageCount > 1 ? (page - 1) / (pageCount - 1) : 1 }}
+      {...rest}
+    >
       {summary && <div className="lui-pagination-summary">{summary}</div>}
       <div className="lui-pagination-controls">
         <button
@@ -33,9 +48,20 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
           aria-label="Vorige pagina"
           onClick={() => onPageChange(page - 1)}
         >
-          <Icon name="chevronLeft" size={16} />
+          <Icon name={variant === "dots" ? "chevronsLeft" : "chevronLeft"} size={16} />
           {showLabels && <span>Vorige</span>}
         </button>
+
+        {variant === "progress" && (
+          <span className="lui-pagination-progress">
+            <span className="lui-pagination-bar" aria-hidden="true">
+              <span />
+            </span>
+            <span className="lui-pagination-count" aria-live="polite">
+              {page} / {pageCount}
+            </span>
+          </span>
+        )}
 
         {pages.map((entry, index) =>
           entry === "…" ? (
@@ -48,9 +74,13 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
               type="button"
               className={cn("lui-pagination-btn", entry === page && "lui-pagination-btn-active")}
               aria-current={entry === page ? "page" : undefined}
+              aria-label={variant === "dots" ? `Pagina ${entry}` : undefined}
+              data-page=""
+              data-edge={index === 0 ? "start" : index === pages.length - 1 ? "end" : undefined}
+              data-done={variant === "steps" && entry < page ? "" : undefined}
               onClick={() => onPageChange(entry)}
             >
-              {entry}
+              {variant === "dots" ? null : entry}
             </button>
           )
         )}
@@ -63,7 +93,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
           onClick={() => onPageChange(page + 1)}
         >
           {showLabels && <span>Volgende</span>}
-          <Icon name="chevronRight" size={16} />
+          <Icon name={variant === "dots" ? "chevronsRight" : "chevronRight"} size={16} />
         </button>
       </div>
     </nav>

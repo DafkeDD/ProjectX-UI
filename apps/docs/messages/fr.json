@@ -209,6 +209,12 @@
     "knoppenTitle": "Jeu de boutons : neuf dans un même style",
     "knoppenDesc": "Neuf boutons interactifs qui vont ensemble : copier, maintenir pour supprimer, glisser pour payer, note vocale, volume, partager, rechercher, panier et thème. Essayez-les tous.",
     "reizenTitle": "Tableau de bord voyage",
-    "reizenDesc": "Une appli de voyage avec carte du monde et itinéraire, portefeuille, recherche de vols par jour avec prix et filtres, et des réglages où thème, palette et densité changent aussitôt. Cliquez sur Vols ou Réglages dans la barre latérale."
+    "reizenDesc": "Une appli de voyage avec carte du monde et itinéraire, portefeuille, recherche de vols par jour avec prix et filtres, et des réglages où thème, palette et densité changent aussitôt. Cliquez sur Vols ou Réglages dans la barre latérale.",
+    "microTitle": "Micro-interactions : vingt petits moments",
+    "microDesc": "Vingt petites interactions dans une grille : d’une cloche qui sonne et des onglets fluides à un schéma de déverrouillage, un menu par appui long et glisser pour supprimer. Tout en aplat, sans brillance. Essayez-les toutes.",
+    "teamTitle": "Équipe : double barre latérale et liste de développeurs",
+    "teamDesc": "Une barre d'icônes étroite avec un second panneau pour les équipes, à côté d'une liste de développeurs avec recherche, filtres et espaces de chargement. Passez des cartes à un tableau triable, ou repliez le panneau.",
+    "assistentTitle": "Assistant IA",
+    "assistentDesc": "Un chat avec un assistant qui réfléchit d'abord, montre ce qu'il a consulté puis affiche sa réponse au fil de l'eau. Choisissez une suggestion ou posez votre question."
   }
 }

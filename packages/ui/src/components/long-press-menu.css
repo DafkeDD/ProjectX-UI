@@ -1,0 +1,39 @@
+/* ============================ LongPressMenu ============================ */
+.lui-lpm { position: relative; display: inline-block; }
+.lui-lpm-trigger {
+  position: relative; display: grid; place-items: center; width: 64px; height: 64px; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-2);
+  cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: transform var(--dur) var(--ease-pop), box-shadow var(--dur) var(--ease);
+}
+.lui-lpm-trigger:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-lpm-trigger[data-holding] { transform: scale(.92); transition: transform var(--lui-lpm-d, 450ms) var(--ease); }
+.lui-lpm[data-open] .lui-lpm-trigger { transform: scale(1.04); box-shadow: var(--sh-md); }
+.lui-lpm-ring {
+  position: absolute; inset: -4px; border-radius: calc(var(--r-lg) + 4px); border: 2px solid var(--accent);
+  opacity: 0; pointer-events: none; clip-path: inset(0 100% 0 0);
+}
+.lui-lpm-trigger[data-holding] .lui-lpm-ring { opacity: 1; animation: lui-lpm-vul var(--lui-lpm-d, 450ms) linear forwards; }
+.lui-lpm-menu {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; display: flex; flex-direction: column; gap: 2px;
+  min-width: 160px; padding: 6px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface);
+  box-shadow: var(--sh-md); transform-origin: 24px 0; animation: lui-lpm-open .28s var(--ease-pop);
+}
+.lui-lpm-item {
+  display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border: 0; border-radius: var(--r-md);
+  background: transparent; color: var(--text); font: inherit; font-size: var(--fs-sm); font-weight: 550; text-align: left; cursor: pointer;
+  animation: lui-lpm-item .3s var(--ease-out) both; animation-delay: calc(var(--lui-lpm-i, 0) * 40ms);
+}
+.lui-lpm-item:hover, .lui-lpm-item:focus-visible { outline: none; background: var(--surface-2); }
+.lui-lpm-item[data-danger] { color: var(--red); }
+.lui-lpm-icon { display: grid; place-items: center; color: var(--text-3); }
+.lui-lpm-item[data-danger] .lui-lpm-icon { color: inherit; }
+
+@keyframes lui-lpm-vul { to { clip-path: inset(0 0 0 0); } }
+@keyframes lui-lpm-open { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes lui-lpm-item { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-lpm-trigger, .lui-lpm-trigger[data-holding] { transition: none; transform: none; }
+  .lui-lpm-menu, .lui-lpm-item { animation: none; }
+}

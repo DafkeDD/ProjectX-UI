@@ -1,0 +1,54 @@
+/* ============================ MenuToggle ============================ */
+.lui-burger {
+  --lui-burger-w: 22px; --lui-burger-gap: 6px; --lui-burger-dik: 2.5px;
+  display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--r-md);
+  background: transparent; color: var(--accent); cursor: pointer; transition: background var(--dur-fast);
+}
+.lui-burger[data-size="sm"] { --lui-burger-w: 18px; --lui-burger-gap: 5px; --lui-burger-dik: 2px; width: 32px; height: 32px; }
+.lui-burger[data-size="lg"] { --lui-burger-w: 28px; --lui-burger-gap: 8px; --lui-burger-dik: 3px; width: 48px; height: 48px; }
+.lui-burger:hover { background: var(--surface-2); }
+.lui-burger:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-burger-box {
+  position: relative; display: block; width: var(--lui-burger-w); height: calc(var(--lui-burger-gap) * 2 + var(--lui-burger-dik));
+  transition: transform .4s var(--ease-pop);
+}
+.lui-burger-box i {
+  position: absolute; left: 0; width: 100%; height: var(--lui-burger-dik); border-radius: 99px; background: currentColor;
+  transition: transform .35s var(--ease-pop), opacity var(--dur-fast) var(--ease), width .3s var(--ease), top .3s var(--ease);
+}
+.lui-burger-box i:nth-child(1) { top: 0; }
+.lui-burger-box i:nth-child(2) { top: var(--lui-burger-gap); }
+.lui-burger-box i:nth-child(3) { top: calc(var(--lui-burger-gap) * 2); }
+
+/* cross: boven en onder kruisen, midden verdwijnt */
+.lui-burger[data-state="open"]:is([data-variant="cross"], [data-variant="spin"]) i:nth-child(1) { transform: translateY(var(--lui-burger-gap)) rotate(45deg); }
+.lui-burger[data-state="open"]:is([data-variant="cross"], [data-variant="spin"]) i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.lui-burger[data-state="open"]:is([data-variant="cross"], [data-variant="spin"]) i:nth-child(3) { transform: translateY(calc(var(--lui-burger-gap) * -1)) rotate(-45deg); }
+/* spin: het geheel draait mee */
+.lui-burger[data-variant="spin"][data-state="open"] .lui-burger-box { transform: rotate(180deg); }
+/* arrow: wordt een pijl naar links */
+.lui-burger[data-variant="arrow"] i { transform-origin: calc(var(--lui-burger-dik) / 2) 50%; }
+.lui-burger[data-variant="arrow"][data-state="open"] i:nth-child(1) { top: var(--lui-burger-gap); width: 55%; transform: rotate(-42deg); }
+.lui-burger[data-variant="arrow"][data-state="open"] i:nth-child(3) { top: var(--lui-burger-gap); width: 55%; transform: rotate(42deg); }
+/* squeeze: eerst samen naar het midden, dan kruisen */
+.lui-burger[data-variant="squeeze"] i { transition: top .2s var(--ease) .2s, transform .2s var(--ease-pop) 0s, opacity 0s .2s; }
+.lui-burger[data-variant="squeeze"][data-state="open"] i { top: var(--lui-burger-gap); transition: top .2s var(--ease) 0s, transform .25s var(--ease-pop) .2s, opacity 0s .2s; }
+.lui-burger[data-variant="squeeze"][data-state="open"] i:nth-child(1) { transform: rotate(45deg); }
+.lui-burger[data-variant="squeeze"][data-state="open"] i:nth-child(2) { opacity: 0; }
+.lui-burger[data-variant="squeeze"][data-state="open"] i:nth-child(3) { transform: rotate(-45deg); }
+/* minus: alles valt samen tot één streep */
+.lui-burger[data-variant="minus"][data-state="open"] i { top: var(--lui-burger-gap); }
+.lui-burger[data-variant="minus"][data-state="open"] i:nth-child(1), .lui-burger[data-variant="minus"][data-state="open"] i:nth-child(3) { opacity: 0; }
+/* stagger: verschillende lengtes, schuiven om beurten */
+.lui-burger[data-variant="stagger"] i:nth-child(2) { width: 75%; }
+.lui-burger[data-variant="stagger"] i:nth-child(3) { width: 50%; }
+.lui-burger[data-variant="stagger"] i:nth-child(2) { transition-delay: 40ms; }
+.lui-burger[data-variant="stagger"] i:nth-child(3) { transition-delay: 80ms; }
+.lui-burger[data-variant="stagger"][data-state="open"] i { width: 100%; }
+.lui-burger[data-variant="stagger"][data-state="open"] i:nth-child(1) { transform: translateY(var(--lui-burger-gap)) rotate(45deg); }
+.lui-burger[data-variant="stagger"][data-state="open"] i:nth-child(2) { transform: translateX(60%); opacity: 0; }
+.lui-burger[data-variant="stagger"][data-state="open"] i:nth-child(3) { transform: translateY(calc(var(--lui-burger-gap) * -1)) rotate(-45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-burger-box, .lui-burger-box i { transition: none !important; }
+}

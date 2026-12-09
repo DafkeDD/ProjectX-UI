@@ -1,0 +1,29 @@
+/* ============================ LiquidTabs ============================ */
+.lui-liquidtabs {
+  --lui-lt-l: 0px; --lui-lt-r: 0px; --lui-lt-snel: .26s; --lui-lt-traag: .4s; --lui-lt-wacht: .12s;
+  position: relative; display: inline-flex; gap: 6px; padding: 6px;
+  border: 1px solid var(--border); border-radius: var(--r-full); background: var(--surface-2);
+}
+/* De druppel: de voorkant beweegt snel, de achterkant volgt later. Zo rekt hij eerst uit. */
+.lui-liquidtabs-blob {
+  position: absolute; z-index: 0; top: 6px; bottom: 6px; left: var(--lui-lt-l); right: var(--lui-lt-r);
+  border-radius: var(--r-full); background: var(--accent); pointer-events: none;
+  transition: left var(--lui-lt-traag) var(--ease-pop) var(--lui-lt-wacht), right var(--lui-lt-snel) var(--ease-out);
+}
+.lui-liquidtabs[data-direction="links"] .lui-liquidtabs-blob {
+  transition: left var(--lui-lt-snel) var(--ease-out), right var(--lui-lt-traag) var(--ease-pop) var(--lui-lt-wacht);
+}
+.lui-liquidtab {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: var(--r-full); background: transparent; color: var(--text-2); cursor: pointer;
+  transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-liquidtab:hover { color: var(--text); }
+.lui-liquidtab:active { transform: scale(.9); }
+.lui-liquidtab:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-liquidtab[aria-selected="true"] { color: var(--accent-fg); }
+.lui-liquidtab svg { width: 20px; height: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-liquidtabs-blob { transition: none; }
+}

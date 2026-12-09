@@ -1,0 +1,13 @@
+/* ============================ TiltCard ============================ */
+.lui-tilt { display: inline-block; perspective: 700px; }
+.lui-tilt-card {
+  position: relative; transform-style: preserve-3d;
+  transform: rotateX(var(--lui-tilt-x, 0deg)) rotateY(var(--lui-tilt-y, 0deg)) scale(var(--lui-tilt-s, 1));
+  transition: transform var(--dur-slow) var(--ease-pop), box-shadow var(--dur-slow) var(--ease);
+  box-shadow: var(--sh-sm); border-radius: var(--r-xl); will-change: transform;
+}
+.lui-tilt-card[data-active] { transition: transform 80ms linear, box-shadow var(--dur) var(--ease); box-shadow: var(--sh-md); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-tilt-card { transform: none !important; transition: box-shadow var(--dur) var(--ease); }
+}

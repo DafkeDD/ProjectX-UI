@@ -46,6 +46,18 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 
 - Kaart met vluchtroutes of bestemmingen: `DotMap` (stippenwereldkaart, pure SVG). Dag kiezen met prijs per dag: `DatePriceStrip`.
   Volledig reisdashboard als voorbeeld: Voorbeelden → Reisdashboard.
+- Kleine micro-interacties: `NotificationBell` (bel die rinkelt), `LiquidTabs` (druppeltabs), `DynamicIsland` (pil die openklapt),
+  `VelocitySlider` (wolkje helt mee), `ReactionPicker` (emoji-reacties), `PullToRefresh` (trekken om te verversen),
+  `UndoCountdown` (verwijderen met bedenktijd), `SortableList` (rijen slepen), `PatternLock` (ontgrendelpatroon),
+  `TypingBubble` (puntjes die uitrekken tot bericht), `TiltCard` (kantelt mee, zonder glans), `LongPressMenu` (vasthouden
+  opent menu), `BatteryCharge` (batterij die vult), `StreakCounter` (vlam met dagen op rij).
+- `MenuToggle` (hamburger in 6 animaties), `PasswordStrength` (wachtwoord met regels en sterktebalk). `Pagination` heeft
+  `variant` (classic, pills, bordered, track, segmented, dots, progress, steps) en `DialogContent` heeft `animation`
+  (fade, slide-up, scale, swing, flip, blur, unfold, rotate).
+- `ProfileCard` (profiel met volgknop, cijfers en tabjes). `useToast()` heeft `loading`, `update` en `promise`; `BottomNav`
+  heeft extra `indicator`-stijlen (dot, underline, tile, expand, solid), `floating` en een `fab`-item.
+- `DotMatrix` (stippenraster met waarde per bolletje, bv. omzet per dag); `CategoryBar` met `interactive` geeft tooltips per stuk.
+- `SharePanel` (delen met personen, rol per persoon, link-toegang en kopiëren), `CommentThread` (reacties met tekstvak, Ctrl+Enter verstuurt), `PricingCard` in een `PricingGrid` (`featured` licht één plan uit), en `Tree` met `onMove(bron, doel)` voor slepen of Ctrl+X/Ctrl+V naar mappen (`folder` op een lege map).
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.

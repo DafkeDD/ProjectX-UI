@@ -1,0 +1,40 @@
+/* ============================ ReactionPicker ============================ */
+.lui-reactions { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.lui-reactions-message {
+  padding: 8px 14px; border-radius: var(--r-lg); border-bottom-left-radius: var(--r-xs);
+  background: var(--surface-3); color: var(--text); font-size: var(--fs-sm); font-weight: 550;
+}
+.lui-reactions-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lui-reactions-add,
+.lui-reactions-chip {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 9px;
+  border: 1px solid var(--border); border-radius: var(--r-full); background: var(--surface); color: var(--text-2);
+  font: inherit; font-size: 13px; cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-reactions-add:hover, .lui-reactions-chip:hover { background: var(--surface-3); color: var(--text); }
+.lui-reactions-add:focus-visible, .lui-reactions-chip:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-reactions-add[aria-expanded="true"] { background: var(--accent-tint); color: var(--accent-active); border-color: var(--accent-border); }
+.lui-reactions-chip { animation: lui-reactions-pop .35s var(--ease-pop); }
+.lui-reactions-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.lui-reactions-count { font-weight: 700; font-variant-numeric: tabular-nums; }
+.lui-reactions-tray {
+  position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 0; display: flex; gap: 2px; padding: 5px;
+  border: 1px solid var(--border); border-radius: var(--r-full); background: var(--surface); box-shadow: var(--sh-lg);
+  transform-origin: 16px 100%; animation: lui-reactions-tray .25s var(--ease-pop);
+}
+.lui-reactions-option {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--r-full);
+  background: transparent; font-size: 20px; line-height: 1; cursor: pointer;
+  animation: lui-reactions-pop .35s var(--ease-pop) calc(var(--lui-rx-i, 0) * 35ms) both;
+  transition: transform var(--dur-fast) var(--ease-pop), background var(--dur-fast) var(--ease);
+}
+.lui-reactions-option:hover, .lui-reactions-option:focus-visible { outline: none; transform: translateY(-4px) scale(1.2); background: var(--surface-3); }
+.lui-reactions-option[aria-pressed="true"] { background: var(--accent-tint); }
+
+@keyframes lui-reactions-tray { from { opacity: 0; transform: scale(.6) translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes lui-reactions-pop { 0% { opacity: 0; transform: scale(.3); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-reactions-chip, .lui-reactions-tray, .lui-reactions-option { animation: none; }
+}

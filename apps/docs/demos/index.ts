@@ -23,8 +23,11 @@ import AvatarUploadBasic from "./avatar-upload-basic";
 import BadgeTones from "./badge-tones";
 import BadgeUsage from "./badge-usage";
 import BarlistBasic from "./barlist-basic";
+import BatteryBasic from "./battery-basic";
+import BellBasic from "./bell-basic";
 import BottomnavBasic from "./bottomnav-basic";
 import BottomnavBubble from "./bottomnav-bubble";
+import BottomnavStyles from "./bottomnav-styles";
 import BreadcrumbBasic from "./breadcrumb-basic";
 import ButtonAschild from "./button-aschild";
 import ButtonSizes from "./button-sizes";
@@ -39,6 +42,7 @@ import CarouselBasic from "./carousel-basic";
 import CartstepperBasic from "./cartstepper-basic";
 import CartstepperTones from "./cartstepper-tones";
 import CategorybarBasic from "./categorybar-basic";
+import CategorybarUsage from "./categorybar-usage";
 import ChartBar from "./chart-bar";
 import ChartDonut from "./chart-donut";
 import ChatBasic from "./chat-basic";
@@ -55,6 +59,7 @@ import ComboboxBasic from "./combobox-basic";
 import CombochartBasic from "./combochart-basic";
 import CommandBasic from "./command-basic";
 import CommandSearch from "./command-search";
+import CommentsBasic from "./comments-basic";
 import ComposerBasic from "./composer-basic";
 import ConfettiBasic from "./confetti-basic";
 import ContextmenuBasic from "./contextmenu-basic";
@@ -70,12 +75,14 @@ import DatepickerBasic from "./datepicker-basic";
 import DatepriceBasic from "./dateprice-basic";
 import DeletebuttonBasic from "./deletebutton-basic";
 import DensityBasic from "./density-basic";
+import DialogAnimations from "./dialog-animations";
 import DialogBasic from "./dialog-basic";
 import DialogForm from "./dialog-form";
 import DockBasic from "./dock-basic";
 import DockRadial from "./dock-radial";
 import DotmapRegion from "./dotmap-region";
 import DotmapRoute from "./dotmap-route";
+import DotmatrixBasic from "./dotmatrix-basic";
 import DownloadbuttonBasic from "./downloadbutton-basic";
 import DrawerBasic from "./drawer-basic";
 import DropdownBasic from "./dropdown-basic";
@@ -115,21 +122,25 @@ import InputAffix from "./input-affix";
 import InputBasic from "./input-basic";
 import InputgroupBasic from "./inputgroup-basic";
 import InviewBasic from "./inview-basic";
+import IslandBasic from "./island-basic";
 import KanbanBasic from "./kanban-basic";
 import KbdBasic from "./kbd-basic";
 import KeyvalueBasic from "./keyvalue-basic";
 import LabelBasic from "./label-basic";
 import LayoutBasic from "./layout-basic";
 import LightboxBasic from "./lightbox-basic";
+import LiquidtabsBasic from "./liquidtabs-basic";
 import LiquiduploadBasic from "./liquidupload-basic";
 import ListRowBasic from "./list-row-basic";
 import LivesearchBasic from "./livesearch-basic";
 import LogoutbuttonBasic from "./logoutbutton-basic";
+import LongpressBasic from "./longpress-basic";
 import MarkdownBasic from "./markdown-basic";
 import MarkdownToc from "./markdown-toc";
 import MarqueeBasic from "./marquee-basic";
 import MasonryBasic from "./masonry-basic";
 import MenubarBasic from "./menubar-basic";
+import MenutoggleBasic from "./menutoggle-basic";
 import MessagethreadBasic from "./messagethread-basic";
 import MeterBasic from "./meter-basic";
 import MockupBasic from "./mockup-basic";
@@ -150,6 +161,9 @@ import OtpverificationOrbit from "./otpverification-orbit";
 import OtpverificationVerify from "./otpverification-verify";
 import PagetransitionBasic from "./pagetransition-basic";
 import PaginationBasic from "./pagination-basic";
+import PaginationStyles from "./pagination-styles";
+import PasswordstrengthBasic from "./passwordstrength-basic";
+import PatternlockBasic from "./patternlock-basic";
 import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
 import PeriodnavBasic from "./periodnav-basic";
@@ -157,15 +171,19 @@ import PhoneinputBasic from "./phoneinput-basic";
 import PlancheckoutBasic from "./plancheckout-basic";
 import PlancheckoutError from "./plancheckout-error";
 import PopoverBasic from "./popover-basic";
+import PricingBasic from "./pricing-basic";
+import ProfilecardBasic from "./profilecard-basic";
 import ProgressBasic from "./progress-basic";
 import PromptinputBasic from "./promptinput-basic";
 import PublishbuttonBasic from "./publishbutton-basic";
+import PulltorefreshBasic from "./pulltorefresh-basic";
 import PulsedotBasic from "./pulsedot-basic";
 import QrBasic from "./qr-basic";
 import RadarchartBasic from "./radarchart-basic";
 import RadioBasic from "./radio-basic";
 import RadioCards from "./radio-cards";
 import RatingBasic from "./rating-basic";
+import ReactionsBasic from "./reactions-basic";
 import RelativetimeBasic from "./relativetime-basic";
 import ReorderBasic from "./reorder-basic";
 import ResizableBasic from "./resizable-basic";
@@ -186,6 +204,7 @@ import SendbuttonBasic from "./sendbutton-basic";
 import SeparatorBasic from "./separator-basic";
 import SharebloomBasic from "./sharebloom-basic";
 import SharebuttonBasic from "./sharebutton-basic";
+import SharepanelBasic from "./sharepanel-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
 import SidebarHover from "./sidebar-hover";
@@ -202,11 +221,13 @@ import SleepchartCompact from "./sleepchart-compact";
 import SlideconfirmBasic from "./slideconfirm-basic";
 import SlideconfirmTones from "./slideconfirm-tones";
 import SliderBasic from "./slider-basic";
+import SortableBasic from "./sortable-basic";
 import SpinnerBasic from "./spinner-basic";
 import SplitbuttonBasic from "./splitbutton-basic";
 import StatBasic from "./stat-basic";
 import StepperBasic from "./stepper-basic";
 import SteptrackerBasic from "./steptracker-basic";
+import StreakBasic from "./streak-basic";
 import StreamingtextBasic from "./streamingtext-basic";
 import SwatchBasic from "./swatch-basic";
 import SwimlanesBasic from "./swimlanes-basic";
@@ -224,10 +245,12 @@ import TextareaCounter from "./textarea-counter";
 import ThemeBasic from "./theme-basic";
 import ThemeswitchBasic from "./themeswitch-basic";
 import ThemeswitchCaption from "./themeswitch-caption";
+import TiltcardBasic from "./tiltcard-basic";
 import TimefieldBasic from "./timefield-basic";
 import TimelineBasic from "./timeline-basic";
 import TimeslotBasic from "./timeslot-basic";
 import ToastBasic from "./toast-basic";
+import ToastStates from "./toast-states";
 import ToggleBasic from "./toggle-basic";
 import ToolbarBasic from "./toolbar-basic";
 import ToolcallBasic from "./toolcall-basic";
@@ -235,17 +258,24 @@ import TooltipBasic from "./tooltip-basic";
 import TourBasic from "./tour-basic";
 import TrackerBasic from "./tracker-basic";
 import TreeBasic from "./tree-basic";
+import TreeMove from "./tree-move";
+import TypingbubbleBasic from "./typingbubble-basic";
+import UndoBasic from "./undo-basic";
 import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
+import VelocitysliderBasic from "./velocityslider-basic";
 import VerifycodeBasic from "./verifycode-basic";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
 import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
 import VoorbeeldAgents from "./voorbeeld-agents";
+import VoorbeeldAssistent from "./voorbeeld-assistent";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
+import VoorbeeldMicro from "./voorbeeld-micro";
 import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
+import VoorbeeldTeam from "./voorbeeld-team";
 import WorkspaceBasic from "./workspace-basic";
 
 export const DEMOS: Record<string, ComponentType> = {
@@ -270,8 +300,11 @@ export const DEMOS: Record<string, ComponentType> = {
   "badge-tones": BadgeTones,
   "badge-usage": BadgeUsage,
   "barlist-basic": BarlistBasic,
+  "battery-basic": BatteryBasic,
+  "bell-basic": BellBasic,
   "bottomnav-basic": BottomnavBasic,
   "bottomnav-bubble": BottomnavBubble,
+  "bottomnav-styles": BottomnavStyles,
   "breadcrumb-basic": BreadcrumbBasic,
   "button-aschild": ButtonAschild,
   "button-sizes": ButtonSizes,
@@ -286,6 +319,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "cartstepper-basic": CartstepperBasic,
   "cartstepper-tones": CartstepperTones,
   "categorybar-basic": CategorybarBasic,
+  "categorybar-usage": CategorybarUsage,
   "chart-bar": ChartBar,
   "chart-donut": ChartDonut,
   "chat-basic": ChatBasic,
@@ -302,6 +336,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "combochart-basic": CombochartBasic,
   "command-basic": CommandBasic,
   "command-search": CommandSearch,
+  "comments-basic": CommentsBasic,
   "composer-basic": ComposerBasic,
   "confetti-basic": ConfettiBasic,
   "contextmenu-basic": ContextmenuBasic,
@@ -317,12 +352,14 @@ export const DEMOS: Record<string, ComponentType> = {
   "dateprice-basic": DatepriceBasic,
   "deletebutton-basic": DeletebuttonBasic,
   "density-basic": DensityBasic,
+  "dialog-animations": DialogAnimations,
   "dialog-basic": DialogBasic,
   "dialog-form": DialogForm,
   "dock-basic": DockBasic,
   "dock-radial": DockRadial,
   "dotmap-region": DotmapRegion,
   "dotmap-route": DotmapRoute,
+  "dotmatrix-basic": DotmatrixBasic,
   "downloadbutton-basic": DownloadbuttonBasic,
   "drawer-basic": DrawerBasic,
   "dropdown-basic": DropdownBasic,
@@ -362,21 +399,25 @@ export const DEMOS: Record<string, ComponentType> = {
   "input-basic": InputBasic,
   "inputgroup-basic": InputgroupBasic,
   "inview-basic": InviewBasic,
+  "island-basic": IslandBasic,
   "kanban-basic": KanbanBasic,
   "kbd-basic": KbdBasic,
   "keyvalue-basic": KeyvalueBasic,
   "label-basic": LabelBasic,
   "layout-basic": LayoutBasic,
   "lightbox-basic": LightboxBasic,
+  "liquidtabs-basic": LiquidtabsBasic,
   "liquidupload-basic": LiquiduploadBasic,
   "list-row-basic": ListRowBasic,
   "livesearch-basic": LivesearchBasic,
   "logoutbutton-basic": LogoutbuttonBasic,
+  "longpress-basic": LongpressBasic,
   "markdown-basic": MarkdownBasic,
   "markdown-toc": MarkdownToc,
   "marquee-basic": MarqueeBasic,
   "masonry-basic": MasonryBasic,
   "menubar-basic": MenubarBasic,
+  "menutoggle-basic": MenutoggleBasic,
   "messagethread-basic": MessagethreadBasic,
   "meter-basic": MeterBasic,
   "mockup-basic": MockupBasic,
@@ -397,6 +438,9 @@ export const DEMOS: Record<string, ComponentType> = {
   "otpverification-verify": OtpverificationVerify,
   "pagetransition-basic": PagetransitionBasic,
   "pagination-basic": PaginationBasic,
+  "pagination-styles": PaginationStyles,
+  "passwordstrength-basic": PasswordstrengthBasic,
+  "patternlock-basic": PatternlockBasic,
   "paymentcheckout-basic": PaymentcheckoutBasic,
   "paymentcheckout-real": PaymentcheckoutReal,
   "periodnav-basic": PeriodnavBasic,
@@ -404,15 +448,19 @@ export const DEMOS: Record<string, ComponentType> = {
   "plancheckout-basic": PlancheckoutBasic,
   "plancheckout-error": PlancheckoutError,
   "popover-basic": PopoverBasic,
+  "pricing-basic": PricingBasic,
+  "profilecard-basic": ProfilecardBasic,
   "progress-basic": ProgressBasic,
   "promptinput-basic": PromptinputBasic,
   "publishbutton-basic": PublishbuttonBasic,
+  "pulltorefresh-basic": PulltorefreshBasic,
   "pulsedot-basic": PulsedotBasic,
   "qr-basic": QrBasic,
   "radarchart-basic": RadarchartBasic,
   "radio-basic": RadioBasic,
   "radio-cards": RadioCards,
   "rating-basic": RatingBasic,
+  "reactions-basic": ReactionsBasic,
   "relativetime-basic": RelativetimeBasic,
   "reorder-basic": ReorderBasic,
   "resizable-basic": ResizableBasic,
@@ -433,6 +481,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "separator-basic": SeparatorBasic,
   "sharebloom-basic": SharebloomBasic,
   "sharebutton-basic": SharebuttonBasic,
+  "sharepanel-basic": SharepanelBasic,
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
   "sidebar-hover": SidebarHover,
@@ -449,11 +498,13 @@ export const DEMOS: Record<string, ComponentType> = {
   "slideconfirm-basic": SlideconfirmBasic,
   "slideconfirm-tones": SlideconfirmTones,
   "slider-basic": SliderBasic,
+  "sortable-basic": SortableBasic,
   "spinner-basic": SpinnerBasic,
   "splitbutton-basic": SplitbuttonBasic,
   "stat-basic": StatBasic,
   "stepper-basic": StepperBasic,
   "steptracker-basic": SteptrackerBasic,
+  "streak-basic": StreakBasic,
   "streamingtext-basic": StreamingtextBasic,
   "swatch-basic": SwatchBasic,
   "swimlanes-basic": SwimlanesBasic,
@@ -471,10 +522,12 @@ export const DEMOS: Record<string, ComponentType> = {
   "theme-basic": ThemeBasic,
   "themeswitch-basic": ThemeswitchBasic,
   "themeswitch-caption": ThemeswitchCaption,
+  "tiltcard-basic": TiltcardBasic,
   "timefield-basic": TimefieldBasic,
   "timeline-basic": TimelineBasic,
   "timeslot-basic": TimeslotBasic,
   "toast-basic": ToastBasic,
+  "toast-states": ToastStates,
   "toggle-basic": ToggleBasic,
   "toolbar-basic": ToolbarBasic,
   "toolcall-basic": ToolcallBasic,
@@ -482,16 +535,23 @@ export const DEMOS: Record<string, ComponentType> = {
   "tour-basic": TourBasic,
   "tracker-basic": TrackerBasic,
   "tree-basic": TreeBasic,
+  "tree-move": TreeMove,
+  "typingbubble-basic": TypingbubbleBasic,
+  "undo-basic": UndoBasic,
   "uploadbutton-basic": UploadbuttonBasic,
   "uploadbutton-real": UploadbuttonReal,
+  "velocityslider-basic": VelocitysliderBasic,
   "verifycode-basic": VerifycodeBasic,
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,
   "voicenote-basic": VoicenoteBasic,
   "volume-basic": VolumeBasic,
   "voorbeeld-agents": VoorbeeldAgents,
+  "voorbeeld-assistent": VoorbeeldAssistent,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
+  "voorbeeld-micro": VoorbeeldMicro,
   "voorbeeld-reizen": VoorbeeldReizen,
   "voorbeeld-studio": VoorbeeldStudio,
+  "voorbeeld-team": VoorbeeldTeam,
   "workspace-basic": WorkspaceBasic,
 };
