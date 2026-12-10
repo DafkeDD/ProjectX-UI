@@ -1460,13 +1460,17 @@ export const COMPONENTS: ComponentEntry[] = [
   {
     slug: "fx-button",
     name: "FxButton",
-    description: "Knop met één van tien hover-effecten, van typemachine tot warp.",
+    description: "Knop met één van zestien effecten, van typemachine en warp tot rimpel, indrukken en zweven.",
     category: "Basis",
     files: ["fx-button.tsx", "fx-button.css"],
-    demos: [{ key: "fxbutton-basic", title: "De tien effecten", align: "block" }],
+    demos: [
+      { key: "fxbutton-basic", title: "De tien effecten", align: "block" },
+      { key: "fxbutton-flat", title: "Zes effen effecten", description: "Rimpel bij klikken, halo, vullen, 3D-indrukken, zweven en een rand die rondloopt. Eén kleur, zonder verloop of gloed.", align: "block" },
+    ],
     props: ["FxButtonProps"],
     notes: [
-      "effect kiest de beweging: typewriter, rocket, swap, spark, circle, shine, flip, expand, badge of warp.",
+      "effect kiest de beweging: typewriter, rocket, swap, spark, circle, shine, flip, expand, badge, warp, ripple, glow, slide, press, float of border.",
+      "ripple, glow, press en float zijn effen gevuld in de toonkleur; slide en border zijn omlijnd en kleuren bij hover.",
       "Alles is CSS behalve het typen; elk effect speelt ook bij toetsenbordfocus, niet alleen bij hover.",
       "hoverLabel is de tweede tekst: wat de typemachine intypt, wat op de achterkant van flip staat, of wat expand toont.",
       "Bij prefers-reduced-motion staan alle bewegingen stil en blijft het een gewone knop.",
@@ -2620,6 +2624,40 @@ export const COMPONENTS: ComponentEntry[] = [
       "PricingGrid zet de kaarten naast elkaar en op een smal scherm onder elkaar.",
       "featured kleurt het plan donker (sidebar-ink) en maakt het iets hoger, effen zonder verloop.",
       "Elke kaart is een article met de naam als titel.",
+    ],
+  },
+  {
+    slug: "evasive-button",
+    name: "EvasiveButton",
+    description: "Verzendknop die wegspringt van de muis zolang het formulier niet klopt, en stilstaat zodra het klopt.",
+    category: "Motion",
+    files: ["evasive-button.tsx", "evasive-button.css"],
+    isNew: true,
+    demos: [
+      { key: "evasivebutton-login", title: "Vang de knop", description: "Probeer te klikken met een leeg formulier, vul dan een e-mailadres en 8 tekens in.", align: "center" },
+    ],
+    props: ["EvasiveButtonProps"],
+    notes: [
+      "ready bepaalt alles: false laat hem uitwijken en blokkeert de klik, true zet hem stil en maakt hem klikbaar.",
+      "Met het toetsenbord, op een aanraakscherm of bij prefers-reduced-motion springt hij nooit weg: dan is het gewoon een uitgeschakelde knop.",
+      "hint vertelt waarom de knop nog niet werkt en wordt ook voorgelezen.",
+    ],
+  },
+  {
+    slug: "progress-button",
+    name: "ProgressButton",
+    description: "Knop die zelf toont hoe ver een upload of taak is: als balk, als vullend blokje of als ring, met een vinkje op het einde.",
+    category: "Motion",
+    files: ["progress-button.tsx", "progress-button.css"],
+    isNew: true,
+    demos: [
+      { key: "progressbutton-basic", title: "Drie manieren om te zeggen: het staat erop", description: "Klik op een knop; nog eens klikken zet hem terug.", align: "center" },
+    ],
+    props: ["ProgressButtonProps"],
+    notes: [
+      "state is idle, busy of done; progress (0 tot 1) vult de knop tijdens busy.",
+      "Zonder progress loopt de animatie onbepaald, voor taken waarvan je de duur niet kent.",
+      "caption is de kleine tekst eronder (bv. '1,5 van 2,4 MB') en wordt voorgelezen.",
     ],
   },
   {

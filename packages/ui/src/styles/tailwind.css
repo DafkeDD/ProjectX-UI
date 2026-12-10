@@ -122,6 +122,9 @@
   --animate-fx-spin: lui-fx-spin 1.6s linear infinite;
   --animate-fx-sheen: lui-fx-sheen .8s cubic-bezier(.2, .9, .3, 1);
   --animate-fx-warp: lui-fx-warp .9s cubic-bezier(.2, .9, .3, 1) both;
+  --animate-fx-ripple: lui-fx-ripple .6s cubic-bezier(.2, .9, .3, 1) forwards;
+  --animate-fx-float: lui-fx-float 2.4s ease-in-out infinite;
+  --animate-fx-beat: lui-fx-beat .7s ease-in-out infinite;
 
   @keyframes lui-shimmer { to { background-position: -200% 0; } }
   @keyframes lui-ping-soft { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }
@@ -146,6 +149,10 @@
 @property --lui-fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes lui-fx-spin { to { --lui-fx-angle: 360deg; } }
 @keyframes lui-fx-sheen { to { transform: translateX(110%); } }
+@keyframes lui-fx-ripple { to { transform: scale(1); opacity: 0; } }
+@keyframes lui-fx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes lui-fx-beat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.22); } 60% { transform: scale(.96); } }
+@property --lui-fx-hoek { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 @keyframes lui-fx-warp {
   0% { transform: none; filter: none; letter-spacing: normal; }
   45% { transform: scaleX(1.6) skewX(-14deg); filter: blur(3px); letter-spacing: .3em; opacity: .15; color: var(--lui-fx-a); }
@@ -256,6 +263,7 @@
   0%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } 60% { transform: translateY(3px); }
 }
 @keyframes lui-empty-halo { 0% { opacity: .0; transform: scale(1); } 40% { opacity: .7; } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes lui-evade-klaar { 0% { transform: scale(.92); } 60% { transform: scale(1.05); } 100% { transform: none; } }
 @keyframes lui-speeddial-rond {
   from { opacity: 0; transform: rotate(var(--lui-sd-a)) translateX(0) rotate(calc(-1 * var(--lui-sd-a))) scale(.4); }
   to { opacity: 1; transform: rotate(var(--lui-sd-a)) translateX(var(--lui-sd-r)) rotate(calc(-1 * var(--lui-sd-a))); }
@@ -270,6 +278,7 @@
   75% { transform: translateX(4px); }
 }
 @property --lui-fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --lui-fx-hoek { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 @keyframes lui-holddel-pop { from { transform: scale(.9); } to { transform: none; } }
 @keyframes lui-hovercard-in {
   from { opacity: 0; transform: translateY(-4px) scale(.985); }
@@ -331,6 +340,11 @@
   0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); }
 }
 @keyframes lui-profile-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes lui-pbtn-op { 0% { transform: none; } 45% { transform: translateY(-120%); opacity: 0; } 46% { transform: translateY(120%); } 100% { transform: none; opacity: 1; } }
+@keyframes lui-pbtn-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: none; } }
+@keyframes lui-pbtn-draai { to { transform: rotate(270deg); } }
+@keyframes lui-pbtn-heen { to { transform: translateX(186%); } }
+@keyframes lui-pbtn-golf { from { transform: scaleY(.25); } to { transform: scaleY(.75); } }
 @keyframes lui-progress-slide {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(365%); }

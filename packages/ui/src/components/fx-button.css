@@ -158,6 +158,64 @@
   100% { transform: none; filter: none; opacity: 1; color: var(--lui-fx-a); }
 }
 
+/* ---- Effen varianten: één kleur, geen verloop of gloed ---- */
+.lui-fx-solid { background: var(--lui-fx-a); color: var(--accent-fg); }
+.lui-fx-icon { position: relative; z-index: 1; display: inline-flex; transition: transform var(--dur) var(--ease-out); }
+
+/* 11 · Rimpel: vanaf de plek van de klik dijt een kring uit. */
+.lui-fx-ripple-wave {
+  position: absolute; z-index: 0; border-radius: 50%; pointer-events: none;
+  background: color-mix(in oklab, var(--accent-fg) 32%, transparent);
+  transform: scale(0); animation: lui-fx-ripple .6s var(--ease-out) forwards;
+}
+@keyframes lui-fx-ripple { to { transform: scale(1); opacity: 0; } }
+.lui-fx-ripple:is(:hover, :focus-visible) .lui-fx-icon { transform: scale(1.12); }
+
+/* 12 · Halo: een effen ring zet zich rond de knop, het icoon tikt mee. */
+.lui-fx-glow:is(:hover, :focus-visible) {
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 7px color-mix(in oklab, var(--lui-fx-a) 45%, transparent);
+}
+.lui-fx-glow:is(:hover, :focus-visible) .lui-fx-icon { transform: translate(2px, -2px) rotate(-8deg); }
+
+/* 13 · Vullen: de kleur schuift van links over de omlijnde knop. */
+.lui-fx-slide { border-color: var(--lui-fx-a); color: var(--lui-fx-a); }
+.lui-fx-slidefill {
+  position: absolute; inset: 0; z-index: 0; background: var(--lui-fx-a);
+  transform: scaleX(0); transform-origin: left; transition: transform var(--dur-slow, .45s) var(--ease-out);
+}
+.lui-fx-slide:is(:hover, :focus-visible) { color: var(--accent-fg); }
+.lui-fx-slide:is(:hover, :focus-visible) .lui-fx-slidefill { transform: scaleX(1); }
+.lui-fx-slide:is(:hover, :focus-visible) .lui-fx-icon-end { transform: translateX(4px); }
+
+/* 14 · Indrukken: een effen onderrand geeft diepte; bij drukken zakt de knop erin. */
+.lui-fx-press {
+  overflow: visible; border-radius: var(--r-lg);
+  box-shadow: 0 5px 0 color-mix(in oklab, var(--lui-fx-a) 62%, var(--text));
+}
+.lui-fx-press:is(:hover, :focus-visible) { transform: translateY(-1px); box-shadow: 0 6px 0 color-mix(in oklab, var(--lui-fx-a) 62%, var(--text)); }
+.lui-fx-press:active { transform: translateY(5px); box-shadow: 0 0 0 color-mix(in oklab, var(--lui-fx-a) 62%, var(--text)); }
+.lui-fx-press:focus-visible { box-shadow: 0 6px 0 color-mix(in oklab, var(--lui-fx-a) 62%, var(--text)), var(--ring); }
+
+/* 15 · Zweven: de knop deint zacht op en neer; bij hover staat hij stil en klopt het icoon. */
+.lui-fx-float { overflow: visible; animation: lui-fx-float 2.4s var(--ease) infinite; }
+.lui-fx-float:is(:hover, :focus-visible) { animation-play-state: paused; }
+.lui-fx-float:is(:hover, :focus-visible) .lui-fx-icon { animation: lui-fx-beat .7s var(--ease) infinite; }
+@keyframes lui-fx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes lui-fx-beat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.22); } 60% { transform: scale(.96); } }
+
+/* 16 · Rand: een gekleurde rand loopt rondom de knop dicht. */
+.lui-fx-border { border-color: var(--border-strong); }
+.lui-fx-border::before {
+  content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from 0deg, var(--lui-fx-a) var(--lui-fx-hoek, 0deg), transparent 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: --lui-fx-hoek .6s var(--ease-out);
+}
+.lui-fx-border:is(:hover, :focus-visible) { --lui-fx-hoek: 360deg; color: var(--lui-fx-a); }
+.lui-fx-border:is(:hover, :focus-visible) .lui-fx-icon-end { transform: translateX(4px); }
+@property --lui-fx-hoek { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
 @media (prefers-reduced-motion: reduce) {
   .lui-fx, .lui-fx *, .lui-fx::before, .lui-fx::after { animation: none !important; transition: none !important; }
 }

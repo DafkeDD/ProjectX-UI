@@ -94,6 +94,7 @@ import EidStatusCompact from "./eid-status-compact";
 import EidStatusPhases from "./eid-status-phases";
 import EmptyBasic from "./empty-basic";
 import EntityHeaderBasic from "./entity-header-basic";
+import EvasivebuttonLogin from "./evasivebutton-login";
 import FabBasic from "./fab-basic";
 import FabRadial from "./fab-radial";
 import FeaturetileBasic from "./featuretile-basic";
@@ -107,6 +108,7 @@ import FloatingtabbarBasic from "./floatingtabbar-basic";
 import FoldcardBasic from "./foldcard-basic";
 import FormBasic from "./form-basic";
 import FxbuttonBasic from "./fxbutton-basic";
+import FxbuttonFlat from "./fxbutton-flat";
 import GaugeBasic from "./gauge-basic";
 import GaugeGradient from "./gauge-gradient";
 import GlassBasic from "./glass-basic";
@@ -174,6 +176,7 @@ import PopoverBasic from "./popover-basic";
 import PricingBasic from "./pricing-basic";
 import ProfilecardBasic from "./profilecard-basic";
 import ProgressBasic from "./progress-basic";
+import ProgressbuttonBasic from "./progressbutton-basic";
 import PromptinputBasic from "./promptinput-basic";
 import PublishbuttonBasic from "./publishbutton-basic";
 import PulltorefreshBasic from "./pulltorefresh-basic";
@@ -371,6 +374,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "eid-status-phases": EidStatusPhases,
   "empty-basic": EmptyBasic,
   "entity-header-basic": EntityHeaderBasic,
+  "evasivebutton-login": EvasivebuttonLogin,
   "fab-basic": FabBasic,
   "fab-radial": FabRadial,
   "featuretile-basic": FeaturetileBasic,
@@ -384,6 +388,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "foldcard-basic": FoldcardBasic,
   "form-basic": FormBasic,
   "fxbutton-basic": FxbuttonBasic,
+  "fxbutton-flat": FxbuttonFlat,
   "gauge-basic": GaugeBasic,
   "gauge-gradient": GaugeGradient,
   "glass-basic": GlassBasic,
@@ -451,6 +456,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "pricing-basic": PricingBasic,
   "profilecard-basic": ProfilecardBasic,
   "progress-basic": ProgressBasic,
+  "progressbutton-basic": ProgressbuttonBasic,
   "promptinput-basic": PromptinputBasic,
   "publishbutton-basic": PublishbuttonBasic,
   "pulltorefresh-basic": PulltorefreshBasic,

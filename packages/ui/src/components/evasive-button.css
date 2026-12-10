@@ -1,0 +1,22 @@
+/* ============================ EvasiveButton ============================ */
+.lui-evade { display: grid; justify-items: center; gap: 10px; padding: 10px 0; }
+.lui-evade-btn {
+  position: relative; z-index: 1; height: calc(40px * var(--density)); padding: 0 26px; border: 1px solid var(--border-strong);
+  border-radius: 999px; background: var(--surface-2); color: var(--text-2); font: inherit; font-size: var(--fs-sm); font-weight: 650;
+  cursor: not-allowed; transition: transform .28s var(--ease-out), background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.lui-evade[data-ready] .lui-evade-btn {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-fg); cursor: pointer;
+  animation: lui-evade-klaar .5s var(--ease-out);
+}
+.lui-evade[data-ready] .lui-evade-btn:hover { background: var(--accent-hover, var(--accent)); }
+.lui-evade-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-evade-hint { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-3); }
+.lui-evade-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.lui-evade[data-ready] .lui-evade-dot { background: var(--green); }
+@keyframes lui-evade-klaar { 0% { transform: scale(.92); } 60% { transform: scale(1.05); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-evade-btn { transition: none; }
+  .lui-evade[data-ready] .lui-evade-btn { animation: none; }
+}

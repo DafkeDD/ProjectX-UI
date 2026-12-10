@@ -5618,6 +5618,30 @@
       }
     ]
   },
+  "EvasiveButtonProps": {
+    "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+    "props": [
+      {
+        "name": "ready",
+        "required": true,
+        "type": "boolean",
+        "description": "Klaar om te klikken? Zolang dit false is, schuift de knop weg van de muis."
+      },
+      {
+        "name": "range",
+        "required": false,
+        "type": "number",
+        "description": "Hoe ver de knop mag uitwijken, in pixels (horizontaal; verticaal de helft).",
+        "default": "90"
+      },
+      {
+        "name": "hint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Uitleg waarom de knop nog niet werkt; ook voorgelezen."
+      }
+    ]
+  },
   "FabProps": {
     "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
     "props": [
@@ -9832,6 +9856,49 @@
         "required": false,
         "type": "Partial<{ follow: string; following: string; about: string; verified: string }>",
         "description": ""
+      }
+    ]
+  },
+  "ProgressButtonProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\">",
+    "props": [
+      {
+        "name": "state",
+        "required": true,
+        "type": "ProgressButtonState",
+        "description": ""
+      },
+      {
+        "name": "progress",
+        "required": false,
+        "type": "number",
+        "description": "Voortgang van 0 tot 1 tijdens \"busy\"; zonder waarde loopt de animatie onbepaald."
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"bar\" | \"tile\" | \"ring\"",
+        "description": "bar: brede knop met een vakje rechts; de vulling schuift van links naar rechts. tile: vierkant icoonblok dat van onder vol loopt en groen wordt. ring: donkere knop met een ring die zich sluit tot een vinkje.",
+        "default": "\"bar\""
+      },
+      {
+        "name": "labels",
+        "required": false,
+        "type": "Partial<Record<ProgressButtonState, string>>",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "description": "Icoon in rust.",
+        "default": "\"upload\""
+      },
+      {
+        "name": "caption",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine tekst onder de knop, bv. \"1,5 van 2,4 MB\"."
       }
     ]
   },

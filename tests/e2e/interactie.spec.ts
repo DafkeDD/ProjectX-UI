@@ -1126,6 +1126,49 @@ test.describe("Video 9", () => {
   }
 });
 
+test.describe("Video 10", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`deel A: knoppen (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/fx-button");
+      await wachtOpPagina(page);
+      const vullen = page.getByRole("button", { name: "Meer weten" });
+      await vullen.scrollIntoViewIfNeeded();
+      const kleurVoor = await vullen.evaluate((el) => getComputedStyle(el).color);
+      await vullen.hover();
+      await expect.poll(() => vullen.evaluate((el) => getComputedStyle(el).color)).not.toBe(kleurVoor);
+      const rimpel = page.getByRole("button", { name: "Afspelen" });
+      await rimpel.click();
+      await expect(rimpel.locator("span[aria-hidden='true'][style*='width']")).toHaveCount(1);
+      await expect(rimpel.locator("span[aria-hidden='true'][style*='width']")).toHaveCount(0, { timeout: 2000 });
+
+      await page.goto("/docs/componenten/evasive-button");
+      await wachtOpPagina(page);
+      const knop = page.getByRole("button", { name: "Aanmelden" });
+      await knop.scrollIntoViewIfNeeded();
+      const voor = (await knop.boundingBox())!;
+      await page.mouse.move(voor.x - 40, voor.y + voor.height / 2);
+      await page.mouse.move(voor.x + 10, voor.y + voor.height / 2, { steps: 6 });
+      await expect.poll(async () => Math.abs((await knop.boundingBox())!.x - voor.x)).toBeGreaterThan(10);
+      await page.getByLabel("E-mailadres").fill("sam@dafke.be");
+      await page.getByLabel("Wachtwoord").fill("geheim123");
+      await expect(knop).not.toHaveAttribute("aria-disabled", "true");
+      await knop.click();
+      await expect(page.getByText("Je bent binnen!")).toBeVisible();
+
+      await page.goto("/docs/componenten/progress-button");
+      await wachtOpPagina(page);
+      const upload = page.getByRole("button", { name: "Uploaden" }).first();
+      await upload.scrollIntoViewIfNeeded();
+      await upload.click();
+      await expect(page.getByRole("button", { name: "Bezig met uploaden" })).toHaveAttribute("aria-busy", "true");
+      await expect(page.getByRole("button", { name: "Geüpload" }).first()).toBeVisible({ timeout: 5000 });
+    });
+  }
+});
+
 test.describe("TabDock", () => {
   for (const style of ["css", "tailwind"] as const) {
     test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {

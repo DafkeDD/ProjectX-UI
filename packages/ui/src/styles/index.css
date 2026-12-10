@@ -31,6 +31,7 @@
 @import "../components/comment-thread.css";
 @import "../components/dot-matrix.css";
 @import "../components/dynamic-island.css";
+@import "../components/evasive-button.css";
 @import "../components/glass.css";
 @import "../components/icon-rail.css";
 @import "../components/feature-tile.css";
@@ -44,6 +45,7 @@
 @import "../components/pattern-lock.css";
 @import "../components/pricing-card.css";
 @import "../components/profile-card.css";
+@import "../components/progress-button.css";
 @import "../components/pull-to-refresh.css";
 @import "../components/reaction-picker.css";
 @import "../components/share-panel.css";

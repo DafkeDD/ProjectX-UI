@@ -1,0 +1,61 @@
+/* ============================ ProgressButton ============================ */
+.lui-pbtn-wrap { display: inline-grid; justify-items: center; gap: 6px; }
+.lui-pbtn {
+  --lui-pbtn-h: calc(46px * var(--density));
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; overflow: hidden;
+  height: var(--lui-pbtn-h); padding: 0; border: 0; border-radius: var(--r-lg);
+  font: inherit; font-size: var(--fs-sm); font-weight: 650; cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.lui-pbtn:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-pbtn:active { transform: scale(.97); }
+.lui-pbtn[data-state="busy"] { cursor: progress; }
+.lui-pbtn-sub { font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; min-height: 1em; }
+.lui-pbtn-label { position: relative; z-index: 1; flex: 1; padding: 0 22px; text-align: center; white-space: nowrap; }
+.lui-pbtn-side { position: relative; z-index: 1; display: grid; place-items: center; width: var(--lui-pbtn-h); height: 100%; flex: none; }
+
+/* bar: accentknop met een donkerder vakje; de vulling loopt mee met de voortgang. */
+.lui-pbtn[data-variant="bar"] { min-width: 220px; background: var(--accent); color: var(--accent-fg); }
+.lui-pbtn[data-variant="bar"] .lui-pbtn-side { background: color-mix(in oklab, var(--accent) 78%, var(--text)); transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.lui-pbtn[data-variant="bar"] .lui-pbtn-fill {
+  position: absolute; inset: 0; z-index: 0; background: color-mix(in oklab, var(--accent) 80%, var(--text));
+  transform: scaleX(var(--lui-pbtn-p)); transform-origin: left; transition: transform .35s var(--ease-out);
+}
+.lui-pbtn[data-variant="bar"][data-state="done"] .lui-pbtn-fill { transform: scaleX(0); }
+.lui-pbtn[data-variant="bar"][data-state="done"] .lui-pbtn-side { background: var(--accent-soft); color: var(--accent-text); }
+.lui-pbtn[data-variant="bar"]:is(:hover, :focus-visible)[data-state="idle"] .lui-pbtn-side svg { animation: lui-pbtn-op .6s var(--ease-out); }
+
+/* tile: vierkant blok; vult van onder in groen. */
+.lui-pbtn[data-variant="tile"] { width: var(--lui-pbtn-h); justify-content: center; background: var(--sidebar-ink); color: var(--sidebar-ink-strong); }
+.lui-pbtn[data-variant="tile"] .lui-pbtn-fill {
+  position: absolute; inset: 0; z-index: 0; background: var(--green);
+  transform: scaleY(var(--lui-pbtn-p)); transform-origin: bottom; transition: transform .35s var(--ease-out);
+}
+.lui-pbtn[data-variant="tile"] .lui-pbtn-icon { position: relative; z-index: 1; display: grid; }
+.lui-pbtn[data-variant="tile"][data-state="done"] { background: var(--green); color: var(--accent-fg); }
+.lui-pbtn[data-variant="tile"][data-state="done"] .lui-pbtn-icon,
+.lui-pbtn[data-variant="bar"][data-state="done"] .lui-pbtn-side svg,
+.lui-pbtn[data-variant="ring"][data-state="done"] .lui-pbtn-side svg { animation: lui-pbtn-pop .45s var(--ease-out); }
+
+/* ring: donkere knop; rechts sluit een ring zich, daarna een wit vakje met vinkje. */
+.lui-pbtn[data-variant="ring"] { min-width: 200px; background: var(--sidebar-ink); color: var(--sidebar-ink-strong); padding-inline-end: 5px; }
+.lui-pbtn[data-variant="ring"] .lui-pbtn-side { width: calc(var(--lui-pbtn-h) - 10px); height: calc(var(--lui-pbtn-h) - 10px); border-radius: var(--r-md); background: color-mix(in oklab, var(--sidebar-ink-strong) 12%, transparent); transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.lui-pbtn[data-variant="ring"][data-state="done"] .lui-pbtn-side { background: var(--sidebar-ink-strong); color: var(--sidebar-ink); }
+.lui-pbtn-ring { width: 22px; height: 22px; transform: rotate(-90deg); }
+.lui-pbtn-ring circle { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.lui-pbtn-ring-bg { stroke: color-mix(in oklab, currentColor 22%, transparent); }
+.lui-pbtn-ring-fg { stroke: currentColor; stroke-dasharray: calc(var(--lui-pbtn-p) * 100) 100; transition: stroke-dasharray .35s var(--ease-out); }
+.lui-pbtn[data-indeterminate] .lui-pbtn-ring { animation: lui-pbtn-draai 1s linear infinite; }
+.lui-pbtn[data-indeterminate] .lui-pbtn-ring-fg { stroke-dasharray: 28 100; }
+.lui-pbtn[data-variant="bar"][data-indeterminate] .lui-pbtn-fill { inset: 0 auto 0 0; width: 35%; transform: none; animation: lui-pbtn-heen 1.1s var(--ease) infinite alternate; }
+.lui-pbtn[data-variant="tile"][data-indeterminate] .lui-pbtn-fill { transform: scaleY(.5); animation: lui-pbtn-golf 1.1s var(--ease) infinite alternate; }
+
+@keyframes lui-pbtn-op { 0% { transform: none; } 45% { transform: translateY(-120%); opacity: 0; } 46% { transform: translateY(120%); } 100% { transform: none; opacity: 1; } }
+@keyframes lui-pbtn-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: none; } }
+@keyframes lui-pbtn-draai { to { transform: rotate(270deg); } }
+@keyframes lui-pbtn-heen { to { transform: translateX(186%); } }
+@keyframes lui-pbtn-golf { from { transform: scaleY(.25); } to { transform: scaleY(.75); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-pbtn, .lui-pbtn * { animation: none !important; transition: none !important; }
+}

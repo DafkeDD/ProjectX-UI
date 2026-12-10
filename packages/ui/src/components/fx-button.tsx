@@ -14,7 +14,13 @@ export type FxEffect =
   | "flip"
   | "expand"
   | "badge"
-  | "warp";
+  | "warp"
+  | "ripple"
+  | "glow"
+  | "slide"
+  | "press"
+  | "float"
+  | "border";
 
 export interface FxButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Welke beweging bij hover en focus. */
@@ -39,14 +45,23 @@ const STANDAARD_ICOON: Partial<Record<FxEffect, IconName>> = {
   circle: "chevronRight",
   expand: "sparkles",
   badge: "arrowRight",
+  ripple: "play",
+  glow: "send",
+  slide: "arrowRight",
+  press: "download",
+  float: "heart",
+  border: "arrowRight",
 };
 
 /** Welke effecten een gevulde knop zijn; de rest is een omlijnde. */
 const GEVULD: FxEffect[] = ["rocket", "swap", "shine", "expand"];
+/** Gevulde knoppen in één effen kleur, zonder verloop. */
+const EFFEN: FxEffect[] = ["ripple", "glow", "press", "float"];
 
 /**
- * FxButton — knop met één van tien hover-effecten: typemachine, raket,
- * icoonwissel, vonk, cirkel, glans, omslag, uitschuiven, badge en warp.
+ * FxButton — knop met één van zestien effecten: typemachine, raket,
+ * icoonwissel, vonk, cirkel, glans, omslag, uitschuiven, badge, warp,
+ * rimpel, halo, vullen, indrukken, zweven en rand.
  * Allemaal CSS, behalve het typen, en allemaal ook op toetsenbordfocus.
  */
 export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(function FxButton(
@@ -63,6 +78,7 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
     onMouseLeave,
     onFocus,
     onBlur,
+    onPointerDown,
     ...rest
   },
   ref
@@ -95,6 +111,18 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
     if (effect !== "typewriter") return;
     window.clearInterval(timer.current);
     setGetypt(null);
+  };
+
+  /* Rimpel: elke klik laat een kring uitdijen vanaf de plek waar je drukte. */
+  const [rimpels, setRimpels] = React.useState<Array<{ id: number; x: number; y: number; d: number }>>([]);
+  const rimpel = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (effect !== "ripple") return;
+    const r = event.currentTarget.getBoundingClientRect();
+    const d = Math.max(r.width, r.height) * 2.2;
+    const id = Date.now() + Math.random();
+    setRimpels((v) => [...v, { id, x: event.clientX - r.left, y: event.clientY - r.top, d }]);
+    // Na de animatie (0,6 s) weer weg; een timer werkt ook waar animationend niet vuurt.
+    window.setTimeout(() => setRimpels((v) => v.filter((x) => x.id !== id)), 650);
   };
 
   const binnen = () => startTypen();
@@ -177,6 +205,38 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
         </span>
       );
       break;
+    case "ripple":
+    case "glow":
+    case "slide":
+    case "press":
+    case "float":
+    case "border":
+      inhoud = (
+        <>
+          {effect === "slide" && <span className="lui-fx-slidefill" aria-hidden="true" />}
+          {effect === "ripple" &&
+            rimpels.map((r) => (
+              <span
+                key={r.id}
+                className="lui-fx-ripple-wave"
+                aria-hidden="true"
+                style={{ left: r.x - r.d / 2, top: r.y - r.d / 2, width: r.d, height: r.d }}
+              />
+            ))}
+          {icoon && effect !== "slide" && effect !== "border" && (
+            <span className="lui-fx-icon" aria-hidden="true">
+              <Icon name={icoon} size={16} />
+            </span>
+          )}
+          <span className="lui-fx-label">{children}</span>
+          {icoon && (effect === "slide" || effect === "border") && (
+            <span className="lui-fx-icon lui-fx-icon-end" aria-hidden="true">
+              <Icon name={icoon} size={16} />
+            </span>
+          )}
+        </>
+      );
+      break;
     default:
       inhoud = <span className="lui-fx-label">{children}</span>;
   }
@@ -189,7 +249,7 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
         "lui-fx",
         `lui-fx-${effect}`,
         `lui-fx-${size}`,
-        GEVULD.includes(effect) ? "lui-fx-filled" : "lui-fx-outline",
+        GEVULD.includes(effect) ? "lui-fx-filled" : EFFEN.includes(effect) ? "lui-fx-solid" : "lui-fx-outline",
         className
       )}
       data-tone={tone}
@@ -209,6 +269,10 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
       onBlur={(event: React.FocusEvent<HTMLButtonElement>) => {
         buiten();
         onBlur?.(event);
+      }}
+      onPointerDown={(event: React.PointerEvent<HTMLButtonElement>) => {
+        rimpel(event);
+        onPointerDown?.(event);
       }}
       {...rest}
     >
