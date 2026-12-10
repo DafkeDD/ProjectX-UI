@@ -20,7 +20,10 @@ export type FxEffect =
   | "slide"
   | "press"
   | "float"
-  | "border";
+  | "border"
+  | "liquid"
+  | "dash"
+  | "burst";
 
 export interface FxButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Welke beweging bij hover en focus. */
@@ -51,6 +54,9 @@ const STANDAARD_ICOON: Partial<Record<FxEffect, IconName>> = {
   press: "download",
   float: "heart",
   border: "arrowRight",
+  liquid: "upload",
+  dash: "sparkles",
+  burst: "heart",
 };
 
 /** Welke effecten een gevulde knop zijn; de rest is een omlijnde. */
@@ -59,9 +65,9 @@ const GEVULD: FxEffect[] = ["rocket", "swap", "shine", "expand"];
 const EFFEN: FxEffect[] = ["ripple", "glow", "press", "float"];
 
 /**
- * FxButton — knop met één van zestien effecten: typemachine, raket,
+ * FxButton — knop met één van negentien effecten: typemachine, raket,
  * icoonwissel, vonk, cirkel, glans, omslag, uitschuiven, badge, warp,
- * rimpel, halo, vullen, indrukken, zweven en rand.
+ * rimpel, halo, vullen, indrukken, zweven, rand, vloeistof, lopende rand en burst.
  * Allemaal CSS, behalve het typen, en allemaal ook op toetsenbordfocus.
  */
 export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(function FxButton(
@@ -211,8 +217,29 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
     case "press":
     case "float":
     case "border":
+    case "liquid":
+    case "dash":
+    case "burst":
       inhoud = (
         <>
+          {effect === "liquid" && (
+            <span className="lui-fx-liquidfill" aria-hidden="true">
+              <span className="lui-fx-liquidblob" />
+            </span>
+          )}
+          {effect === "dash" && (
+            <svg className="lui-fx-dashrand" aria-hidden="true">
+              <rect x="1" y="1" width="100%" height="100%" rx="999" style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }} />
+            </svg>
+          )}
+          {effect === "burst" &&
+            (["l", "r"] as const).map((k) => (
+              <span key={k} className="lui-fx-burstkant" data-kant={k} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            ))}
           {effect === "slide" && <span className="lui-fx-slidefill" aria-hidden="true" />}
           {effect === "ripple" &&
             rimpels.map((r) => (

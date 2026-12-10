@@ -73,6 +73,7 @@ export * from "./components/morph-panel";
 export * from "./components/notification-bell";
 export * from "./components/password-strength";
 export * from "./components/pattern-lock";
+export * from "./components/pin-pad";
 export * from "./components/pricing-card";
 export * from "./components/profile-card";
 export * from "./components/progress-button";

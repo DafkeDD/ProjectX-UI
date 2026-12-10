@@ -9859,6 +9859,97 @@
       }
     ]
   },
+  "PinPadTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "progress",
+        "required": true,
+        "type": "string",
+        "description": "{n} en {total} worden ingevuld."
+      },
+      {
+        "name": "delete",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "wrong",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "unlocked",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "PinPadProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\" | \"onChange\">",
+    "props": [
+      {
+        "name": "length",
+        "required": false,
+        "type": "number",
+        "description": "Aantal cijfers.",
+        "default": "4"
+      },
+      {
+        "name": "title",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "onComplete",
+        "required": false,
+        "type": "(code: string) => boolean | void | Promise<boolean | void>",
+        "description": "Wordt aangeroepen zodra alle cijfers er staan. Geef true terug (of een Promise met true) als de code klopt; anders schudden de bolletjes en begint het opnieuw."
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "(code: string) => void",
+        "description": ""
+      },
+      {
+        "name": "letters",
+        "required": false,
+        "type": "boolean",
+        "description": "Letters onder de cijfers, zoals op een telefoon.",
+        "default": "true"
+      },
+      {
+        "name": "lock",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont het slotje bovenaan, dat opengaat bij de juiste code.",
+        "default": "true"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PinPadTexts>",
+        "description": ""
+      }
+    ]
+  },
   "PlanCheckoutTexts": {
     "extends": "",
     "props": [

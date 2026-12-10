@@ -1318,6 +1318,34 @@ test.describe("Video 10", () => {
   }
 });
 
+test.describe("Video 11", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`deel A: knoppen en pinklavier (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/fx-button");
+      await wachtOpPagina(page);
+      const vloeistof = page.getByRole("button", { name: "Uploaden" });
+      await vloeistof.scrollIntoViewIfNeeded();
+      const kleur = await vloeistof.evaluate((el) => getComputedStyle(el).color);
+      await vloeistof.hover();
+      await expect.poll(() => vloeistof.evaluate((el) => getComputedStyle(el).color)).not.toBe(kleur);
+
+      await page.goto("/docs/componenten/pin-pad");
+      await wachtOpPagina(page);
+      const pad = page.getByRole("group", { name: "Geef je pincode" });
+      await pad.scrollIntoViewIfNeeded();
+      for (const c of "1111") await pad.getByRole("button", { name: c, exact: true }).click();
+      await expect(pad).toHaveAttribute("data-state", "error");
+      await expect(pad).toHaveAttribute("data-state", "idle");
+      await pad.getByRole("button", { name: "2", exact: true }).focus();
+      await page.keyboard.type("2580".slice(0));
+      await expect(pad).toHaveAttribute("data-state", "success");
+    });
+  }
+});
+
 test.describe("TabDock", () => {
   for (const style of ["css", "tailwind"] as const) {
     test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {

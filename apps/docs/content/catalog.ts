@@ -1472,17 +1472,17 @@ export const COMPONENTS: ComponentEntry[] = [
   {
     slug: "fx-button",
     name: "FxButton",
-    description: "Knop met één van zestien effecten, van typemachine en warp tot rimpel, indrukken en zweven.",
+    description: "Knop met één van negentien effecten, van typemachine en warp tot rimpel, indrukken, zweven en vloeistof.",
     category: "Basis",
     files: ["fx-button.tsx", "fx-button.css"],
     demos: [
       { key: "fxbutton-basic", title: "De tien effecten", align: "block" },
-      { key: "fxbutton-flat", title: "Zes effen effecten", description: "Rimpel bij klikken, halo, vullen, 3D-indrukken, zweven en een rand die rondloopt. Eén kleur, zonder verloop of gloed.", align: "block" },
+      { key: "fxbutton-flat", title: "Negen effen effecten", description: "Rimpel bij klikken, halo, vullen, 3D-indrukken, zweven, een rand die rondloopt, een stijgende vloeistof, een lopende stippelrand en een burst. Eén kleur, zonder verloop of gloed.", align: "block" },
     ],
     props: ["FxButtonProps"],
     notes: [
-      "effect kiest de beweging: typewriter, rocket, swap, spark, circle, shine, flip, expand, badge, warp, ripple, glow, slide, press, float of border.",
-      "ripple, glow, press en float zijn effen gevuld in de toonkleur; slide en border zijn omlijnd en kleuren bij hover.",
+      "effect kiest de beweging: typewriter, rocket, swap, spark, circle, shine, flip, expand, badge, warp, ripple, glow, slide, press, float, border, liquid, dash of burst.",
+      "ripple, glow, press en float zijn effen gevuld in de toonkleur; slide, border, liquid, dash en burst zijn omlijnd en kleuren bij hover.",
       "Alles is CSS behalve het typen; elk effect speelt ook bij toetsenbordfocus, niet alleen bij hover.",
       "hoverLabel is de tweede tekst: wat de typemachine intypt, wat op de achterkant van flip staat, of wat expand toont.",
       "Bij prefers-reduced-motion staan alle bewegingen stil en blijft het een gewone knop.",
@@ -2861,6 +2861,23 @@ export const COMPONENTS: ComponentEntry[] = [
       "media krijgt een beeld voor elke stand (signin, signup); ze vloeien in elkaar over.",
       "tones kiest de kleur per stand (standaard groen en oranje); knoppen in het formulier nemen die over.",
       "useAuthMood() geeft mode en setMode voor je eigen wissellink. Op gsm komt het beeld als smalle band bovenaan.",
+    ],
+  },
+  {
+    slug: "pin-pad",
+    name: "PinPad",
+    description: "Cijferklavier met bolletjes om te ontgrendelen: een foute code schudt, de juiste opent het slotje.",
+    category: "Formulieren",
+    files: ["pin-pad.tsx", "pin-pad.css"],
+    isNew: true,
+    demos: [
+      { key: "pinpad-basic", title: "Ontgrendelen", description: "Tik de cijfers of typ ze. 2580 is de juiste code.", align: "center" },
+    ],
+    props: ["PinPadProps", "PinPadTexts"],
+    notes: [
+      "onComplete krijgt de volledige code; geef true terug (of een Promise met true) als ze klopt. Anders schudden de bolletjes en wordt de code gewist.",
+      "Werkt met de muis, met aanraken en met het toetsenbord: cijfers typen en Backspace om te wissen.",
+      "Schermlezers horen hoeveel cijfers er staan, niet welke.",
     ],
   },
   {

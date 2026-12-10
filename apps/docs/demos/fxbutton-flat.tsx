@@ -8,6 +8,9 @@ const KNOPPEN: Array<{ effect: FxEffect; label: string; naam: string; tone?: "ac
   { effect: "press", label: "Downloaden", naam: "Indrukken", tone: "violet" },
   { effect: "float", label: "Leuk", naam: "Zweven", tone: "sunset" },
   { effect: "border", label: "Aan de slag", naam: "Rand", tone: "sunset" },
+  { effect: "liquid", label: "Uploaden", naam: "Vloeistof" },
+  { effect: "dash", label: "Elektrisch", naam: "Lopende rand", tone: "violet" },
+  { effect: "burst", label: "Vind ik leuk", naam: "Burst", tone: "sunset" },
 ];
 
 export default function Demo() {

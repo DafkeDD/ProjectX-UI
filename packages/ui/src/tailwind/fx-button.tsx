@@ -20,7 +20,10 @@ export type FxEffect =
   | "slide"
   | "press"
   | "float"
-  | "border";
+  | "border"
+  | "liquid"
+  | "dash"
+  | "burst";
 
 export interface FxButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Welke beweging bij hover en focus. */
@@ -51,6 +54,9 @@ const STANDAARD_ICOON: Partial<Record<FxEffect, IconName>> = {
   press: "download",
   float: "heart",
   border: "arrowRight",
+  liquid: "upload",
+  dash: "sparkles",
+  burst: "heart",
 };
 
 /** Welke effecten een gevulde knop zijn; de rest is een omlijnde. */
@@ -134,12 +140,22 @@ const EFFECT: Record<FxEffect, string> = {
     "before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]",
     "before:transition-[--lui-fx-hoek] before:duration-[.6s] before:ease-[var(--ease-out)]"
   ),
+  liquid: "border-[var(--lui-fx-a)] text-[var(--lui-fx-a)] fx-on:text-accent-fg",
+  dash: "border-transparent fx-on:text-[var(--lui-fx-a)]",
+  burst: "overflow-visible border-[var(--lui-fx-a)] text-[var(--lui-fx-a)] fx-on:bg-[var(--lui-fx-a)] fx-on:text-accent-fg",
 };
 
+/* Streepjes van burst: elk met zijn eigen hoek en een kleine vertraging. */
+const BURSTLIJN = [
+  "[--lui-fx-r:-38deg]",
+  "[--lui-fx-r:0deg] delay-[40ms]",
+  "[--lui-fx-r:38deg] delay-[80ms]",
+];
+
 /**
- * FxButton — knop met één van zestien effecten: typemachine, raket,
+ * FxButton — knop met één van negentien effecten: typemachine, raket,
  * icoonwissel, vonk, cirkel, glans, omslag, uitschuiven, badge, warp,
- * rimpel, halo, vullen, indrukken, zweven en rand.
+ * rimpel, halo, vullen, indrukken, zweven, rand, vloeistof, lopende rand en burst.
  * Allemaal CSS, behalve het typen, en allemaal ook op toetsenbordfocus. (Tailwind-versie)
  */
 export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(function FxButton(
@@ -310,9 +326,13 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
     case "slide":
     case "press":
     case "float":
-    case "border": {
+    case "border":
+    case "liquid":
+    case "dash":
+    case "burst": {
       const icoonKlas = cn(
         ICOON,
+        (effect === "dash" || effect === "burst") && "fx-on:animate-fx-beat-een",
         effect === "ripple" && "fx-on:scale-[1.12]",
         effect === "glow" && "fx-on:translate-x-0.5 fx-on:-translate-y-0.5 fx-on:-rotate-[8deg]",
         effect === "float" && "fx-on:animate-fx-beat",
@@ -320,6 +340,43 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
       );
       inhoud = (
         <>
+          {effect === "liquid" && (
+            <span
+              className="pointer-events-none absolute inset-0 z-0 translate-y-[105%] overflow-hidden rounded-[inherit] transition-transform duration-[.6s] ease-[var(--ease-out)] fx-on:translate-y-0"
+              aria-hidden="true"
+            >
+              <span className="absolute left-1/2 top-[-8px] -ml-[170px] size-[340px] animate-fx-draai rounded-[42%] bg-[var(--lui-fx-a)]" />
+            </span>
+          )}
+          {effect === "dash" && (
+            <svg
+              className="pointer-events-none absolute -inset-[1.5px] h-[calc(100%+3px)] w-[calc(100%+3px)] overflow-visible [&_rect]:fill-none [&_rect]:stroke-border-strong [&_rect]:[stroke-dasharray:7_5] [&_rect]:[stroke-width:2] [&_rect]:transition-[stroke] fx-on:[&_rect]:stroke-[var(--lui-fx-a)] fx-on:[&_rect]:animate-fx-mars"
+              aria-hidden="true"
+            >
+              <rect x="1" y="1" width="100%" height="100%" rx="999" style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }} />
+            </svg>
+          )}
+          {effect === "burst" &&
+            (["l", "r"] as const).map((k) => (
+              <span
+                key={k}
+                className={cn("pointer-events-none absolute top-1/2 h-0 w-3", k === "l" ? "right-[calc(100%+4px)] -scale-x-100" : "left-[calc(100%+4px)]")}
+                data-kant={k}
+                aria-hidden="true"
+              >
+                {BURSTLIJN.map((hoek, i) => (
+                  <i
+                    key={i}
+                    className={cn(
+                      "absolute left-0 top-[-1px] h-0.5 w-3 origin-left rounded-[2px] bg-[var(--lui-fx-a)] opacity-0",
+                      "[transform:rotate(var(--lui-fx-r))_scaleX(0)] transition-[transform,opacity] duration-[.35s] ease-[var(--ease-pop)]",
+                      "fx-on:opacity-100 fx-on:[transform:rotate(var(--lui-fx-r))_scaleX(1)]",
+                      hoek
+                    )}
+                  />
+                ))}
+              </span>
+            ))}
           {effect === "slide" && (
             <span
               className="absolute inset-0 z-0 origin-left scale-x-0 bg-[var(--lui-fx-a)] transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out)] fx-on:scale-x-100"

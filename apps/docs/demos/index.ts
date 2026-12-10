@@ -178,6 +178,7 @@ import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
 import PeriodnavBasic from "./periodnav-basic";
 import PhoneinputBasic from "./phoneinput-basic";
+import PinpadBasic from "./pinpad-basic";
 import PlancheckoutBasic from "./plancheckout-basic";
 import PlancheckoutError from "./plancheckout-error";
 import PopoverBasic from "./popover-basic";
@@ -474,6 +475,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "paymentcheckout-real": PaymentcheckoutReal,
   "periodnav-basic": PeriodnavBasic,
   "phoneinput-basic": PhoneinputBasic,
+  "pinpad-basic": PinpadBasic,
   "plancheckout-basic": PlancheckoutBasic,
   "plancheckout-error": PlancheckoutError,
   "popover-basic": PopoverBasic,
