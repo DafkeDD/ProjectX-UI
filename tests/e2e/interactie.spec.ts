@@ -1404,6 +1404,27 @@ test.describe("Video 11", () => {
       await expect(page.getByText("Notities.txt").first()).toBeHidden();
       await expect(page.getByText("1 in de prullenbak").first()).toBeAttached();
     });
+
+    test(`deel D: taakbord, de ring loopt mee (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const kaart = page.locator("article").filter({ hasText: "FAQ-pagina schrijven" });
+      await kaart.scrollIntoViewIfNeeded();
+      await expect(page.getByLabel("43% klaar")).toBeVisible();
+      await kaart.focus();
+      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press("ArrowRight");
+      await expect(page.getByLabel("57% klaar")).toBeVisible();
+      await expect(kaart).toBeFocused();
+
+      const veld = page.getByRole("textbox", { name: "Nieuwe taak" });
+      await veld.fill("Teksten nalezen");
+      await veld.press("Enter");
+      await expect(page.locator("article").filter({ hasText: "Teksten nalezen" })).toBeVisible();
+      await expect(page.getByLabel("50% klaar")).toBeVisible();
+    });
   }
 });
 

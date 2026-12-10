@@ -215,6 +215,8 @@
     "teamTitle": "Équipe : double barre latérale et liste de développeurs",
     "teamDesc": "Une barre d'icônes étroite avec un second panneau pour les équipes, à côté d'une liste de développeurs avec recherche, filtres et espaces de chargement. Passez des cartes à un tableau triable, ou repliez le panneau.",
     "assistentTitle": "Assistant IA",
-    "assistentDesc": "Un chat avec un assistant qui réfléchit d'abord, montre ce qu'il a consulté puis affiche sa réponse au fil de l'eau. Choisissez une suggestion ou posez votre question."
+    "assistentDesc": "Un chat avec un assistant qui réfléchit d'abord, montre ce qu'il a consulté puis affiche sa réponse au fil de l'eau. Choisissez une suggestion ou posez votre question.",
+    "taakbordTitle": "Tableau de tâches avec anneau de progression",
+    "taakbordDesc": "Un tableau de projet à trois colonnes. Glissez une tâche vers Terminé (ou utilisez les flèches) et l'anneau en haut se remplit. Ajoutez directement une nouvelle tâche sous À faire."
   }
 }

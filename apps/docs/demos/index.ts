@@ -300,6 +300,7 @@ import VoorbeeldKnoppen from "./voorbeeld-knoppen";
 import VoorbeeldMicro from "./voorbeeld-micro";
 import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
+import VoorbeeldTaakbord from "./voorbeeld-taakbord";
 import VoorbeeldTeam from "./voorbeeld-team";
 import WorkspaceBasic from "./workspace-basic";
 
@@ -602,6 +603,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "voorbeeld-micro": VoorbeeldMicro,
   "voorbeeld-reizen": VoorbeeldReizen,
   "voorbeeld-studio": VoorbeeldStudio,
+  "voorbeeld-taakbord": VoorbeeldTaakbord,
   "voorbeeld-team": VoorbeeldTeam,
   "workspace-basic": WorkspaceBasic,
 };

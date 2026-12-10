@@ -215,6 +215,8 @@
     "teamTitle": "Team: dubbele zijbalk en ontwikkelaarslijst",
     "teamDesc": "Een smalle icoonbalk met een tweede paneel voor teams, en daarnaast een lijst ontwikkelaars met zoeken, filterchips en laadplaatsjes. Wissel tussen kaarten en een sorteerbare tabel, of klap het paneel in.",
     "assistentTitle": "AI-assistent",
-    "assistentDesc": "Een chat met een assistent die eerst nadenkt, dan toont wat hij opzocht en zijn antwoord laat binnenstromen. Kies een voorstel of typ zelf een vraag."
+    "assistentDesc": "Een chat met een assistent die eerst nadenkt, dan toont wat hij opzocht en zijn antwoord laat binnenstromen. Kies een voorstel of typ zelf een vraag.",
+    "taakbordTitle": "Taakbord met voortgangsring",
+    "taakbordDesc": "Een projectbord met drie kolommen. Sleep een taak naar Klaar (of gebruik de pijltjes) en de ring bovenaan loopt mee vol. Onder Te doen voeg je meteen een nieuwe taak toe."
   }
 }

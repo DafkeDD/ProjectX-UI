@@ -86,6 +86,18 @@ export const Kanban = React.forwardRef<HTMLDivElement, KanbanProps>(function Kan
   });
 
   const [sleep, setSleep] = React.useState<SleepStand | null>(null);
+  // Na een verhuis met het toetsenbord staat de kaart in een andere kolom: focus erop terugzetten.
+  const kaartRefs = React.useRef(new Map<string, HTMLElement>());
+  const focusNa = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    const id = focusNa.current;
+    if (!id) return;
+    const el = kaartRefs.current.get(id);
+    if (el && el.isConnected) {
+      focusNa.current = null;
+      if (document.activeElement !== el) el.focus();
+    }
+  });
   const [doel, setDoel] = React.useState<{ column: string; index: number } | null>(null);
 
   const verplaats = React.useCallback(
@@ -120,6 +132,7 @@ export const Kanban = React.forwardRef<HTMLDivElement, KanbanProps>(function Kan
     const volgende = columns[huidig + richting];
     if (!volgende || volgende.locked) return;
     event.preventDefault();
+    focusNa.current = kaart.id;
     verplaats(kaart.id, kolomId, volgende.id, (bord[volgende.id] ?? []).length);
   };
 
@@ -171,6 +184,10 @@ export const Kanban = React.forwardRef<HTMLDivElement, KanbanProps>(function Kan
                 <React.Fragment key={kaart.id}>
                   {actief && doel?.index === index && <span className="lui-kanban-drop" aria-hidden="true" />}
                   <article
+                    ref={(el) => {
+                      if (el) kaartRefs.current.set(kaart.id, el);
+                      else if (kaartRefs.current.get(kaart.id)?.isConnected === false) kaartRefs.current.delete(kaart.id);
+                    }}
                     className="lui-kanban-card"
                     data-tone={kaart.tone}
                     data-dragging={sleep?.cardId === kaart.id ? "" : undefined}

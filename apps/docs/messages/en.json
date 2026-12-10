@@ -215,6 +215,8 @@
     "teamTitle": "Team: dual sidebar and developer list",
     "teamDesc": "A narrow icon rail with a second panel for teams, next to a developer list with search, filter chips and loading placeholders. Switch between cards and a sortable table, or collapse the panel.",
     "assistentTitle": "AI assistant",
-    "assistentDesc": "A chat with an assistant that thinks first, then shows what it looked up and streams its answer. Pick a suggestion or type your own question."
+    "assistentDesc": "A chat with an assistant that thinks first, then shows what it looked up and streams its answer. Pick a suggestion or type your own question.",
+    "taakbordTitle": "Task board with progress ring",
+    "taakbordDesc": "A project board with three columns. Drag a task to Done (or use the arrow keys) and the ring at the top fills up. Add a new task right under To do."
   }
 }
