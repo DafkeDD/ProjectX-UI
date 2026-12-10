@@ -484,7 +484,7 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: [
       { key: "dialog-basic", title: "Standaard" },
       { key: "dialog-form", title: "Met formulier" },
-      { key: "dialog-animations", title: "Acht animaties", description: "Kies hoe het venster verschijnt: fade, slide-up, scale, swing, flip, blur, unfold of rotate." },
+      { key: "dialog-animations", title: "Tien animaties", description: "Kies hoe het venster verschijnt: fade, slide-up, scale, swing, flip, blur, unfold, rotate, sheet (van onderaan) of zoom (uit de knop)." },
     ],
     props: ["DialogProps", "DialogContentProps"],
     notes: ["animation op DialogContent kiest hoe het venster opent en sluit. Met reduced motion valt alles weg."],
@@ -583,6 +583,7 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: [
       { key: "toast-basic", title: "Tonen" },
       { key: "toast-states", title: "Laden, bijwerken en ongedaan maken", description: "toast.promise toont eerst een draaiend rondje en daarna het resultaat." },
+      { key: "toast-styles", title: "Acht meldingsstijlen", description: "Toast, gestapeld, met voortgang, met actie, bel met teller, inline melding, badge en een venster dat van onderaan inschuift." },
     ],
     props: ["ToastOptions", "ToastProviderProps", "ToastApi"],
     notes: [

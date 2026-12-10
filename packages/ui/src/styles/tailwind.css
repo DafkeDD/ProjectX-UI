@@ -253,6 +253,10 @@
 @keyframes lui-dlg-unfold-out { to { opacity: 0; transform: scaleY(.04); } }
 @keyframes lui-dlg-rotate-in { from { opacity: 0; transform: rotate(-12deg) scale(.7); } }
 @keyframes lui-dlg-rotate-out { to { opacity: 0; transform: rotate(8deg) scale(.8); } }
+@keyframes lui-dlg-sheet-in { from { transform: translateY(100%); } }
+@keyframes lui-dlg-sheet-out { to { transform: translateY(100%); } }
+@keyframes lui-dlg-zoom-in { from { opacity: 0; transform: scale(.08); } }
+@keyframes lui-dlg-zoom-out { to { opacity: 0; transform: scale(.08); } }
 @keyframes lui-dotmap-draw { to { stroke-dashoffset: 0; } }
 @keyframes lui-dotmap-ping { 0% { opacity: .9; transform: scale(.6); } 80%, 100% { opacity: 0; transform: scale(1.8); } }
 @keyframes lui-drawer-right { from { transform: translateX(100%); } to { transform: none; } }

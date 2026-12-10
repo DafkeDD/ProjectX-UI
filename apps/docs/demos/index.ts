@@ -271,6 +271,7 @@ import TimelineBasic from "./timeline-basic";
 import TimeslotBasic from "./timeslot-basic";
 import ToastBasic from "./toast-basic";
 import ToastStates from "./toast-states";
+import ToastStyles from "./toast-styles";
 import ToggleBasic from "./toggle-basic";
 import ToolbarBasic from "./toolbar-basic";
 import ToolcallBasic from "./toolcall-basic";
@@ -568,6 +569,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "timeslot-basic": TimeslotBasic,
   "toast-basic": ToastBasic,
   "toast-states": ToastStates,
+  "toast-styles": ToastStyles,
   "toggle-basic": ToggleBasic,
   "toolbar-basic": ToolbarBasic,
   "toolcall-basic": ToolcallBasic,

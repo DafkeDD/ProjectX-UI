@@ -1343,6 +1343,39 @@ test.describe("Video 11", () => {
       await page.keyboard.type("2580".slice(0));
       await expect(pad).toHaveAttribute("data-state", "success");
     });
+
+    test(`deel B: dialoog van onderaan en uit de knop, meldingsstijlen (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/dialog");
+      await wachtOpPagina(page);
+
+      await page.getByRole("button", { name: "9. Bottom sheet" }).click();
+      const sheet = page.getByRole("dialog", { name: "Bottom sheet" });
+      await expect(sheet).toBeVisible();
+      const hoogte = page.viewportSize()!.height;
+      await expect.poll(async () => { const vak = (await sheet.boundingBox())!; return Math.abs(vak.y + vak.height - hoogte); }).toBeLessThan(4);
+      await page.keyboard.press("Escape");
+      await expect(sheet).toBeHidden();
+
+      await page.getByRole("button", { name: "10. Zoom vanaf de knop" }).click();
+      const zoom = page.getByRole("dialog", { name: "Zoom vanaf de knop" });
+      await expect(zoom).toBeVisible();
+      expect(await zoom.evaluate((el) => el.style.transformOrigin)).not.toBe("");
+      await page.keyboard.press("Escape");
+      await expect(zoom).toBeHidden();
+
+      await page.goto("/docs/componenten/toast");
+      await wachtOpPagina(page);
+      const knop = page.getByRole("button", { name: "6. Inline melding" });
+      await knop.scrollIntoViewIfNeeded();
+      await knop.click();
+      await expect(page.getByText("Je opslag is bijna vol")).toBeVisible();
+      await page.getByRole("button", { name: "7. Badge" }).click();
+      await expect(page.getByText("Nieuw", { exact: true })).toBeVisible();
+      await page.getByRole("button", { name: "2. Gestapeld" }).click();
+      await expect(page.getByText("Nieuw bericht van Sara")).toBeVisible();
+    });
   }
 });
 

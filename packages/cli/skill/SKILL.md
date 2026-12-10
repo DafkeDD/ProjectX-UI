@@ -63,7 +63,7 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 - Data uit video 10: `Stepper variant` = numbered, segments, icons, tracking (busje), breadcrumb of ring (geef `icon` per stap voor icons/breadcrumb). `BalanceCard` (`balance`, `max`) loopt vol en leeg als een batterij; `DropCountdown` (`to`, `media`) blijft wazig en op slot tot nul; `PullCord` is een lamp met trekkoord (role=switch) die de inhoud pas toont als het licht aan is.
 - Scrollstijlen uit video 10: `InView animation` ook `blur`, `zoom`, `tilt` en `mask`; `StackCards` (kaarten die op elkaar landen), `ShrinkHeader` (`target`, `threshold`; grote kop wordt smalle balk) en `ScrollSnap` (`axis`, bolletjes, één sectie per veeg). Tellers die optellen: `CountUp`.
 - Aanmelden uit video 10: `AuthFlip` (kaart draait om tussen `signIn` en `signUp`, elk in een eigen `tones`-kleur; `useAuthFlip()` voor een wissellink) en `AuthMood` (beeld + formulier met twee sferen, `media` per stand; `useAuthMood()`).
-- Uit video-reeks 11: `PinPad` (`length`, `onComplete` geeft true bij de juiste code; schudt bij een foute, typen werkt ook).
+- Uit video-reeks 11: `PinPad` (`length`, `onComplete` geeft true bij de juiste code; schudt bij een foute, typen werkt ook). `DialogContent animation="sheet"` schuift van onderaan in (bottom sheet), `"zoom"` groeit uit de knop waarmee je opende. Meldingen kiezen: `useToast` (toast, promise, actie), `NotificationBell`, `Alert`, `Badge` of een Dialog.
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.
