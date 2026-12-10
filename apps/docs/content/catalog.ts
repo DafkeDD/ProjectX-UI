@@ -2830,6 +2830,40 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "auth-flip",
+    name: "AuthFlip",
+    description: "Aanmeldkaart die omdraait: voorkant aanmelden, achterkant registreren, elk in een eigen kleur.",
+    category: "Layout",
+    files: ["auth-flip.tsx", "auth-flip.css"],
+    isNew: true,
+    demos: [
+      { key: "authflip-basic", title: "Draai de kaart om", description: "Kies Account maken onder de kaart, of klik op de link in het formulier.", align: "center" },
+    ],
+    props: ["AuthFlipProps", "AuthFlipTexts"],
+    notes: [
+      "signIn en signUp zijn je eigen formulieren; knoppen erin nemen de kleur van hun kant over (tones).",
+      "Alleen de zichtbare kant is bereikbaar: de andere is inert. Met useAuthFlip() maak je een link die de kaart omdraait; de focus springt dan naar het eerste veld.",
+      "Bij prefers-reduced-motion wisselt de kaart zonder draaien.",
+    ],
+  },
+  {
+    slug: "auth-mood",
+    name: "AuthMood",
+    description: "Aanmeldkaart met twee sferen: bij registreren veranderen het beeld en de kleur mee en vervaagt het formulier naar het andere.",
+    category: "Layout",
+    files: ["auth-mood.tsx", "auth-mood.css"],
+    isNew: true,
+    demos: [
+      { key: "authmood-basic", title: "Twee sferen", description: "Klik op Registreer: dag wordt avond.", align: "block" },
+    ],
+    props: ["AuthMoodProps"],
+    notes: [
+      "media krijgt een beeld voor elke stand (signin, signup); ze vloeien in elkaar over.",
+      "tones kiest de kleur per stand (standaard groen en oranje); knoppen in het formulier nemen die over.",
+      "useAuthMood() geeft mode en setMode voor je eigen wissellink. Op gsm komt het beeld als smalle band bovenaan.",
+    ],
+  },
+  {
     slug: "copy-pill",
     name: "CopyPill",
     description: "Link of code als pil: klik en hij kopieert, er stijgt een wolkje met de waarde op en de pil wordt \"Gekopieerd\".",

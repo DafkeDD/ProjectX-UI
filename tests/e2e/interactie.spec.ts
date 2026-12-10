@@ -1291,6 +1291,30 @@ test.describe("Video 10", () => {
       await expect(stap3).toHaveAttribute("aria-current", "true");
       await expect(page.getByText("Stap 3 van 4")).toBeVisible();
     });
+
+    test(`deel E: aanmelden met flip en sferen (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/auth-flip");
+      await wachtOpPagina(page);
+      const keuze = page.getByRole("group", { name: "Aanmelden of registreren" });
+      await keuze.scrollIntoViewIfNeeded();
+      await keuze.getByRole("button", { name: "Account maken" }).click();
+      await expect(keuze.getByRole("button", { name: "Account maken" })).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByLabel("Volledige naam")).toBeVisible();
+      await page.getByRole("button", { name: "Meld je aan" }).click();
+      await expect(page.getByLabel("E-mailadres").first()).toBeFocused();
+      await expect(keuze.getByRole("button", { name: "Aanmelden" })).toHaveAttribute("aria-pressed", "true");
+
+      await page.goto("/docs/componenten/auth-mood");
+      await wachtOpPagina(page);
+      const registreer = page.getByRole("button", { name: "Registreer" });
+      await registreer.scrollIntoViewIfNeeded();
+      await registreer.click();
+      await expect(page.getByRole("button", { name: "Account maken" })).toBeVisible();
+      await expect(page.getByLabel("Naam", { exact: true })).toBeFocused();
+    });
   }
 });
 

@@ -16,6 +16,8 @@ import AreachartBasic from "./areachart-basic";
 import AspectratioBasic from "./aspectratio-basic";
 import AuthCentered from "./auth-centered";
 import AuthSplit from "./auth-split";
+import AuthflipBasic from "./authflip-basic";
+import AuthmoodBasic from "./authmood-basic";
 import AuthsliderBasic from "./authslider-basic";
 import AutocompleteBasic from "./autocomplete-basic";
 import AvatarBasic from "./avatar-basic";
@@ -310,6 +312,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "aspectratio-basic": AspectratioBasic,
   "auth-centered": AuthCentered,
   "auth-split": AuthSplit,
+  "authflip-basic": AuthflipBasic,
+  "authmood-basic": AuthmoodBasic,
   "authslider-basic": AuthsliderBasic,
   "autocomplete-basic": AutocompleteBasic,
   "avatar-basic": AvatarBasic,

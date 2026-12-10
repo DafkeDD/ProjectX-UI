@@ -510,6 +510,84 @@
       }
     ]
   },
+  "AuthFlipTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam van de keuzeknoppen voor schermlezers."
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "AuthFlipProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": ""
+      },
+      {
+        "name": "defaultMode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": "",
+        "default": "\"signin\""
+      },
+      {
+        "name": "onModeChange",
+        "required": false,
+        "type": "(mode: AuthSliderMode) => void",
+        "description": ""
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Voorkant: het aanmeldformulier."
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Achterkant: het registratieformulier."
+      },
+      {
+        "name": "tones",
+        "required": false,
+        "type": "{ signin?: string; signup?: string }",
+        "description": "Kleur van elke kant; knoppen erin nemen die over."
+      },
+      {
+        "name": "switcher",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont de twee knoppen onder de kaart.",
+        "default": "true"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<AuthFlipTexts>",
+        "description": ""
+      }
+    ]
+  },
   "AuthLayoutProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -629,6 +707,60 @@
         "required": false,
         "type": "string",
         "description": "Merkkleur van de aanbieder, bv. de itsme®-oranje."
+      }
+    ]
+  },
+  "AuthMoodProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\" | \"title\">",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": ""
+      },
+      {
+        "name": "defaultMode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": "",
+        "default": "\"signin\""
+      },
+      {
+        "name": "onModeChange",
+        "required": false,
+        "type": "(mode: AuthSliderMode) => void",
+        "description": ""
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "media",
+        "required": false,
+        "type": "{ signin?: React.ReactNode; signup?: React.ReactNode }",
+        "description": "Beeld links voor elke stand; ze vloeien in elkaar over."
+      },
+      {
+        "name": "title",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst bovenaan het beeld, bv. \"Welkom\"."
+      },
+      {
+        "name": "tones",
+        "required": false,
+        "type": "{ signin?: string; signup?: string }",
+        "description": "Kleur van elke stand; knoppen in het formulier nemen die over."
       }
     ]
   },

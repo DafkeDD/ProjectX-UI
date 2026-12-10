@@ -1,0 +1,36 @@
+/* ============================ AuthMood ============================ */
+.lui-authmood {
+  --lui-authmood-c: var(--lui-authmood-a);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); width: 100%; max-width: 780px; min-height: 420px;
+  overflow: hidden; border-radius: var(--r-xl); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--sh-lg);
+}
+.lui-authmood[data-mode="signup"] { --lui-authmood-c: var(--lui-authmood-b); }
+
+.lui-authmood-media { position: relative; overflow: hidden; background: var(--surface-2); }
+.lui-authmood-art { position: absolute; inset: 0; display: grid; transition: opacity .6s var(--ease); }
+.lui-authmood-art > * { width: 100%; height: 100%; object-fit: cover; }
+.lui-authmood-art[data-art="signup"] { opacity: 0; }
+.lui-authmood[data-mode="signup"] .lui-authmood-art[data-art="signup"] { opacity: 1; }
+.lui-authmood[data-mode="signup"] .lui-authmood-art[data-art="signin"] { opacity: 0; }
+.lui-authmood-title {
+  position: absolute; top: 18px; left: 0; right: 0; text-align: center;
+  font-size: 12px; font-weight: 700; letter-spacing: .5em; text-transform: uppercase; color: var(--text);
+}
+
+.lui-authmood-form {
+  --accent: var(--lui-authmood-c);
+  --accent-hover: color-mix(in oklab, var(--lui-authmood-c) 86%, var(--text));
+  --accent-fg: color-mix(in oklab, var(--lui-authmood-c) 22%, #000);
+  display: grid; align-content: center; padding: 28px 30px;
+  background: color-mix(in oklab, var(--lui-authmood-c) 6%, var(--surface));
+  transition: opacity .18s var(--ease), transform .18s var(--ease), background .6s var(--ease);
+}
+.lui-authmood-form[data-fading] { opacity: 0; transform: translateY(6px); }
+
+@media (max-width: 640px) {
+  .lui-authmood { grid-template-columns: 1fr; }
+  .lui-authmood-media { height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lui-authmood-art, .lui-authmood-form { transition: none; }
+}
