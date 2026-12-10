@@ -54,8 +54,11 @@
 @import "../components/pull-to-refresh.css";
 @import "../components/push-menu.css";
 @import "../components/reaction-picker.css";
+@import "../components/scroll-snap.css";
 @import "../components/share-panel.css";
+@import "../components/shrink-header.css";
 @import "../components/sortable-list.css";
+@import "../components/stack-cards.css";
 @import "../components/streak-counter.css";
 @import "../components/tab-dock.css";
 @import "../components/markdown.css";

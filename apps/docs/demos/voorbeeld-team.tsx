@@ -185,7 +185,7 @@ export default function Demo() {
                 onClick={() => setTeam(t.id)}
                 style={{
                   display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px 10px", border: 0, borderRadius: "var(--r-md)",
-                  background: actief ? "var(--accent-soft)" : "transparent", color: actief ? "var(--accent-text)" : "var(--text-2)",
+                  background: actief ? "var(--accent-tint-2)" : "transparent", color: actief ? "var(--accent-active)" : "var(--text-2)",
                   font: "inherit", fontSize: 13.5, fontWeight: actief ? 650 : 500, cursor: "pointer", textAlign: "left",
                 }}
               >

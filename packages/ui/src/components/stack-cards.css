@@ -1,0 +1,12 @@
+/* ============================ StackCards ============================ */
+.lui-stackcards { display: grid; gap: 28px; padding-bottom: 24px; }
+.lui-stackcards-item {
+  position: sticky; top: calc(var(--lui-stackcards-top) + var(--lui-stackcards-i) * var(--lui-stackcards-o));
+  transform: scale(var(--lui-stackcards-s, 1)); transform-origin: 50% 0;
+  transition: transform var(--dur) var(--ease-out), filter var(--dur);
+}
+.lui-stackcards-item[data-covered] { filter: brightness(.94); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-stackcards-item { transition: none; }
+}

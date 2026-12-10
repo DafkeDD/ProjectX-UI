@@ -6,7 +6,7 @@
   font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
 }
 .lui-drop-badge-dot { width: 6px; height: 6px; border-radius: var(--r-full); background: var(--text-3); }
-.lui-drop[data-state="live"] .lui-drop-badge { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent-text); }
+.lui-drop[data-state="live"] .lui-drop-badge { border-color: var(--accent-tint-2); background: var(--accent-tint-2); color: var(--accent-active); }
 .lui-drop[data-state="live"] .lui-drop-badge-dot { background: var(--green); animation: lui-drop-puls 1.4s var(--ease) infinite; }
 
 .lui-drop-product { display: grid; gap: 10px; width: 100%; padding: 10px; border-radius: var(--r-xl); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--sh-sm); }
@@ -33,7 +33,7 @@
 .lui-drop-btn:hover { background: var(--surface-3); }
 .lui-drop-btn:active { transform: scale(.98); }
 .lui-drop-btn:focus-visible { outline: none; box-shadow: var(--ring); }
-.lui-drop-btn[aria-pressed="true"] { color: var(--accent-text); border-color: var(--accent-soft); background: var(--accent-soft); }
+.lui-drop-btn[aria-pressed="true"] { color: var(--accent-active); border-color: var(--accent-tint-2); background: var(--accent-tint-2); }
 .lui-drop-btn[data-kind="action"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); animation: lui-drop-in .5s var(--ease-pop); }
 .lui-drop-btn[data-kind="action"]:hover { background: var(--accent-hover); }
 

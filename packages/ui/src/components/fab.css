@@ -83,7 +83,7 @@
   animation: lui-speeddial-druppel var(--dur-slow) var(--ease-pop) both;
   animation-delay: calc(var(--lui-sd-i, 0) * 45ms);
 }
-.lui-speeddial[data-layout="row"] .lui-speeddial-actie-icoon { width: 40px; height: 40px; background: var(--accent-soft); color: var(--accent-text); border-color: transparent; box-shadow: none; }
+.lui-speeddial[data-layout="row"] .lui-speeddial-actie-icoon { width: 40px; height: 40px; background: var(--accent-tint-2); color: var(--accent-active); border-color: transparent; box-shadow: none; }
 .lui-speeddial[data-layout="row"] .lui-speeddial-actie:hover .lui-speeddial-actie-icoon { background: var(--accent); color: var(--accent-fg); }
 .lui-speeddial[data-layout="row"] .lui-speeddial-actie-label {
   position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; padding: 3px 8px;

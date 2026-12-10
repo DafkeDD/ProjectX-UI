@@ -77,7 +77,7 @@
 }
 .lui-stepper-icon-tile svg { width: 18px; height: 18px; }
 .lui-stepper-icon[data-state="active"] .lui-stepper-icon-tile { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); transform: scale(1.08); }
-.lui-stepper-icon[data-state="done"] .lui-stepper-icon-tile { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent-text); }
+.lui-stepper-icon[data-state="done"] .lui-stepper-icon-tile { background: var(--accent-tint-2); border-color: var(--accent-tint-2); color: var(--accent-active); }
 .lui-stepper-icon-check {
   position: absolute; top: -5px; right: -5px; display: grid; place-items: center; width: 15px; height: 15px;
   border-radius: var(--r-full); background: var(--green); color: #fff; box-shadow: 0 0 0 2px var(--surface);

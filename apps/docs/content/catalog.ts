@@ -1135,9 +1135,13 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Inhoud die binnenkomt zodra ze in beeld scrolt, plus een leesbalk.",
     category: "Layout",
     files: ["in-view.tsx", "in-view.css"],
-    demos: [{ key: "inview-basic", title: "Binnenkomen en voortgang", align: "block" }],
+    demos: [
+      { key: "inview-basic", title: "Binnenkomen en voortgang", align: "block" },
+      { key: "inview-styles", title: "Acht scrollstijlen", description: "Scroll in elk schermpje: zoom, blur, snap, stapelen, krimpende kop, kantelen, optellen en een maskeronthulling.", align: "block" },
+    ],
     props: ["InViewProps", "UseInViewOptions", "ScrollProgressProps"],
     notes: [
+      "animation: fade, up, down, left, right, scale, blur (scherp in beeld), zoom (van groot naar gewoon), tilt (klapt omhoog) of mask (veegt open van links).",
       "Gebruikt een IntersectionObserver en een CSS-overgang, dus geen animatielibrary nodig.",
       "useInView geeft je de ref en de stand, zodat je er ook zelf iets mee kan doen.",
       "ScrollProgress meet met requestAnimationFrame en kan binnen een scrollend paneel werken via target.",
@@ -2773,6 +2777,56 @@ export const COMPONENTS: ComponentEntry[] = [
       "Het koord is een schakelaar (role=switch): slepen voorbij threshold, een klik of Enter/spatie zet het licht aan of uit.",
       "Zolang het licht uit is, is de inhoud verborgen en inert.",
       "Het licht is een effen, doorschijnende bundel; geen gloed.",
+    ],
+  },
+  {
+    slug: "stack-cards",
+    name: "StackCards",
+    description: "Kaarten die bij het scrollen blijven plakken en op elkaar landen; de onderste krimpt een beetje.",
+    category: "Layout",
+    files: ["stack-cards.tsx", "stack-cards.css"],
+    isNew: true,
+    demos: [
+      { key: "stackcards-basic", title: "Op elkaar stapelen", description: "Scroll in het paneel: elke kaart landt op de vorige.", align: "block" },
+    ],
+    props: ["StackCardsProps"],
+    notes: [
+      "Elk kind wordt een kaart. top bepaalt waar ze blijven plakken, offset hoeveel van de vorige zichtbaar blijft.",
+      "Werkt in de pagina en in elk scrollend paneel; er wordt per frame hoogstens één keer gemeten.",
+      "Bij prefers-reduced-motion krimpen de kaarten zonder overgang.",
+    ],
+  },
+  {
+    slug: "shrink-header",
+    name: "ShrinkHeader",
+    description: "Grote kop die bij het scrollen krimpt tot een smalle balk en bovenaan blijft staan.",
+    category: "Layout",
+    files: ["shrink-header.tsx", "shrink-header.css"],
+    isNew: true,
+    demos: [
+      { key: "shrinkheader-basic", title: "Krimpende kop", description: "Scroll in de lijst: de titel wordt klein en de bovenregel verdwijnt.", align: "block" },
+    ],
+    props: ["ShrinkHeaderProps"],
+    notes: [
+      "Zonder target kijkt hij naar het scrollen van de pagina; met target naar een scrollend paneel.",
+      "threshold is het aantal pixels voor hij krimpt; onShrinkChange meldt het.",
+    ],
+  },
+  {
+    slug: "scroll-snap",
+    name: "ScrollSnap",
+    description: "Scrollend paneel dat per sectie vastklikt: één veeg is één sectie, met bolletjes die tonen waar je bent.",
+    category: "Layout",
+    files: ["scroll-snap.tsx", "scroll-snap.css"],
+    isNew: true,
+    demos: [
+      { key: "scrollsnap-basic", title: "Eén sectie per veeg", description: "Scroll of klik op een bolletje.", align: "block" },
+    ],
+    props: ["ScrollSnapProps"],
+    notes: [
+      "Elk kind is een sectie van de volle hoogte (axis y) of breedte (axis x).",
+      "De secties die niet in beeld zijn, staan iets kleiner en vager.",
+      "Het paneel is met het toetsenbord te scrollen; de bolletjes zijn knoppen.",
     ],
   },
   {

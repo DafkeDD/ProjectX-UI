@@ -63,7 +63,7 @@ export const DropCountdown = React.forwardRef<HTMLDivElement, DropCountdownProps
 
   return (
     <div ref={ref} className={cn("ui-drop grid [justify-items:center] gap-[14px] w-full max-w-[320px]", className)} data-state={live ? "live" : "locked"} {...rest}>
-      <span className="inline-flex items-center gap-[6px] py-[4px] px-[10px] rounded-full border border-solid border-border bg-surface-2 text-text-2 text-[10.5px] font-bold tracking-[.08em] uppercase [.ui-drop[data-state='live']_&]:border-[color:var(--accent-soft)] [.ui-drop[data-state='live']_&]:bg-[color:var(--accent-soft)] [.ui-drop[data-state='live']_&]:text-[color:var(--accent-text)]" role="status">
+      <span className="inline-flex items-center gap-[6px] py-[4px] px-[10px] rounded-full border border-solid border-border bg-surface-2 text-text-2 text-[10.5px] font-bold tracking-[.08em] uppercase [.ui-drop[data-state='live']_&]:border-accent-tint-2 [.ui-drop[data-state='live']_&]:bg-accent-tint-2 [.ui-drop[data-state='live']_&]:text-accent-active" role="status">
         <span className="w-[6px] h-[6px] rounded-full bg-text-3 [.ui-drop[data-state='live']_&]:bg-green [.ui-drop[data-state='live']_&]:[animation:lui-drop-puls_1.4s_var(--ease)_infinite] motion-reduce:[animation:none]!" aria-hidden="true" />
         {live ? t.live : t.locked}
       </span>
@@ -87,14 +87,14 @@ export const DropCountdown = React.forwardRef<HTMLDivElement, DropCountdownProps
         </div>
       </div>
       {live ? (
-        <button type="button" className="inline-flex items-center justify-center gap-[7px] w-full h-[40px] py-0 px-[16px] rounded-md border border-solid border-border bg-surface-2 text-text text-[13.5px] font-semibold cursor-pointer [transition:background_var(--dur),_color_var(--dur),_border-color_var(--dur),_transform_var(--dur-fast)] hover:bg-surface-3 active:[transform:scale(.98)] focus-visible:outline-none focus-visible:shadow-ring aria-pressed:text-[color:var(--accent-text)] aria-pressed:border-[color:var(--accent-soft)] aria-pressed:bg-[color:var(--accent-soft)] data-[kind=action]:bg-accent data-[kind=action]:border-accent data-[kind=action]:text-accent-fg data-[kind=action]:[animation:lui-drop-in_.5s_var(--ease-pop)] [&[data-kind='action']:hover]:bg-accent-hover motion-reduce:[animation:none]!" data-kind="action" onClick={onAction}>
+        <button type="button" className="inline-flex items-center justify-center gap-[7px] w-full h-[40px] py-0 px-[16px] rounded-md border border-solid border-border bg-surface-2 text-text text-[13.5px] font-semibold cursor-pointer [transition:background_var(--dur),_color_var(--dur),_border-color_var(--dur),_transform_var(--dur-fast)] hover:bg-surface-3 active:[transform:scale(.98)] focus-visible:outline-none focus-visible:shadow-ring aria-pressed:text-accent-active aria-pressed:border-accent-tint-2 aria-pressed:bg-accent-tint-2 data-[kind=action]:bg-accent data-[kind=action]:border-accent data-[kind=action]:text-accent-fg data-[kind=action]:[animation:lui-drop-in_.5s_var(--ease-pop)] [&[data-kind='action']:hover]:bg-accent-hover motion-reduce:[animation:none]!" data-kind="action" onClick={onAction}>
           {t.action}
           <Icon name="arrowRight" size={15} />
         </button>
       ) : (
         <button
           type="button"
-          className="inline-flex items-center justify-center gap-[7px] w-full h-[40px] py-0 px-[16px] rounded-md border border-solid border-border bg-surface-2 text-text text-[13.5px] font-semibold cursor-pointer [transition:background_var(--dur),_color_var(--dur),_border-color_var(--dur),_transform_var(--dur-fast)] hover:bg-surface-3 active:[transform:scale(.98)] focus-visible:outline-none focus-visible:shadow-ring aria-pressed:text-[color:var(--accent-text)] aria-pressed:border-[color:var(--accent-soft)] aria-pressed:bg-[color:var(--accent-soft)] data-[kind=action]:bg-accent data-[kind=action]:border-accent data-[kind=action]:text-accent-fg data-[kind=action]:[animation:lui-drop-in_.5s_var(--ease-pop)] [&[data-kind='action']:hover]:bg-accent-hover motion-reduce:[animation:none]!"
+          className="inline-flex items-center justify-center gap-[7px] w-full h-[40px] py-0 px-[16px] rounded-md border border-solid border-border bg-surface-2 text-text text-[13.5px] font-semibold cursor-pointer [transition:background_var(--dur),_color_var(--dur),_border-color_var(--dur),_transform_var(--dur-fast)] hover:bg-surface-3 active:[transform:scale(.98)] focus-visible:outline-none focus-visible:shadow-ring aria-pressed:text-accent-active aria-pressed:border-accent-tint-2 aria-pressed:bg-accent-tint-2 data-[kind=action]:bg-accent data-[kind=action]:border-accent data-[kind=action]:text-accent-fg data-[kind=action]:[animation:lui-drop-in_.5s_var(--ease-pop)] [&[data-kind='action']:hover]:bg-accent-hover motion-reduce:[animation:none]!"
           data-kind="notify"
           aria-pressed={melden}
           onClick={() => {

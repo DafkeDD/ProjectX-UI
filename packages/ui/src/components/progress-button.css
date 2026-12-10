@@ -22,7 +22,7 @@
   transform: scaleX(var(--lui-pbtn-p)); transform-origin: left; transition: transform .35s var(--ease-out);
 }
 .lui-pbtn[data-variant="bar"][data-state="done"] .lui-pbtn-fill { transform: scaleX(0); }
-.lui-pbtn[data-variant="bar"][data-state="done"] .lui-pbtn-side { background: var(--accent-soft); color: var(--accent-text); }
+.lui-pbtn[data-variant="bar"][data-state="done"] .lui-pbtn-side { background: var(--accent-tint-2); color: var(--accent-active); }
 .lui-pbtn[data-variant="bar"]:is(:hover, :focus-visible)[data-state="idle"] .lui-pbtn-side svg { animation: lui-pbtn-op .6s var(--ease-out); }
 
 /* tile: vierkant blok; vult van onder in groen. */

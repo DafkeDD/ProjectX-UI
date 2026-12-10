@@ -67,7 +67,7 @@ export default function Demo() {
       }}
     >
       <header style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 16px", borderBottom: "1px solid var(--border)" }}>
-        <span style={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: "var(--r-md)", background: "var(--accent-soft)", color: "var(--accent-text)" }}>
+        <span style={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: "var(--r-md)", background: "var(--accent-tint-2)", color: "var(--accent-active)" }}>
           <Icon name="sparkles" size={18} />
         </span>
         <div style={{ flex: 1 }}>
@@ -103,7 +103,7 @@ export default function Demo() {
             </div>
           ) : (
             <div key={b.id} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-              <span aria-hidden="true" style={{ flex: "none", display: "grid", placeItems: "center", width: 30, height: 30, borderRadius: "50%", background: "var(--surface-2)", color: "var(--accent-text)" }}>
+              <span aria-hidden="true" style={{ flex: "none", display: "grid", placeItems: "center", width: 30, height: 30, borderRadius: "50%", background: "var(--surface-2)", color: "var(--accent-active)" }}>
                 <Icon name="sparkles" size={15} />
               </span>
               <div style={{ display: "grid", gap: 8, maxWidth: "80%", minWidth: 0 }}>

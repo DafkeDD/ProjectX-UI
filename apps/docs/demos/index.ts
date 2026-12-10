@@ -128,6 +128,7 @@ import InputAffix from "./input-affix";
 import InputBasic from "./input-basic";
 import InputgroupBasic from "./inputgroup-basic";
 import InviewBasic from "./inview-basic";
+import InviewStyles from "./inview-styles";
 import IslandBasic from "./island-basic";
 import KanbanBasic from "./kanban-basic";
 import KbdBasic from "./kbd-basic";
@@ -202,6 +203,7 @@ import RicheditorBasic from "./richeditor-basic";
 import ScatterchartBasic from "./scatterchart-basic";
 import ScheduleBasic from "./schedule-basic";
 import ScrollareaBasic from "./scrollarea-basic";
+import ScrollsnapBasic from "./scrollsnap-basic";
 import ScrollspyBasic from "./scrollspy-basic";
 import SearchfieldBasic from "./searchfield-basic";
 import SearchfieldExpandable from "./searchfield-expandable";
@@ -215,6 +217,7 @@ import SeparatorBasic from "./separator-basic";
 import SharebloomBasic from "./sharebloom-basic";
 import SharebuttonBasic from "./sharebutton-basic";
 import SharepanelBasic from "./sharepanel-basic";
+import ShrinkheaderBasic from "./shrinkheader-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
 import SidebarFlyout from "./sidebar-flyout";
@@ -235,6 +238,7 @@ import SliderBasic from "./slider-basic";
 import SortableBasic from "./sortable-basic";
 import SpinnerBasic from "./spinner-basic";
 import SplitbuttonBasic from "./splitbutton-basic";
+import StackcardsBasic from "./stackcards-basic";
 import StatBasic from "./stat-basic";
 import StepperBasic from "./stepper-basic";
 import StepperStyles from "./stepper-styles";
@@ -418,6 +422,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "input-basic": InputBasic,
   "inputgroup-basic": InputgroupBasic,
   "inview-basic": InviewBasic,
+  "inview-styles": InviewStyles,
   "island-basic": IslandBasic,
   "kanban-basic": KanbanBasic,
   "kbd-basic": KbdBasic,
@@ -492,6 +497,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "scatterchart-basic": ScatterchartBasic,
   "schedule-basic": ScheduleBasic,
   "scrollarea-basic": ScrollareaBasic,
+  "scrollsnap-basic": ScrollsnapBasic,
   "scrollspy-basic": ScrollspyBasic,
   "searchfield-basic": SearchfieldBasic,
   "searchfield-expandable": SearchfieldExpandable,
@@ -505,6 +511,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "sharebloom-basic": SharebloomBasic,
   "sharebutton-basic": SharebuttonBasic,
   "sharepanel-basic": SharepanelBasic,
+  "shrinkheader-basic": ShrinkheaderBasic,
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
   "sidebar-flyout": SidebarFlyout,
@@ -525,6 +532,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "sortable-basic": SortableBasic,
   "spinner-basic": SpinnerBasic,
   "splitbutton-basic": SplitbuttonBasic,
+  "stackcards-basic": StackcardsBasic,
   "stat-basic": StatBasic,
   "stepper-basic": StepperBasic,
   "stepper-styles": StepperStyles,

@@ -7344,8 +7344,8 @@
       {
         "name": "animation",
         "required": false,
-        "type": "\"fade\" | \"up\" | \"down\" | \"left\" | \"right\" | \"scale\" | \"none\"",
-        "description": "Hoe de inhoud binnenkomt.",
+        "type": "\"fade\" | \"up\" | \"down\" | \"left\" | \"right\" | \"scale\" | \"blur\" | \"zoom\" | \"tilt\" | \"mask\" | \"none\"",
+        "description": "Hoe de inhoud binnenkomt. blur komt scherp in beeld, zoom krimpt van groot naar gewoon, tilt klapt omhoog als een kaart en mask veegt het beeld van links open.",
         "default": "\"up\""
       },
       {
@@ -11492,6 +11492,38 @@
       }
     ]
   },
+  "ScrollSnapProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "axis",
+        "required": false,
+        "type": "\"y\" | \"x\"",
+        "description": "Richting van het scrollen.",
+        "default": "\"y\""
+      },
+      {
+        "name": "dots",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont bolletjes om naar een sectie te springen.",
+        "default": "true"
+      },
+      {
+        "name": "dotLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van elke sectie voor de bolletjes; {n} wordt het nummer.",
+        "default": "\"Sectie {n}\""
+      },
+      {
+        "name": "onIndexChange",
+        "required": false,
+        "type": "(index: number) => void",
+        "description": ""
+      }
+    ]
+  },
   "ScrollspyItem": {
     "extends": "",
     "props": [
@@ -12408,6 +12440,48 @@
         "name": "texts",
         "required": false,
         "type": "Partial<SharePanelTexts>",
+        "description": ""
+      }
+    ]
+  },
+  "ShrinkHeaderProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"title\">",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "eyebrow",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine tekst boven de titel, verdwijnt bij het krimpen."
+      },
+      {
+        "name": "actions",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Knoppen of een avatar rechts."
+      },
+      {
+        "name": "target",
+        "required": false,
+        "type": "React.RefObject<HTMLElement | null>",
+        "description": "Meet het scrollen van dit element in plaats van dat van de pagina."
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel pixels scrollen de kop krimpt.",
+        "default": "24"
+      },
+      {
+        "name": "onShrinkChange",
+        "required": false,
+        "type": "(shrunk: boolean) => void",
         "description": ""
       }
     ]
@@ -13648,6 +13722,32 @@
         "required": false,
         "type": "boolean",
         "description": "Rendert de hoofdknop als iets anders, bv. een <a>."
+      }
+    ]
+  },
+  "StackCardsProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "top",
+        "required": false,
+        "type": "number",
+        "description": "Afstand (px) van de bovenrand waar de kaarten blijven plakken.",
+        "default": "16"
+      },
+      {
+        "name": "offset",
+        "required": false,
+        "type": "number",
+        "description": "Hoeveel elke volgende kaart lager blijft liggen, zodat je de randen ziet.",
+        "default": "14"
+      },
+      {
+        "name": "shrink",
+        "required": false,
+        "type": "number",
+        "description": "Hoeveel een kaart krimpt per kaart die erop landt (0–1).",
+        "default": "0.05"
       }
     ]
   },

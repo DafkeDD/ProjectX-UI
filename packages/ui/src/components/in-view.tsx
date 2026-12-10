@@ -50,8 +50,11 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
 }
 
 export interface InViewProps extends React.HTMLAttributes<HTMLDivElement>, UseInViewOptions {
-  /** Hoe de inhoud binnenkomt. */
-  animation?: "fade" | "up" | "down" | "left" | "right" | "scale" | "none";
+  /**
+   * Hoe de inhoud binnenkomt. blur komt scherp in beeld, zoom krimpt van groot naar
+   * gewoon, tilt klapt omhoog als een kaart en mask veegt het beeld van links open.
+   */
+  animation?: "fade" | "up" | "down" | "left" | "right" | "scale" | "blur" | "zoom" | "tilt" | "mask" | "none";
   /** Vertraging in milliseconden, handig om een rij na elkaar te laten komen. */
   delay?: number;
   duration?: number;

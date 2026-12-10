@@ -32,7 +32,7 @@ export default function Demo() {
           <Button size="sm" variant="ghost" aria-label="Menu openen" aria-expanded={open} icon={<Icon name="menu" />} onClick={() => setOpen(true)} />
           <strong style={{ fontSize: 15 }}>{pagina}</strong>
         </div>
-        <Card style={{ height: 110, background: "var(--accent-soft)", border: 0 }} />
+        <Card style={{ height: 110, background: "var(--accent-tint-2)", border: 0 }} />
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
           <Card style={{ height: 70 }} />
           <Card style={{ height: 70 }} />

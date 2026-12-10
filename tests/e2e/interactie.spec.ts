@@ -1261,6 +1261,36 @@ test.describe("Video 10", () => {
       await expect(page.getByRole("button", { name: /We laten het je weten/ })).toHaveAttribute("aria-pressed", "true");
       await expect(page.getByRole("button", { name: /Shop de drop/ })).toBeVisible({ timeout: 15000 });
     });
+
+    test(`deel D: scrollstijlen (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/in-view");
+      await wachtOpPagina(page);
+      const masker = page.getByLabel("8 Maskeronthulling");
+      await masker.scrollIntoViewIfNeeded();
+      await masker.evaluate((el) => (el.scrollTop = 160));
+      await expect(masker.locator("[data-visible]").first()).toBeVisible();
+      const kop = page.getByLabel("5 Krimpende kop");
+      await kop.evaluate((el) => (el.scrollTop = 120));
+      await expect(kop.getByRole("banner")).toHaveAttribute("data-shrunk", "");
+
+      await page.goto("/docs/componenten/stack-cards");
+      await wachtOpPagina(page);
+      const paneel = page.getByLabel("Functies");
+      await paneel.scrollIntoViewIfNeeded();
+      await paneel.evaluate((el) => (el.scrollTop = 420));
+      await expect(paneel.locator("[data-covered]").first()).toBeAttached();
+
+      await page.goto("/docs/componenten/scroll-snap");
+      await wachtOpPagina(page);
+      const stap3 = page.getByRole("button", { name: "Stap 3" });
+      await stap3.scrollIntoViewIfNeeded();
+      await stap3.click();
+      await expect(stap3).toHaveAttribute("aria-current", "true");
+      await expect(page.getByText("Stap 3 van 4")).toBeVisible();
+    });
   }
 });
 

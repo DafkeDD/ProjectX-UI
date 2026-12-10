@@ -1,0 +1,27 @@
+/* ============================ ScrollSnap ============================ */
+.lui-snap { position: relative; display: flex; height: 100%; min-height: 0; border-radius: inherit; }
+.lui-snap-track {
+  flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory;
+  scrollbar-width: none; border-radius: inherit;
+}
+.lui-snap-track::-webkit-scrollbar { display: none; }
+.lui-snap-track:focus-visible { outline: none; box-shadow: inset var(--ring); }
+.lui-snap[data-axis="x"] .lui-snap-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; }
+.lui-snap-section { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.lui-snap[data-axis="x"] .lui-snap-section { flex: 0 0 100%; }
+.lui-snap-section > * { transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease-out); }
+.lui-snap-section:not([data-active]) > * { opacity: .45; transform: scale(.96); }
+
+.lui-snap-dots { position: absolute; right: 8px; top: 50%; display: grid; gap: 6px; transform: translateY(-50%); }
+.lui-snap[data-axis="x"] .lui-snap-dots { top: auto; right: auto; bottom: 8px; left: 50%; display: flex; transform: translateX(-50%); }
+.lui-snap-dot {
+  width: 6px; height: 6px; padding: 0; border: 0; border-radius: var(--r-full); background: var(--border-strong); cursor: pointer;
+  transition: height var(--dur) var(--ease-out), width var(--dur) var(--ease-out), background var(--dur);
+}
+.lui-snap-dot[aria-current] { height: 16px; background: var(--accent); }
+.lui-snap[data-axis="x"] .lui-snap-dot[aria-current] { height: 6px; width: 16px; }
+.lui-snap-dot:focus-visible { outline: none; box-shadow: var(--ring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-snap-section > *, .lui-snap-dot { transition: none; }
+}
