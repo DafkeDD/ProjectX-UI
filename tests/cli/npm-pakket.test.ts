@@ -42,7 +42,10 @@ describe("npm-pakket projectx-ui", () => {
 
     const pack = spawnSync(npm, ["pack", "--dry-run", "--json"], { cwd: bron, encoding: "utf8", shell: process.platform === "win32" });
     expect(pack.status, pack.stderr).toBe(0);
-    const bestanden: string[] = JSON.parse(pack.stdout)[0].files.map((f: { path: string }) => f.path);
+    // Oudere npm: een lijst; nieuwere npm: een object per pakketnaam.
+    const uitvoer = JSON.parse(pack.stdout);
+    const pakket = Array.isArray(uitvoer) ? uitvoer[0] : Object.values(uitvoer)[0];
+    const bestanden: string[] = (pakket as { files: { path: string }[] }).files.map((f) => f.path);
     expect(bestanden).toContain("bin/projectx-ui.mjs");
     expect(bestanden).toContain("registry/index.json");
     expect(bestanden).toContain("registry/components/button.json");
