@@ -5,6 +5,7 @@
   background: var(--surface-2); color: var(--text); cursor: pointer;
   transition: background var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
 }
+.lui-bell[data-size="xs"] { width: 28px; height: 28px; border-radius: var(--r-sm); }
 .lui-bell[data-size="sm"] { width: 34px; height: 34px; border-radius: var(--r-md); }
 .lui-bell[data-size="lg"] { width: 56px; height: 56px; border-radius: var(--r-xl); }
 .lui-bell:hover { background: var(--surface-3); }
@@ -18,6 +19,7 @@
   background: var(--red); color: var(--text-inv); box-shadow: 0 0 0 2px var(--surface);
   font-size: 11px; font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums;
 }
+.lui-bell[data-size="xs"] .lui-bell-badge { top: -3px; right: -4px; min-width: 15px; height: 15px; padding: 0 3px; font-size: 9px; }
 .lui-bell-badge[data-pop] { animation: lui-bell-pop .45s var(--ease-pop); }
 
 @keyframes lui-bell-ring {

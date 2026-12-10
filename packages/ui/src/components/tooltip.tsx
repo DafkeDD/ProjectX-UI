@@ -16,6 +16,8 @@ export interface TooltipProps {
   delay?: number;
   offset?: number;
   disabled?: boolean;
+  /** "accent": in de accentkleur (bv. de namen bij een ingeklapte zijbalk). */
+  tone?: "default" | "accent";
 }
 
 /**
@@ -30,6 +32,7 @@ export function Tooltip({
   delay = 220,
   offset = 8,
   disabled,
+  tone = "default",
 }: TooltipProps) {
   const [open, setOpen] = React.useState(false);
   const anchorRef = React.useRef<HTMLElement | null>(null);
@@ -90,6 +93,7 @@ export function Tooltip({
             role="tooltip"
             data-side={position.side}
             data-state={state}
+            data-tone={tone === "accent" ? "accent" : undefined}
             className={cn("lui-tooltip")}
             style={{ ...position.style, opacity: position.ready ? 1 : 0 }}
           >

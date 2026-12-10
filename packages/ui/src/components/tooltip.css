@@ -9,6 +9,7 @@
   pointer-events: none;
   animation: lui-tooltip-in .13s var(--ease-out) both;
 }
+.lui-tooltip[data-tone="accent"] { background: var(--accent); color: var(--accent-fg); }
 @keyframes lui-tooltip-in {
   from { opacity: 0; transform: scale(.94); }
   to { opacity: 1; transform: none; }

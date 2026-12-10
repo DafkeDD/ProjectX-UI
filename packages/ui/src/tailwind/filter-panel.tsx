@@ -101,7 +101,7 @@ export const FilterGroup = React.forwardRef<HTMLDivElement, FilterGroupProps>(fu
       {collapsible ? (
         <button
           type="button"
-          className="flex items-center gap-[8px] w-full py-[7px] px-[6px] border-0 bg-none text-left text-[11.5px] font-[650] tracking-[.08em] uppercase text-text-3 cursor-default [&button]:cursor-pointer [&button:focus-visible]:outline-none [&button:focus-visible]:shadow-ring [&button:focus-visible]:rounded-xs"
+          className="flex items-center gap-[8px] w-full py-[7px] px-[6px] border-0 bg-none text-left text-[11.5px] font-[650] tracking-[.08em] uppercase text-text-3 cursor-default [button&]:cursor-pointer [button&:focus-visible]:outline-none [button&:focus-visible]:shadow-ring [button&:focus-visible]:rounded-xs"
           aria-expanded={uitgeklapt}
           onClick={() => setUitgeklapt(!uitgeklapt)}
         >
@@ -109,7 +109,7 @@ export const FilterGroup = React.forwardRef<HTMLDivElement, FilterGroupProps>(fu
           <Icon name="chevronDown" size={15} className="ml-auto [transition:transform_var(--dur)_var(--ease)] [.ui-filter-group[data-open]_&]:[transform:rotate(180deg)]" />
         </button>
       ) : (
-        <div className="flex items-center gap-[8px] w-full py-[7px] px-[6px] border-0 bg-none text-left text-[11.5px] font-[650] tracking-[.08em] uppercase text-text-3 cursor-default [&button]:cursor-pointer [&button:focus-visible]:outline-none [&button:focus-visible]:shadow-ring [&button:focus-visible]:rounded-xs">{label}</div>
+        <div className="flex items-center gap-[8px] w-full py-[7px] px-[6px] border-0 bg-none text-left text-[11.5px] font-[650] tracking-[.08em] uppercase text-text-3 cursor-default [button&]:cursor-pointer [button&:focus-visible]:outline-none [button&:focus-visible]:shadow-ring [button&:focus-visible]:rounded-xs">{label}</div>
       )}
 
       {(!collapsible || uitgeklapt) && (

@@ -92,12 +92,20 @@ describe("structuur van de Tailwind-varianten", () => {
       .filter((naam) => !keyframeNamen.has(naam) && !naam.endsWith("-") && !sleutels.has(naam));
     expect(klassen).toEqual([]);
     // Hex-waarden alleen als de bron (tsx of css) ze al had: wit/zwart, kleurkiezer, mockup.
-    const bronCss = bron.includes("/motion/") ? join(src, "motion/motion.css") : bron.replace(/\.tsx$/, ".css");
+    const bronCss = /[\\/]motion[\\/]/.test(bron) ? join(src, "motion/motion.css") : bron.replace(/\.tsx$/, ".css");
     const bronCode = readFileSync(bron, "utf8") + (existsSync(bronCss) ? readFileSync(bronCss, "utf8") : "");
     const hex = [...code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => m[0]).filter((h) => !bronCode.includes(h));
     expect(hex).toEqual([]);
     expect(code).not.toMatch(/from "(\.\.\/)+lib\/cn"/);
     if (/\bcn\(/.test(code)) expect(code).toMatch(/from "(\.\/|\.\.\/)tw"/);
+  });
+
+  it("een elementnaam staat vóór de & in een variant ([a&:hover], niet [&a:hover], dat geen geldige CSS geeft)", () => {
+    const fout: string[] = [];
+    for (const { file } of twFiles) {
+      for (const [m] of readFileSync(join(twDir, file), "utf8").matchAll(/\[&(?:a|button|input|div|span|li|img|svg)[\]:.[]/g)) fout.push(`${file}: ${m}`);
+    }
+    expect(fout).toEqual([]);
   });
 
   it("samengevoegde klassen botsen niet (de latere lui-klasse wint, zoals in CSS)", () => {

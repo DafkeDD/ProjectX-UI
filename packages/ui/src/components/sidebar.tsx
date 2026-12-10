@@ -17,6 +17,8 @@ interface SidebarContextValue {
   openPanel: (panel: SidebarPanelState) => void;
   /** Sluit het uitschuifmenu op gsm, bv. na een klik op een bestemming. */
   closeMobile: () => void;
+  /** Kleur van de namen die verschijnen bij een ingeklapte rail. */
+  tooltipTone: "default" | "accent";
 }
 const SidebarContext = React.createContext<SidebarContextValue | null>(null);
 const useSidebar = () => React.useContext(SidebarContext);
@@ -40,6 +42,8 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
    * Hij schuift dan over de pagina heen, zonder die te verplaatsen.
    */
   expandOnHover?: boolean;
+  /** "accent": de namen bij een ingeklapte rail in de accentkleur. */
+  tooltipTone?: "default" | "accent";
 }
 
 /** Breekpunt waarop de zijbalk een uitschuifpaneel wordt (zelfde als in sidebar.css). */
@@ -67,6 +71,7 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
     collapsePlacement = "bottom",
     backLabel = "Terug",
     expandOnHover = false,
+    tooltipTone = "default",
     className,
     children,
     onMouseEnter,
@@ -126,8 +131,8 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
     if (mobiel && mobileOpen) setMobileOpen(false);
   }, [mobiel, mobileOpen, setMobileOpen]);
   const context = React.useMemo(
-    () => ({ collapsed, setCollapsed, openPanel, closeMobile }),
-    [collapsed, setCollapsed, openPanel, closeMobile]
+    () => ({ collapsed, setCollapsed, openPanel, closeMobile, tooltipTone }),
+    [collapsed, setCollapsed, openPanel, closeMobile, tooltipTone]
   );
 
   const collapseButton = !hideCollapse && (
@@ -334,7 +339,7 @@ export const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>
 
   if (!tip || !sidebar) return item;
   return (
-    <Tooltip content={tip} side="right" disabled={!sidebar.collapsed}>
+    <Tooltip content={tip} side="right" tone={sidebar.tooltipTone} disabled={!sidebar.collapsed}>
       {item}
     </Tooltip>
   );
@@ -382,7 +387,7 @@ export const SidebarSwitch = React.forwardRef<HTMLButtonElement, SidebarSwitchPr
   );
   if (!sidebar) return row;
   return (
-    <Tooltip content={label} side="right" disabled={!sidebar.collapsed}>
+    <Tooltip content={label} side="right" tone={sidebar.tooltipTone} disabled={!sidebar.collapsed}>
       {row}
     </Tooltip>
   );
@@ -409,7 +414,7 @@ export const SidebarSearch = React.forwardRef<HTMLInputElement, SidebarSearchPro
 
   if (sidebar?.collapsed) {
     return (
-      <Tooltip content={label} side="right">
+      <Tooltip content={label} side="right" tone={sidebar.tooltipTone}>
         <button
           type="button"
           className={cn("lui-sidebar-item lui-sidebar-search-button", className)}
