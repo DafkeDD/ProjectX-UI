@@ -1058,6 +1058,114 @@
       }
     ]
   },
+  "BalanceCardTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "low",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "0.15"
+      },
+      {
+        "name": "charging",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "draining",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "ok",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "full",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "BalanceCardProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "balance",
+        "required": true,
+        "type": "number",
+        "description": "Huidig saldo."
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "Saldo dat als \"vol\" telt.",
+        "default": "2500"
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"EUR\""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "brand",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Naam bovenaan de kaart.",
+        "default": "\"ProjectX\""
+      },
+      {
+        "name": "last4",
+        "required": false,
+        "type": "string",
+        "description": "Laatste vier cijfers van de kaart.",
+        "default": "\"2390\""
+      },
+      {
+        "name": "low",
+        "required": false,
+        "type": "number",
+        "description": "Onder dit deel (0–1) kleurt de kaart rood.",
+        "default": "0.15"
+      },
+      {
+        "name": "status",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont de statusregel met balkje onder de kaart.",
+        "default": "true"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<BalanceCardTexts>",
+        "description": ""
+      }
+    ]
+  },
   "BarListItem": {
     "extends": "",
     "props": [
@@ -4784,6 +4892,112 @@
         "name": "hideClose",
         "required": false,
         "type": "boolean",
+        "description": ""
+      }
+    ]
+  },
+  "DropCountdownTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "locked",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "live",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "notify",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "notified",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "action",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "lockedMedia",
+        "required": true,
+        "type": "string",
+        "description": "Naam van de vergrendelde afbeelding voor schermlezers."
+      }
+    ]
+  },
+  "DropCountdownProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "to",
+        "required": true,
+        "type": "Date | string | number",
+        "description": "Moment waarop de drop opengaat."
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Productnaam."
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "media",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Afbeelding of illustratie van het product."
+      },
+      {
+        "name": "tag",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Klein label rechts, bv. \"Beperkt\"."
+      },
+      {
+        "name": "live",
+        "required": false,
+        "type": "boolean",
+        "description": "Gecontroleerd live of niet; standaard volgt het de klok."
+      },
+      {
+        "name": "onLive",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "onNotify",
+        "required": false,
+        "type": "(on: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<DropCountdownTexts>",
         "description": ""
       }
     ]
@@ -10280,6 +10494,56 @@
       }
     ]
   },
+  "PullCordProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "on",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultOn",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onOnChange",
+        "required": false,
+        "type": "(on: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Hoe ver (px) je moet trekken voor het licht wisselt.",
+        "default": "60"
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam van het koord voor schermlezers.",
+        "default": "\"Licht\""
+      },
+      {
+        "name": "hint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Korte uitleg onder de lamp zolang het licht uit is."
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Inhoud die pas verschijnt als het licht aan is, bv. een formulier."
+      }
+    ]
+  },
   "PullToRefreshProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -13562,12 +13826,46 @@
         "name": "label",
         "required": true,
         "type": "React.ReactNode",
-        "description": "",
-        "default": "\"Voortgang\""
+        "description": ""
       },
       {
         "name": "description",
         "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Icoon voor de varianten \"icons\" en \"breadcrumb\"."
+      }
+    ]
+  },
+  "StepperTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam van de voortgang voor schermlezers."
+      },
+      {
+        "name": "step",
+        "required": true,
+        "type": "string",
+        "description": "{current} en {total} worden ingevuld."
+      },
+      {
+        "name": "next",
+        "required": true,
+        "type": "string",
+        "description": "{label} wordt de volgende stap."
+      },
+      {
+        "name": "done",
+        "required": true,
         "type": "React.ReactNode",
         "description": ""
       }
@@ -13586,7 +13884,7 @@
         "name": "current",
         "required": true,
         "type": "number",
-        "description": "Index van de actieve stap (0-based)."
+        "description": "Index van de actieve stap (0-based). Gelijk aan het aantal stappen = alles klaar."
       },
       {
         "name": "orientation",
@@ -13596,10 +13894,23 @@
         "default": "\"horizontal\""
       },
       {
+        "name": "variant",
+        "required": false,
+        "type": "StepperVariant",
+        "description": "",
+        "default": "\"numbered\""
+      },
+      {
         "name": "onStepClick",
         "required": false,
         "type": "(index: number) => void",
         "description": "Klikbare stappen (bv. om terug te gaan)."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<StepperTexts>",
+        "description": ""
       }
     ]
   },

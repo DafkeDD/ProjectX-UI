@@ -47,3 +47,116 @@
   .lui-stepper-horizontal .lui-step-text { display: none; }
   .lui-stepper-horizontal .lui-step-line { margin: 0 6px; }
 }
+
+/* ---------- Stepper: segmentbalk ---------- */
+.lui-stepper-segments { display: grid; gap: 9px; width: 100%; }
+.lui-stepper-seg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; }
+.lui-stepper-seg-count { font-weight: 650; color: var(--text); }
+.lui-stepper-seg-current { color: var(--text-3); }
+.lui-stepper-seg-bars { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lui-stepper-seg {
+  flex: 1; height: 6px; border-radius: var(--r-full);
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left / 0% 100%, var(--surface-3);
+  transition: background-size var(--dur-slow) var(--ease-out);
+}
+.lui-stepper-seg[data-state="done"], .lui-stepper-seg[data-state="active"] { background-size: 100% 100%; }
+
+/* ---------- Stepper: iconen ---------- */
+.lui-stepper-icons { display: flex; align-items: flex-start; width: 100%; }
+.lui-stepper-icon-item { display: flex; flex: none; }
+.lui-stepper-icon {
+  display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: transparent;
+  font: inherit; color: var(--text-3); cursor: default;
+}
+.lui-stepper-icon:not(:disabled) { cursor: pointer; }
+.lui-stepper-icon:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-md); }
+.lui-stepper-icon-tile {
+  position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-md);
+  border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text-3); font-size: 13px; font-weight: 650;
+  transition: background var(--dur-slow), border-color var(--dur-slow), color var(--dur-slow), transform var(--dur) var(--ease-pop);
+}
+.lui-stepper-icon-tile svg { width: 18px; height: 18px; }
+.lui-stepper-icon[data-state="active"] .lui-stepper-icon-tile { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); transform: scale(1.08); }
+.lui-stepper-icon[data-state="done"] .lui-stepper-icon-tile { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent-text); }
+.lui-stepper-icon-check {
+  position: absolute; top: -5px; right: -5px; display: grid; place-items: center; width: 15px; height: 15px;
+  border-radius: var(--r-full); background: var(--green); color: #fff; box-shadow: 0 0 0 2px var(--surface);
+  animation: lui-stepper-plop var(--dur) var(--ease-pop);
+}
+.lui-stepper-icon-check svg { width: 9px; height: 9px; }
+.lui-stepper-icon-label { font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.lui-stepper-icon[data-state="active"] .lui-stepper-icon-label { color: var(--text); }
+.lui-stepper-icon[data-state="done"] .lui-stepper-icon-label { color: var(--text-2); }
+.lui-stepper-icon-line {
+  flex: 1; min-width: 12px; height: 0; margin: 19px 6px 0; border-top: 2px dotted var(--border-strong);
+  transition: border-color var(--dur-slow);
+}
+.lui-stepper-icon-line[data-state="done"] { border-top-color: var(--accent); }
+@keyframes lui-stepper-plop { from { transform: scale(0); } }
+
+/* ---------- Stepper: bestellijn met busje ---------- */
+.lui-stepper-tracking { display: grid; gap: 10px; width: 100%; padding-top: 26px; }
+.lui-stepper-track { position: relative; height: 4px; margin: 0 6px; border-radius: var(--r-full); background: var(--surface-3); }
+.lui-stepper-track-fill {
+  position: absolute; inset: 0 auto 0 0; width: var(--lui-stepper-p); border-radius: inherit; background: var(--accent);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+.lui-stepper-van {
+  position: absolute; bottom: 7px; left: var(--lui-stepper-p); display: grid; place-items: center;
+  width: 30px; height: 22px; margin-left: -15px; border-radius: var(--r-sm); background: var(--accent); color: var(--accent-fg);
+  transition: left var(--dur-slow) var(--ease-out);
+}
+.lui-stepper-track-steps { display: flex; justify-content: space-between; margin: -8px 0 0; padding: 0 0 22px; list-style: none; }
+.lui-stepper-track-step { position: relative; width: 12px; height: 12px; }
+.lui-stepper-track-dot {
+  display: block; width: 12px; height: 12px; border-radius: var(--r-full); background: var(--surface); border: 2px solid var(--border-strong);
+  transition: background var(--dur-slow), border-color var(--dur-slow);
+}
+.lui-stepper-track-step[data-state="done"] .lui-stepper-track-dot,
+.lui-stepper-track-step[data-state="active"] .lui-stepper-track-dot { background: var(--accent); border-color: var(--accent); }
+.lui-stepper-track-label { position: absolute; top: 19px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--text-3); white-space: nowrap; }
+.lui-stepper-track-step:first-child .lui-stepper-track-label { left: 0; transform: none; }
+.lui-stepper-track-step:last-child .lui-stepper-track-label { left: auto; right: 0; transform: none; }
+.lui-stepper-track-step[data-state="active"] .lui-stepper-track-label { color: var(--text); font-weight: 650; }
+
+/* ---------- Stepper: pijlkruimels ---------- */
+.lui-stepper-crumbs { display: flex; width: 100%; }
+.lui-stepper-crumb-item { display: flex; flex: 1 1 auto; min-width: 0; margin-left: -6px; }
+.lui-stepper-crumb-item:first-child { margin-left: 0; }
+.lui-stepper-crumb {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-width: 0; height: 32px; padding: 0 12px 0 17px;
+  border: 0; font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: default;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left / 0% 100%, var(--surface-3);
+  color: var(--text-3);
+  transition: background-size var(--dur-slow) var(--ease-out), color var(--dur-slow);
+}
+.lui-stepper-crumb-item:first-child .lui-stepper-crumb { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); border-radius: var(--r-sm) 0 0 var(--r-sm); padding-left: 12px; }
+.lui-stepper-crumb > span { overflow: hidden; text-overflow: ellipsis; }
+.lui-stepper-crumb svg { flex: none; width: 13px; height: 13px; }
+.lui-stepper-crumb:not(:disabled) { cursor: pointer; }
+.lui-stepper-crumb:focus-visible { outline: none; text-decoration: underline; }
+.lui-stepper-crumb[data-state="done"] { background-size: 100% 100%; color: var(--accent-fg); }
+.lui-stepper-crumb[data-state="active"] { background-size: 100% 100%; color: var(--accent-fg); }
+.lui-stepper-crumb[data-state="done"] { opacity: .82; }
+
+/* ---------- Stepper: ring ---------- */
+.lui-stepper-ring { display: flex; align-items: center; gap: 14px; }
+.lui-stepper-ring-dial { position: relative; display: grid; place-items: center; flex: none; width: 72px; height: 72px; }
+.lui-stepper-ring-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.lui-stepper-ring-track, .lui-stepper-ring-arc { fill: none; stroke-width: 5; stroke-linecap: round; }
+.lui-stepper-ring-track { stroke: var(--surface-3); }
+.lui-stepper-ring-arc { stroke: var(--accent); transition: stroke-dasharray var(--dur-slow) var(--ease-out), stroke var(--dur-slow); }
+.lui-stepper-ring[data-done] .lui-stepper-ring-arc { stroke: var(--green); }
+.lui-stepper-ring-num { font-size: 22px; font-weight: 700; color: var(--text); animation: lui-stepper-rol var(--dur-slow) var(--ease-out); }
+.lui-stepper-ring[data-done] .lui-stepper-ring-num { color: var(--green); }
+.lui-stepper-ring-text { display: grid; gap: 2px; min-width: 0; }
+.lui-stepper-ring-count { font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+.lui-stepper-ring-label { font-size: 16px; font-weight: 650; color: var(--text); }
+.lui-stepper-ring[data-done] .lui-stepper-ring-label { color: var(--green); }
+.lui-stepper-ring-next { font-size: 12px; color: var(--text-3); }
+@keyframes lui-stepper-rol { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-stepper-icon-check, .lui-stepper-ring-num { animation: none; }
+}

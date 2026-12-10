@@ -22,6 +22,7 @@ import AvatarBasic from "./avatar-basic";
 import AvatarUploadBasic from "./avatar-upload-basic";
 import BadgeTones from "./badge-tones";
 import BadgeUsage from "./badge-usage";
+import BalancecardBasic from "./balancecard-basic";
 import BarlistBasic from "./barlist-basic";
 import BatteryBasic from "./battery-basic";
 import BellBasic from "./bell-basic";
@@ -85,6 +86,7 @@ import DotmapRoute from "./dotmap-route";
 import DotmatrixBasic from "./dotmatrix-basic";
 import DownloadbuttonBasic from "./downloadbutton-basic";
 import DrawerBasic from "./drawer-basic";
+import DropcountdownBasic from "./dropcountdown-basic";
 import DropdownBasic from "./dropdown-basic";
 import EditableBasic from "./editable-basic";
 import EidCardBasic from "./eid-card-basic";
@@ -182,6 +184,7 @@ import ProgressBasic from "./progress-basic";
 import ProgressbuttonBasic from "./progressbutton-basic";
 import PromptinputBasic from "./promptinput-basic";
 import PublishbuttonBasic from "./publishbutton-basic";
+import PullcordSignup from "./pullcord-signup";
 import PulltorefreshBasic from "./pulltorefresh-basic";
 import PulsedotBasic from "./pulsedot-basic";
 import PushmenuBasic from "./pushmenu-basic";
@@ -234,6 +237,7 @@ import SpinnerBasic from "./spinner-basic";
 import SplitbuttonBasic from "./splitbutton-basic";
 import StatBasic from "./stat-basic";
 import StepperBasic from "./stepper-basic";
+import StepperStyles from "./stepper-styles";
 import SteptrackerBasic from "./steptracker-basic";
 import StreakBasic from "./streak-basic";
 import StreamingtextBasic from "./streamingtext-basic";
@@ -308,6 +312,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "avatar-upload-basic": AvatarUploadBasic,
   "badge-tones": BadgeTones,
   "badge-usage": BadgeUsage,
+  "balancecard-basic": BalancecardBasic,
   "barlist-basic": BarlistBasic,
   "battery-basic": BatteryBasic,
   "bell-basic": BellBasic,
@@ -371,6 +376,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "dotmatrix-basic": DotmatrixBasic,
   "downloadbutton-basic": DownloadbuttonBasic,
   "drawer-basic": DrawerBasic,
+  "dropcountdown-basic": DropcountdownBasic,
   "dropdown-basic": DropdownBasic,
   "editable-basic": EditableBasic,
   "eid-card-basic": EidCardBasic,
@@ -468,6 +474,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "progressbutton-basic": ProgressbuttonBasic,
   "promptinput-basic": PromptinputBasic,
   "publishbutton-basic": PublishbuttonBasic,
+  "pullcord-signup": PullcordSignup,
   "pulltorefresh-basic": PulltorefreshBasic,
   "pulsedot-basic": PulsedotBasic,
   "pushmenu-basic": PushmenuBasic,
@@ -520,6 +527,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "splitbutton-basic": SplitbuttonBasic,
   "stat-basic": StatBasic,
   "stepper-basic": StepperBasic,
+  "stepper-styles": StepperStyles,
   "steptracker-basic": SteptrackerBasic,
   "streak-basic": StreakBasic,
   "streamingtext-basic": StreamingtextBasic,

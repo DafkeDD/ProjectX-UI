@@ -1215,6 +1215,52 @@ test.describe("Video 10", () => {
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(page.getByRole("button", { name: "Nieuw" })).toBeFocused();
     });
+
+    test(`deel C: stappen, saldo, drop en lamp (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/stepper");
+      await wachtOpPagina(page);
+      const ring = page.getByRole("group", { name: "Voortgang ring" });
+      await ring.scrollIntoViewIfNeeded();
+      await expect(ring).toContainText("Adres");
+      await page.locator(".docs-preview-stage").filter({ has: ring }).getByRole("button", { name: "Volgende" }).click();
+      await expect(ring).toContainText("Betalen");
+      const bus = page.getByRole("group", { name: "Voortgang bestellijn" });
+      await expect(bus).toHaveAttribute("style", /--lui-stepper-p: 66/);
+
+      await page.goto("/docs/componenten/balance-card");
+      await wachtOpPagina(page);
+      const kaart = page.getByLabel("Saldokaart");
+      await kaart.scrollIntoViewIfNeeded();
+      await expect(kaart).toHaveAttribute("data-tone", "low");
+      const hoogte = () => kaart.locator("[aria-hidden='true']").first().evaluate((el) => el.getBoundingClientRect().height);
+      const voor = await hoogte();
+      await page.getByRole("button", { name: /Loon ontvangen/ }).click();
+      await expect(kaart).toHaveAttribute("data-tone", "high");
+      await expect.poll(hoogte).toBeGreaterThan(voor + 50);
+
+      await page.goto("/docs/componenten/pull-cord");
+      await wachtOpPagina(page);
+      const koord = page.getByRole("switch", { name: "Licht" });
+      await koord.scrollIntoViewIfNeeded();
+      const b = (await koord.boundingBox())!;
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height - 4);
+      await page.mouse.down();
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height + 80, { steps: 8 });
+      await page.mouse.up();
+      await expect(koord).toHaveAttribute("aria-checked", "true");
+      await expect(page.getByRole("button", { name: "Account maken" })).toBeVisible();
+
+      await page.goto("/docs/componenten/drop-countdown");
+      await wachtOpPagina(page);
+      const melden = page.getByRole("button", { name: /Laat me iets weten/ });
+      await melden.scrollIntoViewIfNeeded();
+      await melden.click();
+      await expect(page.getByRole("button", { name: /We laten het je weten/ })).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByRole("button", { name: /Shop de drop/ })).toBeVisible({ timeout: 15000 });
+    });
   }
 });
 

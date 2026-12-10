@@ -1,0 +1,59 @@
+/* ============================ BalanceCard ============================ */
+.lui-bcard { --lui-bcard-c: var(--green); display: grid; gap: 12px; width: 100%; max-width: 340px; }
+.lui-bcard[data-tone="mid"] { --lui-bcard-c: var(--amber); }
+.lui-bcard[data-tone="low"] { --lui-bcard-c: var(--red); }
+
+.lui-bcard-card {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px;
+  aspect-ratio: 1.586; padding: 18px 20px; overflow: hidden; isolation: isolate;
+  border-radius: var(--r-xl); border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  box-shadow: var(--sh-md);
+  transition: border-color var(--dur-slow);
+}
+.lui-bcard[data-tone="low"] .lui-bcard-card { border-color: color-mix(in oklab, var(--red) 45%, var(--border)); }
+
+.lui-bcard-liquid {
+  position: absolute; inset: auto 0 0; z-index: -1; height: var(--lui-bcard-level);
+  background: color-mix(in oklab, var(--lui-bcard-c) 30%, var(--surface-2));
+  transition: height 1.1s var(--ease-out), background var(--dur-slow);
+}
+.lui-bcard-wave {
+  position: absolute; left: 0; bottom: 100%; width: 200%; height: 10px; margin-bottom: -1px;
+  fill: color-mix(in oklab, var(--lui-bcard-c) 30%, var(--surface-2));
+  animation: lui-bcard-golf 3.2s linear infinite;
+  transition: fill var(--dur-slow);
+}
+.lui-bcard-bolt {
+  position: absolute; top: 0; left: 46%; z-index: 0; width: 34px; height: 100%;
+  fill: var(--lui-bcard-c); animation: lui-bcard-flits .9s steps(1, end) forwards;
+}
+
+.lui-bcard-top { display: flex; justify-content: space-between; align-items: center; }
+.lui-bcard-brand { font-size: 13px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.lui-bcard-battery { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 650; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.lui-bcard-cell {
+  position: relative; width: 24px; height: 12px; padding: 1.5px; border: 1.5px solid var(--text-3); border-radius: 3px;
+}
+.lui-bcard-cell::after { content: ""; position: absolute; top: 2.5px; right: -4px; width: 2px; height: 4px; border-radius: 0 1px 1px 0; background: var(--text-3); }
+.lui-bcard-cell-fill { display: block; height: 100%; width: var(--lui-bcard-level); border-radius: 1px; background: var(--lui-bcard-c); transition: width 1.1s var(--ease-out); }
+.lui-bcard[data-tone="low"] .lui-bcard-cell-fill { animation: lui-bcard-knipper 1s steps(2, start) infinite; }
+
+.lui-bcard-chip { width: 34px; height: 26px; border-radius: 6px; background: var(--amber); opacity: .75; }
+.lui-bcard-body { display: grid; align-content: end; gap: 2px; }
+.lui-bcard-label { font-size: 10.5px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.lui-bcard-amount { font-size: 26px; font-weight: 750; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.lui-bcard-number { font-size: 12px; letter-spacing: .12em; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+.lui-bcard-status { display: grid; gap: 7px; justify-items: center; }
+.lui-bcard-status-text { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--lui-bcard-c); }
+.lui-bcard-status-bar { width: 100%; height: 5px; border-radius: var(--r-full); background: var(--surface-3); overflow: hidden; }
+.lui-bcard-status-fill { display: block; height: 100%; width: var(--lui-bcard-level); border-radius: inherit; background: var(--lui-bcard-c); transition: width 1.1s var(--ease-out), background var(--dur-slow); }
+
+@keyframes lui-bcard-golf { to { transform: translateX(-50%); } }
+@keyframes lui-bcard-flits { 0% { opacity: 1; } 15% { opacity: 0; } 30% { opacity: 1; } 55% { opacity: 0; } 70% { opacity: .8; } 100% { opacity: 0; } }
+@keyframes lui-bcard-knipper { to { opacity: .25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-bcard-wave, .lui-bcard-cell-fill { animation: none !important; }
+  .lui-bcard-bolt { display: none; }
+}

@@ -446,11 +446,19 @@ export const COMPONENTS: ComponentEntry[] = [
   {
     slug: "stepper",
     name: "Stepper",
-    description: "Voortgang door een meerstapsflow.",
+    description: "Voortgang door een meerstapsflow, in zes stijlen: genummerd, segmentbalk, iconen, bestellijn met busje, pijlkruimels en ring.",
     category: "Navigatie",
     files: ["stepper.tsx", "stepper.css"],
-    demos: [{ key: "stepper-basic", title: "Horizontaal en verticaal", align: "block" }],
-    props: ["StepperProps"],
+    demos: [
+      { key: "stepper-basic", title: "Horizontaal en verticaal", align: "block" },
+      { key: "stepper-styles", title: "Zes stijlen", description: "Klik op Volgende en zie elke stijl meelopen.", align: "block" },
+    ],
+    props: ["StepperProps", "StepperStep", "StepperTexts"],
+    notes: [
+      "variant kiest de stijl: numbered (standaard), segments, icons, tracking, breadcrumb of ring.",
+      "Geef bij icons en breadcrumb per stap een icon mee. current gelijk aan het aantal stappen betekent: alles klaar.",
+      "Teksten als 'Stap {current} van {total}' en 'Volgende: {label}' pas je aan via texts.",
+    ],
   },
   {
     slug: "table",
@@ -2713,6 +2721,58 @@ export const COMPONENTS: ComponentEntry[] = [
     notes: [
       "Zet knoppen of links als kinderen; ze schuiven één na één binnen.",
       "Het paneel is een dialoog met de titel als naam; de focus springt naar de eerste keuze en na sluiten terug naar de knop.",
+    ],
+  },
+  {
+    slug: "balance-card",
+    name: "BalanceCard",
+    description: "Betaalkaart die vol- en leegloopt als een batterij: het saldo bepaalt hoe hoog de kleur staat.",
+    category: "Data",
+    files: ["balance-card.tsx", "balance-card.css"],
+    isNew: true,
+    demos: [
+      { key: "balancecard-basic", title: "Saldo als batterij", description: "Speel een maand af: loon komt binnen, de huur gaat eraf.", align: "block" },
+    ],
+    props: ["BalanceCardProps", "BalanceCardTexts"],
+    notes: [
+      "max is het saldo dat als vol telt; onder low (standaard 15%) kleurt de kaart rood, onder de helft oranje, daarboven groen.",
+      "Bij een storting flitst een effen bliksem en staat de status even op 'Laadt op'; bij een uitgave op 'Loopt leeg'.",
+      "Het bedrag telt mee op of af; schermlezers krijgen meteen het eindbedrag. Bij prefers-reduced-motion staat alles stil.",
+    ],
+  },
+  {
+    slug: "drop-countdown",
+    name: "DropCountdown",
+    description: "Afteller voor een productdrop: tot nul is het product wazig en op slot, dan gaat het open en wordt de knop 'Shop de drop'.",
+    category: "Data",
+    files: ["drop-countdown.tsx", "drop-countdown.css"],
+    dependsOn: ["countdown"],
+    isNew: true,
+    demos: [
+      { key: "dropcountdown-basic", title: "Drop", description: "De teller loopt tien seconden af; daarna gaat het slot open.", align: "center" },
+    ],
+    props: ["DropCountdownProps", "DropCountdownTexts"],
+    notes: [
+      "Geef je productfoto mee als media; tot de drop live is, is ze wazig en voor schermlezers verborgen.",
+      "Zolang de drop dicht is, toont de knop 'Laat me iets weten' (aria-pressed); onNotify krijgt aan of uit.",
+      "live laat je de toestand zelf sturen; anders volgt ze de klok en roept ze onLive één keer aan.",
+    ],
+  },
+  {
+    slug: "pull-cord",
+    name: "PullCord",
+    description: "Hanglamp met trekkoord: trek eraan en het licht gaat aan, met de inhoud (bv. een aanmeldformulier) eronder.",
+    category: "Formulieren",
+    files: ["pull-cord.tsx", "pull-cord.css"],
+    isNew: true,
+    demos: [
+      { key: "pullcord-signup", title: "Trek voor een account", description: "Sleep het koord naar beneden of klik erop.", align: "block" },
+    ],
+    props: ["PullCordProps"],
+    notes: [
+      "Het koord is een schakelaar (role=switch): slepen voorbij threshold, een klik of Enter/spatie zet het licht aan of uit.",
+      "Zolang het licht uit is, is de inhoud verborgen en inert.",
+      "Het licht is een effen, doorschijnende bundel; geen gloed.",
     ],
   },
   {
