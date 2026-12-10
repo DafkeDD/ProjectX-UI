@@ -163,6 +163,9 @@ function eigenVariant(voorwaarden) {
   if (m && !/[\s_]/.test(m[2] ?? "")) return [m[2] === undefined ? `data-[${m[1]}]` : `data-[${m[1]}=${m[2]}]`];
   m = voorwaarden.match(/^\[aria-([\w-]+)="(true)"\]$/);
   if (m && ["expanded", "selected", "checked", "pressed", "disabled", "current", "invalid", "busy", "hidden", "readonly", "required"].includes(m[1])) return [`aria-${m[1]}`];
+  // Een elementnaam vooraan (a:hover, button): die hoort vóór de & (a&:hover), anders wordt het `.x a`-achtige onzin.
+  m = voorwaarden.match(/^([a-z][a-z0-9]*)(.*)$/);
+  if (m) return [`[${m[1]}&${arb(m[2])}]`];
   return [`[&${arb(voorwaarden)}]`];
 }
 

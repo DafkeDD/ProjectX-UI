@@ -44,7 +44,7 @@ export const BreadcrumbItem = React.forwardRef<HTMLAnchorElement, BreadcrumbItem
   function BreadcrumbItem({ current, asChild, icon, className, children, ...rest }, ref) {
     if (current) {
       return (
-        <span className={cn("inline-flex items-center gap-[6px] text-[13px] text-text-3 no-underline [transition:color_var(--dur-fast)] rounded-xs [&_svg]:w-[14px] [&_svg]:h-[14px] [&a:hover]:text-text focus-visible:outline-none focus-visible:shadow-ring", "text-text font-semibold", className)} aria-current="page">
+        <span className={cn("inline-flex items-center gap-[6px] text-[13px] text-text-3 no-underline [transition:color_var(--dur-fast)] rounded-xs [&_svg]:w-[14px] [&_svg]:h-[14px] [a&:hover]:text-text focus-visible:outline-none focus-visible:shadow-ring", "text-text font-semibold", className)} aria-current="page">
           {icon}
           {children}
         </span>
@@ -53,7 +53,7 @@ export const BreadcrumbItem = React.forwardRef<HTMLAnchorElement, BreadcrumbItem
     const Comp = (asChild ? Slot : "a") as React.ElementType;
     const slot = slotChildren(asChild, children);
     return (
-      <Comp ref={ref} className={cn("inline-flex items-center gap-[6px] text-[13px] text-text-3 no-underline [transition:color_var(--dur-fast)] rounded-xs [&_svg]:w-[14px] [&_svg]:h-[14px] [&a:hover]:text-text focus-visible:outline-none focus-visible:shadow-ring", className)} {...rest}>
+      <Comp ref={ref} className={cn("inline-flex items-center gap-[6px] text-[13px] text-text-3 no-underline [transition:color_var(--dur-fast)] rounded-xs [&_svg]:w-[14px] [&_svg]:h-[14px] [a&:hover]:text-text focus-visible:outline-none focus-visible:shadow-ring", className)} {...rest}>
         {slot.wrap(
           <>
             {icon}

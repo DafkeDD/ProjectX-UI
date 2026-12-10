@@ -100,6 +100,14 @@ describe("structuur van de Tailwind-varianten", () => {
     if (/\bcn\(/.test(code)) expect(code).toMatch(/from "(\.\/|\.\.\/)tw"/);
   });
 
+  it("een elementnaam staat vóór de & in een variant ([a&:hover], niet [&a:hover], dat geen geldige CSS geeft)", () => {
+    const fout: string[] = [];
+    for (const { file } of twFiles) {
+      for (const [m] of readFileSync(join(twDir, file), "utf8").matchAll(/\[&(?:a|button|input|div|span|li|img|svg)[\]:.[]/g)) fout.push(`${file}: ${m}`);
+    }
+    expect(fout).toEqual([]);
+  });
+
   it("samengevoegde klassen botsen niet (de latere lui-klasse wint, zoals in CSS)", () => {
     const fout: string[] = [];
     for (const { file } of twFiles) {

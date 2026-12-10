@@ -84,11 +84,11 @@ export const Citations = React.forwardRef<HTMLDivElement, CitationsProps>(functi
                       onMouseLeave={() => setActief(null)}
                     >
                       {bron.url ? (
-                        <a href={bron.url} target="_blank" rel="noreferrer" className="flex items-start gap-[10px] py-[8px] px-[10px] border border-solid border-transparent rounded-sm text-[color:inherit] no-underline [transition:background_var(--dur-fast),_border-color_var(--dur-fast)] [&a:hover]:bg-surface-2 [&a:hover]:border-border [.ui-cites-item[data-active]_&]:bg-surface-2 [.ui-cites-item[data-active]_&]:border-border">
+                        <a href={bron.url} target="_blank" rel="noreferrer" className="flex items-start gap-[10px] py-[8px] px-[10px] border border-solid border-transparent rounded-sm text-[color:inherit] no-underline [transition:background_var(--dur-fast),_border-color_var(--dur-fast)] [a&:hover]:bg-surface-2 [a&:hover]:border-border [.ui-cites-item[data-active]_&]:bg-surface-2 [.ui-cites-item[data-active]_&]:border-border">
                           {inhoud}
                         </a>
                       ) : (
-                        <span className="flex items-start gap-[10px] py-[8px] px-[10px] border border-solid border-transparent rounded-sm text-[color:inherit] no-underline [transition:background_var(--dur-fast),_border-color_var(--dur-fast)] [&a:hover]:bg-surface-2 [&a:hover]:border-border [.ui-cites-item[data-active]_&]:bg-surface-2 [.ui-cites-item[data-active]_&]:border-border">{inhoud}</span>
+                        <span className="flex items-start gap-[10px] py-[8px] px-[10px] border border-solid border-transparent rounded-sm text-[color:inherit] no-underline [transition:background_var(--dur-fast),_border-color_var(--dur-fast)] [a&:hover]:bg-surface-2 [a&:hover]:border-border [.ui-cites-item[data-active]_&]:bg-surface-2 [.ui-cites-item[data-active]_&]:border-border">{inhoud}</span>
                       )}
                     </li>
                   );
