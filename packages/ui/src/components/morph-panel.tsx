@@ -39,6 +39,18 @@ export const MorphPanel = React.forwardRef<HTMLDivElement, MorphPanelProps>(func
     requestAnimationFrame(() => knop.current?.focus());
   };
 
+  // Escape sluit ook als de focus (nog) niet in het paneel staat.
+  const sluitRef = React.useRef(sluit);
+  sluitRef.current = sluit;
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const opToets = (e: KeyboardEvent) => {
+      if (e.key === "Escape") sluitRef.current();
+    };
+    document.addEventListener("keydown", opToets);
+    return () => document.removeEventListener("keydown", opToets);
+  }, [isOpen]);
+
   return (
     <div
       ref={(node) => {
@@ -48,12 +60,6 @@ export const MorphPanel = React.forwardRef<HTMLDivElement, MorphPanelProps>(func
       }}
       className={cn("lui-morphp", className)}
       data-state={isOpen ? "open" : "closed"}
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && isOpen) {
-          e.stopPropagation();
-          sluit();
-        }
-      }}
       {...rest}
     >
       {isOpen ? (

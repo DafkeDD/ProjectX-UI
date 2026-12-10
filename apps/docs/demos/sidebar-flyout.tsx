@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import {
-  AppShell, Avatar, Content, Icon, PageHeader, Segmented, Sidebar, SidebarBrand, SidebarFooter, SidebarGroup, SidebarItem, SidebarNav,
+  AppShell, Avatar, Content, Icon, PageHeader, Segmented, Sidebar, SidebarBrand, SidebarFooter, SidebarGroup, SidebarItem, SidebarNav, SidebarTrigger,
   SidebarSearch, SidebarSection, SidebarSubItem,
 } from "@projectx/ui";
 
@@ -68,6 +68,8 @@ export default function Demo() {
           </SidebarFooter>
         </Sidebar>
         <Content>
+          {/* Alleen zichtbaar op gsm: schuift de zijbalk in. */}
+          <SidebarTrigger />
           <PageHeader title={actief} description="Klik op een groep: de subitems klappen naast de zijbalk open, ook als hij ingeklapt is." />
         </Content>
       </AppShell>
