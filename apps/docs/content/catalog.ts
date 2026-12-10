@@ -1796,13 +1796,13 @@ export const COMPONENTS: ComponentEntry[] = [
     files: ["sidebar.tsx", "sidebar.css"],
     dependsOn: ["app-shell", "tooltip"],
     demos: [
-      { key: "sidebar-flyout", title: "Submenu's naast de zijbalk", description: "Groepen met flyout klappen naast de zijbalk open, ook als hij ingeklapt is. Escape of een klik ernaast sluit ze.", align: "block" },
       { key: "sidebar-basic", title: "In een app-shell", align: "block" },
       { key: "sidebar-inverted", title: "Donkere rail", description: "tone=\"inverted\" — kleuren afgeleid van het ProjectX UI-accent, werkt in beide thema's.", align: "block" },
       { key: "sidebar-rail", title: "Inklapbare rail met doorklikpaneel", description: "collapsePlacement=\"top\", SidebarSearch, tooltips in de rail, een paneel achter Berichten, gekleurde subitems en SidebarUser. Zonder Topbar: SidebarTrigger opent hem op gsm.", align: "block" },
       { key: "sidebar-floating", title: "Zwevend met submenu's", description: "variant=\"floating\" met SidebarGroup en SidebarSubItem; accordion op SidebarNav houdt één groep open.", align: "block" },
       { key: "sidebar-mobile-modes", title: "Drie manieren om in te schuiven op gsm", description: "mobileMode op AppShell: \"overlay\" schuift over de pagina, \"push\" duwt ze opzij, \"reveal\" laat de pagina wegschuiven en krimpen. compact toont de gsm-weergave in een kader.", align: "block" },
       { key: "sidebar-hover", title: "Uitklappen bij hover", description: "expandOnHover: de ingeklapte rail klapt open over de pagina zolang de muis of de toetsenbordfocus erin staat.", align: "block" },
+      { key: "sidebar-flyout", title: "Submenu's naast de zijbalk", description: "Groepen met flyout klappen naast de zijbalk open, ook als hij ingeklapt is. Escape of een klik ernaast sluit ze.", align: "block" },
     ],
     props: ["SidebarProps", "SidebarTriggerProps", "SidebarItemProps", "SidebarNavProps", "SidebarGroupProps", "SidebarSubItemProps", "SidebarSearchProps", "SidebarSwitchProps", "SidebarUserProps"],
     notes: [
