@@ -8761,7 +8761,7 @@
       {
         "name": "size",
         "required": false,
-        "type": "\"sm\" | \"md\" | \"lg\"",
+        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
         "description": "",
         "default": "\"md\""
       }
@@ -11953,6 +11953,13 @@
         "type": "boolean",
         "description": "Een ingeklapte rail klapt tijdelijk open zolang de muis of de focus erin staat. Hij schuift dan over de pagina heen, zonder die te verplaatsen.",
         "default": "false"
+      },
+      {
+        "name": "tooltipTone",
+        "required": false,
+        "type": "\"default\" | \"accent\"",
+        "description": "\"accent\": de namen bij een ingeklapte rail in de accentkleur.",
+        "default": "\"default\""
       }
     ]
   },
@@ -15200,6 +15207,13 @@
         "required": false,
         "type": "boolean",
         "description": ""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"default\" | \"accent\"",
+        "description": "\"accent\": in de accentkleur (bv. de namen bij een ingeklapte zijbalk).",
+        "default": "\"default\""
       }
     ]
   },

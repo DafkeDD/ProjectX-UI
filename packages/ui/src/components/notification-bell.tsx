@@ -10,7 +10,7 @@ export interface NotificationBellProps extends Omit<React.ButtonHTMLAttributes<H
   max?: number;
   /** Naam voor schermlezers; het aantal komt er vanzelf bij. */
   label?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
 }
 
 /**
@@ -29,7 +29,7 @@ export const NotificationBell = React.forwardRef<HTMLButtonElement, Notification
   }, [count]);
 
   const tekst = count > max ? `${max}+` : String(count);
-  const maat = { sm: 16, md: 20, lg: 24 }[size];
+  const maat = { xs: 15, sm: 16, md: 20, lg: 24 }[size];
 
   return (
     <button

@@ -29,6 +29,12 @@ describe.each([
     expect(container.querySelector("[data-pop]")?.textContent).toBe("99+");
   });
 
+  it("maat xs: data-size en een kleiner icoon", () => {
+    const { container } = render(<M.NotificationBell size="xs" />);
+    expect(screen.getByRole("button", { name: "Meldingen" }).getAttribute("data-size")).toBe("xs");
+    expect(container.querySelector("svg")?.getAttribute("width")).toBe("15");
+  });
+
   it("toont geen bolletje bij nul", () => {
     const { container } = render(<M.NotificationBell count={3} />);
     // Eerste weergave: geen gerinkel.

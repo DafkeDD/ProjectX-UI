@@ -537,6 +537,7 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: [{ key: "tooltip-basic", title: "Vier zijden" }],
     props: ["TooltipProps"],
     isUpdated: true,
+    notes: ["tone=\"accent\" toont de tooltip in de accentkleur. Sidebar gebruikt dat met tooltipTone=\"accent\" voor de namen bij een ingeklapte rail."],
   },
   {
     slug: "dropdown-menu",
@@ -1794,6 +1795,7 @@ export const COMPONENTS: ComponentEntry[] = [
       "Elke Sidebar klapt in tot een compacte rail van 76px. Inhoud die alleen breed past (een tegoedkaartje, uitleg) zet je in SidebarExpandedOnly: die verdwijnt in de rail.",
       "Op gsm (onder 860px) schuift de zijbalk altijd volledig in, ook als hij op desktop ingeklapt stond. Open hem met de menuknop van Topbar, of zet SidebarTrigger in je pagina als je geen Topbar hebt. Escape of de sluitknop sluit hem en de focus gaat terug naar de menuknop.",
       "Kies met mobileMode op AppShell hoe het menu op gsm binnenkomt: overlay (standaard), push of reveal. Bij push en reveal sluit een tik op de weggeschoven pagina het menu, zonder dat die tik iets op de pagina indrukt.",
+      "tooltipTone=\"accent\" toont de namen bij een ingeklapte rail in de accentkleur.",
       "expandOnHover op Sidebar laat een ingeklapte rail tijdelijk openklappen over de pagina; de inhoud ernaast verspringt niet. Met de muis sluit hij bij het weggaan, met het toetsenbord zodra de focus de rail verlaat.",
       "AppShell compact toont altijd de gsm-weergave, binnen de shell zelf. Handig voor een voorbeeld in een kader of een smal paneel.",
       "Op gsm sluit een klik op een SidebarItem of SidebarSubItem het menu, zodat je meteen de gekozen pagina ziet. Een item met panel opent zijn doorklikpaneel in het menu; event.preventDefault() in je eigen onClick houdt het menu open.",
@@ -2276,6 +2278,7 @@ export const COMPONENTS: ComponentEntry[] = [
       "Rinkelt alleen als count stijgt, niet bij de eerste weergave of als het aantal daalt.",
       "Het aantal komt vanzelf in de naam voor schermlezers: \"Meldingen, 3 nieuw\". Boven max toont het bolletje bv. 99+.",
       "Met reduced motion verandert alleen het getal.",
+      "Vier maten: xs (28px, voor een compacte bovenbalk), sm, md en lg.",
     ],
   },
   {
