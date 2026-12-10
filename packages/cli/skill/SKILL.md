@@ -53,7 +53,7 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
   opent menu), `BatteryCharge` (batterij die vult), `StreakCounter` (vlam met dagen op rij).
 - `MenuToggle` (hamburger in 6 animaties), `PasswordStrength` (wachtwoord met regels en sterktebalk). `Pagination` heeft
   `variant` (classic, pills, bordered, track, segmented, dots, progress, steps) en `DialogContent` heeft `animation`
-  (fade, slide-up, scale, swing, flip, blur, unfold, rotate).
+  (fade, slide-up, scale, swing, flip, blur, unfold, rotate, sheet, zoom).
 - `ProfileCard` (profiel met volgknop, cijfers en tabjes). `useToast()` heeft `loading`, `update` en `promise`; `BottomNav`
   heeft extra `indicator`-stijlen (dot, underline, tile, expand, solid), `floating` en een `fab`-item.
 - `DotMatrix` (stippenraster met waarde per bolletje, bv. omzet per dag); `CategoryBar` met `interactive` geeft tooltips per stuk.
@@ -64,6 +64,7 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 - Scrollstijlen uit video 10: `InView animation` ook `blur`, `zoom`, `tilt` en `mask`; `StackCards` (kaarten die op elkaar landen), `ShrinkHeader` (`target`, `threshold`; grote kop wordt smalle balk) en `ScrollSnap` (`axis`, bolletjes, één sectie per veeg). Tellers die optellen: `CountUp`.
 - Aanmelden uit video 10: `AuthFlip` (kaart draait om tussen `signIn` en `signUp`, elk in een eigen `tones`-kleur; `useAuthFlip()` voor een wissellink) en `AuthMood` (beeld + formulier met twee sferen, `media` per stand; `useAuthMood()`).
 - Uit video-reeks 11: `PinPad` (`length`, `onComplete` geeft true bij de juiste code; schudt bij een foute, typen werkt ook). `DialogContent animation="sheet"` schuift van onderaan in (bottom sheet), `"zoom"` groeit uit de knop waarmee je opende. Meldingen kiezen: `useToast` (toast, promise, actie), `NotificationBell`, `Alert`, `Badge` of een Dialog.
+- Beweging uit video-reeks 11: `ShapeLoader` (opstartscherm, vorm verandert van rond naar vierkant en ruit), `MapPin` (pin valt en stuitert op een kaart; `value` in procenten, `label` = tekstballon, eigen kaart als children), `BinList` (verwijderd item vliegt naar de prullenbak; `defaultItems` of `items` + `onRemove`) en `SizeFinder` (lengte, bouw en pasvorm geven een maat op een wijzerplaat; `onSubmit`, `berekenMaat()`).
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.

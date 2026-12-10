@@ -1449,6 +1449,95 @@
       }
     ]
   },
+  "BinListItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "color",
+        "required": false,
+        "type": "string",
+        "description": "Kleur van het blokje vooraan (een CSS-kleur of token, zoals var(--red))."
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string",
+        "description": "Tekst voor de verwijderknop als label geen gewone tekst is.",
+        "default": "\"x\""
+      }
+    ]
+  },
+  "BinListTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "remove",
+        "required": true,
+        "type": "string",
+        "description": "{name} wordt ingevuld."
+      },
+      {
+        "name": "bin",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "count",
+        "required": true,
+        "type": "string",
+        "description": "{n} wordt ingevuld."
+      },
+      {
+        "name": "empty",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "BinListProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "items",
+        "required": false,
+        "type": "BinListItem[]",
+        "description": ""
+      },
+      {
+        "name": "defaultItems",
+        "required": false,
+        "type": "BinListItem[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "onRemove",
+        "required": false,
+        "type": "(item: BinListItem) => void",
+        "description": "Na de vlucht naar de prullenbak. Met items (gestuurd) haal je het item hier zelf weg."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<BinListTexts>",
+        "description": ""
+      }
+    ]
+  },
   "BottomNavProps": {
     "extends": "React.HTMLAttributes<HTMLElement>",
     "props": [
@@ -8485,6 +8574,90 @@
       }
     ]
   },
+  "MapPinPosition": {
+    "extends": "",
+    "props": [
+      {
+        "name": "x",
+        "required": true,
+        "type": "number",
+        "description": "Procent van links (0–100).",
+        "default": "\"250\""
+      },
+      {
+        "name": "y",
+        "required": true,
+        "type": "number",
+        "description": "Procent van boven (0–100).",
+        "default": "\"130\""
+      }
+    ]
+  },
+  "MapPinTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "map",
+        "required": true,
+        "type": "string",
+        "description": "Naam van de kaart voor schermlezers."
+      },
+      {
+        "name": "position",
+        "required": true,
+        "type": "string",
+        "description": "{x} en {y} worden ingevuld."
+      }
+    ]
+  },
+  "MapPinProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "MapPinPosition",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "MapPinPosition",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "(position: MapPinPosition) => void",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekstballon die verschijnt zodra de pin geland is."
+      },
+      {
+        "name": "interactive",
+        "required": false,
+        "type": "boolean",
+        "description": "Klik of pijltjestoetsen verzetten de pin.",
+        "default": "true"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Eigen kaart (bv. een afbeelding); anders tekent MapPin een eenvoudig stratenplan."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<MapPinTexts>",
+        "description": ""
+      }
+    ]
+  },
   "MarkdownProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
     "props": [
@@ -12405,6 +12578,32 @@
       }
     ]
   },
+  "ShapeLoaderProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Voor schermlezers, en zichtbaar onder de vorm als showLabel aan staat.",
+        "default": "\"Laden…\""
+      },
+      {
+        "name": "showLabel",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "true"
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
+      }
+    ]
+  },
   "ShareBloomOption": {
     "extends": "",
     "props": [
@@ -13484,6 +13683,162 @@
         "type": "string",
         "description": "",
         "default": "\"Handtekeningveld\""
+      }
+    ]
+  },
+  "SizeFinderTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "height",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "build",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "fit",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "builds",
+        "required": true,
+        "type": "[string, string, string]",
+        "description": ""
+      },
+      {
+        "name": "fits",
+        "required": true,
+        "type": "[string, string, string]",
+        "description": ""
+      },
+      {
+        "name": "yourSize",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "chest",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "length",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "levels",
+        "required": true,
+        "type": "[string, string, string]",
+        "description": "Labels voor de balkjes borst en lengte: krap, normaal, ruim."
+      },
+      {
+        "name": "submit",
+        "required": true,
+        "type": "string",
+        "description": "{size} wordt ingevuld."
+      }
+    ]
+  },
+  "SizeFinderValue": {
+    "extends": "",
+    "props": [
+      {
+        "name": "height",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "build",
+        "required": true,
+        "type": "0 | 1 | 2",
+        "description": "0 = smal, 1 = normaal, 2 = breed"
+      },
+      {
+        "name": "fit",
+        "required": true,
+        "type": "0 | 1 | 2",
+        "description": "0 = aansluitend, 1 = normaal, 2 = ruim"
+      }
+    ]
+  },
+  "SizeFinderProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\" | \"onSubmit\">",
+    "props": [
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "Partial<SizeFinderValue>",
+        "description": ""
+      },
+      {
+        "name": "sizes",
+        "required": false,
+        "type": "string[]",
+        "description": "Maten op de wijzerplaat, van klein naar groot."
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "150"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "200"
+      },
+      {
+        "name": "unit",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"cm\""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "(size: string, value: SizeFinderValue) => void",
+        "description": ""
+      },
+      {
+        "name": "onSubmit",
+        "required": false,
+        "type": "(size: string, value: SizeFinderValue) => void",
+        "description": "Toont de knop onderaan."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<SizeFinderTexts>",
+        "description": ""
       }
     ]
   },

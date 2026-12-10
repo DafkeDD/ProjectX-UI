@@ -28,6 +28,7 @@ import BalancecardBasic from "./balancecard-basic";
 import BarlistBasic from "./barlist-basic";
 import BatteryBasic from "./battery-basic";
 import BellBasic from "./bell-basic";
+import BinlistBasic from "./binlist-basic";
 import BottomnavBasic from "./bottomnav-basic";
 import BottomnavBubble from "./bottomnav-bubble";
 import BottomnavStyles from "./bottomnav-styles";
@@ -144,6 +145,7 @@ import ListRowBasic from "./list-row-basic";
 import LivesearchBasic from "./livesearch-basic";
 import LogoutbuttonBasic from "./logoutbutton-basic";
 import LongpressBasic from "./longpress-basic";
+import MappinBasic from "./mappin-basic";
 import MarkdownBasic from "./markdown-basic";
 import MarkdownToc from "./markdown-toc";
 import MarqueeBasic from "./marquee-basic";
@@ -217,6 +219,7 @@ import SelectRich from "./select-rich";
 import SelectablegridBasic from "./selectablegrid-basic";
 import SendbuttonBasic from "./sendbutton-basic";
 import SeparatorBasic from "./separator-basic";
+import ShapeloaderBasic from "./shapeloader-basic";
 import SharebloomBasic from "./sharebloom-basic";
 import SharebuttonBasic from "./sharebutton-basic";
 import SharepanelBasic from "./sharepanel-basic";
@@ -232,6 +235,7 @@ import SignatureBasic from "./signature-basic";
 import SigninBasic from "./signin-basic";
 import SigninError from "./signin-error";
 import SigninSolo from "./signin-solo";
+import SizefinderBasic from "./sizefinder-basic";
 import SkeletonBasic from "./skeleton-basic";
 import SleepchartBasic from "./sleepchart-basic";
 import SleepchartCompact from "./sleepchart-compact";
@@ -326,6 +330,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "barlist-basic": BarlistBasic,
   "battery-basic": BatteryBasic,
   "bell-basic": BellBasic,
+  "binlist-basic": BinlistBasic,
   "bottomnav-basic": BottomnavBasic,
   "bottomnav-bubble": BottomnavBubble,
   "bottomnav-styles": BottomnavStyles,
@@ -442,6 +447,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "livesearch-basic": LivesearchBasic,
   "logoutbutton-basic": LogoutbuttonBasic,
   "longpress-basic": LongpressBasic,
+  "mappin-basic": MappinBasic,
   "markdown-basic": MarkdownBasic,
   "markdown-toc": MarkdownToc,
   "marquee-basic": MarqueeBasic,
@@ -515,6 +521,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "selectablegrid-basic": SelectablegridBasic,
   "sendbutton-basic": SendbuttonBasic,
   "separator-basic": SeparatorBasic,
+  "shapeloader-basic": ShapeloaderBasic,
   "sharebloom-basic": SharebloomBasic,
   "sharebutton-basic": SharebuttonBasic,
   "sharepanel-basic": SharepanelBasic,
@@ -530,6 +537,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "signin-basic": SigninBasic,
   "signin-error": SigninError,
   "signin-solo": SigninSolo,
+  "sizefinder-basic": SizefinderBasic,
   "skeleton-basic": SkeletonBasic,
   "sleepchart-basic": SleepchartBasic,
   "sleepchart-compact": SleepchartCompact,

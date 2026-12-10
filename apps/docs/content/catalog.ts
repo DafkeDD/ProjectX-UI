@@ -2882,6 +2882,70 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "shape-loader",
+    name: "ShapeLoader",
+    description: "Laadscherm met één vorm die rustig verandert: rond, vierkant, ruit en terug.",
+    category: "Feedback",
+    files: ["shape-loader.tsx", "shape-loader.css"],
+    isNew: true,
+    demos: [
+      { key: "shapeloader-basic", title: "Vormveranderend laden", description: "Drie maten; zet showLabel uit voor alleen de vorm.", align: "center" },
+    ],
+    props: ["ShapeLoaderProps"],
+    notes: [
+      "role=status: schermlezers horen het label één keer.",
+      "Met reduced motion pulseert de vorm alleen nog.",
+    ],
+  },
+  {
+    slug: "map-pin",
+    name: "MapPin",
+    description: "Kaartje waarop een pin valt, twee keer stuitert en dan een tekstballon toont.",
+    category: "Data",
+    files: ["map-pin.tsx", "map-pin.css"],
+    isNew: true,
+    demos: [
+      { key: "mappin-basic", title: "Vallen en stuiteren", description: "Klik op de kaart of gebruik de pijltjes; Enter laat de pin opnieuw vallen.", align: "center" },
+    ],
+    props: ["MapPinProps", "MapPinPosition"],
+    notes: [
+      "value en defaultValue zijn procenten (x van links, y van boven), zodat de pin meeschaalt met de kaart.",
+      "Geef children mee voor een eigen kaart (bv. een afbeelding); anders tekent MapPin een eenvoudig stratenplan in de themakleuren.",
+    ],
+  },
+  {
+    slug: "bin-list",
+    name: "BinList",
+    description: "Lijst waarin een verwijderd item naar de prullenbak vliegt en de rest dichtschuift.",
+    category: "Motion",
+    files: ["bin-list.tsx", "bin-list.css"],
+    isNew: true,
+    demos: [
+      { key: "binlist-basic", title: "Vliegen naar de prullenbak", description: "Het item vliegt in 400 ms naar de bak, het deksel wipt en de lijst schuift dicht.", align: "center" },
+    ],
+    props: ["BinListProps", "BinListItem"],
+    notes: [
+      "Ongestuurd met defaultItems, of gestuurd met items + onRemove (haal het item dan zelf weg).",
+      "Met reduced motion verdwijnt het item meteen.",
+    ],
+  },
+  {
+    slug: "size-finder",
+    name: "SizeFinder",
+    description: "Maatzoeker: lengte, bouw en pasvorm bepalen de maat op een wijzerplaat.",
+    category: "Formulieren",
+    files: ["size-finder.tsx", "size-finder.css"],
+    isNew: true,
+    demos: [
+      { key: "sizefinder-basic", title: "Vind je maat", description: "De wijzer draait mee naar de maat en de grote letter wisselt zacht.", align: "center" },
+    ],
+    props: ["SizeFinderProps", "SizeFinderValue"],
+    notes: [
+      "sizes, min, max en unit zijn aan te passen; berekenMaat() is ook los te gebruiken.",
+      "Bouw en pasvorm zijn radiogroepen: pijltjes wisselen de keuze.",
+    ],
+  },
+  {
     slug: "copy-pill",
     name: "CopyPill",
     description: "Link of code als pil: klik en hij kopieert, er stijgt een wolkje met de waarde op en de pil wordt \"Gekopieerd\".",

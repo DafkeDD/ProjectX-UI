@@ -1376,6 +1376,34 @@ test.describe("Video 11", () => {
       await page.getByRole("button", { name: "2. Gestapeld" }).click();
       await expect(page.getByText("Nieuw bericht van Sara")).toBeVisible();
     });
+
+    test(`deel C: maatzoeker, kaart-pin en prullenbak (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/size-finder");
+      await wachtOpPagina(page);
+      const lengte = page.getByRole("slider", { name: "Lengte" }).first();
+      await lengte.scrollIntoViewIfNeeded();
+      await lengte.fill("188");
+      await expect(page.getByRole("img", { name: "Jouw maat: XL" }).first()).toBeVisible();
+      await page.getByRole("radio", { name: "Breed" }).first().click();
+      await expect(page.getByRole("button", { name: "Bekijk in XXL" }).first()).toBeVisible();
+
+      await page.goto("/docs/componenten/map-pin");
+      await wachtOpPagina(page);
+      const kaart = page.getByRole("application").first();
+      await kaart.scrollIntoViewIfNeeded();
+      await kaart.click({ position: { x: 40, y: 40 } });
+      await expect(page.getByText(/^Pin op \d+% × \d+%/).first()).not.toHaveText("Pin op 52% × 58%. Klik ergens op de kaart.");
+
+      await page.goto("/docs/componenten/bin-list");
+      await wachtOpPagina(page);
+      const knop = page.getByRole("button", { name: "Notities.txt verwijderen" }).first();
+      await knop.scrollIntoViewIfNeeded();
+      await knop.click();
+      await expect(page.getByText("Notities.txt").first()).toBeHidden();
+      await expect(page.getByText("1 in de prullenbak").first()).toBeAttached();
+    });
   }
 });
 
