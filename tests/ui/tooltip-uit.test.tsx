@@ -35,4 +35,20 @@ describe.each([
     await act(() => new Promise((klaar) => setTimeout(klaar, 250)));
     expect(screen.queryByRole("tooltip", { hidden: true })).toBeNull();
   });
+
+  it("tone=accent zet data-tone op de tooltip; standaard niet", async () => {
+    const { rerender } = render(
+      <M.Tooltip content="Accent" tone="accent">
+        <button type="button">A</button>
+      </M.Tooltip>
+    );
+    fireEvent.focus(screen.getByRole("button", { name: "A" }));
+    expect((await screen.findByRole("tooltip", { hidden: true })).getAttribute("data-tone")).toBe("accent");
+    rerender(
+      <M.Tooltip content="Accent">
+        <button type="button">A</button>
+      </M.Tooltip>
+    );
+    expect(screen.getByRole("tooltip", { hidden: true }).getAttribute("data-tone")).toBeNull();
+  });
 });

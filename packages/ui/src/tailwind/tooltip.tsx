@@ -16,6 +16,8 @@ export interface TooltipProps {
   delay?: number;
   offset?: number;
   disabled?: boolean;
+  /** "accent": in de accentkleur (bv. de namen bij een ingeklapte zijbalk). */
+  tone?: "default" | "accent";
 }
 
 /**
@@ -30,6 +32,7 @@ export function Tooltip({
   delay = 220,
   offset = 8,
   disabled,
+  tone = "default",
 }: TooltipProps) {
   const [open, setOpen] = React.useState(false);
   const anchorRef = React.useRef<HTMLElement | null>(null);
@@ -90,7 +93,8 @@ export function Tooltip({
             role="tooltip"
             data-side={position.side}
             data-state={state}
-            className={cn("data-[state=closed]:pointer-events-none z-[var(--z-popover)] max-w-[260px] py-[7px] px-[10px] bg-text text-surface rounded-xs text-sm font-[550] leading-[1.4] shadow-md pointer-events-none [animation:lui-tooltip-in_.13s_var(--ease-out)_both] data-[state=closed]:[animation:lui-tooltip-out_.12s_var(--ease)_both] motion-reduce:[animation-duration:.01ms] motion-reduce:data-[state=closed]:[animation-duration:.01ms]")}
+            data-tone={tone === "accent" ? "accent" : undefined}
+            className={cn("data-[state=closed]:pointer-events-none z-[var(--z-popover)] max-w-[260px] py-[7px] px-[10px] rounded-xs data-[tone=accent]:bg-accent data-[tone=accent]:text-accent-fg bg-text text-surface text-sm font-[550] leading-[1.4] shadow-md pointer-events-none [animation:lui-tooltip-in_.13s_var(--ease-out)_both] data-[state=closed]:[animation:lui-tooltip-out_.12s_var(--ease)_both] motion-reduce:[animation-duration:.01ms] motion-reduce:data-[state=closed]:[animation-duration:.01ms]")}
             style={{ ...position.style, opacity: position.ready ? 1 : 0 }}
           >
             {content}

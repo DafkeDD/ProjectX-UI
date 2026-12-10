@@ -11,9 +11,9 @@ describe.each([
   ["CSS", Css, CssShell],
   ["Tailwind", Tw, TwShell],
 ])("Sidebar-rail (%s)", (_, S, Shell) => {
-  const Rail = (props: { onNight?: (on: boolean) => void; defaultCollapsed?: boolean }) => (
+  const Rail = (props: { onNight?: (on: boolean) => void; defaultCollapsed?: boolean; tooltipTone?: "default" | "accent" }) => (
     <Shell.AppShell defaultCollapsed={props.defaultCollapsed}>
-      <S.Sidebar collapsePlacement="top" aria-label="Zijbalk">
+      <S.Sidebar collapsePlacement="top" aria-label="Zijbalk" tooltipTone={props.tooltipTone}>
         <S.SidebarSearch placeholder="Zoek tools" shortcut="⌘K" />
         <S.SidebarNav aria-label="Hoofdmenu">
           <S.SidebarItem badge={12}>Activiteit</S.SidebarItem>
@@ -43,6 +43,12 @@ describe.each([
     expect(screen.getByRole("button", { name: "Zoek tools" })).toBeTruthy();
     fireEvent.focus(screen.getByRole("button", { name: /Activiteit/ }));
     expect((await screen.findByRole("tooltip")).textContent).toBe("Activiteit");
+  });
+
+  it("tooltipTone=accent: de tooltip van een ingeklapt item in de accentkleur", async () => {
+    render(<Rail defaultCollapsed tooltipTone="accent" />);
+    fireEvent.focus(screen.getByRole("button", { name: /Activiteit/ }));
+    expect((await screen.findByRole("tooltip")).getAttribute("data-tone")).toBe("accent");
   });
 
   it("open: zoekveld met sneltoets, geen tooltip", () => {
