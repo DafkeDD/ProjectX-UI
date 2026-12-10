@@ -59,6 +59,7 @@ De CLI kopieert de broncode naar het project; daarna is het gewoon projectcode.
 - `DotMatrix` (stippenraster met waarde per bolletje, bv. omzet per dag); `CategoryBar` met `interactive` geeft tooltips per stuk.
 - `SharePanel` (delen met personen, rol per persoon, link-toegang en kopiëren), `CommentThread` (reacties met tekstvak, Ctrl+Enter verstuurt), `PricingCard` in een `PricingGrid` (`featured` licht één plan uit), en `Tree` met `onMove(bron, doel)` voor slepen of Ctrl+X/Ctrl+V naar mappen (`folder` op een lege map).
 - `FxButton` heeft ook zes effen effecten: `ripple`, `glow`, `slide`, `press`, `float`, `border`. `EvasiveButton` (`ready`) springt weg tot een formulier klopt; `ProgressButton` (`state`, `progress`, `variant` bar/tile/ring) toont uploadvoortgang in de knop.
+- Navigatie uit video 10: `TabDock variant="expand"` + `TabDockItem color` (kleur per tab), `SidebarGroup flyout` (subitems in een paneel naast de zijbalk; bij een ingeklapte zijbalk altijd), `SpeedDial layout="row"`, `PushMenu` (pagina schuift opzij, `menu`), `FoldMenu` (`items`, `value`, `onSelect`) en `MorphPanel` (knop groeit uit tot paneel).
 - App-layout met menu links: `AppShell` + `Sidebar`. Inklapbaar tot iconenrail (tooltips komen vanzelf),
   `SidebarSearch`, `SidebarSwitch`, `SidebarUser`, een doorklikpaneel via `panel` op `SidebarItem`,
   zwevend met accordeongroepen via `variant="floating"` + `SidebarGroup`.

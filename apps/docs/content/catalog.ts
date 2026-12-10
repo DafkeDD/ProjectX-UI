@@ -1661,14 +1661,16 @@ export const COMPONENTS: ComponentEntry[] = [
   {
     slug: "tab-dock",
     name: "TabDock",
-    description: "Zwevende onderbalk met icoon en label; de aanduiding schuift mee, in vijf stijlen.",
+    description: "Zwevende onderbalk met icoon en label; de aanduiding schuift mee, in zes stijlen en met een kleur per tab.",
     category: "Navigatie",
     files: ["tab-dock.tsx", "tab-dock.css"],
     demos: [
       { key: "tabdock-styles", title: "Vijf stijlen", description: "pill, lift, notch, spotlight en plain met een opgetilde middenknop. Klik de items aan.", align: "block" },
+      { key: "tabdock-colors", title: "Een kleur per tab", description: "expand toont alleen iconen; het actieve item klapt open tot een pil in zijn eigen kleur. color werkt ook in de andere stijlen.", align: "block" },
     ],
     props: ["TabDockProps", "TabDockItemProps", "TabDockActionProps"],
     notes: [
+      "color op een TabDockItem geeft dat item een eigen kleur als het actief is; de schuivende pil neemt die kleur mee.",
       "De aanduiding meet het actieve item en schuift erheen; bij een andere breedte meet hij opnieuw.",
       "TabDockAction is een ronde hoofdknop die boven het midden uitsteekt, bv. Maken of Nieuw. Hij hoort niet bij de tabs, dus geef hem een eigen label.",
       "Pijltjes links en rechts lopen door de items; het actieve item heeft aria-current=\"page\".",
@@ -1780,8 +1782,9 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Navigatiekolom met secties, badges en inklapstand.",
     category: "Navigatie",
     files: ["sidebar.tsx", "sidebar.css"],
-    dependsOn: ["app-shell"],
+    dependsOn: ["app-shell", "tooltip"],
     demos: [
+      { key: "sidebar-flyout", title: "Submenu's naast de zijbalk", description: "Groepen met flyout klappen naast de zijbalk open, ook als hij ingeklapt is. Escape of een klik ernaast sluit ze.", align: "block" },
       { key: "sidebar-basic", title: "In een app-shell", align: "block" },
       { key: "sidebar-inverted", title: "Donkere rail", description: "tone=\"inverted\" — kleuren afgeleid van het ProjectX UI-accent, werkt in beide thema's.", align: "block" },
       { key: "sidebar-rail", title: "Inklapbare rail met doorklikpaneel", description: "collapsePlacement=\"top\", SidebarSearch, tooltips in de rail, een paneel achter Berichten, gekleurde subitems en SidebarUser. Zonder Topbar: SidebarTrigger opent hem op gsm.", align: "block" },
@@ -1791,6 +1794,7 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
     props: ["SidebarProps", "SidebarTriggerProps", "SidebarItemProps", "SidebarNavProps", "SidebarGroupProps", "SidebarSubItemProps", "SidebarSearchProps", "SidebarSwitchProps", "SidebarUserProps"],
     notes: [
+      "SidebarGroup met flyout toont zijn subitems als zwevend paneel naast de zijbalk; bij een ingeklapte zijbalk gebeurt dat voor elke groep, zodat niets onbereikbaar wordt.",
       "SidebarGroup klapt open met een vloeiende hoogte-animatie (pure CSS) en is een echte knop met aria-expanded en aria-controls. Een dichte groep is onzichtbaar voor Tab en schermlezers.",
       "Zet active op de groep als een van zijn subitems de huidige pagina is; zo blijft de groep gemarkeerd, ook dichtgeklapt.",
       "In de ingeklapte rail verdwijnen de subitems; op mobiel schuift het zwevende paneel net als de gewone sidebar in en uit.",
@@ -1836,6 +1840,7 @@ export const COMPONENTS: ComponentEntry[] = [
     demos: [
       { key: "fab-basic", title: "Knop en waaier", description: "Links een gewone Fab, rechts een SpeedDial die openklapt.", align: "block" },
       { key: "fab-radial", title: "Radiaal actiemenu", description: "layout=\"radial\": de acties waaieren rondom de knop open; het label verschijnt bij hover of focus.", align: "block" },
+      { key: "fab-row", title: "Gooey-rij", description: "layout=\"row\": de acties schieten als druppels uit de knop naar rechts en veren na.", align: "block" },
     ],
     props: ["FabProps", "SpeedDialProps", "SpeedDialActionProps"],
     notes: [
@@ -2658,6 +2663,56 @@ export const COMPONENTS: ComponentEntry[] = [
       "state is idle, busy of done; progress (0 tot 1) vult de knop tijdens busy.",
       "Zonder progress loopt de animatie onbepaald, voor taken waarvan je de duur niet kent.",
       "caption is de kleine tekst eronder (bv. '1,5 van 2,4 MB') en wordt voorgelezen.",
+    ],
+  },
+  {
+    slug: "push-menu",
+    name: "PushMenu",
+    description: "Menu achter de pagina: de pagina krimpt en schuift opzij zodat het menu zichtbaar wordt.",
+    category: "Navigatie",
+    files: ["push-menu.tsx", "push-menu.css"],
+    isNew: true,
+    demos: [
+      { key: "pushmenu-basic", title: "Push back", description: "Klik op het menu-icoon; klik op de pagina of druk Escape om terug te gaan.", align: "center" },
+    ],
+    props: ["PushMenuProps"],
+    notes: [
+      "Open het met je eigen knop via open en onOpenChange; het menu zet zelf een sluitknop bovenaan.",
+      "Zolang het menu open is, is de pagina inert: het toetsenbord blijft in het menu.",
+      "De achtergrond is sidebar-ink, effen en in elk thema donker.",
+    ],
+  },
+  {
+    slug: "fold-menu",
+    name: "FoldMenu",
+    description: "Keuzelijst waarvan de rijen één voor één naar beneden openvouwen, als gevouwen papier.",
+    category: "Navigatie",
+    files: ["fold-menu.tsx", "fold-menu.css"],
+    isNew: true,
+    demos: [
+      { key: "foldmenu-basic", title: "Vouwmenu", description: "Klik op Categorieën en kies een rij.", align: "center" },
+    ],
+    props: ["FoldMenuProps", "FoldMenuItem"],
+    notes: [
+      "items krijgt per rij een label, optioneel een kleur voor het bolletje en een meta-tekst rechts.",
+      "De gekozen rij (value) krijgt aria-current.",
+      "Bij prefers-reduced-motion verschijnt de lijst meteen, zonder vouwen.",
+    ],
+  },
+  {
+    slug: "morph-panel",
+    name: "MorphPanel",
+    description: "Knop die zelf uitgroeit tot een paneel met keuzes, bv. '+ Nieuw' dat opengaat naar Notitie, Foto en Afspraak.",
+    category: "Overlays",
+    files: ["morph-panel.tsx", "morph-panel.css"],
+    isNew: true,
+    demos: [
+      { key: "morphpanel-basic", title: "Van knop naar paneel", description: "Klik op Nieuw; Escape of een klik ernaast sluit het weer.", align: "center" },
+    ],
+    props: ["MorphPanelProps"],
+    notes: [
+      "Zet knoppen of links als kinderen; ze schuiven één na één binnen.",
+      "Het paneel is een dialoog met de titel als naam; de focus springt naar de eerste keuze en na sluiten terug naar de knop.",
     ],
   },
   {

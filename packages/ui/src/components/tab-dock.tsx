@@ -9,7 +9,7 @@ interface TabDockContextValue {
 }
 const TabDockContext = React.createContext<TabDockContextValue | null>(null);
 
-export type TabDockVariant = "pill" | "lift" | "notch" | "spotlight" | "plain";
+export type TabDockVariant = "pill" | "lift" | "notch" | "spotlight" | "plain" | "expand";
 
 export interface TabDockProps extends Omit<React.HTMLAttributes<HTMLElement>, "onChange" | "defaultValue"> {
   value?: string;
@@ -21,7 +21,8 @@ export interface TabDockProps extends Omit<React.HTMLAttributes<HTMLElement>, "o
    * "lift" — het icoon stuitert in een bol boven de balk uit;
    * "notch" — de rand bolt op boven het actieve item;
    * "spotlight" — een lichtbundel valt van de bovenrand op het item;
-   * "plain" — alleen de kleur verandert.
+   * "plain" — alleen de kleur verandert;
+   * "expand" — alleen iconen; het actieve item klapt open tot een gekleurde pil met label.
    */
   variant?: TabDockVariant;
   "aria-label"?: string;
@@ -37,7 +38,7 @@ export const TabDock = React.forwardRef<HTMLElement, TabDockProps>(function TabD
 ) {
   const [huidig, setHuidig] = useControllableState<string>({ value, defaultValue, onChange: onValueChange });
   const lijst = React.useRef<HTMLDivElement>(null);
-  const [plek, setPlek] = React.useState<{ x: number; w: number } | null>(null);
+  const [plek, setPlek] = React.useState<{ x: number; w: number; c: string } | null>(null);
 
   // Meet waar het actieve item staat; de aanduiding schuift daarheen.
   React.useLayoutEffect(() => {
@@ -45,7 +46,7 @@ export const TabDock = React.forwardRef<HTMLElement, TabDockProps>(function TabD
     if (!el) return;
     const meet = () => {
       const actief = el.querySelector<HTMLElement>("[data-lui-tabdock-item][data-active]");
-      setPlek(actief ? { x: actief.offsetLeft, w: actief.offsetWidth } : null);
+      setPlek(actief ? { x: actief.offsetLeft, w: actief.offsetWidth, c: actief.style.getPropertyValue("--lui-tabdock-c") } : null);
     };
     meet();
     if (typeof ResizeObserver === "undefined") return;
@@ -64,6 +65,7 @@ export const TabDock = React.forwardRef<HTMLElement, TabDockProps>(function TabD
         style={{
           ...style,
           ...(plek ? { ["--lui-tabdock-x" as string]: `${plek.x}px`, ["--lui-tabdock-w" as string]: `${plek.w}px` } : {}),
+          ...(plek?.c ? { ["--lui-tabdock-ac" as string]: plek.c } : {}),
         }}
         {...rest}
       >
@@ -79,7 +81,7 @@ export const TabDock = React.forwardRef<HTMLElement, TabDockProps>(function TabD
             knoppen[(i + (event.key === "ArrowRight" ? 1 : -1) + knoppen.length) % knoppen.length].focus();
           }}
         >
-          {plek && variant !== "plain" && variant !== "lift" && (
+          {plek && variant !== "plain" && variant !== "lift" && variant !== "expand" && (
             <span className="lui-tabdock-indicator" aria-hidden="true" />
           )}
           {children}
@@ -94,10 +96,12 @@ export interface TabDockItemProps extends Omit<React.ButtonHTMLAttributes<HTMLBu
   icon: React.ReactNode;
   /** Telling of stip op het icoon; `true` toont een stip. */
   badge?: React.ReactNode | true;
+  /** Eigen kleur voor dit item als het actief is, bv. "var(--blue)". Standaard de accentkleur. */
+  color?: string;
 }
 
 export const TabDockItem = React.forwardRef<HTMLButtonElement, TabDockItemProps>(function TabDockItem(
-  { value, icon, badge, className, children, onClick, ...rest },
+  { value, icon, badge, color, className, children, onClick, style, ...rest },
   ref
 ) {
   const context = React.useContext(TabDockContext);
@@ -112,6 +116,7 @@ export const TabDockItem = React.forwardRef<HTMLButtonElement, TabDockItemProps>
       data-active={actief ? "" : undefined}
       aria-current={actief ? "page" : undefined}
       className={cn("lui-tabdock-item", className)}
+      style={color ? { ...style, ["--lui-tabdock-c" as string]: color } : style}
       onClick={(event) => {
         onClick?.(event);
         if (!event.defaultPrevented) context.kies(value);

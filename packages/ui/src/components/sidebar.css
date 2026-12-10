@@ -323,3 +323,19 @@
   display: block; font-size: 10.5px; color: var(--sidebar-ink-dim); line-height: 1.2;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+
+/* ---------- Flyout: subitems als zwevend paneel naast de zijbalk ---------- */
+.lui-sidebar-group[data-flyout] .lui-sidebar-group-chevron { transform: rotate(-90deg); }
+.lui-sidebar-group-trigger[data-flyout-open] { background: var(--surface-3); color: var(--text); }
+.lui-sidebar-flyout {
+  position: fixed; z-index: var(--z-popover, 50); min-width: 190px; max-width: 260px; padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--sh-lg);
+  transform-origin: left top; animation: lui-sidebar-flyout-in var(--dur) var(--ease-out);
+}
+.lui-sidebar-flyout-title {
+  margin: 2px 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3);
+}
+.lui-sidebar-flyout .lui-sidebar-label { opacity: 1; pointer-events: auto; }
+@keyframes lui-sidebar-flyout-in { from { opacity: 0; transform: translateX(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lui-sidebar-flyout { animation: none; } }

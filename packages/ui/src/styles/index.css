@@ -32,6 +32,7 @@
 @import "../components/dot-matrix.css";
 @import "../components/dynamic-island.css";
 @import "../components/evasive-button.css";
+@import "../components/fold-menu.css";
 @import "../components/glass.css";
 @import "../components/icon-rail.css";
 @import "../components/feature-tile.css";
@@ -40,6 +41,7 @@
 @import "../components/liquid-tabs.css";
 @import "../components/long-press-menu.css";
 @import "../components/menu-toggle.css";
+@import "../components/morph-panel.css";
 @import "../components/notification-bell.css";
 @import "../components/password-strength.css";
 @import "../components/pattern-lock.css";
@@ -47,6 +49,7 @@
 @import "../components/profile-card.css";
 @import "../components/progress-button.css";
 @import "../components/pull-to-refresh.css";
+@import "../components/push-menu.css";
 @import "../components/reaction-picker.css";
 @import "../components/share-panel.css";
 @import "../components/sortable-list.css";

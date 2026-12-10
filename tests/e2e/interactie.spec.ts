@@ -1166,6 +1166,55 @@ test.describe("Video 10", () => {
       await expect(page.getByRole("button", { name: "Bezig met uploaden" })).toHaveAttribute("aria-busy", "true");
       await expect(page.getByRole("button", { name: "Geüpload" }).first()).toBeVisible({ timeout: 5000 });
     });
+
+    test(`deel B: navigatie en menu's (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+
+      await page.goto("/docs/componenten/sidebar");
+      await wachtOpPagina(page);
+      const kosten = page.getByRole("button", { name: "Kosten" });
+      await kosten.scrollIntoViewIfNeeded();
+      await kosten.click();
+      const paneel = page.getByRole("group", { name: "Kosten" });
+      await expect(paneel).toBeVisible();
+      expect((await paneel.boundingBox())!.x).toBeGreaterThan((await kosten.boundingBox())!.x + 20);
+      await page.keyboard.press("Escape");
+      await expect(paneel).toHaveCount(0);
+
+      await page.goto("/docs/componenten/push-menu");
+      await wachtOpPagina(page);
+      const open = page.getByRole("button", { name: "Menu openen" });
+      await open.scrollIntoViewIfNeeded();
+      await open.click();
+      const menu = page.getByRole("navigation", { name: "Hoofdmenu" });
+      await expect(menu).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeHidden();
+
+      await page.goto("/docs/componenten/fold-menu");
+      await wachtOpPagina(page);
+      const fold = page.getByRole("button", { name: "Categorieën" });
+      await fold.scrollIntoViewIfNeeded();
+      await fold.click();
+      await expect(fold).toHaveAttribute("aria-expanded", "true");
+      const lijst = page.locator(`[id="${await fold.getAttribute("aria-controls")}"]`);
+      // Wacht tot de rijen uitgevouwen zijn.
+      await expect.poll(() => lijst.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length)).toBe(0);
+      const rij = lijst.getByRole("button", { name: /Motion/ });
+      await rij.click();
+      await expect(rij).toHaveAttribute("aria-current", "true");
+
+      await page.goto("/docs/componenten/morph-panel");
+      await wachtOpPagina(page);
+      const nieuw = page.getByRole("button", { name: "Nieuw" });
+      await nieuw.scrollIntoViewIfNeeded();
+      await nieuw.click();
+      await expect(page.getByRole("dialog", { name: "Maken" })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "Nieuw" })).toBeFocused();
+    });
   }
 });
 

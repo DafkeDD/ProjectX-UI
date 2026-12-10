@@ -75,6 +75,29 @@
 .lui-speeddial[data-layout="radial"] .lui-speeddial-trigger svg { transition: transform var(--dur-slow) var(--ease-pop); }
 .lui-speeddial[data-layout="radial"][data-state="open"] .lui-speeddial-trigger { background: var(--text); color: var(--bg); }
 
+/* ---------- Rij: de acties schieten als druppels uit de knop naar rechts ---------- */
+.lui-speeddial[data-layout="row"] { flex-direction: row-reverse; align-items: center; gap: 10px; }
+.lui-speeddial[data-layout="row"] .lui-speeddial-acties { flex-direction: row; align-items: center; gap: 8px; }
+.lui-speeddial[data-layout="row"] .lui-speeddial-actie {
+  position: relative;
+  animation: lui-speeddial-druppel var(--dur-slow) var(--ease-pop) both;
+  animation-delay: calc(var(--lui-sd-i, 0) * 45ms);
+}
+.lui-speeddial[data-layout="row"] .lui-speeddial-actie-icoon { width: 40px; height: 40px; background: var(--accent-soft); color: var(--accent-text); border-color: transparent; box-shadow: none; }
+.lui-speeddial[data-layout="row"] .lui-speeddial-actie:hover .lui-speeddial-actie-icoon { background: var(--accent); color: var(--accent-fg); }
+.lui-speeddial[data-layout="row"] .lui-speeddial-actie-label {
+  position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; padding: 3px 8px;
+  font-size: 11.5px; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease);
+}
+.lui-speeddial[data-layout="row"] .lui-speeddial-actie:is(:hover, :focus-visible) .lui-speeddial-actie-label { opacity: 1; z-index: 2; }
+.lui-speeddial[data-layout="row"] .lui-speeddial-trigger svg { transition: transform var(--dur-slow) var(--ease-pop); }
+.lui-speeddial[data-layout="row"][data-state="open"] .lui-speeddial-trigger svg { transform: rotate(90deg); }
+@keyframes lui-speeddial-druppel {
+  0% { opacity: 0; transform: translateX(calc((var(--lui-sd-i, 0) + 1) * -48px)) scale(.35); }
+  60% { opacity: 1; transform: translateX(4px) scale(1.06, .94); }
+  100% { opacity: 1; transform: none; }
+}
+
 @keyframes lui-speeddial-rond {
   from { opacity: 0; transform: rotate(var(--lui-sd-a)) translateX(0) rotate(calc(-1 * var(--lui-sd-a))) scale(.4); }
   to { opacity: 1; transform: rotate(var(--lui-sd-a)) translateX(var(--lui-sd-r)) rotate(calc(-1 * var(--lui-sd-a))); }
@@ -86,5 +109,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lui-speeddial-actie, .lui-speeddial[data-layout="radial"] .lui-speeddial-actie { animation-duration: .01ms; animation-delay: 0s; }
+  .lui-speeddial-actie, .lui-speeddial[data-layout="radial"] .lui-speeddial-actie, .lui-speeddial[data-layout="row"] .lui-speeddial-actie { animation-duration: .01ms; animation-delay: 0s; }
 }

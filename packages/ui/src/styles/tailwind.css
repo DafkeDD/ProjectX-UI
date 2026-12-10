@@ -264,6 +264,11 @@
 }
 @keyframes lui-empty-halo { 0% { opacity: .0; transform: scale(1); } 40% { opacity: .7; } 100% { opacity: 0; transform: scale(1.35); } }
 @keyframes lui-evade-klaar { 0% { transform: scale(.92); } 60% { transform: scale(1.05); } 100% { transform: none; } }
+@keyframes lui-speeddial-druppel {
+  0% { opacity: 0; transform: translateX(calc((var(--lui-sd-i, 0) + 1) * -48px)) scale(.35); }
+  60% { opacity: 1; transform: translateX(4px) scale(1.06, .94); }
+  100% { opacity: 1; transform: none; }
+}
 @keyframes lui-speeddial-rond {
   from { opacity: 0; transform: rotate(var(--lui-sd-a)) translateX(0) rotate(calc(-1 * var(--lui-sd-a))) scale(.4); }
   to { opacity: 1; transform: rotate(var(--lui-sd-a)) translateX(var(--lui-sd-r)) rotate(calc(-1 * var(--lui-sd-a))); }
@@ -276,6 +281,10 @@
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-4px); }
   75% { transform: translateX(4px); }
+}
+@keyframes lui-fold-open {
+  from { opacity: 0; transform: rotateX(-88deg); }
+  to { opacity: 1; transform: none; }
 }
 @property --lui-fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --lui-fx-hoek { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
@@ -303,6 +312,11 @@
   to { transform: translateY(calc(-100% - var(--lui-marquee-gap))); }
 }
 @keyframes lui-message-in { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes lui-morphp-groei {
+  from { clip-path: inset(0 calc(100% - 110px) calc(100% - 36px) 0 round 999px); }
+  to { clip-path: inset(0 0 0 0 round var(--r-xl)); }
+}
+@keyframes lui-morphp-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes lui-bell-ring {
   0% { transform: rotate(0); } 12% { transform: rotate(22deg); } 26% { transform: rotate(-18deg); }
   40% { transform: rotate(13deg); } 54% { transform: rotate(-9deg); } 68% { transform: rotate(5deg); }
@@ -374,6 +388,7 @@
 }
 @keyframes lui-bloom-pop { 0% { transform: scale(.9); } 100% { transform: none; } }
 @keyframes lui-share-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@keyframes lui-sidebar-flyout-in { from { opacity: 0; transform: translateX(-6px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes lui-signin-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes lui-signin-spin { to { transform: rotate(360deg); } }
 @keyframes lui-sleep-grow { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }

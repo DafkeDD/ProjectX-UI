@@ -97,6 +97,7 @@ import EntityHeaderBasic from "./entity-header-basic";
 import EvasivebuttonLogin from "./evasivebutton-login";
 import FabBasic from "./fab-basic";
 import FabRadial from "./fab-radial";
+import FabRow from "./fab-row";
 import FeaturetileBasic from "./featuretile-basic";
 import FieldBasic from "./field-basic";
 import FieldFloating from "./field-floating";
@@ -106,6 +107,7 @@ import FiledropLimits from "./filedrop-limits";
 import FilterpanelBasic from "./filterpanel-basic";
 import FloatingtabbarBasic from "./floatingtabbar-basic";
 import FoldcardBasic from "./foldcard-basic";
+import FoldmenuBasic from "./foldmenu-basic";
 import FormBasic from "./form-basic";
 import FxbuttonBasic from "./fxbutton-basic";
 import FxbuttonFlat from "./fxbutton-flat";
@@ -148,6 +150,7 @@ import MeterBasic from "./meter-basic";
 import MockupBasic from "./mockup-basic";
 import ModalManagerBasic from "./modal-manager-basic";
 import MorphbuttonBasic from "./morphbutton-basic";
+import MorphpanelBasic from "./morphpanel-basic";
 import MotiondrawerBasic from "./motiondrawer-basic";
 import MotionsegmentedBasic from "./motionsegmented-basic";
 import MultisteploaderBasic from "./multisteploader-basic";
@@ -181,6 +184,7 @@ import PromptinputBasic from "./promptinput-basic";
 import PublishbuttonBasic from "./publishbutton-basic";
 import PulltorefreshBasic from "./pulltorefresh-basic";
 import PulsedotBasic from "./pulsedot-basic";
+import PushmenuBasic from "./pushmenu-basic";
 import QrBasic from "./qr-basic";
 import RadarchartBasic from "./radarchart-basic";
 import RadioBasic from "./radio-basic";
@@ -210,6 +214,7 @@ import SharebuttonBasic from "./sharebutton-basic";
 import SharepanelBasic from "./sharepanel-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
+import SidebarFlyout from "./sidebar-flyout";
 import SidebarHover from "./sidebar-hover";
 import SidebarInverted from "./sidebar-inverted";
 import SidebarMobileModes from "./sidebar-mobile-modes";
@@ -237,6 +242,7 @@ import SwimlanesBasic from "./swimlanes-basic";
 import SwipeactionsBasic from "./swipeactions-basic";
 import SwipetodeleteBasic from "./swipetodelete-basic";
 import SwitchBasic from "./switch-basic";
+import TabdockColors from "./tabdock-colors";
 import TabdockStyles from "./tabdock-styles";
 import TableBasic from "./table-basic";
 import TabsBasic from "./tabs-basic";
@@ -377,6 +383,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "evasivebutton-login": EvasivebuttonLogin,
   "fab-basic": FabBasic,
   "fab-radial": FabRadial,
+  "fab-row": FabRow,
   "featuretile-basic": FeaturetileBasic,
   "field-basic": FieldBasic,
   "field-floating": FieldFloating,
@@ -386,6 +393,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "filterpanel-basic": FilterpanelBasic,
   "floatingtabbar-basic": FloatingtabbarBasic,
   "foldcard-basic": FoldcardBasic,
+  "foldmenu-basic": FoldmenuBasic,
   "form-basic": FormBasic,
   "fxbutton-basic": FxbuttonBasic,
   "fxbutton-flat": FxbuttonFlat,
@@ -428,6 +436,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "mockup-basic": MockupBasic,
   "modal-manager-basic": ModalManagerBasic,
   "morphbutton-basic": MorphbuttonBasic,
+  "morphpanel-basic": MorphpanelBasic,
   "motiondrawer-basic": MotiondrawerBasic,
   "motionsegmented-basic": MotionsegmentedBasic,
   "multisteploader-basic": MultisteploaderBasic,
@@ -461,6 +470,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "publishbutton-basic": PublishbuttonBasic,
   "pulltorefresh-basic": PulltorefreshBasic,
   "pulsedot-basic": PulsedotBasic,
+  "pushmenu-basic": PushmenuBasic,
   "qr-basic": QrBasic,
   "radarchart-basic": RadarchartBasic,
   "radio-basic": RadioBasic,
@@ -490,6 +500,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "sharepanel-basic": SharepanelBasic,
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
+  "sidebar-flyout": SidebarFlyout,
   "sidebar-hover": SidebarHover,
   "sidebar-inverted": SidebarInverted,
   "sidebar-mobile-modes": SidebarMobileModes,
@@ -517,6 +528,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "swipeactions-basic": SwipeactionsBasic,
   "swipetodelete-basic": SwipetodeleteBasic,
   "switch-basic": SwitchBasic,
+  "tabdock-colors": TabdockColors,
   "tabdock-styles": TabdockStyles,
   "table-basic": TableBasic,
   "tabs-basic": TabsBasic,

@@ -5724,8 +5724,8 @@
       {
         "name": "layout",
         "required": false,
-        "type": "\"stack\" | \"radial\"",
-        "description": "\"stack\" zet de acties in een kolom boven de knop (standaard); \"radial\" waaiert ze rondom de knop open, met het label als tooltip.",
+        "type": "\"stack\" | \"radial\" | \"row\"",
+        "description": "\"stack\" zet de acties in een kolom boven de knop (standaard); \"radial\" waaiert ze rondom de knop open, met het label als tooltip; \"row\" laat ze als druppels uit de knop naar rechts schieten, met het label als tooltip.",
         "default": "\"stack\""
       },
       {
@@ -6333,6 +6333,83 @@
         "required": false,
         "type": "React.CSSProperties",
         "description": "Opmaak van het vlak eronder."
+      }
+    ]
+  },
+  "FoldMenuItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "color",
+        "required": false,
+        "type": "string",
+        "description": "Kleur van het bolletje, bv. \"var(--violet)\"."
+      },
+      {
+        "name": "meta",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Rechts in de rij, bv. een telling."
+      }
+    ]
+  },
+  "FoldMenuProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "FoldMenuItem[]",
+        "description": ""
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "(open: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": "Gekozen rij; die krijgt aria-current."
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
       }
     ]
   },
@@ -8634,6 +8711,56 @@
       }
     ]
   },
+  "MorphPanelProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Tekst op de knop, bv. \"Nieuw\"."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "description": "",
+        "default": "\"plus\""
+      },
+      {
+        "name": "title",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Titel bovenaan het paneel; standaard het label."
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "(open: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "closeLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Sluiten\""
+      }
+    ]
+  },
   "NavigationMenuProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"onChange\" | \"defaultValue\">",
     "props": [
@@ -10213,6 +10340,50 @@
         "required": false,
         "type": "string",
         "description": ""
+      }
+    ]
+  },
+  "PushMenuProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "(open: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "menu",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Het menu dat achter de pagina verschijnt."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam van het menu voor schermlezers.",
+        "default": "\"Menu\""
+      },
+      {
+        "name": "closeLabel",
+        "required": false,
+        "type": "string",
+        "description": "Tekst van de sluitknop in het menu.",
+        "default": "\"Menu sluiten\""
       }
     ]
   },
@@ -12231,6 +12402,12 @@
         "required": false,
         "type": "(open: boolean) => void",
         "description": ""
+      },
+      {
+        "name": "flyout",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont de subitems als zwevend paneel naast de zijbalk in plaats van eronder. Bij een ingeklapte zijbalk gebeurt dat altijd, zodat de subitems bereikbaar blijven."
       }
     ]
   },
@@ -13795,7 +13972,7 @@
         "name": "variant",
         "required": false,
         "type": "TabDockVariant",
-        "description": "Hoe het actieve item eruit springt: \"pill\" — een pil schuift mee naar het actieve item; \"lift\" — het icoon stuitert in een bol boven de balk uit; \"notch\" — de rand bolt op boven het actieve item; \"spotlight\" — een lichtbundel valt van de bovenrand op het item; \"plain\" — alleen de kleur verandert.",
+        "description": "Hoe het actieve item eruit springt: \"pill\" — een pil schuift mee naar het actieve item; \"lift\" — het icoon stuitert in een bol boven de balk uit; \"notch\" — de rand bolt op boven het actieve item; \"spotlight\" — een lichtbundel valt van de bovenrand op het item; \"plain\" — alleen de kleur verandert; \"expand\" — alleen iconen; het actieve item klapt open tot een gekleurde pil met label.",
         "default": "\"pill\""
       },
       {
@@ -13826,6 +14003,12 @@
         "required": false,
         "type": "React.ReactNode | true",
         "description": "Telling of stip op het icoon; `true` toont een stip."
+      },
+      {
+        "name": "color",
+        "required": false,
+        "type": "string",
+        "description": "Eigen kleur voor dit item als het actief is, bv. \"var(--blue)\". Standaard de accentkleur."
       }
     ]
   },
