@@ -215,6 +215,8 @@
     "teamTitle": "Team: doppelte Seitenleiste und Entwicklerliste",
     "teamDesc": "Eine schmale Symbolleiste mit einem zweiten Bereich für Teams, daneben eine Entwicklerliste mit Suche, Filterchips und Ladeplatzhaltern. Wechseln Sie zwischen Karten und einer sortierbaren Tabelle oder klappen Sie den Bereich ein.",
     "assistentTitle": "KI-Assistent",
-    "assistentDesc": "Ein Chat mit einem Assistenten, der zuerst nachdenkt, dann zeigt, was er nachgeschlagen hat, und seine Antwort einströmen lässt. Wählen Sie einen Vorschlag oder stellen Sie eine eigene Frage."
+    "assistentDesc": "Ein Chat mit einem Assistenten, der zuerst nachdenkt, dann zeigt, was er nachgeschlagen hat, und seine Antwort einströmen lässt. Wählen Sie einen Vorschlag oder stellen Sie eine eigene Frage.",
+    "taakbordTitle": "Aufgabenboard mit Fortschrittsring",
+    "taakbordDesc": "Ein Projektboard mit drei Spalten. Ziehen Sie eine Aufgabe nach Erledigt (oder nutzen Sie die Pfeiltasten) und der Ring oben füllt sich. Neue Aufgaben fügen Sie direkt unter Zu erledigen hinzu."
   }
 }

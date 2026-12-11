@@ -59,9 +59,10 @@ export interface SpeedDialProps extends Omit<React.HTMLAttributes<HTMLDivElement
   label?: string;
   /**
    * "stack" zet de acties in een kolom boven de knop (standaard);
-   * "radial" waaiert ze rondom de knop open, met het label als tooltip.
+   * "radial" waaiert ze rondom de knop open, met het label als tooltip;
+   * "row" laat ze als druppels uit de knop naar rechts schieten, met het label als tooltip.
    */
-  layout?: "stack" | "radial";
+  layout?: "stack" | "radial" | "row";
   /** Radiaal: afstand van het midden tot de acties, in px. */
   radius?: number;
   /** Radiaal: hoek van de eerste actie in graden (0 = rechts, -90 = boven). */
@@ -103,7 +104,11 @@ export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(functi
             })
           );
         })()
-      : children;
+      : layout === "row"
+        ? (React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<{ style?: React.CSSProperties }>[]).map((kind, i) =>
+            React.cloneElement(kind, { style: { ...kind.props.style, ["--lui-sd-i" as string]: i } })
+          )
+        : children;
 
   return (
     <div

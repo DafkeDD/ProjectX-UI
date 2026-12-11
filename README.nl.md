@@ -7,20 +7,20 @@ Werkt zoals shadcn/ui — dezelfde compositie, dezelfde copy-paste-aanpak — ma
 code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/src`.
 
 ```
-212 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
+230 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
 ```
 
 | Categorie | Aantal | Waarvoor |
 | --- | --- | --- |
 | Basis | 15 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
-| Formulieren | 35 | Input, Select, Combobox, LiveSearch, VerifyCode, Toggle, Rating, Fieldset, RichEditor … |
-| Overlays | 14 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
-| Data | 38 | Table, Chart, DotMap, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
-| Navigatie | 18 | Tabs, Sidebar, BottomNav, TabDock, Menubar, Fab, Collapsible, FilterPanel … |
+| Formulieren | 38 | Input, Select, Combobox, LiveSearch, VerifyCode, Toggle, Rating, Fieldset, RichEditor … |
+| Overlays | 15 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
+| Data | 41 | Table, Chart, DotMap, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
+| Navigatie | 20 | Tabs, Sidebar, BottomNav, TabDock, Menubar, Fab, Collapsible, FilterPanel … |
 | Datum & planning | 10 | Calendar, DatePriceStrip, WeekSchedule, ResourceColumns, Swimlanes … |
-| Layout | 22 | AppShell, SignInCard, AuthSlider, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
-| Feedback | 6 | Alert, EmptyState, Indicator, Confetti, PulseDot |
-| Motion | 46 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … meestal achter het optionele `@projectx/ui/motion` |
+| Layout | 27 | AppShell, SignInCard, AuthSlider, ThemeSwitch, Workspace, Resizable, ScrollArea, Mockup, Stack/Row/Grid … |
+| Feedback | 7 | Alert, EmptyState, Indicator, Confetti, PulseDot |
+| Motion | 49 | Dock, CardCarousel (Fold / Dust), NumberFlow, SlideToConfirm, HoldToDelete, ShareBloom, CartStepper, PlanCheckout … meestal achter het optionele `@projectx/ui/motion` |
 | AI | 4 | PromptInput, StreamingText, ToolCall, Citations |
 | eID | 4 | EidStatus, EidCard, EidPinDialog, EidReaderPicker (Belgische eID) |
 
@@ -54,7 +54,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 De library
 │  │  └─ src/
-│  │     ├─ components/   189 componenten (.tsx + .css per component)
+│  │     ├─ components/   207 componenten (.tsx + .css per component)
 │  │     ├─ motion/       23 componenten achter @projectx/ui/motion (optioneel)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positionering, datums
 │  │     ├─ icons/        eigen icon set (één path per glyph)
@@ -267,14 +267,14 @@ Elke componentpagina op de docs-site heeft twee schakelaars: **React / HTML** en
 ## Componenten
 
 **Basis** — Button, Badge, Chip, Avatar, Card, Text, Separator, Kbd, Skeleton, Spinner, CopyButton, Icon
-**Formulieren** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, VerifyCode, FileDrop, RichEditor, Composer, VoiceButton, VolumeControl, AvatarUpload, SwatchPicker, VelocitySlider, PasswordStrength, SharePanel
-**Overlays** — Dialog, AlertDialog (+ useConfirm), Drawer, Popover, HoverCard, DropdownMenu, ContextMenu, Tooltip, Command, Toast, ModalProvider (imperatief)
-**Navigatie** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, TabDock, Fab (+ SpeedDial), FilterPanel, LiquidTabs
+**Formulieren** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, VerifyCode, FileDrop, RichEditor, Composer, VoiceButton, VolumeControl, AvatarUpload, SwatchPicker, VelocitySlider, PasswordStrength, SharePanel, PullCord, PinPad, SizeFinder
+**Overlays** — Dialog, AlertDialog (+ useConfirm), Drawer, Popover, HoverCard, DropdownMenu, ContextMenu, Tooltip, Command, Toast, ModalProvider (imperatief), MorphPanel
+**Navigatie** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, TabDock, Fab (+ SpeedDial), FilterPanel, LiquidTabs, PushMenu, FoldMenu
 **Datum & planning** — Calendar, DatePicker, DateRangePicker, TimeField, TimeRangeField, PeriodNav, DatePriceStrip
 **Agendaweergaven** — WeekSchedule (tijdraster), ResourceColumns, Swimlanes, TimeSlotList — één datamodel
-**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), SleepChart, ActivityRings, DotMap, Progress, BatteryCharge, StreakCounter, ProfileCard, DotMatrix, CommentThread
-**Feedback** — Alert, EmptyState, Indicator, PulseDot, ConfettiBurst
-**Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, SignInCard, AuthSlider, Stack/Row/Grid, Theme (+ DensityToggle, ThemeSwitch), PricingCard
+**Data** — Table, ListRow, TaskItem, KeyValueList, Stat, DataPill, Timeline, MessageThread, Chat, Carousel, Countdown, QrCode, Charts (bar / line / donut / sparkline), SleepChart, ActivityRings, DotMap, Progress, BatteryCharge, StreakCounter, ProfileCard, DotMatrix, CommentThread, BalanceCard, DropCountdown, MapPin
+**Feedback** — Alert, EmptyState, Indicator, PulseDot, ConfettiBurst, ShapeLoader
+**Layout** — AppShell, Workspace, Resizable, ScrollArea, AspectRatio, Mockup, SectionHeader, EntityHeader, AuthLayout, SignInCard, AuthSlider, Stack/Row/Grid, Theme (+ DensityToggle, ThemeSwitch), PricingCard, StackCards, ShrinkHeader, ScrollSnap, AuthFlip, AuthMood
 **Motion (CSS)** — SlideToConfirm, HoldToDelete, CopyPill, VoiceNote, ShareBloom, CartStepper, PlanCheckout
 
 Elk component: TypeScript, controlled + uncontrolled, ARIA-rollen, toetsenbordnavigatie,

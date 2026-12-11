@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { cn } from "../lib/cn";
 import { Slot, slotChildren } from "../lib/slot";
 import { Icon } from "../icons/icon";
@@ -481,22 +482,63 @@ export interface SidebarGroupProps extends Omit<React.HTMLAttributes<HTMLDivElem
   /** Gecontroleerd open of dicht. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Toont de subitems als zwevend paneel naast de zijbalk in plaats van eronder.
+   * Bij een ingeklapte zijbalk gebeurt dat altijd, zodat de subitems bereikbaar blijven.
+   */
+  flyout?: boolean;
 }
 
-/** SidebarGroup — item dat openklapt naar subitems (SidebarSubItem). */
+/** SidebarGroup — item dat openklapt naar subitems (SidebarSubItem), of ze naast de zijbalk toont. */
 export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(function SidebarGroup(
-  { label, icon, active, badge, defaultOpen = false, open: openProp, onOpenChange, className, children, ...rest },
+  { label, icon, active, badge, defaultOpen = false, open: openProp, onOpenChange, flyout, className, children, ...rest },
   ref
 ) {
   const nav = React.useContext(SidebarNavContext);
+  const sidebar = useSidebar();
   const id = React.useId();
   const panelId = `${id}-panel`;
+  const flyId = `${id}-flyout`;
+  const alsFlyout = Boolean(flyout || sidebar?.collapsed);
+  const [fly, setFly] = React.useState<{ top: number; left: number } | null>(null);
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const paneel = React.useRef<HTMLDivElement>(null);
+
+  // Dicht bij Escape, een klik ernaast of als de zijbalk van vorm verandert.
+  React.useEffect(() => {
+    if (!fly) return;
+    const opToets = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setFly(null);
+      trigger.current?.focus();
+    };
+    const opKlik = (e: PointerEvent) => {
+      const doel = e.target as Node;
+      if (paneel.current?.contains(doel) || trigger.current?.contains(doel)) return;
+      setFly(null);
+    };
+    document.addEventListener("keydown", opToets);
+    document.addEventListener("pointerdown", opKlik);
+    requestAnimationFrame(() => paneel.current?.querySelector<HTMLElement>("button, a")?.focus());
+    return () => {
+      document.removeEventListener("keydown", opToets);
+      document.removeEventListener("pointerdown", opKlik);
+    };
+  }, [fly]);
+  React.useEffect(() => {
+    if (!alsFlyout) setFly(null);
+  }, [alsFlyout]);
   const [ownOpen, setOwnOpen] = React.useState(defaultOpen);
   const accordion = Boolean(nav?.accordion);
 
   const open = openProp ?? (accordion ? (nav!.openGroup === undefined ? defaultOpen : nav!.openGroup === id) : ownOpen);
 
   const toggle = () => {
+    if (alsFlyout) {
+      const r = trigger.current?.getBoundingClientRect();
+      setFly((f) => (f || !r ? null : { top: Math.max(8, Math.min(r.top - 6, window.innerHeight - 260)), left: r.right + 10 }));
+      return;
+    }
     const next = !open;
     if (openProp === undefined) {
       if (accordion) nav!.setOpenGroup(next ? id : null);
@@ -506,12 +548,21 @@ export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
   };
 
   return (
-    <div ref={ref} className={cn("lui-sidebar-group", className)} data-open={open ? "" : undefined} {...rest}>
+    <div
+      ref={ref}
+      className={cn("lui-sidebar-group", className)}
+      data-open={open && !alsFlyout ? "" : undefined}
+      data-flyout={alsFlyout ? "" : undefined}
+      {...rest}
+    >
       <button
+        ref={trigger}
         type="button"
         className="lui-sidebar-item lui-sidebar-group-trigger"
-        aria-expanded={open}
-        aria-controls={panelId}
+        aria-expanded={alsFlyout ? Boolean(fly) : open}
+        aria-controls={alsFlyout ? (fly ? flyId : undefined) : panelId}
+        aria-haspopup={alsFlyout ? "true" : undefined}
+        data-flyout-open={fly ? "" : undefined}
         data-active={active ? "" : undefined}
         onClick={toggle}
       >
@@ -522,9 +573,30 @@ export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
           <Icon name="chevronDown" size={15} />
         </span>
       </button>
-      <div id={panelId} className="lui-sidebar-group-panel" role="group" aria-hidden={!open || undefined}>
-        <div className="lui-sidebar-group-inner">{children}</div>
+      <div id={panelId} className="lui-sidebar-group-panel" role="group" aria-hidden={!open || alsFlyout || undefined}>
+        <div className="lui-sidebar-group-inner">{!alsFlyout && children}</div>
       </div>
+      {fly &&
+        createPortal(
+          <div
+            ref={paneel}
+            id={flyId}
+            className="lui-sidebar-flyout"
+            role="group"
+            aria-labelledby={`${id}-flytitel`}
+            style={{ top: fly.top, left: fly.left }}
+            onClick={(e) => {
+              // Een keuze maken sluit het paneel.
+              if ((e.target as HTMLElement).closest("button, a")) setFly(null);
+            }}
+          >
+            <p className="lui-sidebar-flyout-title" id={`${id}-flytitel`}>
+              {label}
+            </p>
+            {children}
+          </div>,
+          document.body
+        )}
     </div>
   );
 });

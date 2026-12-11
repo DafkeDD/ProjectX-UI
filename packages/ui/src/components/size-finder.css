@@ -1,0 +1,82 @@
+/* ============================ SizeFinder ============================ */
+.lui-sizefinder {
+  --lui-dial: 220px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; width: 100%; max-width: 640px; padding: 20px;
+  border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-sm);
+}
+@media (max-width: 560px) { .lui-sizefinder { grid-template-columns: 1fr; --lui-dial: 200px; } }
+.lui-sizefinder-form { display: grid; align-content: start; gap: 18px; }
+.lui-sizefinder-title { margin: 0; font-size: 19px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+.lui-sizefinder-desc { margin: 2px 0 0; font-size: 12.5px; color: var(--text-3); }
+.lui-sizefinder-field { display: grid; gap: 8px; }
+.lui-sizefinder-fieldlabel { display: flex; align-items: baseline; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.lui-sizefinder-height { font-size: 17px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.lui-sizefinder-height small { font-size: 11px; font-weight: 500; color: var(--text-3); }
+
+.lui-sizefinder-range {
+  --lui-pct: 50%;
+  width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none;
+}
+.lui-sizefinder-range::-webkit-slider-runnable-track {
+  height: 6px; border-radius: var(--r-full);
+  background: linear-gradient(to right, var(--accent) var(--lui-pct), var(--surface-3) var(--lui-pct));
+}
+.lui-sizefinder-range::-moz-range-track { height: 6px; border-radius: var(--r-full); background: var(--surface-3); }
+.lui-sizefinder-range::-moz-range-progress { height: 6px; border-radius: var(--r-full); background: var(--accent); }
+.lui-sizefinder-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: var(--r-full);
+  background: var(--surface); border: 2px solid var(--accent); box-shadow: var(--sh-sm); transition: transform var(--dur-fast);
+}
+.lui-sizefinder-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: var(--r-full); background: var(--surface); border: 2px solid var(--accent); }
+.lui-sizefinder-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.lui-sizefinder-range:focus-visible { outline: none; }
+.lui-sizefinder-range:focus-visible::-webkit-slider-thumb { box-shadow: var(--ring); }
+
+.lui-sizefinder-seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: var(--r-md); background: var(--surface-2); }
+.lui-sizefinder-thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: calc(var(--r-md) - 3px);
+  background: var(--surface); box-shadow: var(--sh-sm); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+.lui-sizefinder-option {
+  position: relative; height: 32px; padding: 0 6px; border: 0; border-radius: calc(var(--r-md) - 3px); background: transparent;
+  color: var(--text-3); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: color var(--dur);
+}
+.lui-sizefinder-option[data-active] { color: var(--text); font-weight: 600; }
+.lui-sizefinder-option:focus-visible { outline: none; box-shadow: var(--ring); }
+
+.lui-sizefinder-side { display: grid; justify-items: center; align-content: start; gap: 16px; }
+.lui-sizefinder-dial {
+  position: relative; display: grid; place-items: center; width: var(--lui-dial); height: var(--lui-dial);
+  border-radius: var(--r-full); background: var(--surface-2); border: 1px solid var(--border);
+}
+.lui-sizefinder-tick {
+  position: absolute; display: grid; place-items: center; width: 30px; height: 20px; margin: auto; inset: 0;
+  font-size: 11px; font-weight: 600; color: var(--text-3); transition: color var(--dur);
+}
+.lui-sizefinder-tick[data-active] { color: var(--text); }
+.lui-sizefinder-hand { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.3, 1.35, .5, 1); pointer-events: none; }
+.lui-sizefinder-hand > span {
+  position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: var(--r-full);
+  background: var(--accent); border: 2px solid var(--surface);
+}
+.lui-sizefinder-center { display: grid; justify-items: center; gap: 2px; }
+.lui-sizefinder-size { font-size: 56px; font-weight: 800; line-height: 1; color: var(--text); letter-spacing: -.02em; animation: lui-sizefinder-wissel .38s var(--ease-out); }
+.lui-sizefinder-caption { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+@keyframes lui-sizefinder-wissel { from { opacity: 0; transform: translateY(10px) scale(.92); filter: blur(4px); } }
+
+.lui-sizefinder-bars { display: grid; gap: 10px; width: 100%; margin: 0; }
+.lui-sizefinder-bar { display: grid; grid-template-columns: 1fr auto; gap: 5px; font-size: 12px; }
+.lui-sizefinder-bar dt { color: var(--text-2); }
+.lui-sizefinder-bar dd { margin: 0; color: var(--text); font-weight: 600; }
+.lui-sizefinder-track { grid-column: 1 / -1; height: 4px; border-radius: var(--r-full); background: var(--surface-3); overflow: hidden; }
+.lui-sizefinder-track > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .4s var(--ease-out); }
+.lui-sizefinder-submit {
+  width: 100%; height: 40px; border: 0; border-radius: var(--r-md); background: var(--accent); color: var(--accent-fg);
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background var(--dur-fast);
+}
+.lui-sizefinder-submit:hover { background: var(--accent-hover); }
+.lui-sizefinder-submit:focus-visible { outline: none; box-shadow: var(--ring); }
+@media (prefers-reduced-motion: reduce) {
+  .lui-sizefinder-hand, .lui-sizefinder-thumb, .lui-sizefinder-track > span { transition: none; }
+  .lui-sizefinder-size { animation: none; }
+}

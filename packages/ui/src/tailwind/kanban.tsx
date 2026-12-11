@@ -86,6 +86,18 @@ export const Kanban = React.forwardRef<HTMLDivElement, KanbanProps>(function Kan
   });
 
   const [sleep, setSleep] = React.useState<SleepStand | null>(null);
+  // Na een verhuis met het toetsenbord staat de kaart in een andere kolom: focus erop terugzetten.
+  const kaartRefs = React.useRef(new Map<string, HTMLElement>());
+  const focusNa = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    const id = focusNa.current;
+    if (!id) return;
+    const el = kaartRefs.current.get(id);
+    if (el && el.isConnected) {
+      focusNa.current = null;
+      if (document.activeElement !== el) el.focus();
+    }
+  });
   const [doel, setDoel] = React.useState<{ column: string; index: number } | null>(null);
 
   const verplaats = React.useCallback(
@@ -120,6 +132,7 @@ export const Kanban = React.forwardRef<HTMLDivElement, KanbanProps>(function Kan
     const volgende = columns[huidig + richting];
     if (!volgende || volgende.locked) return;
     event.preventDefault();
+    focusNa.current = kaart.id;
     verplaats(kaart.id, kolomId, volgende.id, (bord[volgende.id] ?? []).length);
   };
 
@@ -171,6 +184,10 @@ export const Kanban = React.forwardRef<HTMLDivElement, KanbanProps>(function Kan
                 <React.Fragment key={kaart.id}>
                   {actief && doel?.index === index && <span className="block h-[3px] rounded-full bg-accent" aria-hidden="true" />}
                   <article
+                    ref={(el) => {
+                      if (el) kaartRefs.current.set(kaart.id, el);
+                      else if (kaartRefs.current.get(kaart.id)?.isConnected === false) kaartRefs.current.delete(kaart.id);
+                    }}
                     className="relative flex flex-col gap-[4px] py-[10px] px-[12px] border border-solid border-border rounded-sm bg-surface shadow-sm cursor-grab select-none [transition:box-shadow_var(--dur-fast),_transform_var(--dur-fast),_opacity_var(--dur-fast)] hover:shadow-md focus-visible:outline-none focus-visible:shadow-ring data-[dragging]:opacity-[.45] data-[dragging]:cursor-grabbing aria-disabled:cursor-default aria-disabled:opacity-[.6] data-[tone]:before:content-[''] data-[tone]:before:absolute data-[tone]:before:[inset-block:8px] data-[tone]:before:start-0 data-[tone]:before:w-[3px] data-[tone]:before:rounded-full data-[tone]:before:bg-accent data-[tone=green]:before:bg-green data-[tone=amber]:before:bg-amber data-[tone=red]:before:bg-red data-[tone=blue]:before:bg-blue data-[tone=violet]:before:bg-violet motion-reduce:[transition:none]"
                     data-tone={kaart.tone}
                     data-dragging={sleep?.cardId === kaart.id ? "" : undefined}

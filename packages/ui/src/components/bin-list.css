@@ -1,0 +1,35 @@
+/* ============================ BinList ============================ */
+.lui-binlist { position: relative; display: flex; align-items: flex-end; gap: 18px; width: 100%; max-width: 380px; }
+.lui-binlist-list { flex: 1; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.lui-binlist-row { display: block; overflow: visible; }
+.lui-binlist-item {
+  display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 6px 0 12px; border-radius: var(--r-md);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-xs); will-change: transform;
+}
+.lui-binlist-swatch { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.lui-binlist-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 500; color: var(--text); }
+.lui-binlist-remove {
+  display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--text-3); cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast);
+}
+.lui-binlist-remove:hover { background: color-mix(in oklab, var(--red) 12%, transparent); color: var(--red); }
+.lui-binlist-remove:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-binlist-remove:disabled { opacity: .4; cursor: default; }
+.lui-binlist-empty { flex: 1; margin: 0; padding: 12px 0; font-size: 13px; color: var(--text-3); text-align: center; }
+
+.lui-binlist-bin {
+  position: relative; flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--r-md);
+  background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border);
+}
+.lui-binlist-lid { transform-box: fill-box; transform-origin: 0% 100%; }
+.lui-binlist-bin[data-hit] { animation: lui-binlist-schok .35s var(--ease-pop); }
+.lui-binlist-bin[data-hit] .lui-binlist-lid { animation: lui-binlist-deksel .4s var(--ease-pop); }
+.lui-binlist-count {
+  position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-full);
+  background: var(--red); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
+}
+@keyframes lui-binlist-deksel { 40% { transform: rotate(-24deg) translateY(-2px); } }
+@keyframes lui-binlist-schok { 30% { transform: scale(1.08); } 60% { transform: scale(.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .lui-binlist-bin[data-hit], .lui-binlist-bin[data-hit] .lui-binlist-lid { animation: none; }
+}

@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { cn } from "./tw";
 import { Slot, slotChildren } from "../lib/slot";
 import { Icon } from "../icons/icon";
@@ -144,7 +145,7 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Side
       onClick={() => setCollapsed(peeking ? false : !collapsed)}
     >
       <Icon name={collapsed || peeking ? "chevronsRight" : "chevronsLeft"} size={collapsePlacement === "top" ? 15 : 17} />
-      {collapsePlacement === "bottom" && <span className="[.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto">{peeking ? "Vastzetten" : "Inklappen"}</span>}
+      {collapsePlacement === "bottom" && <span className="[.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto">{peeking ? "Vastzetten" : "Inklappen"}</span>}
     </button>
   );
 
@@ -238,7 +239,7 @@ export const SidebarBrand = React.forwardRef<HTMLDivElement, SidebarBrandProps>(
   return (
     <div ref={ref} className={cn("flex items-center gap-[11px] p-[4px_6px_12px] [.ui-sidebar:has(>.ui-sidebar-collapse-top)_&]:pr-[40px] [.ui-sidebar[data-collapsed]:has(>.ui-sidebar-collapse-top)_&]:pr-[6px]", className)} {...rest}>
       {logo && <span className="grid place-items-center w-[40px] h-[40px] flex-none rounded-md bg-accent text-accent-fg shadow-sm font-bold [&_svg]:w-[22px] [&_svg]:h-[22px]">{logo}</span>}
-      <span className="flex flex-col min-w-0 [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto">
+      <span className="flex flex-col min-w-0 [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto">
         <span className="font-bold text-[16.5px] tracking-[-0.02em] text-text leading-[1.05] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-strong)]">{name}</span>
         {subtitle && <span className="text-[10.5px] font-semibold tracking-[.07em] uppercase text-text-3 mt-[2px] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-dim)]">{subtitle}</span>}
       </span>
@@ -275,7 +276,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(functio
 export const SidebarSection = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function SidebarSection({ className, children, ...rest }, ref) {
     return (
-      <div ref={ref} className={cn("[.ui-sidebar[data-collapsed]_&]:h-0 [.ui-sidebar[data-collapsed]_&]:pt-0 [.ui-sidebar[data-collapsed]_&]:pb-0 text-[11px] font-[650] tracking-[.08em] uppercase text-text-3 p-[14px_12px_6px] overflow-hidden max-[860px]:[.ui-sidebar[data-collapsed]_&]:h-auto max-[860px]:[.ui-sidebar[data-collapsed]_&]:p-[14px_12px_6px] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:h-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:p-[14px_12px_6px] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-dim)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto", className)} {...rest}>
+      <div ref={ref} className={cn("[.ui-sidebar[data-collapsed]_&]:h-0 [.ui-sidebar[data-collapsed]_&]:pt-0 [.ui-sidebar[data-collapsed]_&]:pb-0 text-[11px] font-[650] tracking-[.08em] uppercase text-text-3 p-[14px_12px_6px] overflow-hidden max-[860px]:[.ui-sidebar[data-collapsed]_&]:h-auto max-[860px]:[.ui-sidebar[data-collapsed]_&]:p-[14px_12px_6px] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:h-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:p-[14px_12px_6px] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-dim)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto", className)} {...rest}>
         {children}
       </div>
     );
@@ -329,9 +330,9 @@ export const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>
       {slot.wrap(
         <>
           {icon && <span className="inline-flex flex-none [&_svg]:w-[20px] [&_svg]:h-[20px] [.ui-sidebar-item[data-active]_&]:text-accent relative [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:content-[''] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:absolute [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:top-[-3px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:right-[-4px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:w-[8px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:h-[8px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:rounded-full [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:bg-accent [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:shadow-[0_0_0_2px_var(--surface)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:text-[color:var(--sidebar-ink-accent)]">{icon}</span>}
-          <span className="flex-1 min-w-0 overflow-hidden text-ellipsis [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto">{slot.inner}</span>
-          {badge !== undefined && <span className="flex-none inline-grid place-items-center min-w-[20px] h-[20px] py-0 px-[6px] rounded-full text-[11px] font-bold bg-surface-3 text-text-2 [.ui-sidebar-item:hover_&]:bg-surface [.ui-sidebar-item[data-active]_&]:bg-accent-border [.ui-sidebar-item[data-active]_&]:text-accent-active [.ui-sidebar[data-tone='inverted']_&]:bg-[color:var(--sidebar-ink-hover)] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-text)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:bg-[color:var(--sidebar-ink-active)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:text-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto">{badge}</span>}
-          {dot && badge === undefined && <span className="flex-none w-[7px] h-[7px] rounded-full bg-accent [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto" aria-hidden="true" />}
+          <span className="flex-1 min-w-0 overflow-hidden text-ellipsis [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto">{slot.inner}</span>
+          {badge !== undefined && <span className="flex-none inline-grid place-items-center min-w-[20px] h-[20px] py-0 px-[6px] rounded-full text-[11px] font-bold bg-surface-3 text-text-2 [.ui-sidebar-item:hover_&]:bg-surface [.ui-sidebar-item[data-active]_&]:bg-accent-border [.ui-sidebar-item[data-active]_&]:text-accent-active [.ui-sidebar[data-tone='inverted']_&]:bg-[color:var(--sidebar-ink-hover)] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-text)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:bg-[color:var(--sidebar-ink-active)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:text-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto">{badge}</span>}
+          {dot && badge === undefined && <span className="flex-none w-[7px] h-[7px] rounded-full bg-accent [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto" aria-hidden="true" />}
         </>
       )}
     </Comp>
@@ -379,8 +380,8 @@ export const SidebarSwitch = React.forwardRef<HTMLButtonElement, SidebarSwitchPr
       {...rest}
     >
       {icon && <span className="inline-flex flex-none [&_svg]:w-[20px] [&_svg]:h-[20px] [.ui-sidebar-item[data-active]_&]:text-accent relative [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:content-[''] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:absolute [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:top-[-3px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:right-[-4px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:w-[8px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:h-[8px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:rounded-full [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:bg-accent [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:shadow-[0_0_0_2px_var(--surface)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:text-[color:var(--sidebar-ink-accent)]">{icon}</span>}
-      <span className="flex-1 min-w-0 overflow-hidden text-ellipsis [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto">{label}</span>
-      <span className="ui-sidebar-switch-track flex-none relative w-[32px] h-[18px] rounded-full bg-surface-3 border border-solid border-border data-[on]:bg-accent data-[on]:border-accent [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto" data-on={on ? "" : undefined} aria-hidden="true">
+      <span className="flex-1 min-w-0 overflow-hidden text-ellipsis [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto">{label}</span>
+      <span className="ui-sidebar-switch-track flex-none relative w-[32px] h-[18px] rounded-full bg-surface-3 border border-solid border-border data-[on]:bg-accent data-[on]:border-accent [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto" data-on={on ? "" : undefined} aria-hidden="true">
         <span className="absolute top-[1px] left-[1px] w-[14px] h-[14px] rounded-full bg-surface shadow-xs [transition:transform_var(--dur)_var(--ease-pop)] [.ui-sidebar-switch-track[data-on]_&]:[transform:translateX(14px)]" />
       </span>
     </button>
@@ -457,11 +458,11 @@ export const SidebarUser = React.forwardRef<HTMLButtonElement, SidebarUserProps>
   return (
     <button ref={ref} type="button" className={cn("ui-sidebar-user flex items-center gap-[10px] w-full p-[8px] mt-[4px] border-0 border-t border-solid border-t-border rounded-none bg-transparent text-text text-left cursor-pointer focus-visible:outline-none focus-visible:shadow-ring focus-visible:rounded-md", className)} {...rest}>
       <span className="flex-none inline-flex">{avatar}</span>
-      <span className="flex-1 min-w-0 flex flex-col [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto">
+      <span className="flex-1 min-w-0 flex flex-col [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto">
         <span className="[.ui-sidebar-user:hover_&]:text-accent-active text-[13.5px] font-[650] overflow-hidden text-ellipsis">{name}</span>
         {detail && <span className="text-[12px] text-text-3 overflow-hidden text-ellipsis">{detail}</span>}
       </span>
-      <span className="flex-none text-text-3 inline-flex [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto" aria-hidden="true">
+      <span className="flex-none text-text-3 inline-flex [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto" aria-hidden="true">
         <Icon name="chevronsUpDown" size={15} />
       </span>
     </button>
@@ -481,22 +482,63 @@ export interface SidebarGroupProps extends Omit<React.HTMLAttributes<HTMLDivElem
   /** Gecontroleerd open of dicht. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Toont de subitems als zwevend paneel naast de zijbalk in plaats van eronder.
+   * Bij een ingeklapte zijbalk gebeurt dat altijd, zodat de subitems bereikbaar blijven.
+   */
+  flyout?: boolean;
 }
 
-/** SidebarGroup — item dat openklapt naar subitems (SidebarSubItem). */
+/** SidebarGroup — item dat openklapt naar subitems (SidebarSubItem), of ze naast de zijbalk toont. */
 export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(function SidebarGroup(
-  { label, icon, active, badge, defaultOpen = false, open: openProp, onOpenChange, className, children, ...rest },
+  { label, icon, active, badge, defaultOpen = false, open: openProp, onOpenChange, flyout, className, children, ...rest },
   ref
 ) {
   const nav = React.useContext(SidebarNavContext);
+  const sidebar = useSidebar();
   const id = React.useId();
   const panelId = `${id}-panel`;
+  const flyId = `${id}-flyout`;
+  const alsFlyout = Boolean(flyout || sidebar?.collapsed);
+  const [fly, setFly] = React.useState<{ top: number; left: number } | null>(null);
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const paneel = React.useRef<HTMLDivElement>(null);
+
+  // Dicht bij Escape, een klik ernaast of als de zijbalk van vorm verandert.
+  React.useEffect(() => {
+    if (!fly) return;
+    const opToets = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setFly(null);
+      trigger.current?.focus();
+    };
+    const opKlik = (e: PointerEvent) => {
+      const doel = e.target as Node;
+      if (paneel.current?.contains(doel) || trigger.current?.contains(doel)) return;
+      setFly(null);
+    };
+    document.addEventListener("keydown", opToets);
+    document.addEventListener("pointerdown", opKlik);
+    requestAnimationFrame(() => paneel.current?.querySelector<HTMLElement>("button, a")?.focus());
+    return () => {
+      document.removeEventListener("keydown", opToets);
+      document.removeEventListener("pointerdown", opKlik);
+    };
+  }, [fly]);
+  React.useEffect(() => {
+    if (!alsFlyout) setFly(null);
+  }, [alsFlyout]);
   const [ownOpen, setOwnOpen] = React.useState(defaultOpen);
   const accordion = Boolean(nav?.accordion);
 
   const open = openProp ?? (accordion ? (nav!.openGroup === undefined ? defaultOpen : nav!.openGroup === id) : ownOpen);
 
   const toggle = () => {
+    if (alsFlyout) {
+      const r = trigger.current?.getBoundingClientRect();
+      setFly((f) => (f || !r ? null : { top: Math.max(8, Math.min(r.top - 6, window.innerHeight - 260)), left: r.right + 10 }));
+      return;
+    }
     const next = !open;
     if (openProp === undefined) {
       if (accordion) nav!.setOpenGroup(next ? id : null);
@@ -506,25 +548,55 @@ export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
   };
 
   return (
-    <div ref={ref} className={cn("ui-sidebar-group flex flex-col", className)} data-open={open ? "" : undefined} {...rest}>
+    <div
+      ref={ref}
+      className={cn("ui-sidebar-group flex flex-col", className)}
+      data-open={open && !alsFlyout ? "" : undefined}
+      data-flyout={alsFlyout ? "" : undefined}
+      {...rest}
+    >
       <button
+        ref={trigger}
         type="button"
-        className="ui-sidebar-item ui-sidebar-group-trigger relative flex items-center gap-[12px] h-[44px] py-0 px-[12px] w-full border-0 bg-transparent rounded-md text-text-2 text-base font-[550] cursor-pointer text-left no-underline [transition:background_var(--dur-fast),_color_var(--dur-fast)] hover:bg-surface-3 hover:text-text focus-visible:outline-none focus-visible:shadow-ring data-[active]:bg-accent-tint data-[active]:text-accent-active data-[active]:font-semibold data-[active]:before:content-[''] data-[active]:before:absolute data-[active]:before:left-[-12px] data-[active]:before:top-[9px] data-[active]:before:bottom-[9px] data-[active]:before:w-[3px] data-[active]:before:bg-accent data-[active]:before:rounded-[0_3px_3px_0] [.ui-sidebar[data-variant='floating']_&]:data-[active]:before:hidden [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-text)] [.ui-sidebar[data-tone='inverted']_&]:hover:bg-[color:var(--sidebar-ink-hover)] [.ui-sidebar[data-tone='inverted']_&]:hover:text-[color:var(--sidebar-ink-strong)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:bg-[color:var(--sidebar-ink-active)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:text-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:before:bg-[color:var(--sidebar-ink-accent)]"
-        aria-expanded={open}
-        aria-controls={panelId}
+        className="ui-sidebar-item ui-sidebar-group-trigger relative flex items-center gap-[12px] h-[44px] py-0 px-[12px] w-full border-0 bg-transparent rounded-md text-text-2 text-base font-[550] cursor-pointer text-left no-underline [transition:background_var(--dur-fast),_color_var(--dur-fast)] hover:bg-surface-3 hover:text-text focus-visible:outline-none focus-visible:shadow-ring data-[active]:bg-accent-tint data-[active]:text-accent-active data-[active]:font-semibold data-[active]:before:content-[''] data-[active]:before:absolute data-[active]:before:left-[-12px] data-[active]:before:top-[9px] data-[active]:before:bottom-[9px] data-[active]:before:w-[3px] data-[active]:before:bg-accent data-[active]:before:rounded-[0_3px_3px_0] [.ui-sidebar[data-variant='floating']_&]:data-[active]:before:hidden [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-text)] [.ui-sidebar[data-tone='inverted']_&]:hover:bg-[color:var(--sidebar-ink-hover)] [.ui-sidebar[data-tone='inverted']_&]:hover:text-[color:var(--sidebar-ink-strong)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:bg-[color:var(--sidebar-ink-active)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:text-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:before:bg-[color:var(--sidebar-ink-accent)] data-[flyout-open]:bg-surface-3 data-[flyout-open]:text-text"
+        aria-expanded={alsFlyout ? Boolean(fly) : open}
+        aria-controls={alsFlyout ? (fly ? flyId : undefined) : panelId}
+        aria-haspopup={alsFlyout ? "true" : undefined}
+        data-flyout-open={fly ? "" : undefined}
         data-active={active ? "" : undefined}
         onClick={toggle}
       >
         {icon && <span className="inline-flex flex-none [&_svg]:w-[20px] [&_svg]:h-[20px] [.ui-sidebar-item[data-active]_&]:text-accent relative [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:content-[''] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:absolute [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:top-[-3px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:right-[-4px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:w-[8px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:h-[8px] [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:rounded-full [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:bg-accent [.ui-sidebar[data-collapsed]_.ui-sidebar-item[data-marked]_&]:after:shadow-[0_0_0_2px_var(--surface)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:text-[color:var(--sidebar-ink-accent)]">{icon}</span>}
-        <span className="flex-1 min-w-0 overflow-hidden text-ellipsis [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto">{label}</span>
-        {badge !== undefined && <span className="flex-none inline-grid place-items-center min-w-[20px] h-[20px] py-0 px-[6px] rounded-full text-[11px] font-bold bg-surface-3 text-text-2 [.ui-sidebar-item:hover_&]:bg-surface [.ui-sidebar-item[data-active]_&]:bg-accent-border [.ui-sidebar-item[data-active]_&]:text-accent-active [.ui-sidebar[data-tone='inverted']_&]:bg-[color:var(--sidebar-ink-hover)] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-text)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:bg-[color:var(--sidebar-ink-active)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:text-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto">{badge}</span>}
-        <span className="inline-flex flex-none text-text-3 [.ui-sidebar-group[data-open]>.ui-sidebar-group-trigger_&]:[transform:rotate(180deg)] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-dim)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto" aria-hidden="true">
+        <span className="flex-1 min-w-0 overflow-hidden text-ellipsis [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto">{label}</span>
+        {badge !== undefined && <span className="flex-none inline-grid place-items-center min-w-[20px] h-[20px] py-0 px-[6px] rounded-full text-[11px] font-bold bg-surface-3 text-text-2 [.ui-sidebar-item:hover_&]:bg-surface [.ui-sidebar-item[data-active]_&]:bg-accent-border [.ui-sidebar-item[data-active]_&]:text-accent-active [.ui-sidebar[data-tone='inverted']_&]:bg-[color:var(--sidebar-ink-hover)] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-text)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:bg-[color:var(--sidebar-ink-active)] [.ui-sidebar[data-tone='inverted']_.ui-sidebar-item[data-active]_&]:text-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto">{badge}</span>}
+        <span className="inline-flex flex-none text-text-3 [.ui-sidebar-group[data-open]>.ui-sidebar-group-trigger_&]:[transform:rotate(180deg)] [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-dim)] [.ui-sidebar-group[data-flyout]_&]:[transform:rotate(-90deg)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto" aria-hidden="true">
           <Icon name="chevronDown" size={15} />
         </span>
       </button>
-      <div id={panelId} className="ui-sidebar-group-panel grid grid-rows-[0fr] invisible [transition:grid-template-rows_var(--dur-slow)_var(--ease),_visibility_0s_var(--dur-slow)] [.ui-sidebar-group[data-open]>&]:grid-rows-[1fr] [.ui-sidebar-group[data-open]>&]:visible [.ui-sidebar-group[data-open]>&]:[transition:grid-template-rows_var(--dur-slow)_var(--ease)] [.ui-sidebar[data-collapsed]_&]:grid-rows-[0fr] [.ui-sidebar[data-collapsed]_&]:invisible" role="group" aria-hidden={!open || undefined}>
-        <div className="min-h-0 overflow-hidden flex flex-col gap-[2px] [.ui-sidebar-group[data-open]>.ui-sidebar-group-panel>&]:p-[2px_0_4px]">{children}</div>
+      <div id={panelId} className="ui-sidebar-group-panel grid grid-rows-[0fr] invisible [transition:grid-template-rows_var(--dur-slow)_var(--ease),_visibility_0s_var(--dur-slow)] [.ui-sidebar-group[data-open]>&]:grid-rows-[1fr] [.ui-sidebar-group[data-open]>&]:visible [.ui-sidebar-group[data-open]>&]:[transition:grid-template-rows_var(--dur-slow)_var(--ease)] [.ui-sidebar[data-collapsed]_&]:grid-rows-[0fr] [.ui-sidebar[data-collapsed]_&]:invisible" role="group" aria-hidden={!open || alsFlyout || undefined}>
+        <div className="min-h-0 overflow-hidden flex flex-col gap-[2px] [.ui-sidebar-group[data-open]>.ui-sidebar-group-panel>&]:p-[2px_0_4px]">{!alsFlyout && children}</div>
       </div>
+      {fly &&
+        createPortal(
+          <div
+            ref={paneel}
+            id={flyId}
+            className="ui-sidebar-flyout fixed z-[var(--z-popover,_50)] min-w-[190px] max-w-[260px] p-[6px] flex flex-col gap-[2px] bg-surface border border-solid border-border rounded-lg shadow-lg [transform-origin:left_top] [animation:lui-sidebar-flyout-in_var(--dur)_var(--ease-out)] motion-reduce:[animation:none]"
+            role="group"
+            aria-labelledby={`${id}-flytitel`}
+            style={{ top: fly.top, left: fly.left }}
+            onClick={(e) => {
+              // Een keuze maken sluit het paneel.
+              if ((e.target as HTMLElement).closest("button, a")) setFly(null);
+            }}
+          >
+            <p className="m-[2px_8px_4px] text-[11px] font-bold tracking-[.06em] uppercase text-text-3" id={`${id}-flytitel`}>
+              {label}
+            </p>
+            {children}
+          </div>,
+          document.body
+        )}
     </div>
   );
 });
@@ -554,7 +626,7 @@ export const SidebarSubItem = React.forwardRef<HTMLButtonElement, SidebarSubItem
       aria-current={active ? "page" : undefined}
       data-active={active ? "" : undefined}
       data-tone={tone}
-      className={cn("relative flex items-center w-full min-h-[38px] p-[0_12px_0_44px] border-0 bg-transparent rounded-md text-text-2 text-sm font-medium cursor-pointer text-left no-underline before:content-[''] before:absolute before:left-[20px] before:top-[50%] before:w-[5px] before:h-[5px] before:mt-[-2.5px] before:rounded-full before:bg-text-3 before:opacity-[.7] before:[transition:background_var(--dur-fast),_transform_var(--dur-fast)] hover:bg-surface-3 hover:text-text focus-visible:outline-none focus-visible:shadow-ring data-[active]:text-accent-active data-[active]:font-semibold data-[active]:before:bg-accent data-[active]:before:opacity-[1] data-[active]:before:[transform:scale(1.3)] data-[tone]:before:opacity-[1] data-[tone=accent]:before:bg-accent data-[tone=green]:before:bg-green data-[tone=amber]:before:bg-amber data-[tone=red]:before:bg-red data-[tone=blue]:before:bg-blue data-[tone=violet]:before:bg-violet [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-text)] [.ui-sidebar[data-tone='inverted']_&]:before:bg-[color:var(--sidebar-ink-dim)] [.ui-sidebar[data-tone='inverted']_&]:hover:bg-[color:var(--sidebar-ink-hover)] [.ui-sidebar[data-tone='inverted']_&]:hover:text-[color:var(--sidebar-ink-strong)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:text-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:before:bg-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto", className)}
+      className={cn("relative flex items-center w-full min-h-[38px] p-[0_12px_0_44px] border-0 bg-transparent rounded-md text-text-2 text-sm font-medium cursor-pointer text-left no-underline before:content-[''] before:absolute before:left-[20px] before:top-[50%] before:w-[5px] before:h-[5px] before:mt-[-2.5px] before:rounded-full before:bg-text-3 before:opacity-[.7] before:[transition:background_var(--dur-fast),_transform_var(--dur-fast)] hover:bg-surface-3 hover:text-text focus-visible:outline-none focus-visible:shadow-ring data-[active]:text-accent-active data-[active]:font-semibold data-[active]:before:bg-accent data-[active]:before:opacity-[1] data-[active]:before:[transform:scale(1.3)] data-[tone]:before:opacity-[1] data-[tone=accent]:before:bg-accent data-[tone=green]:before:bg-green data-[tone=amber]:before:bg-amber data-[tone=red]:before:bg-red data-[tone=blue]:before:bg-blue data-[tone=violet]:before:bg-violet [.ui-sidebar[data-tone='inverted']_&]:text-[color:var(--sidebar-ink-text)] [.ui-sidebar[data-tone='inverted']_&]:before:bg-[color:var(--sidebar-ink-dim)] [.ui-sidebar[data-tone='inverted']_&]:hover:bg-[color:var(--sidebar-ink-hover)] [.ui-sidebar[data-tone='inverted']_&]:hover:text-[color:var(--sidebar-ink-strong)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:text-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-tone='inverted']_&]:data-[active]:before:bg-[color:var(--sidebar-ink-accent)] [.ui-sidebar[data-collapsed]_&]:opacity-[0] [.ui-sidebar[data-collapsed]_&]:pointer-events-none opacity-[1] [transition:opacity_.14s_var(--ease)] whitespace-nowrap max-[860px]:[.ui-sidebar[data-collapsed]_&]:opacity-[1] max-[860px]:[.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:opacity-[1] [.ui-shell[data-compact]_.ui-sidebar[data-collapsed]_&]:pointer-events-auto [.ui-sidebar-flyout_&]:opacity-[1] [.ui-sidebar-flyout_&]:pointer-events-auto", className)}
       {...rest}
     />
   );

@@ -2,7 +2,7 @@
 export interface Voorbeeld {
   key: string;
   /** Vertaalsleutel onder "examples". */
-  id: "agents" | "studio" | "knoppen" | "reizen" | "micro" | "team" | "assistent";
+  id: "agents" | "studio" | "knoppen" | "reizen" | "micro" | "team" | "assistent" | "taakbord";
   /** Gebruikte componenten (slugs), voor de links onder het voorbeeld. */
   components: string[];
 }
@@ -46,5 +46,10 @@ export const VOORBEELDEN: Voorbeeld[] = [
     key: "voorbeeld-assistent",
     id: "assistent",
     components: ["prompt-input", "streaming-text", "tool-call", "avatar", "badge", "button"],
+  },
+  {
+    key: "voorbeeld-taakbord",
+    id: "taakbord",
+    components: ["kanban", "progress", "avatar", "badge", "input"],
   },
 ];

@@ -92,6 +92,25 @@
 @keyframes lui-dlg-rotate-in { from { opacity: 0; transform: rotate(-12deg) scale(.7); } }
 @keyframes lui-dlg-rotate-out { to { opacity: 0; transform: rotate(8deg) scale(.8); } }
 
+/* Bottom sheet: schuift van onderaan het scherm in, makkelijk te bereiken met je duim. */
+.lui-overlay[data-sheet] { place-items: end center; padding: 0; }
+.lui-dialog[data-animation="sheet"] {
+  max-width: min(560px, 100vw); max-height: calc(100vh - 40px); border-bottom: 0; border-radius: var(--r-xl) var(--r-xl) 0 0;
+  animation: lui-dlg-sheet-in .38s var(--ease-out) both;
+}
+.lui-dialog[data-animation="sheet"]::before {
+  content: ""; flex: none; align-self: center; width: 38px; height: 4px; margin-top: 9px; border-radius: var(--r-full); background: var(--border-strong);
+}
+.lui-dialog[data-animation="sheet"][data-state="closed"] { animation: lui-dlg-sheet-out .24s var(--ease) both; }
+@keyframes lui-dlg-sheet-in { from { transform: translateY(100%); } }
+@keyframes lui-dlg-sheet-out { to { transform: translateY(100%); } }
+
+/* Zoom vanaf de knop: het venster groeit uit de plek waar je klikte (transform-origin zet de component). */
+.lui-dialog[data-animation="zoom"] { animation: lui-dlg-zoom-in .42s var(--ease-pop) both; }
+.lui-dialog[data-animation="zoom"][data-state="closed"] { animation: lui-dlg-zoom-out .2s var(--ease) both; }
+@keyframes lui-dlg-zoom-in { from { opacity: 0; transform: scale(.08); } }
+@keyframes lui-dlg-zoom-out { to { opacity: 0; transform: scale(.08); } }
+
 @media (prefers-reduced-motion: reduce) {
   .lui-dialog, .lui-dialog[data-state="closed"], .lui-dialog[data-animation],
   .lui-overlay, .lui-overlay[data-state="closed"] { animation-duration: .01ms !important; }

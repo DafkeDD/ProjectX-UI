@@ -14,7 +14,16 @@ export type FxEffect =
   | "flip"
   | "expand"
   | "badge"
-  | "warp";
+  | "warp"
+  | "ripple"
+  | "glow"
+  | "slide"
+  | "press"
+  | "float"
+  | "border"
+  | "liquid"
+  | "dash"
+  | "burst";
 
 export interface FxButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Welke beweging bij hover en focus. */
@@ -39,10 +48,21 @@ const STANDAARD_ICOON: Partial<Record<FxEffect, IconName>> = {
   circle: "chevronRight",
   expand: "sparkles",
   badge: "arrowRight",
+  ripple: "play",
+  glow: "send",
+  slide: "arrowRight",
+  press: "download",
+  float: "heart",
+  border: "arrowRight",
+  liquid: "upload",
+  dash: "sparkles",
+  burst: "heart",
 };
 
 /** Welke effecten een gevulde knop zijn; de rest is een omlijnde. */
 const GEVULD: FxEffect[] = ["rocket", "swap", "shine", "expand"];
+/** Gevulde knoppen in één effen kleur, zonder verloop. */
+const EFFEN: FxEffect[] = ["ripple", "glow", "press", "float"];
 
 const VERLOOP = "bg-linear-[120deg,var(--lui-fx-a),var(--lui-fx-b)]";
 const LABEL = "relative z-[1] inline-flex items-center";
@@ -73,6 +93,8 @@ const MAAT = {
 };
 const GEVULD_KLASSEN = cn(VERLOOP, "text-white shadow-[0_6px_18px_color-mix(in_oklab,var(--lui-fx-a)_32%,transparent)]");
 const OMLIJND_KLASSEN = "border-border-strong bg-surface text-text";
+const EFFEN_KLASSEN = "bg-[var(--lui-fx-a)] text-accent-fg";
+const ICOON = "relative z-[1] inline-flex transition-transform duration-[var(--dur)] ease-[var(--ease-out)]";
 
 /** Klassen op de knop zelf, per effect. */
 const EFFECT: Record<FxEffect, string> = {
@@ -102,11 +124,38 @@ const EFFECT: Record<FxEffect, string> = {
     "fx-on:border-[var(--lui-fx-a)]",
     "fx-on:shadow-[0_0_0_4px_color-mix(in_oklab,var(--lui-fx-a)_16%,transparent),0_0_26px_color-mix(in_oklab,var(--lui-fx-b)_30%,transparent)]"
   ),
+  ripple: "",
+  glow: "fx-on:shadow-[0_0_0_4px_var(--surface),0_0_0_7px_color-mix(in_oklab,var(--lui-fx-a)_45%,transparent)]",
+  slide: "border-[var(--lui-fx-a)] text-[var(--lui-fx-a)] fx-on:text-accent-fg",
+  press: cn(
+    "overflow-visible rounded-lg",
+    "shadow-[0_5px_0_color-mix(in_oklab,var(--lui-fx-a)_62%,var(--text))] fx-on:-translate-y-px fx-on:shadow-[0_6px_0_color-mix(in_oklab,var(--lui-fx-a)_62%,var(--text))]",
+    "active:translate-y-[5px] active:shadow-[0_0_0_color-mix(in_oklab,var(--lui-fx-a)_62%,var(--text))] focus-visible:shadow-[0_6px_0_color-mix(in_oklab,var(--lui-fx-a)_62%,var(--text)),var(--ring)]"
+  ),
+  float: "overflow-visible animate-fx-float fx-on:[animation-play-state:paused]",
+  border: cn(
+    "fx-on:text-[var(--lui-fx-a)] fx-on:[--lui-fx-hoek:360deg]",
+    "before:pointer-events-none before:absolute before:-inset-[1.5px] before:rounded-[inherit] before:p-0.5 before:content-['']",
+    "before:bg-[conic-gradient(from_0deg,var(--lui-fx-a)_var(--lui-fx-hoek,0deg),transparent_0)]",
+    "before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]",
+    "before:transition-[--lui-fx-hoek] before:duration-[.6s] before:ease-[var(--ease-out)]"
+  ),
+  liquid: "border-[var(--lui-fx-a)] text-[var(--lui-fx-a)] fx-on:text-accent-fg",
+  dash: "border-transparent fx-on:text-[var(--lui-fx-a)]",
+  burst: "overflow-visible border-[var(--lui-fx-a)] text-[var(--lui-fx-a)] fx-on:bg-[var(--lui-fx-a)] fx-on:text-accent-fg",
 };
 
+/* Streepjes van burst: elk met zijn eigen hoek en een kleine vertraging. */
+const BURSTLIJN = [
+  "[--lui-fx-r:-38deg]",
+  "[--lui-fx-r:0deg] delay-[40ms]",
+  "[--lui-fx-r:38deg] delay-[80ms]",
+];
+
 /**
- * FxButton — knop met één van tien hover-effecten: typemachine, raket,
- * icoonwissel, vonk, cirkel, glans, omslag, uitschuiven, badge en warp.
+ * FxButton — knop met één van negentien effecten: typemachine, raket,
+ * icoonwissel, vonk, cirkel, glans, omslag, uitschuiven, badge, warp,
+ * rimpel, halo, vullen, indrukken, zweven, rand, vloeistof, lopende rand en burst.
  * Allemaal CSS, behalve het typen, en allemaal ook op toetsenbordfocus. (Tailwind-versie)
  */
 export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(function FxButton(
@@ -123,6 +172,7 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
     onMouseLeave,
     onFocus,
     onBlur,
+    onPointerDown,
     ...rest
   },
   ref
@@ -155,6 +205,18 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
     if (effect !== "typewriter") return;
     window.clearInterval(timer.current);
     setGetypt(null);
+  };
+
+  /* Rimpel: elke klik laat een kring uitdijen vanaf de plek waar je drukte. */
+  const [rimpels, setRimpels] = React.useState<Array<{ id: number; x: number; y: number; d: number }>>([]);
+  const rimpel = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (effect !== "ripple") return;
+    const r = event.currentTarget.getBoundingClientRect();
+    const d = Math.max(r.width, r.height) * 2.2;
+    const id = Date.now() + Math.random();
+    setRimpels((v) => [...v, { id, x: event.clientX - r.left, y: event.clientY - r.top, d }]);
+    // Na de animatie (0,6 s) weer weg; een timer werkt ook waar animationend niet vuurt.
+    window.setTimeout(() => setRimpels((v) => v.filter((x) => x.id !== id)), 650);
   };
 
   const binnen = () => startTypen();
@@ -259,6 +321,92 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
         </span>
       );
       break;
+    case "ripple":
+    case "glow":
+    case "slide":
+    case "press":
+    case "float":
+    case "border":
+    case "liquid":
+    case "dash":
+    case "burst": {
+      const icoonKlas = cn(
+        ICOON,
+        (effect === "dash" || effect === "burst") && "fx-on:animate-fx-beat-een",
+        effect === "ripple" && "fx-on:scale-[1.12]",
+        effect === "glow" && "fx-on:translate-x-0.5 fx-on:-translate-y-0.5 fx-on:-rotate-[8deg]",
+        effect === "float" && "fx-on:animate-fx-beat",
+        (effect === "slide" || effect === "border") && "fx-on:translate-x-1"
+      );
+      inhoud = (
+        <>
+          {effect === "liquid" && (
+            <span
+              className="pointer-events-none absolute inset-0 z-0 translate-y-[105%] overflow-hidden rounded-[inherit] transition-transform duration-[.6s] ease-[var(--ease-out)] fx-on:translate-y-0"
+              aria-hidden="true"
+            >
+              <span className="absolute left-1/2 top-[-8px] -ml-[170px] size-[340px] animate-fx-draai rounded-[42%] bg-[var(--lui-fx-a)]" />
+            </span>
+          )}
+          {effect === "dash" && (
+            <svg
+              className="pointer-events-none absolute -inset-[1.5px] h-[calc(100%+3px)] w-[calc(100%+3px)] overflow-visible [&_rect]:fill-none [&_rect]:stroke-border-strong [&_rect]:[stroke-dasharray:7_5] [&_rect]:[stroke-width:2] [&_rect]:transition-[stroke] fx-on:[&_rect]:stroke-[var(--lui-fx-a)] fx-on:[&_rect]:animate-fx-mars"
+              aria-hidden="true"
+            >
+              <rect x="1" y="1" width="100%" height="100%" rx="999" style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }} />
+            </svg>
+          )}
+          {effect === "burst" &&
+            (["l", "r"] as const).map((k) => (
+              <span
+                key={k}
+                className={cn("pointer-events-none absolute top-1/2 h-0 w-3", k === "l" ? "right-[calc(100%+4px)] -scale-x-100" : "left-[calc(100%+4px)]")}
+                data-kant={k}
+                aria-hidden="true"
+              >
+                {BURSTLIJN.map((hoek, i) => (
+                  <i
+                    key={i}
+                    className={cn(
+                      "absolute left-0 top-[-1px] h-0.5 w-3 origin-left rounded-[2px] bg-[var(--lui-fx-a)] opacity-0",
+                      "[transform:rotate(var(--lui-fx-r))_scaleX(0)] transition-[transform,opacity] duration-[.35s] ease-[var(--ease-pop)]",
+                      "fx-on:opacity-100 fx-on:[transform:rotate(var(--lui-fx-r))_scaleX(1)]",
+                      hoek
+                    )}
+                  />
+                ))}
+              </span>
+            ))}
+          {effect === "slide" && (
+            <span
+              className="absolute inset-0 z-0 origin-left scale-x-0 bg-[var(--lui-fx-a)] transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out)] fx-on:scale-x-100"
+              aria-hidden="true"
+            />
+          )}
+          {effect === "ripple" &&
+            rimpels.map((r) => (
+              <span
+                key={r.id}
+                className="pointer-events-none absolute z-0 scale-0 animate-fx-ripple rounded-full bg-[color-mix(in_oklab,var(--accent-fg)_32%,transparent)]"
+                aria-hidden="true"
+                style={{ left: r.x - r.d / 2, top: r.y - r.d / 2, width: r.d, height: r.d }}
+              />
+            ))}
+          {icoon && effect !== "slide" && effect !== "border" && (
+            <span className={icoonKlas} aria-hidden="true">
+              <Icon name={icoon} size={16} />
+            </span>
+          )}
+          <span className={LABEL}>{children}</span>
+          {icoon && (effect === "slide" || effect === "border") && (
+            <span className={icoonKlas} aria-hidden="true">
+              <Icon name={icoon} size={16} />
+            </span>
+          )}
+        </>
+      );
+      break;
+    }
     default:
       inhoud = <span className={LABEL}>{children}</span>;
   }
@@ -272,7 +420,7 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
       className={cn(
         BASIS,
         MAAT[size],
-        GEVULD.includes(effect) ? GEVULD_KLASSEN : OMLIJND_KLASSEN,
+        GEVULD.includes(effect) ? GEVULD_KLASSEN : EFFEN.includes(effect) ? EFFEN_KLASSEN : OMLIJND_KLASSEN,
         EFFECT[effect],
         className
       )}
@@ -293,6 +441,10 @@ export const FxButton = React.forwardRef<HTMLButtonElement, FxButtonProps>(funct
       onBlur={(event: React.FocusEvent<HTMLButtonElement>) => {
         buiten();
         onBlur?.(event);
+      }}
+      onPointerDown={(event: React.PointerEvent<HTMLButtonElement>) => {
+        rimpel(event);
+        onPointerDown?.(event);
       }}
       {...rest}
     >

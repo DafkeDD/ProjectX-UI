@@ -104,7 +104,11 @@ export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement>
   animation?: DialogAnimation;
 }
 
-export type DialogAnimation = "default" | "fade" | "slide-up" | "scale" | "swing" | "flip" | "blur" | "unfold" | "rotate";
+/**
+ * sheet schuift als bottom sheet van onderaan het scherm in; zoom groeit uit de knop
+ * waarmee je het venster opende. De rest speelt in het midden van het scherm.
+ */
+export type DialogAnimation = "default" | "fade" | "slide-up" | "scale" | "swing" | "flip" | "blur" | "unfold" | "rotate" | "sheet" | "zoom";
 
 export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
   function DialogContent(
@@ -115,6 +119,21 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
     const panelRef = React.useRef<HTMLDivElement>(null);
 
     const { render, state } = usePresence(open, panelRef);
+
+    // Zoom: onthoud de knop waarmee het venster openging, vóór de focus verhuist.
+    const opener = React.useRef<Element | null>(null);
+    if (open && !opener.current && typeof document !== "undefined") opener.current = document.activeElement;
+    // De Portal hangt het paneel soms pas later in de DOM; daarom in de ref-callback rekenen.
+    const zetOorsprong = (panel: HTMLDivElement | null) => {
+      const bron = opener.current;
+      if (animation !== "zoom" || !panel || !bron || bron === document.body || panel.style.transformOrigin) return;
+      const a = bron.getBoundingClientRect();
+      const b = panel.getBoundingClientRect();
+      panel.style.transformOrigin = `${a.left + a.width / 2 - b.left}px ${a.top + a.height / 2 - b.top}px`;
+    };
+    React.useEffect(() => {
+      if (!render) opener.current = null;
+    }, [render]);
 
     useEscapeKey(() => setOpen(false), open);
     useLockScroll(open);
@@ -127,6 +146,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
         <div
           className="lui-overlay"
           data-state={state}
+          data-sheet={animation === "sheet" ? "" : undefined}
           onMouseDown={(event) => {
             if (event.target !== event.currentTarget) return;
             if (!isStatic) {
@@ -148,6 +168,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
           <div
             ref={(node) => {
               (panelRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
+              zetOorsprong(node);
               if (typeof ref === "function") ref(node as HTMLDivElement);
               else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
             }}

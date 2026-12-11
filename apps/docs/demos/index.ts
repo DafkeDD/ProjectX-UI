@@ -16,15 +16,19 @@ import AreachartBasic from "./areachart-basic";
 import AspectratioBasic from "./aspectratio-basic";
 import AuthCentered from "./auth-centered";
 import AuthSplit from "./auth-split";
+import AuthflipBasic from "./authflip-basic";
+import AuthmoodBasic from "./authmood-basic";
 import AuthsliderBasic from "./authslider-basic";
 import AutocompleteBasic from "./autocomplete-basic";
 import AvatarBasic from "./avatar-basic";
 import AvatarUploadBasic from "./avatar-upload-basic";
 import BadgeTones from "./badge-tones";
 import BadgeUsage from "./badge-usage";
+import BalancecardBasic from "./balancecard-basic";
 import BarlistBasic from "./barlist-basic";
 import BatteryBasic from "./battery-basic";
 import BellBasic from "./bell-basic";
+import BinlistBasic from "./binlist-basic";
 import BottomnavBasic from "./bottomnav-basic";
 import BottomnavBubble from "./bottomnav-bubble";
 import BottomnavStyles from "./bottomnav-styles";
@@ -85,6 +89,7 @@ import DotmapRoute from "./dotmap-route";
 import DotmatrixBasic from "./dotmatrix-basic";
 import DownloadbuttonBasic from "./downloadbutton-basic";
 import DrawerBasic from "./drawer-basic";
+import DropcountdownBasic from "./dropcountdown-basic";
 import DropdownBasic from "./dropdown-basic";
 import EditableBasic from "./editable-basic";
 import EidCardBasic from "./eid-card-basic";
@@ -94,8 +99,10 @@ import EidStatusCompact from "./eid-status-compact";
 import EidStatusPhases from "./eid-status-phases";
 import EmptyBasic from "./empty-basic";
 import EntityHeaderBasic from "./entity-header-basic";
+import EvasivebuttonLogin from "./evasivebutton-login";
 import FabBasic from "./fab-basic";
 import FabRadial from "./fab-radial";
+import FabRow from "./fab-row";
 import FeaturetileBasic from "./featuretile-basic";
 import FieldBasic from "./field-basic";
 import FieldFloating from "./field-floating";
@@ -105,8 +112,10 @@ import FiledropLimits from "./filedrop-limits";
 import FilterpanelBasic from "./filterpanel-basic";
 import FloatingtabbarBasic from "./floatingtabbar-basic";
 import FoldcardBasic from "./foldcard-basic";
+import FoldmenuBasic from "./foldmenu-basic";
 import FormBasic from "./form-basic";
 import FxbuttonBasic from "./fxbutton-basic";
+import FxbuttonFlat from "./fxbutton-flat";
 import GaugeBasic from "./gauge-basic";
 import GaugeGradient from "./gauge-gradient";
 import GlassBasic from "./glass-basic";
@@ -122,6 +131,7 @@ import InputAffix from "./input-affix";
 import InputBasic from "./input-basic";
 import InputgroupBasic from "./inputgroup-basic";
 import InviewBasic from "./inview-basic";
+import InviewStyles from "./inview-styles";
 import IslandBasic from "./island-basic";
 import KanbanBasic from "./kanban-basic";
 import KbdBasic from "./kbd-basic";
@@ -135,6 +145,7 @@ import ListRowBasic from "./list-row-basic";
 import LivesearchBasic from "./livesearch-basic";
 import LogoutbuttonBasic from "./logoutbutton-basic";
 import LongpressBasic from "./longpress-basic";
+import MappinBasic from "./mappin-basic";
 import MarkdownBasic from "./markdown-basic";
 import MarkdownToc from "./markdown-toc";
 import MarqueeBasic from "./marquee-basic";
@@ -146,6 +157,7 @@ import MeterBasic from "./meter-basic";
 import MockupBasic from "./mockup-basic";
 import ModalManagerBasic from "./modal-manager-basic";
 import MorphbuttonBasic from "./morphbutton-basic";
+import MorphpanelBasic from "./morphpanel-basic";
 import MotiondrawerBasic from "./motiondrawer-basic";
 import MotionsegmentedBasic from "./motionsegmented-basic";
 import MultisteploaderBasic from "./multisteploader-basic";
@@ -168,16 +180,20 @@ import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
 import PeriodnavBasic from "./periodnav-basic";
 import PhoneinputBasic from "./phoneinput-basic";
+import PinpadBasic from "./pinpad-basic";
 import PlancheckoutBasic from "./plancheckout-basic";
 import PlancheckoutError from "./plancheckout-error";
 import PopoverBasic from "./popover-basic";
 import PricingBasic from "./pricing-basic";
 import ProfilecardBasic from "./profilecard-basic";
 import ProgressBasic from "./progress-basic";
+import ProgressbuttonBasic from "./progressbutton-basic";
 import PromptinputBasic from "./promptinput-basic";
 import PublishbuttonBasic from "./publishbutton-basic";
+import PullcordSignup from "./pullcord-signup";
 import PulltorefreshBasic from "./pulltorefresh-basic";
 import PulsedotBasic from "./pulsedot-basic";
+import PushmenuBasic from "./pushmenu-basic";
 import QrBasic from "./qr-basic";
 import RadarchartBasic from "./radarchart-basic";
 import RadioBasic from "./radio-basic";
@@ -192,6 +208,7 @@ import RicheditorBasic from "./richeditor-basic";
 import ScatterchartBasic from "./scatterchart-basic";
 import ScheduleBasic from "./schedule-basic";
 import ScrollareaBasic from "./scrollarea-basic";
+import ScrollsnapBasic from "./scrollsnap-basic";
 import ScrollspyBasic from "./scrollspy-basic";
 import SearchfieldBasic from "./searchfield-basic";
 import SearchfieldExpandable from "./searchfield-expandable";
@@ -202,11 +219,14 @@ import SelectRich from "./select-rich";
 import SelectablegridBasic from "./selectablegrid-basic";
 import SendbuttonBasic from "./sendbutton-basic";
 import SeparatorBasic from "./separator-basic";
+import ShapeloaderBasic from "./shapeloader-basic";
 import SharebloomBasic from "./sharebloom-basic";
 import SharebuttonBasic from "./sharebutton-basic";
 import SharepanelBasic from "./sharepanel-basic";
+import ShrinkheaderBasic from "./shrinkheader-basic";
 import SidebarBasic from "./sidebar-basic";
 import SidebarFloating from "./sidebar-floating";
+import SidebarFlyout from "./sidebar-flyout";
 import SidebarHover from "./sidebar-hover";
 import SidebarInverted from "./sidebar-inverted";
 import SidebarMobileModes from "./sidebar-mobile-modes";
@@ -215,6 +235,7 @@ import SignatureBasic from "./signature-basic";
 import SigninBasic from "./signin-basic";
 import SigninError from "./signin-error";
 import SigninSolo from "./signin-solo";
+import SizefinderBasic from "./sizefinder-basic";
 import SkeletonBasic from "./skeleton-basic";
 import SleepchartBasic from "./sleepchart-basic";
 import SleepchartCompact from "./sleepchart-compact";
@@ -224,8 +245,10 @@ import SliderBasic from "./slider-basic";
 import SortableBasic from "./sortable-basic";
 import SpinnerBasic from "./spinner-basic";
 import SplitbuttonBasic from "./splitbutton-basic";
+import StackcardsBasic from "./stackcards-basic";
 import StatBasic from "./stat-basic";
 import StepperBasic from "./stepper-basic";
+import StepperStyles from "./stepper-styles";
 import SteptrackerBasic from "./steptracker-basic";
 import StreakBasic from "./streak-basic";
 import StreamingtextBasic from "./streamingtext-basic";
@@ -234,6 +257,7 @@ import SwimlanesBasic from "./swimlanes-basic";
 import SwipeactionsBasic from "./swipeactions-basic";
 import SwipetodeleteBasic from "./swipetodelete-basic";
 import SwitchBasic from "./switch-basic";
+import TabdockColors from "./tabdock-colors";
 import TabdockStyles from "./tabdock-styles";
 import TableBasic from "./table-basic";
 import TabsBasic from "./tabs-basic";
@@ -251,6 +275,7 @@ import TimelineBasic from "./timeline-basic";
 import TimeslotBasic from "./timeslot-basic";
 import ToastBasic from "./toast-basic";
 import ToastStates from "./toast-states";
+import ToastStyles from "./toast-styles";
 import ToggleBasic from "./toggle-basic";
 import ToolbarBasic from "./toolbar-basic";
 import ToolcallBasic from "./toolcall-basic";
@@ -275,6 +300,7 @@ import VoorbeeldKnoppen from "./voorbeeld-knoppen";
 import VoorbeeldMicro from "./voorbeeld-micro";
 import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
+import VoorbeeldTaakbord from "./voorbeeld-taakbord";
 import VoorbeeldTeam from "./voorbeeld-team";
 import WorkspaceBasic from "./workspace-basic";
 
@@ -293,15 +319,19 @@ export const DEMOS: Record<string, ComponentType> = {
   "aspectratio-basic": AspectratioBasic,
   "auth-centered": AuthCentered,
   "auth-split": AuthSplit,
+  "authflip-basic": AuthflipBasic,
+  "authmood-basic": AuthmoodBasic,
   "authslider-basic": AuthsliderBasic,
   "autocomplete-basic": AutocompleteBasic,
   "avatar-basic": AvatarBasic,
   "avatar-upload-basic": AvatarUploadBasic,
   "badge-tones": BadgeTones,
   "badge-usage": BadgeUsage,
+  "balancecard-basic": BalancecardBasic,
   "barlist-basic": BarlistBasic,
   "battery-basic": BatteryBasic,
   "bell-basic": BellBasic,
+  "binlist-basic": BinlistBasic,
   "bottomnav-basic": BottomnavBasic,
   "bottomnav-bubble": BottomnavBubble,
   "bottomnav-styles": BottomnavStyles,
@@ -362,6 +392,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "dotmatrix-basic": DotmatrixBasic,
   "downloadbutton-basic": DownloadbuttonBasic,
   "drawer-basic": DrawerBasic,
+  "dropcountdown-basic": DropcountdownBasic,
   "dropdown-basic": DropdownBasic,
   "editable-basic": EditableBasic,
   "eid-card-basic": EidCardBasic,
@@ -371,8 +402,10 @@ export const DEMOS: Record<string, ComponentType> = {
   "eid-status-phases": EidStatusPhases,
   "empty-basic": EmptyBasic,
   "entity-header-basic": EntityHeaderBasic,
+  "evasivebutton-login": EvasivebuttonLogin,
   "fab-basic": FabBasic,
   "fab-radial": FabRadial,
+  "fab-row": FabRow,
   "featuretile-basic": FeaturetileBasic,
   "field-basic": FieldBasic,
   "field-floating": FieldFloating,
@@ -382,8 +415,10 @@ export const DEMOS: Record<string, ComponentType> = {
   "filterpanel-basic": FilterpanelBasic,
   "floatingtabbar-basic": FloatingtabbarBasic,
   "foldcard-basic": FoldcardBasic,
+  "foldmenu-basic": FoldmenuBasic,
   "form-basic": FormBasic,
   "fxbutton-basic": FxbuttonBasic,
+  "fxbutton-flat": FxbuttonFlat,
   "gauge-basic": GaugeBasic,
   "gauge-gradient": GaugeGradient,
   "glass-basic": GlassBasic,
@@ -399,6 +434,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "input-basic": InputBasic,
   "inputgroup-basic": InputgroupBasic,
   "inview-basic": InviewBasic,
+  "inview-styles": InviewStyles,
   "island-basic": IslandBasic,
   "kanban-basic": KanbanBasic,
   "kbd-basic": KbdBasic,
@@ -412,6 +448,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "livesearch-basic": LivesearchBasic,
   "logoutbutton-basic": LogoutbuttonBasic,
   "longpress-basic": LongpressBasic,
+  "mappin-basic": MappinBasic,
   "markdown-basic": MarkdownBasic,
   "markdown-toc": MarkdownToc,
   "marquee-basic": MarqueeBasic,
@@ -423,6 +460,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "mockup-basic": MockupBasic,
   "modal-manager-basic": ModalManagerBasic,
   "morphbutton-basic": MorphbuttonBasic,
+  "morphpanel-basic": MorphpanelBasic,
   "motiondrawer-basic": MotiondrawerBasic,
   "motionsegmented-basic": MotionsegmentedBasic,
   "multisteploader-basic": MultisteploaderBasic,
@@ -445,16 +483,20 @@ export const DEMOS: Record<string, ComponentType> = {
   "paymentcheckout-real": PaymentcheckoutReal,
   "periodnav-basic": PeriodnavBasic,
   "phoneinput-basic": PhoneinputBasic,
+  "pinpad-basic": PinpadBasic,
   "plancheckout-basic": PlancheckoutBasic,
   "plancheckout-error": PlancheckoutError,
   "popover-basic": PopoverBasic,
   "pricing-basic": PricingBasic,
   "profilecard-basic": ProfilecardBasic,
   "progress-basic": ProgressBasic,
+  "progressbutton-basic": ProgressbuttonBasic,
   "promptinput-basic": PromptinputBasic,
   "publishbutton-basic": PublishbuttonBasic,
+  "pullcord-signup": PullcordSignup,
   "pulltorefresh-basic": PulltorefreshBasic,
   "pulsedot-basic": PulsedotBasic,
+  "pushmenu-basic": PushmenuBasic,
   "qr-basic": QrBasic,
   "radarchart-basic": RadarchartBasic,
   "radio-basic": RadioBasic,
@@ -469,6 +511,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "scatterchart-basic": ScatterchartBasic,
   "schedule-basic": ScheduleBasic,
   "scrollarea-basic": ScrollareaBasic,
+  "scrollsnap-basic": ScrollsnapBasic,
   "scrollspy-basic": ScrollspyBasic,
   "searchfield-basic": SearchfieldBasic,
   "searchfield-expandable": SearchfieldExpandable,
@@ -479,11 +522,14 @@ export const DEMOS: Record<string, ComponentType> = {
   "selectablegrid-basic": SelectablegridBasic,
   "sendbutton-basic": SendbuttonBasic,
   "separator-basic": SeparatorBasic,
+  "shapeloader-basic": ShapeloaderBasic,
   "sharebloom-basic": SharebloomBasic,
   "sharebutton-basic": SharebuttonBasic,
   "sharepanel-basic": SharepanelBasic,
+  "shrinkheader-basic": ShrinkheaderBasic,
   "sidebar-basic": SidebarBasic,
   "sidebar-floating": SidebarFloating,
+  "sidebar-flyout": SidebarFlyout,
   "sidebar-hover": SidebarHover,
   "sidebar-inverted": SidebarInverted,
   "sidebar-mobile-modes": SidebarMobileModes,
@@ -492,6 +538,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "signin-basic": SigninBasic,
   "signin-error": SigninError,
   "signin-solo": SigninSolo,
+  "sizefinder-basic": SizefinderBasic,
   "skeleton-basic": SkeletonBasic,
   "sleepchart-basic": SleepchartBasic,
   "sleepchart-compact": SleepchartCompact,
@@ -501,8 +548,10 @@ export const DEMOS: Record<string, ComponentType> = {
   "sortable-basic": SortableBasic,
   "spinner-basic": SpinnerBasic,
   "splitbutton-basic": SplitbuttonBasic,
+  "stackcards-basic": StackcardsBasic,
   "stat-basic": StatBasic,
   "stepper-basic": StepperBasic,
+  "stepper-styles": StepperStyles,
   "steptracker-basic": SteptrackerBasic,
   "streak-basic": StreakBasic,
   "streamingtext-basic": StreamingtextBasic,
@@ -511,6 +560,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "swipeactions-basic": SwipeactionsBasic,
   "swipetodelete-basic": SwipetodeleteBasic,
   "switch-basic": SwitchBasic,
+  "tabdock-colors": TabdockColors,
   "tabdock-styles": TabdockStyles,
   "table-basic": TableBasic,
   "tabs-basic": TabsBasic,
@@ -528,6 +578,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "timeslot-basic": TimeslotBasic,
   "toast-basic": ToastBasic,
   "toast-states": ToastStates,
+  "toast-styles": ToastStyles,
   "toggle-basic": ToggleBasic,
   "toolbar-basic": ToolbarBasic,
   "toolcall-basic": ToolcallBasic,
@@ -552,6 +603,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "voorbeeld-micro": VoorbeeldMicro,
   "voorbeeld-reizen": VoorbeeldReizen,
   "voorbeeld-studio": VoorbeeldStudio,
+  "voorbeeld-taakbord": VoorbeeldTaakbord,
   "voorbeeld-team": VoorbeeldTeam,
   "workspace-basic": WorkspaceBasic,
 };

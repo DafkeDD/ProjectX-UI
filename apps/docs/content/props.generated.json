@@ -510,6 +510,84 @@
       }
     ]
   },
+  "AuthFlipTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam van de keuzeknoppen voor schermlezers."
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "AuthFlipProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": ""
+      },
+      {
+        "name": "defaultMode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": "",
+        "default": "\"signin\""
+      },
+      {
+        "name": "onModeChange",
+        "required": false,
+        "type": "(mode: AuthSliderMode) => void",
+        "description": ""
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Voorkant: het aanmeldformulier."
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Achterkant: het registratieformulier."
+      },
+      {
+        "name": "tones",
+        "required": false,
+        "type": "{ signin?: string; signup?: string }",
+        "description": "Kleur van elke kant; knoppen erin nemen die over."
+      },
+      {
+        "name": "switcher",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont de twee knoppen onder de kaart.",
+        "default": "true"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<AuthFlipTexts>",
+        "description": ""
+      }
+    ]
+  },
   "AuthLayoutProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -629,6 +707,60 @@
         "required": false,
         "type": "string",
         "description": "Merkkleur van de aanbieder, bv. de itsme®-oranje."
+      }
+    ]
+  },
+  "AuthMoodProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\" | \"title\">",
+    "props": [
+      {
+        "name": "mode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": ""
+      },
+      {
+        "name": "defaultMode",
+        "required": false,
+        "type": "AuthSliderMode",
+        "description": "",
+        "default": "\"signin\""
+      },
+      {
+        "name": "onModeChange",
+        "required": false,
+        "type": "(mode: AuthSliderMode) => void",
+        "description": ""
+      },
+      {
+        "name": "signIn",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "signUp",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "media",
+        "required": false,
+        "type": "{ signin?: React.ReactNode; signup?: React.ReactNode }",
+        "description": "Beeld links voor elke stand; ze vloeien in elkaar over."
+      },
+      {
+        "name": "title",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekst bovenaan het beeld, bv. \"Welkom\"."
+      },
+      {
+        "name": "tones",
+        "required": false,
+        "type": "{ signin?: string; signup?: string }",
+        "description": "Kleur van elke stand; knoppen in het formulier nemen die over."
       }
     ]
   },
@@ -1058,6 +1190,114 @@
       }
     ]
   },
+  "BalanceCardTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "low",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "0.15"
+      },
+      {
+        "name": "charging",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "draining",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "ok",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "full",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "BalanceCardProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "balance",
+        "required": true,
+        "type": "number",
+        "description": "Huidig saldo."
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "Saldo dat als \"vol\" telt.",
+        "default": "2500"
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"EUR\""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "brand",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Naam bovenaan de kaart.",
+        "default": "\"ProjectX\""
+      },
+      {
+        "name": "last4",
+        "required": false,
+        "type": "string",
+        "description": "Laatste vier cijfers van de kaart.",
+        "default": "\"2390\""
+      },
+      {
+        "name": "low",
+        "required": false,
+        "type": "number",
+        "description": "Onder dit deel (0–1) kleurt de kaart rood.",
+        "default": "0.15"
+      },
+      {
+        "name": "status",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont de statusregel met balkje onder de kaart.",
+        "default": "true"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<BalanceCardTexts>",
+        "description": ""
+      }
+    ]
+  },
   "BarListItem": {
     "extends": "",
     "props": [
@@ -1206,6 +1446,95 @@
         "type": "string",
         "description": "",
         "default": "\"aan het laden\""
+      }
+    ]
+  },
+  "BinListItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "color",
+        "required": false,
+        "type": "string",
+        "description": "Kleur van het blokje vooraan (een CSS-kleur of token, zoals var(--red))."
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string",
+        "description": "Tekst voor de verwijderknop als label geen gewone tekst is.",
+        "default": "\"x\""
+      }
+    ]
+  },
+  "BinListTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "remove",
+        "required": true,
+        "type": "string",
+        "description": "{name} wordt ingevuld."
+      },
+      {
+        "name": "bin",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "count",
+        "required": true,
+        "type": "string",
+        "description": "{n} wordt ingevuld."
+      },
+      {
+        "name": "empty",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "BinListProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "items",
+        "required": false,
+        "type": "BinListItem[]",
+        "description": ""
+      },
+      {
+        "name": "defaultItems",
+        "required": false,
+        "type": "BinListItem[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "onRemove",
+        "required": false,
+        "type": "(item: BinListItem) => void",
+        "description": "Na de vlucht naar de prullenbak. Met items (gestuurd) haal je het item hier zelf weg."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<BinListTexts>",
+        "description": ""
       }
     ]
   },
@@ -4788,6 +5117,112 @@
       }
     ]
   },
+  "DropCountdownTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "locked",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "live",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "notify",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "notified",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "action",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "lockedMedia",
+        "required": true,
+        "type": "string",
+        "description": "Naam van de vergrendelde afbeelding voor schermlezers."
+      }
+    ]
+  },
+  "DropCountdownProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "to",
+        "required": true,
+        "type": "Date | string | number",
+        "description": "Moment waarop de drop opengaat."
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Productnaam."
+      },
+      {
+        "name": "subtitle",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "media",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Afbeelding of illustratie van het product."
+      },
+      {
+        "name": "tag",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Klein label rechts, bv. \"Beperkt\"."
+      },
+      {
+        "name": "live",
+        "required": false,
+        "type": "boolean",
+        "description": "Gecontroleerd live of niet; standaard volgt het de klok."
+      },
+      {
+        "name": "onLive",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "onNotify",
+        "required": false,
+        "type": "(on: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "onAction",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<DropCountdownTexts>",
+        "description": ""
+      }
+    ]
+  },
   "DropdownMenuProps": {
     "extends": "",
     "props": [
@@ -5618,6 +6053,30 @@
       }
     ]
   },
+  "EvasiveButtonProps": {
+    "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
+    "props": [
+      {
+        "name": "ready",
+        "required": true,
+        "type": "boolean",
+        "description": "Klaar om te klikken? Zolang dit false is, schuift de knop weg van de muis."
+      },
+      {
+        "name": "range",
+        "required": false,
+        "type": "number",
+        "description": "Hoe ver de knop mag uitwijken, in pixels (horizontaal; verticaal de helft).",
+        "default": "90"
+      },
+      {
+        "name": "hint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Uitleg waarom de knop nog niet werkt; ook voorgelezen."
+      }
+    ]
+  },
   "FabProps": {
     "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
     "props": [
@@ -5700,8 +6159,8 @@
       {
         "name": "layout",
         "required": false,
-        "type": "\"stack\" | \"radial\"",
-        "description": "\"stack\" zet de acties in een kolom boven de knop (standaard); \"radial\" waaiert ze rondom de knop open, met het label als tooltip.",
+        "type": "\"stack\" | \"radial\" | \"row\"",
+        "description": "\"stack\" zet de acties in een kolom boven de knop (standaard); \"radial\" waaiert ze rondom de knop open, met het label als tooltip; \"row\" laat ze als druppels uit de knop naar rechts schieten, met het label als tooltip.",
         "default": "\"stack\""
       },
       {
@@ -6309,6 +6768,83 @@
         "required": false,
         "type": "React.CSSProperties",
         "description": "Opmaak van het vlak eronder."
+      }
+    ]
+  },
+  "FoldMenuItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "value",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "color",
+        "required": false,
+        "type": "string",
+        "description": "Kleur van het bolletje, bv. \"var(--violet)\"."
+      },
+      {
+        "name": "meta",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Rechts in de rij, bv. een telling."
+      }
+    ]
+  },
+  "FoldMenuProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "FoldMenuItem[]",
+        "description": ""
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "(open: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": "Gekozen rij; die krijgt aria-current."
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
       }
     ]
   },
@@ -7029,8 +7565,8 @@
       {
         "name": "animation",
         "required": false,
-        "type": "\"fade\" | \"up\" | \"down\" | \"left\" | \"right\" | \"scale\" | \"none\"",
-        "description": "Hoe de inhoud binnenkomt.",
+        "type": "\"fade\" | \"up\" | \"down\" | \"left\" | \"right\" | \"scale\" | \"blur\" | \"zoom\" | \"tilt\" | \"mask\" | \"none\"",
+        "description": "Hoe de inhoud binnenkomt. blur komt scherp in beeld, zoom krimpt van groot naar gewoon, tilt klapt omhoog als een kaart en mask veegt het beeld van links open.",
         "default": "\"up\""
       },
       {
@@ -8038,6 +8574,90 @@
       }
     ]
   },
+  "MapPinPosition": {
+    "extends": "",
+    "props": [
+      {
+        "name": "x",
+        "required": true,
+        "type": "number",
+        "description": "Procent van links (0–100).",
+        "default": "\"250\""
+      },
+      {
+        "name": "y",
+        "required": true,
+        "type": "number",
+        "description": "Procent van boven (0–100).",
+        "default": "\"130\""
+      }
+    ]
+  },
+  "MapPinTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "map",
+        "required": true,
+        "type": "string",
+        "description": "Naam van de kaart voor schermlezers."
+      },
+      {
+        "name": "position",
+        "required": true,
+        "type": "string",
+        "description": "{x} en {y} worden ingevuld."
+      }
+    ]
+  },
+  "MapPinProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "MapPinPosition",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "MapPinPosition",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "(position: MapPinPosition) => void",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Tekstballon die verschijnt zodra de pin geland is."
+      },
+      {
+        "name": "interactive",
+        "required": false,
+        "type": "boolean",
+        "description": "Klik of pijltjestoetsen verzetten de pin.",
+        "default": "true"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Eigen kaart (bv. een afbeelding); anders tekent MapPin een eenvoudig stratenplan."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<MapPinTexts>",
+        "description": ""
+      }
+    ]
+  },
   "MarkdownProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
     "props": [
@@ -8607,6 +9227,56 @@
         "type": "number",
         "description": "Maximaal aantal dialogs boven elkaar.",
         "default": "3"
+      }
+    ]
+  },
+  "MorphPanelProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Tekst op de knop, bv. \"Nieuw\"."
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "description": "",
+        "default": "\"plus\""
+      },
+      {
+        "name": "title",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Titel bovenaan het paneel; standaard het label."
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "(open: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "closeLabel",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Sluiten\""
       }
     ]
   },
@@ -9362,6 +10032,97 @@
       }
     ]
   },
+  "PinPadTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "progress",
+        "required": true,
+        "type": "string",
+        "description": "{n} en {total} worden ingevuld."
+      },
+      {
+        "name": "delete",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "wrong",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "unlocked",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "PinPadProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\" | \"onChange\">",
+    "props": [
+      {
+        "name": "length",
+        "required": false,
+        "type": "number",
+        "description": "Aantal cijfers.",
+        "default": "4"
+      },
+      {
+        "name": "title",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "onComplete",
+        "required": false,
+        "type": "(code: string) => boolean | void | Promise<boolean | void>",
+        "description": "Wordt aangeroepen zodra alle cijfers er staan. Geef true terug (of een Promise met true) als de code klopt; anders schudden de bolletjes en begint het opnieuw."
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "(code: string) => void",
+        "description": ""
+      },
+      {
+        "name": "letters",
+        "required": false,
+        "type": "boolean",
+        "description": "Letters onder de cijfers, zoals op een telefoon.",
+        "default": "true"
+      },
+      {
+        "name": "lock",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont het slotje bovenaan, dat opengaat bij de juiste code.",
+        "default": "true"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PinPadTexts>",
+        "description": ""
+      }
+    ]
+  },
   "PlanCheckoutTexts": {
     "extends": "",
     "props": [
@@ -9835,6 +10596,49 @@
       }
     ]
   },
+  "ProgressButtonProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\">",
+    "props": [
+      {
+        "name": "state",
+        "required": true,
+        "type": "ProgressButtonState",
+        "description": ""
+      },
+      {
+        "name": "progress",
+        "required": false,
+        "type": "number",
+        "description": "Voortgang van 0 tot 1 tijdens \"busy\"; zonder waarde loopt de animatie onbepaald."
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"bar\" | \"tile\" | \"ring\"",
+        "description": "bar: brede knop met een vakje rechts; de vulling schuift van links naar rechts. tile: vierkant icoonblok dat van onder vol loopt en groen wordt. ring: donkere knop met een ring die zich sluit tot een vinkje.",
+        "default": "\"bar\""
+      },
+      {
+        "name": "labels",
+        "required": false,
+        "type": "Partial<Record<ProgressButtonState, string>>",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "description": "Icoon in rust.",
+        "default": "\"upload\""
+      },
+      {
+        "name": "caption",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine tekst onder de knop, bv. \"1,5 van 2,4 MB\"."
+      }
+    ]
+  },
   "ProgressProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -10086,6 +10890,56 @@
       }
     ]
   },
+  "PullCordProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "on",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultOn",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onOnChange",
+        "required": false,
+        "type": "(on: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Hoe ver (px) je moet trekken voor het licht wisselt.",
+        "default": "60"
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam van het koord voor schermlezers.",
+        "default": "\"Licht\""
+      },
+      {
+        "name": "hint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Korte uitleg onder de lamp zolang het licht uit is."
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Inhoud die pas verschijnt als het licht aan is, bv. een formulier."
+      }
+    ]
+  },
   "PullToRefreshProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -10146,6 +11000,50 @@
         "required": false,
         "type": "string",
         "description": ""
+      }
+    ]
+  },
+  "PushMenuProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "required": false,
+        "type": "(open: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "menu",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "Het menu dat achter de pagina verschijnt."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam van het menu voor schermlezers.",
+        "default": "\"Menu\""
+      },
+      {
+        "name": "closeLabel",
+        "required": false,
+        "type": "string",
+        "description": "Tekst van de sluitknop in het menu.",
+        "default": "\"Menu sluiten\""
       }
     ]
   },
@@ -10990,6 +11888,38 @@
       }
     ]
   },
+  "ScrollSnapProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "axis",
+        "required": false,
+        "type": "\"y\" | \"x\"",
+        "description": "Richting van het scrollen.",
+        "default": "\"y\""
+      },
+      {
+        "name": "dots",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont bolletjes om naar een sectie te springen.",
+        "default": "true"
+      },
+      {
+        "name": "dotLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van elke sectie voor de bolletjes; {n} wordt het nummer.",
+        "default": "\"Sectie {n}\""
+      },
+      {
+        "name": "onIndexChange",
+        "required": false,
+        "type": "(index: number) => void",
+        "description": ""
+      }
+    ]
+  },
   "ScrollspyItem": {
     "extends": "",
     "props": [
@@ -11648,6 +12578,32 @@
       }
     ]
   },
+  "ShapeLoaderProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Voor schermlezers, en zichtbaar onder de vorm als showLabel aan staat.",
+        "default": "\"Laden…\""
+      },
+      {
+        "name": "showLabel",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "true"
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
+      }
+    ]
+  },
   "ShareBloomOption": {
     "extends": "",
     "props": [
@@ -11910,6 +12866,48 @@
       }
     ]
   },
+  "ShrinkHeaderProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"title\">",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "eyebrow",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine tekst boven de titel, verdwijnt bij het krimpen."
+      },
+      {
+        "name": "actions",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Knoppen of een avatar rechts."
+      },
+      {
+        "name": "target",
+        "required": false,
+        "type": "React.RefObject<HTMLElement | null>",
+        "description": "Meet het scrollen van dit element in plaats van dat van de pagina."
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Na hoeveel pixels scrollen de kop krimpt.",
+        "default": "24"
+      },
+      {
+        "name": "onShrinkChange",
+        "required": false,
+        "type": "(shrunk: boolean) => void",
+        "description": ""
+      }
+    ]
+  },
   "SidebarProps": {
     "extends": "React.HTMLAttributes<HTMLElement>",
     "props": [
@@ -12164,6 +13162,12 @@
         "required": false,
         "type": "(open: boolean) => void",
         "description": ""
+      },
+      {
+        "name": "flyout",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont de subitems als zwevend paneel naast de zijbalk in plaats van eronder. Bij een ingeklapte zijbalk gebeurt dat altijd, zodat de subitems bereikbaar blijven."
       }
     ]
   },
@@ -12682,6 +13686,162 @@
       }
     ]
   },
+  "SizeFinderTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "description",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "height",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "build",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "fit",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "builds",
+        "required": true,
+        "type": "[string, string, string]",
+        "description": ""
+      },
+      {
+        "name": "fits",
+        "required": true,
+        "type": "[string, string, string]",
+        "description": ""
+      },
+      {
+        "name": "yourSize",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "chest",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "length",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "levels",
+        "required": true,
+        "type": "[string, string, string]",
+        "description": "Labels voor de balkjes borst en lengte: krap, normaal, ruim."
+      },
+      {
+        "name": "submit",
+        "required": true,
+        "type": "string",
+        "description": "{size} wordt ingevuld."
+      }
+    ]
+  },
+  "SizeFinderValue": {
+    "extends": "",
+    "props": [
+      {
+        "name": "height",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "build",
+        "required": true,
+        "type": "0 | 1 | 2",
+        "description": "0 = smal, 1 = normaal, 2 = breed"
+      },
+      {
+        "name": "fit",
+        "required": true,
+        "type": "0 | 1 | 2",
+        "description": "0 = aansluitend, 1 = normaal, 2 = ruim"
+      }
+    ]
+  },
+  "SizeFinderProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\" | \"onSubmit\">",
+    "props": [
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "Partial<SizeFinderValue>",
+        "description": ""
+      },
+      {
+        "name": "sizes",
+        "required": false,
+        "type": "string[]",
+        "description": "Maten op de wijzerplaat, van klein naar groot."
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "150"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "200"
+      },
+      {
+        "name": "unit",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"cm\""
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "(size: string, value: SizeFinderValue) => void",
+        "description": ""
+      },
+      {
+        "name": "onSubmit",
+        "required": false,
+        "type": "(size: string, value: SizeFinderValue) => void",
+        "description": "Toont de knop onderaan."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<SizeFinderTexts>",
+        "description": ""
+      }
+    ]
+  },
   "SkeletonProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -13143,6 +14303,32 @@
       }
     ]
   },
+  "StackCardsProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "top",
+        "required": false,
+        "type": "number",
+        "description": "Afstand (px) van de bovenrand waar de kaarten blijven plakken.",
+        "default": "16"
+      },
+      {
+        "name": "offset",
+        "required": false,
+        "type": "number",
+        "description": "Hoeveel elke volgende kaart lager blijft liggen, zodat je de randen ziet.",
+        "default": "14"
+      },
+      {
+        "name": "shrink",
+        "required": false,
+        "type": "number",
+        "description": "Hoeveel een kaart krimpt per kaart die erop landt (0–1).",
+        "default": "0.05"
+      }
+    ]
+  },
   "StatProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -13318,12 +14504,46 @@
         "name": "label",
         "required": true,
         "type": "React.ReactNode",
-        "description": "",
-        "default": "\"Voortgang\""
+        "description": ""
       },
       {
         "name": "description",
         "required": false,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Icoon voor de varianten \"icons\" en \"breadcrumb\"."
+      }
+    ]
+  },
+  "StepperTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam van de voortgang voor schermlezers."
+      },
+      {
+        "name": "step",
+        "required": true,
+        "type": "string",
+        "description": "{current} en {total} worden ingevuld."
+      },
+      {
+        "name": "next",
+        "required": true,
+        "type": "string",
+        "description": "{label} wordt de volgende stap."
+      },
+      {
+        "name": "done",
+        "required": true,
         "type": "React.ReactNode",
         "description": ""
       }
@@ -13342,7 +14562,7 @@
         "name": "current",
         "required": true,
         "type": "number",
-        "description": "Index van de actieve stap (0-based)."
+        "description": "Index van de actieve stap (0-based). Gelijk aan het aantal stappen = alles klaar."
       },
       {
         "name": "orientation",
@@ -13352,10 +14572,23 @@
         "default": "\"horizontal\""
       },
       {
+        "name": "variant",
+        "required": false,
+        "type": "StepperVariant",
+        "description": "",
+        "default": "\"numbered\""
+      },
+      {
         "name": "onStepClick",
         "required": false,
         "type": "(index: number) => void",
         "description": "Klikbare stappen (bv. om terug te gaan)."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<StepperTexts>",
+        "description": ""
       }
     ]
   },
@@ -13728,7 +14961,7 @@
         "name": "variant",
         "required": false,
         "type": "TabDockVariant",
-        "description": "Hoe het actieve item eruit springt: \"pill\" — een pil schuift mee naar het actieve item; \"lift\" — het icoon stuitert in een bol boven de balk uit; \"notch\" — de rand bolt op boven het actieve item; \"spotlight\" — een lichtbundel valt van de bovenrand op het item; \"plain\" — alleen de kleur verandert.",
+        "description": "Hoe het actieve item eruit springt: \"pill\" — een pil schuift mee naar het actieve item; \"lift\" — het icoon stuitert in een bol boven de balk uit; \"notch\" — de rand bolt op boven het actieve item; \"spotlight\" — een lichtbundel valt van de bovenrand op het item; \"plain\" — alleen de kleur verandert; \"expand\" — alleen iconen; het actieve item klapt open tot een gekleurde pil met label.",
         "default": "\"pill\""
       },
       {
@@ -13759,6 +14992,12 @@
         "required": false,
         "type": "React.ReactNode | true",
         "description": "Telling of stip op het icoon; `true` toont een stip."
+      },
+      {
+        "name": "color",
+        "required": false,
+        "type": "string",
+        "description": "Eigen kleur voor dit item als het actief is, bv. \"var(--blue)\". Standaard de accentkleur."
       }
     ]
   },

@@ -1,0 +1,39 @@
+/* ============================ PushMenu ============================ */
+.lui-push {
+  position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-xl);
+  background: var(--sidebar-ink); color: var(--sidebar-ink-strong);
+}
+.lui-push-menu {
+  position: absolute; inset: 0 auto 0 0; z-index: 0; width: min(62%, 260px); padding: 18px 16px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.lui-push-menu[hidden] { display: flex; visibility: hidden; }
+.lui-push-menu :is(a, button):not(.lui-push-close) {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: var(--r-md);
+  background: transparent; color: var(--sidebar-ink-text); font: inherit; font-size: 14px; font-weight: 550; text-align: left;
+  text-decoration: none; cursor: pointer;
+  opacity: 0; transform: translateX(-12px); transition: opacity var(--dur) var(--ease), transform var(--dur-slow) var(--ease-out), background var(--dur-fast) var(--ease);
+}
+.lui-push-menu :is(a, button):not(.lui-push-close):hover { background: var(--sidebar-ink-hover); color: var(--sidebar-ink-strong); }
+.lui-push-menu :is(a, button):focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-push-menu [aria-current="page"] { color: var(--sidebar-ink-strong) !important; box-shadow: inset 3px 0 0 var(--accent); }
+.lui-push[data-state="open"] .lui-push-menu :is(a, button) { opacity: 1; transform: none; }
+.lui-push[data-state="open"] .lui-push-menu > :nth-child(3) { transition-delay: 40ms; }
+.lui-push[data-state="open"] .lui-push-menu > :nth-child(4) { transition-delay: 80ms; }
+.lui-push[data-state="open"] .lui-push-menu > :nth-child(5) { transition-delay: 120ms; }
+.lui-push[data-state="open"] .lui-push-menu > :nth-child(n + 6) { transition-delay: 160ms; }
+.lui-push-close {
+  align-self: flex-end; display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; border: 0;
+  border-radius: var(--r-full); background: var(--sidebar-ink-hover); color: var(--sidebar-ink-strong); cursor: pointer;
+}
+.lui-push-page {
+  position: relative; z-index: 1; min-height: 100%; background: var(--bg); color: var(--text);
+  transform-origin: left center; transition: transform var(--dur-slow) var(--ease-out), border-radius var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease);
+}
+.lui-push[data-state="open"] .lui-push-page {
+  transform: translateX(min(58%, 240px)) scale(.84); border-radius: var(--r-xl); box-shadow: var(--sh-xl); cursor: pointer; overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lui-push-page, .lui-push-menu :is(a, button) { transition: none; }
+}

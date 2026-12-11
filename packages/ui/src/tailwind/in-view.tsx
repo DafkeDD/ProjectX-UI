@@ -12,6 +12,10 @@ const KLASSEN_INVIEW: Record<string, string> = {
   "left": "[transform:translateX(18px)]",
   "right": "[transform:translateX(-18px)]",
   "scale": "[transform:scale(.94)]",
+  "blur": "[filter:blur(10px)] [transform:translateY(8px)] data-[visible]:[filter:blur(0)]",
+  "zoom": "[transform:scale(1.14)]",
+  "tilt": "[transform:perspective(700px)_rotateX(32deg)_translateY(26px)] [transform-origin:50%_100%]",
+  "mask": "opacity-[1] [&>*]:[clip-path:inset(0_100%_0_0)] [&>*]:[transition-property:clip-path] [&>*]:[transition-duration:inherit] [&>*]:[transition-delay:inherit] [&>*]:[transition-timing-function:inherit] data-[visible]:[&>*]:[clip-path:inset(0_0_0_0)] motion-reduce:[&>*]:[transition:none] motion-reduce:[&>*]:[clip-path:none]",
 };
 
 export interface UseInViewOptions {
@@ -62,8 +66,11 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
 }
 
 export interface InViewProps extends React.HTMLAttributes<HTMLDivElement>, UseInViewOptions {
-  /** Hoe de inhoud binnenkomt. */
-  animation?: "fade" | "up" | "down" | "left" | "right" | "scale" | "none";
+  /**
+   * Hoe de inhoud binnenkomt. blur komt scherp in beeld, zoom krimpt van groot naar
+   * gewoon, tilt klapt omhoog als een kaart en mask veegt het beeld van links open.
+   */
+  animation?: "fade" | "up" | "down" | "left" | "right" | "scale" | "blur" | "zoom" | "tilt" | "mask" | "none";
   /** Vertraging in milliseconden, handig om een rij na elkaar te laten komen. */
   delay?: number;
   duration?: number;
@@ -103,7 +110,7 @@ export const InView = React.forwardRef<HTMLDivElement, InViewProps>(function InV
   return (
     <Comp
       ref={zetRef}
-      className={cn("[transition-property:opacity,_transform] [transition-timing-function:var(--ease-out)] opacity-[0] data-[visible]:opacity-[1] data-[visible]:[transform:none] motion-reduce:[transition:none] motion-reduce:opacity-[1] motion-reduce:[transform:none]", `${KLASSEN_INVIEW[String(animation)] ?? ""}`, className)}
+      className={cn("[transition-property:opacity,_transform,_filter] [transition-timing-function:var(--ease-out)] opacity-[0] data-[visible]:opacity-[1] data-[visible]:[transform:none] motion-reduce:[transition:none] motion-reduce:opacity-[1] motion-reduce:[transform:none] motion-reduce:[filter:none]", `${KLASSEN_INVIEW[String(animation)] ?? ""}`, className)}
       data-visible={inBeeld ? "" : undefined}
       style={{
         ...style,

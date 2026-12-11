@@ -16,7 +16,7 @@
 }
 .lui-tabdock-item:hover { color: var(--text); }
 .lui-tabdock-item:focus-visible { outline: none; box-shadow: var(--ring); }
-.lui-tabdock-item[data-active] { color: var(--accent); }
+.lui-tabdock-item[data-active] { color: var(--lui-tabdock-c, var(--accent)); }
 
 .lui-tabdock-icon {
   position: relative; display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-full);
@@ -44,9 +44,25 @@
 /* ---------- pill ---------- */
 .lui-tabdock[data-variant="pill"] .lui-tabdock-indicator {
   top: 0; bottom: 0; border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  background: color-mix(in srgb, var(--lui-tabdock-ac, var(--accent)) 13%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--lui-tabdock-ac, var(--accent)) 24%, transparent);
 }
+
+/* ---------- expand: alleen iconen; het actieve item klapt open tot een gekleurde pil ---------- */
+.lui-tabdock[data-variant="expand"] .lui-tabdock-items { gap: 4px; }
+.lui-tabdock[data-variant="expand"] .lui-tabdock-item {
+  flex: none; flex-direction: row; gap: 0; height: 40px; min-width: 40px; padding: 0 10px;
+  transition: color var(--dur) var(--ease), background var(--dur-slow) var(--ease-out), padding var(--dur-slow) var(--ease-out);
+}
+.lui-tabdock[data-variant="expand"] .lui-tabdock-label {
+  max-width: 0; overflow: hidden; opacity: 0; font-size: 12.5px;
+  transition: max-width var(--dur-slow) var(--ease-out), opacity var(--dur) var(--ease), margin var(--dur-slow) var(--ease-out);
+}
+.lui-tabdock[data-variant="expand"] .lui-tabdock-item[data-active] {
+  padding: 0 16px 0 12px; background: var(--lui-tabdock-c, var(--accent)); color: var(--accent-fg);
+}
+.lui-tabdock[data-variant="expand"] .lui-tabdock-item[data-active] .lui-tabdock-label { max-width: 12ch; opacity: 1; margin-inline-start: 7px; }
+.lui-tabdock[data-variant="expand"] .lui-tabdock-badge { left: calc(50% + 2px); }
 
 /* ---------- lift: het icoon stuitert in een bol boven de balk ---------- */
 .lui-tabdock[data-variant="lift"] { padding-top: 10px; }

@@ -13,6 +13,8 @@ const SOORTEN: Array<[DialogAnimation, string, string]> = [
   ["blur", "Scherpstellen", "Het venster wordt van wazig scherp."],
   ["unfold", "Ontvouwen", "Het venster vouwt open als een brief."],
   ["rotate", "Draaien", "Het venster draait licht en valt op zijn plek."],
+  ["sheet", "Bottom sheet", "Het venster schuift van onderaan het scherm in."],
+  ["zoom", "Zoom vanaf de knop", "Het venster groeit uit de knop waarop je klikte."],
 ];
 
 export default function Demo() {
