@@ -22,6 +22,7 @@ import AuthsliderBasic from "./authslider-basic";
 import AutocompleteBasic from "./autocomplete-basic";
 import AvatarBasic from "./avatar-basic";
 import AvatarUploadBasic from "./avatar-upload-basic";
+import AvatarstackBasic from "./avatarstack-basic";
 import BadgeTones from "./badge-tones";
 import BadgeUsage from "./badge-usage";
 import BalancecardBasic from "./balancecard-basic";
@@ -181,6 +182,7 @@ import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
 import PeriodnavBasic from "./periodnav-basic";
 import PhoneinputBasic from "./phoneinput-basic";
+import PinlistBasic from "./pinlist-basic";
 import PinpadBasic from "./pinpad-basic";
 import PlancheckoutBasic from "./plancheckout-basic";
 import PlancheckoutError from "./plancheckout-error";
@@ -247,6 +249,7 @@ import SortableBasic from "./sortable-basic";
 import SpinnerBasic from "./spinner-basic";
 import SplitbuttonBasic from "./splitbutton-basic";
 import StackcardsBasic from "./stackcards-basic";
+import StarbuttonBasic from "./starbutton-basic";
 import StatBasic from "./stat-basic";
 import StepperBasic from "./stepper-basic";
 import StepperStyles from "./stepper-styles";
@@ -299,6 +302,7 @@ import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldAssistent from "./voorbeeld-assistent";
+import VoorbeeldInbox from "./voorbeeld-inbox";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
 import VoorbeeldMicro from "./voorbeeld-micro";
 import VoorbeeldReizen from "./voorbeeld-reizen";
@@ -328,6 +332,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "autocomplete-basic": AutocompleteBasic,
   "avatar-basic": AvatarBasic,
   "avatar-upload-basic": AvatarUploadBasic,
+  "avatarstack-basic": AvatarstackBasic,
   "badge-tones": BadgeTones,
   "badge-usage": BadgeUsage,
   "balancecard-basic": BalancecardBasic,
@@ -487,6 +492,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "paymentcheckout-real": PaymentcheckoutReal,
   "periodnav-basic": PeriodnavBasic,
   "phoneinput-basic": PhoneinputBasic,
+  "pinlist-basic": PinlistBasic,
   "pinpad-basic": PinpadBasic,
   "plancheckout-basic": PlancheckoutBasic,
   "plancheckout-error": PlancheckoutError,
@@ -553,6 +559,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "spinner-basic": SpinnerBasic,
   "splitbutton-basic": SplitbuttonBasic,
   "stackcards-basic": StackcardsBasic,
+  "starbutton-basic": StarbuttonBasic,
   "stat-basic": StatBasic,
   "stepper-basic": StepperBasic,
   "stepper-styles": StepperStyles,
@@ -605,6 +612,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "volume-basic": VolumeBasic,
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-assistent": VoorbeeldAssistent,
+  "voorbeeld-inbox": VoorbeeldInbox,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
   "voorbeeld-micro": VoorbeeldMicro,
   "voorbeeld-reizen": VoorbeeldReizen,

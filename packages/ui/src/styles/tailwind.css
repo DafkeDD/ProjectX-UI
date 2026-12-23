@@ -448,6 +448,10 @@
 @keyframes lui-slideconfirm-shake {
   0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); }
 }
+@keyframes lui-starbtn-pop { 40% { transform: scale(1.35) rotate(-12deg); } }
+@keyframes lui-starbtn-vonk { 0% { transform: translateY(0) scaleY(.4); opacity: 1; } 100% { transform: translateY(-15px) scaleY(1); opacity: 0; } }
+@keyframes lui-starbtn-op { from { transform: translateY(100%); opacity: 0; } }
+@keyframes lui-starbtn-neer { from { transform: translateY(-100%); opacity: 0; } }
 @keyframes lui-st-check { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
 @keyframes lui-st-ring {
   from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--lui-st-accent) 45%, transparent); }

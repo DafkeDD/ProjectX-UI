@@ -1461,6 +1461,27 @@ test.describe("Video 12", () => {
       await waaier.getByRole("tab", { name: "Ari Chen" }).click();
       await expect(waaier.getByRole("tab", { name: "Ari Chen" })).toHaveAttribute("aria-selected", "true");
     });
+
+    test(`deel B: inbox met ster, pin en ontvangers (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const ster = page.getByRole("button", { name: "Ster deze thread, 23" });
+      await ster.scrollIntoViewIfNeeded();
+      await ster.click();
+      await expect(page.getByRole("button", { name: "Ster deze thread, 24" })).toHaveAttribute("aria-pressed", "true");
+
+      await page.getByRole("button", { name: "Noah Reed vastpinnen" }).click();
+      const lijst = page.getByRole("list", { name: "Gesprekken" });
+      await expect(lijst.getByRole("listitem").first()).toContainText("Noah Reed");
+
+      await page.getByRole("button", { name: "Toon alle 5 ontvangers" }).click();
+      await expect(page.getByText("Zoë", { exact: true })).toBeVisible();
+
+      await page.getByRole("button", { name: "Rapport.pdf naar de map verplaatsen" }).click();
+      await expect(page.getByText("4 bestanden")).toBeVisible();
+    });
   }
 });
 

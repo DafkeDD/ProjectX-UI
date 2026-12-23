@@ -19,6 +19,7 @@
 @import "../components/auth-slider.css";
 @import "../components/aspect-ratio.css";
 @import "../components/autocomplete.css";
+@import "../components/avatar-stack.css";
 @import "../components/avatar-upload.css";
 @import "../components/avatar.css";
 @import "../components/badge.css";
@@ -52,6 +53,7 @@
 @import "../components/notification-bell.css";
 @import "../components/password-strength.css";
 @import "../components/pattern-lock.css";
+@import "../components/pin-list.css";
 @import "../components/pin-pad.css";
 @import "../components/pricing-card.css";
 @import "../components/profile-card.css";
@@ -67,6 +69,7 @@
 @import "../components/size-finder.css";
 @import "../components/sortable-list.css";
 @import "../components/stack-cards.css";
+@import "../components/star-button.css";
 @import "../components/streak-counter.css";
 @import "../components/swipe-deck.css";
 @import "../components/tab-dock.css";

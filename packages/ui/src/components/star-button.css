@@ -1,0 +1,33 @@
+/* ============================ StarButton ============================ */
+.lui-starbtn {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 10px; border-radius: var(--r-full);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: border-color var(--dur), background var(--dur), color var(--dur);
+}
+.lui-starbtn[data-size="sm"] { height: 30px; padding: 0 10px 0 7px; gap: 6px; font-size: 12.5px; }
+.lui-starbtn:hover { background: var(--surface-2); }
+.lui-starbtn:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-starbtn[data-pressed] { border-color: color-mix(in oklab, var(--amber) 45%, var(--border)); color: var(--text); }
+.lui-starbtn-icon { position: relative; display: grid; place-items: center; }
+.lui-starbtn-star { display: grid; color: var(--text-3); transition: color var(--dur); }
+.lui-starbtn-star svg { transition: fill var(--dur); }
+.lui-starbtn[data-pressed] .lui-starbtn-star { color: var(--amber); }
+.lui-starbtn[data-pressed] .lui-starbtn-star svg { fill: var(--amber); }
+.lui-starbtn[data-pressed] .lui-starbtn-star[data-pop] { animation: lui-starbtn-pop .45s var(--ease-pop); }
+.lui-starbtn-sparks { position: absolute; inset: 0; pointer-events: none; }
+.lui-starbtn-sparks > i { position: absolute; left: 50%; top: 50%; width: 2px; height: 5px; margin: -2.5px 0 0 -1px; }
+.lui-starbtn-sparks > i::before {
+  content: ""; position: absolute; inset: 0; border-radius: 2px; background: var(--amber);
+  animation: lui-starbtn-vonk .5s var(--ease-out) both;
+}
+.lui-starbtn-count { display: inline-grid; overflow: hidden; height: 1.3em; line-height: 1.3em; font-variant-numeric: tabular-nums; }
+.lui-starbtn-digit { animation: lui-starbtn-op .3s var(--ease-out); }
+.lui-starbtn-digit[data-dir="down"] { animation-name: lui-starbtn-neer; }
+@keyframes lui-starbtn-pop { 40% { transform: scale(1.35) rotate(-12deg); } }
+@keyframes lui-starbtn-vonk { 0% { transform: translateY(0) scaleY(.4); opacity: 1; } 100% { transform: translateY(-15px) scaleY(1); opacity: 0; } }
+@keyframes lui-starbtn-op { from { transform: translateY(100%); opacity: 0; } }
+@keyframes lui-starbtn-neer { from { transform: translateY(-100%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .lui-starbtn-star[data-pop], .lui-starbtn-digit, .lui-starbtn-sparks > i::before { animation: none; }
+  .lui-starbtn-sparks { display: none; }
+}

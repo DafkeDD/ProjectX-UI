@@ -217,6 +217,8 @@
     "assistentTitle": "AI assistant",
     "assistentDesc": "A chat with an assistant that thinks first, then shows what it looked up and streams its answer. Pick a suggestion or type your own question.",
     "taakbordTitle": "Task board with progress ring",
-    "taakbordDesc": "A project board with three columns. Drag a task to Done (or use the arrow keys) and the ring at the top fills up. Add a new task right under To do."
+    "taakbordDesc": "A project board with three columns. Drag a task to Done (or use the arrow keys) and the ring at the top fills up. Add a new task right under To do.",
+    "inboxTitle": "Inbox: 12 micro-interactions",
+    "inboxDesc": "Small touches that make a mail app pleasant: send, swipe to archive, a star with a counter, pin to top, drag to a folder, mute, labels, mark all read, a reminder, download, expand recipients and hold to delete."
   }
 }

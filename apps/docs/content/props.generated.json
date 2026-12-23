@@ -1001,6 +1001,96 @@
       }
     ]
   },
+  "AvatarStackPerson": {
+    "extends": "",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "src",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "AvatarStackTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "more",
+        "required": true,
+        "type": "string",
+        "description": "{n} wordt ingevuld."
+      },
+      {
+        "name": "less",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "group",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "AvatarStackProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "people",
+        "required": true,
+        "type": "AvatarStackPerson[]",
+        "description": ""
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "Aantal avatars in de ingeklapte stapel.",
+        "default": "3"
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "34"
+      },
+      {
+        "name": "expanded",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultExpanded",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onExpandedChange",
+        "required": false,
+        "type": "(expanded: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<AvatarStackTexts>",
+        "description": ""
+      }
+    ]
+  },
   "AvatarUploadProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"onError\">",
     "props": [
@@ -10128,6 +10218,101 @@
       }
     ]
   },
+  "PinListItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string",
+        "description": "Tekst voor de pinknop als title geen gewone tekst is.",
+        "default": "\"mapPin\""
+      },
+      {
+        "name": "leading",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Iets vooraan, bv. een Avatar."
+      },
+      {
+        "name": "meta",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Klein grijs rechts, bv. een tijd."
+      }
+    ]
+  },
+  "PinListTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "pin",
+        "required": true,
+        "type": "string",
+        "description": "{name} wordt ingevuld."
+      },
+      {
+        "name": "unpin",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "list",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "PinListProps": {
+    "extends": "React.HTMLAttributes<HTMLUListElement>",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "PinListItem[]",
+        "description": ""
+      },
+      {
+        "name": "pinned",
+        "required": false,
+        "type": "string[]",
+        "description": ""
+      },
+      {
+        "name": "defaultPinned",
+        "required": false,
+        "type": "string[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "onPinnedChange",
+        "required": false,
+        "type": "(pinned: string[]) => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PinListTexts>",
+        "description": ""
+      }
+    ]
+  },
   "PinPadTexts": {
     "extends": "",
     "props": [
@@ -14422,6 +14607,50 @@
         "type": "number",
         "description": "Hoeveel een kaart krimpt per kaart die erop landt (0–1).",
         "default": "0.05"
+      }
+    ]
+  },
+  "StarButtonProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "pressed",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultPressed",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onPressedChange",
+        "required": false,
+        "type": "(pressed: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "count",
+        "required": false,
+        "type": "number",
+        "description": "Aantal zonder jouw ster; met ster komt er 1 bij. Laat weg voor een knop zonder teller."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Ster\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\"",
+        "description": "",
+        "default": "\"md\""
       }
     ]
   },

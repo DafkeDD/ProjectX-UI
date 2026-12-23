@@ -2979,6 +2979,55 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "star-button",
+    name: "StarButton",
+    description: "Ster met teller: een klik vult de ster, laat een vonkje springen en rolt de teller op.",
+    category: "Formulieren",
+    files: ["star-button.tsx", "star-button.css"],
+    isNew: true,
+    demos: [
+      { key: "starbutton-basic", title: "Ster met teller", description: "Met en zonder teller, in twee maten.", align: "center" },
+    ],
+    props: ["StarButtonProps"],
+    notes: [
+      "count is het aantal zonder jouw ster; staat hij aan, dan komt er 1 bij.",
+      "aria-pressed zegt of de ster aan staat; schermlezers horen ook het totaal.",
+    ],
+  },
+  {
+    slug: "pin-list",
+    name: "PinList",
+    description: "Lijst waarin een vastgepinde rij soepel naar boven schuift.",
+    category: "Data",
+    files: ["pin-list.tsx", "pin-list.css"],
+    isNew: true,
+    demos: [
+      { key: "pinlist-basic", title: "Vastpinnen", description: "Pin een gesprek en het schuift naar boven; losmaken zet het terug.", align: "center" },
+    ],
+    props: ["PinListProps", "PinListItem"],
+    notes: [
+      "De laatst gepinde rij komt bovenaan; pinned is de lijst ids in die volgorde.",
+      "Elke rij schuift van zijn oude naar zijn nieuwe plek (FLIP). Met reduced motion springt hij meteen.",
+    ],
+  },
+  {
+    slug: "avatar-stack",
+    name: "AvatarStack",
+    description: "Overlappende avatars met +n die uitwaaieren tot een rij met namen.",
+    category: "Basis",
+    files: ["avatar-stack.tsx", "avatar-stack.css"],
+    dependsOn: ["avatar"],
+    isNew: true,
+    demos: [
+      { key: "avatarstack-basic", title: "Ontvangers tonen", description: "Klik de stapel om alle ontvangers met naam te zien.", align: "center" },
+    ],
+    props: ["AvatarStackProps", "AvatarStackPerson"],
+    notes: [
+      "Eén knop met aria-expanded; zonder klik zie je max avatars en een +n.",
+      "Voor een vaste rij zonder uitklappen: AvatarGroup.",
+    ],
+  },
+  {
     slug: "copy-pill",
     name: "CopyPill",
     description: "Link of code als pil: klik en hij kopieert, er stijgt een wolkje met de waarde op en de pil wordt \"Gekopieerd\".",
