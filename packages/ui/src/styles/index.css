@@ -37,6 +37,7 @@
 @import "../components/drop-countdown.css";
 @import "../components/dynamic-island.css";
 @import "../components/evasive-button.css";
+@import "../components/fan-carousel.css";
 @import "../components/fold-menu.css";
 @import "../components/glass.css";
 @import "../components/icon-rail.css";
@@ -67,6 +68,7 @@
 @import "../components/sortable-list.css";
 @import "../components/stack-cards.css";
 @import "../components/streak-counter.css";
+@import "../components/swipe-deck.css";
 @import "../components/tab-dock.css";
 @import "../components/markdown.css";
 @import "../components/page-transition.css";

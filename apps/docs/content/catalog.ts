@@ -2946,6 +2946,39 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "swipe-deck",
+    name: "SwipeDeck",
+    description: "Stapel kaarten: sleep de bovenste weg en hij schuift achteraan, met een echte veer.",
+    category: "Motion",
+    files: ["swipe-deck.tsx", "swipe-deck.css"],
+    isNew: true,
+    demos: [
+      { key: "swipedeck-basic", title: "Catalogus", description: "Sleep de bovenste kaart opzij of gebruik de pijltjes.", align: "center" },
+      { key: "swipedeck-spring", title: "Veer instellen", description: "Stiffness en damping bepalen hoe de kaart terugveert als je te vroeg loslaat.", align: "center" },
+    ],
+    props: ["SwipeDeckProps", "SwipeDeckCard"],
+    notes: [
+      "Laat je los voor de drempel (threshold), dan veert de kaart terug met stiffness en damping; daarna vliegt hij weg en komt hij achteraan.",
+      "Pijltjes links en rechts bladeren als de stapel focus heeft. Met reduced motion wisselt de kaart meteen.",
+    ],
+  },
+  {
+    slug: "fan-carousel",
+    name: "FanCarousel",
+    description: "Kaarten in een waaier; de actieve kaart staat groot vooraan.",
+    category: "Data",
+    files: ["fan-carousel.tsx", "fan-carousel.css"],
+    isNew: true,
+    demos: [
+      { key: "fancarousel-basic", title: "Team als waaier", description: "Klik een kaart opzij, veeg, of gebruik de bolletjes en pijltjes.", align: "center" },
+    ],
+    props: ["FanCarouselProps", "FanCarouselCard"],
+    notes: [
+      "Alleen de actieve kaart is bereikbaar met Tab; de andere zijn inert tot je ze kiest.",
+      "spread is de draaihoek per kaart, visible hoeveel kaarten aan elke kant te zien zijn.",
+    ],
+  },
+  {
     slug: "copy-pill",
     name: "CopyPill",
     description: "Link of code als pil: klik en hij kopieert, er stijgt een wolkje met de waarde op en de pil wordt \"Gekopieerd\".",

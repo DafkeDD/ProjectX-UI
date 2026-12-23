@@ -103,6 +103,7 @@ import EvasivebuttonLogin from "./evasivebutton-login";
 import FabBasic from "./fab-basic";
 import FabRadial from "./fab-radial";
 import FabRow from "./fab-row";
+import FancarouselBasic from "./fancarousel-basic";
 import FeaturetileBasic from "./featuretile-basic";
 import FieldBasic from "./field-basic";
 import FieldFloating from "./field-floating";
@@ -255,6 +256,8 @@ import StreamingtextBasic from "./streamingtext-basic";
 import SwatchBasic from "./swatch-basic";
 import SwimlanesBasic from "./swimlanes-basic";
 import SwipeactionsBasic from "./swipeactions-basic";
+import SwipedeckBasic from "./swipedeck-basic";
+import SwipedeckSpring from "./swipedeck-spring";
 import SwipetodeleteBasic from "./swipetodelete-basic";
 import SwitchBasic from "./switch-basic";
 import TabdockColors from "./tabdock-colors";
@@ -406,6 +409,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "fab-basic": FabBasic,
   "fab-radial": FabRadial,
   "fab-row": FabRow,
+  "fancarousel-basic": FancarouselBasic,
   "featuretile-basic": FeaturetileBasic,
   "field-basic": FieldBasic,
   "field-floating": FieldFloating,
@@ -558,6 +562,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "swatch-basic": SwatchBasic,
   "swimlanes-basic": SwimlanesBasic,
   "swipeactions-basic": SwipeactionsBasic,
+  "swipedeck-basic": SwipedeckBasic,
+  "swipedeck-spring": SwipedeckSpring,
   "swipetodelete-basic": SwipetodeleteBasic,
   "switch-basic": SwitchBasic,
   "tabdock-colors": TabdockColors,

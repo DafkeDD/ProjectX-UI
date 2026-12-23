@@ -1428,6 +1428,42 @@ test.describe("Video 11", () => {
   }
 });
 
+test.describe("Video 12", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`deel A: kaartenstapel en waaier (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/swipe-deck");
+      await wachtOpPagina(page);
+      const stapel = page.getByRole("region", { name: "Kaartenstapel" }).first();
+      await stapel.scrollIntoViewIfNeeded();
+      await expect(stapel.getByText("01 / 04")).toBeVisible();
+      const kaart = stapel.getByText("Velo-fauteuil", { exact: true });
+      const vak = (await kaart.boundingBox())!;
+      await page.mouse.move(vak.x + vak.width / 2, vak.y - 120);
+      await page.mouse.down();
+      await page.mouse.move(vak.x + vak.width / 2 - 60, vak.y - 120, { steps: 4 });
+      await page.mouse.move(vak.x + vak.width / 2 - 220, vak.y - 120, { steps: 6 });
+      await page.mouse.up();
+      await expect(stapel.getByText("02 / 04")).toBeVisible();
+      await stapel.getByRole("button", { name: "Vorige kaart" }).click();
+      await expect(stapel.getByText("01 / 04")).toBeVisible();
+
+      await page.goto("/docs/componenten/fan-carousel");
+      await wachtOpPagina(page);
+      const waaier = page.getByRole("region", { name: "Kaartenwaaier" }).first();
+      await waaier.scrollIntoViewIfNeeded();
+      await expect(waaier.getByText("03 / 05")).toBeVisible();
+      const jordan = waaier.getByRole("button", { name: "Toon Jordan Lee", includeHidden: true });
+      const jv = (await jordan.boundingBox())!;
+      await jordan.click({ force: true, position: { x: jv.width - 24, y: jv.height / 2 } });
+      await expect(waaier.getByText("04 / 05")).toBeVisible();
+      await waaier.getByRole("tab", { name: "Ari Chen" }).click();
+      await expect(waaier.getByRole("tab", { name: "Ari Chen" })).toHaveAttribute("aria-selected", "true");
+    });
+  }
+});
+
 test.describe("TabDock", () => {
   for (const style of ["css", "tailwind"] as const) {
     test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {

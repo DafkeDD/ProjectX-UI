@@ -1,0 +1,23 @@
+/* ============================ SwipeDeck ============================ */
+.lui-swipedeck { display: grid; justify-items: center; gap: 18px; width: 100%; outline: none; }
+.lui-swipedeck:focus-visible .lui-swipedeck-stack { border-radius: var(--r-xl); box-shadow: var(--ring); }
+.lui-swipedeck-stack { position: relative; display: grid; width: 100%; max-width: 280px; }
+.lui-swipedeck-card {
+  grid-area: 1 / 1; position: relative; overflow: hidden; border-radius: var(--r-xl); background: var(--surface);
+  border: 1px solid var(--border); box-shadow: var(--sh-md); touch-action: none; user-select: none;
+  transition: translate .45s cubic-bezier(.3, 1.3, .5, 1), scale .45s cubic-bezier(.3, 1.3, .5, 1), rotate .45s cubic-bezier(.3, 1.3, .5, 1), opacity var(--dur);
+}
+.lui-swipedeck-card[data-depth="0"] { cursor: grab; box-shadow: var(--sh-lg); }
+.lui-swipedeck-card[data-depth="0"][data-dragging] { cursor: grabbing; }
+.lui-swipedeck-card[data-depth="1"] { translate: 14px -8px; rotate: 3deg; scale: .96; }
+.lui-swipedeck-card[data-depth="2"] { translate: 26px -14px; rotate: 6deg; scale: .92; opacity: .8; }
+.lui-swipedeck-card img { display: block; width: 100%; pointer-events: none; -webkit-user-drag: none; }
+.lui-swipedeck-controls { display: flex; align-items: center; gap: 6px; padding: 3px; border-radius: var(--r-full); background: var(--surface-2); border: 1px solid var(--border); }
+.lui-swipedeck-btn {
+  display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-full);
+  background: transparent; color: var(--text-2); cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast);
+}
+.lui-swipedeck-btn:hover { background: var(--surface); color: var(--text); }
+.lui-swipedeck-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-swipedeck-count { min-width: 52px; font-size: 12px; color: var(--text-2); text-align: center; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .lui-swipedeck-card { transition: none; } }

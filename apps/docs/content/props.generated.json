@@ -6204,6 +6204,102 @@
       }
     ]
   },
+  "FanCarouselCard": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor de bolletjes en schermlezers."
+      },
+      {
+        "name": "content",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "FanCarouselTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "show",
+        "required": true,
+        "type": "string",
+        "description": "{label} wordt ingevuld."
+      },
+      {
+        "name": "position",
+        "required": true,
+        "type": "string",
+        "description": "{n} en {total} worden ingevuld."
+      },
+      {
+        "name": "carousel",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "FanCarouselProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "cards",
+        "required": true,
+        "type": "FanCarouselCard[]",
+        "description": ""
+      },
+      {
+        "name": "index",
+        "required": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "defaultIndex",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "0"
+      },
+      {
+        "name": "onIndexChange",
+        "required": false,
+        "type": "(index: number) => void",
+        "description": ""
+      },
+      {
+        "name": "spread",
+        "required": false,
+        "type": "number",
+        "description": "Draaihoek per kaart in graden.",
+        "default": "7"
+      },
+      {
+        "name": "visible",
+        "required": false,
+        "type": "number",
+        "description": "Hoeveel kaarten aan elke kant zichtbaar zijn.",
+        "default": "2"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<FanCarouselTexts>",
+        "description": ""
+      }
+    ]
+  },
   "FeatureTileProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
     "props": [
@@ -14881,6 +14977,122 @@
         "name": "renderEvent",
         "required": false,
         "type": "(event: ScheduleEvent) => React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "SwipeDeckCard": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor schermlezers en de teller."
+      },
+      {
+        "name": "content",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "SwipeDeckTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "previous",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "next",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "position",
+        "required": true,
+        "type": "string",
+        "description": "{n} en {total} worden ingevuld."
+      },
+      {
+        "name": "deck",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "SwipeDeckProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "cards",
+        "required": true,
+        "type": "SwipeDeckCard[]",
+        "description": ""
+      },
+      {
+        "name": "index",
+        "required": false,
+        "type": "number",
+        "description": "Index van de bovenste kaart."
+      },
+      {
+        "name": "defaultIndex",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "0"
+      },
+      {
+        "name": "onIndexChange",
+        "required": false,
+        "type": "(index: number) => void",
+        "description": ""
+      },
+      {
+        "name": "stiffness",
+        "required": false,
+        "type": "number",
+        "description": "Veerkracht van de veer: hoger = sneller terug.",
+        "default": "320"
+      },
+      {
+        "name": "damping",
+        "required": false,
+        "type": "number",
+        "description": "Demping: lager = meer na-wiebelen.",
+        "default": "24"
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Hoeveel pixels je moet slepen voor de kaart wegvliegt.",
+        "default": "90"
+      },
+      {
+        "name": "controls",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont pijltjes en teller onder de stapel.",
+        "default": "true"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<SwipeDeckTexts>",
         "description": ""
       }
     ]
