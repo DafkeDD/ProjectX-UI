@@ -22,6 +22,7 @@ import AuthsliderBasic from "./authslider-basic";
 import AutocompleteBasic from "./autocomplete-basic";
 import AvatarBasic from "./avatar-basic";
 import AvatarUploadBasic from "./avatar-upload-basic";
+import AvatarstackBasic from "./avatarstack-basic";
 import BadgeTones from "./badge-tones";
 import BadgeUsage from "./badge-usage";
 import BalancecardBasic from "./balancecard-basic";
@@ -103,6 +104,7 @@ import EvasivebuttonLogin from "./evasivebutton-login";
 import FabBasic from "./fab-basic";
 import FabRadial from "./fab-radial";
 import FabRow from "./fab-row";
+import FancarouselBasic from "./fancarousel-basic";
 import FeaturetileBasic from "./featuretile-basic";
 import FieldBasic from "./field-basic";
 import FieldFloating from "./field-floating";
@@ -180,6 +182,7 @@ import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
 import PeriodnavBasic from "./periodnav-basic";
 import PhoneinputBasic from "./phoneinput-basic";
+import PinlistBasic from "./pinlist-basic";
 import PinpadBasic from "./pinpad-basic";
 import PlancheckoutBasic from "./plancheckout-basic";
 import PlancheckoutError from "./plancheckout-error";
@@ -246,6 +249,7 @@ import SortableBasic from "./sortable-basic";
 import SpinnerBasic from "./spinner-basic";
 import SplitbuttonBasic from "./splitbutton-basic";
 import StackcardsBasic from "./stackcards-basic";
+import StarbuttonBasic from "./starbutton-basic";
 import StatBasic from "./stat-basic";
 import StepperBasic from "./stepper-basic";
 import StepperStyles from "./stepper-styles";
@@ -255,6 +259,8 @@ import StreamingtextBasic from "./streamingtext-basic";
 import SwatchBasic from "./swatch-basic";
 import SwimlanesBasic from "./swimlanes-basic";
 import SwipeactionsBasic from "./swipeactions-basic";
+import SwipedeckBasic from "./swipedeck-basic";
+import SwipedeckSpring from "./swipedeck-spring";
 import SwipetodeleteBasic from "./swipetodelete-basic";
 import SwitchBasic from "./switch-basic";
 import TabdockColors from "./tabdock-colors";
@@ -296,6 +302,7 @@ import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldAssistent from "./voorbeeld-assistent";
+import VoorbeeldInbox from "./voorbeeld-inbox";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
 import VoorbeeldMicro from "./voorbeeld-micro";
 import VoorbeeldReizen from "./voorbeeld-reizen";
@@ -325,6 +332,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "autocomplete-basic": AutocompleteBasic,
   "avatar-basic": AvatarBasic,
   "avatar-upload-basic": AvatarUploadBasic,
+  "avatarstack-basic": AvatarstackBasic,
   "badge-tones": BadgeTones,
   "badge-usage": BadgeUsage,
   "balancecard-basic": BalancecardBasic,
@@ -406,6 +414,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "fab-basic": FabBasic,
   "fab-radial": FabRadial,
   "fab-row": FabRow,
+  "fancarousel-basic": FancarouselBasic,
   "featuretile-basic": FeaturetileBasic,
   "field-basic": FieldBasic,
   "field-floating": FieldFloating,
@@ -483,6 +492,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "paymentcheckout-real": PaymentcheckoutReal,
   "periodnav-basic": PeriodnavBasic,
   "phoneinput-basic": PhoneinputBasic,
+  "pinlist-basic": PinlistBasic,
   "pinpad-basic": PinpadBasic,
   "plancheckout-basic": PlancheckoutBasic,
   "plancheckout-error": PlancheckoutError,
@@ -549,6 +559,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "spinner-basic": SpinnerBasic,
   "splitbutton-basic": SplitbuttonBasic,
   "stackcards-basic": StackcardsBasic,
+  "starbutton-basic": StarbuttonBasic,
   "stat-basic": StatBasic,
   "stepper-basic": StepperBasic,
   "stepper-styles": StepperStyles,
@@ -558,6 +569,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "swatch-basic": SwatchBasic,
   "swimlanes-basic": SwimlanesBasic,
   "swipeactions-basic": SwipeactionsBasic,
+  "swipedeck-basic": SwipedeckBasic,
+  "swipedeck-spring": SwipedeckSpring,
   "swipetodelete-basic": SwipetodeleteBasic,
   "switch-basic": SwitchBasic,
   "tabdock-colors": TabdockColors,
@@ -599,6 +612,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "volume-basic": VolumeBasic,
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-assistent": VoorbeeldAssistent,
+  "voorbeeld-inbox": VoorbeeldInbox,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
   "voorbeeld-micro": VoorbeeldMicro,
   "voorbeeld-reizen": VoorbeeldReizen,

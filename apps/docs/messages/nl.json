@@ -217,6 +217,8 @@
     "assistentTitle": "AI-assistent",
     "assistentDesc": "Een chat met een assistent die eerst nadenkt, dan toont wat hij opzocht en zijn antwoord laat binnenstromen. Kies een voorstel of typ zelf een vraag.",
     "taakbordTitle": "Taakbord met voortgangsring",
-    "taakbordDesc": "Een projectbord met drie kolommen. Sleep een taak naar Klaar (of gebruik de pijltjes) en de ring bovenaan loopt mee vol. Onder Te doen voeg je meteen een nieuwe taak toe."
+    "taakbordDesc": "Een projectbord met drie kolommen. Sleep een taak naar Klaar (of gebruik de pijltjes) en de ring bovenaan loopt mee vol. Onder Te doen voeg je meteen een nieuwe taak toe.",
+    "inboxTitle": "Inbox: 12 micro-interacties",
+    "inboxDesc": "Kleine bewegingen die een mailapp prettig maken: versturen, vegen om te archiveren, een ster met teller, vastpinnen, naar een map slepen, dempen, labels, alles gelezen, een herinnering, downloaden, ontvangers uitklappen en ingedrukt houden om te wissen."
   }
 }

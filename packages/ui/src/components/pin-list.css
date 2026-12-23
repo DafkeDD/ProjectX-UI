@@ -1,0 +1,20 @@
+/* ============================ PinList ============================ */
+.lui-pinlist { display: grid; gap: 6px; width: 100%; max-width: 360px; margin: 0; padding: 0; list-style: none; }
+.lui-pinlist-row {
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 6px 4px 10px;
+  border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-xs);
+  transition: border-color var(--dur), background var(--dur);
+}
+.lui-pinlist-row[data-pinned] { border-color: color-mix(in oklab, var(--accent) 35%, var(--border)); background: color-mix(in oklab, var(--accent) 5%, var(--surface)); }
+.lui-pinlist-leading { display: flex; flex: none; }
+.lui-pinlist-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 600; color: var(--text); }
+.lui-pinlist-meta { flex: none; font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.lui-pinlist-pin {
+  display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--text-3); cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast), transform var(--dur) var(--ease-pop);
+}
+.lui-pinlist-pin:hover { background: var(--surface-2); color: var(--text); }
+.lui-pinlist-pin:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-pinlist-pin[aria-pressed="true"] { color: var(--accent); transform: rotate(-20deg); }
+.lui-pinlist-pin[aria-pressed="true"] svg { fill: color-mix(in oklab, var(--accent) 25%, transparent); }
+@media (prefers-reduced-motion: reduce) { .lui-pinlist-pin { transition: none; } }

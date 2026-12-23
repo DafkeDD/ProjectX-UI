@@ -544,7 +544,6 @@ export const COMPONENTS: ComponentEntry[] = [
     files: ["tooltip.tsx", "tooltip.css"],
     demos: [{ key: "tooltip-basic", title: "Vier zijden" }],
     props: ["TooltipProps"],
-    isUpdated: true,
     notes: ["tone=\"accent\" toont de tooltip in de accentkleur. Sidebar gebruikt dat met tooltipTone=\"accent\" voor de namen bij een ingeklapte rail."],
   },
   {
@@ -665,7 +664,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Strook met dagen en de laagste prijs per dag; de gekozen dag krijgt een schuivende pil.",
     category: "Datum & planning",
     files: ["date-price-strip.tsx", "date-price-strip.css"],
-    isNew: true,
     demos: [
       { key: "dateprice-basic", title: "Vertrekdag kiezen", description: "Klik een dag of gebruik de pijltoetsen. De goedkoopste dag is groen; een dag zonder vluchten is niet te kiezen. De pijlen laden een andere week.", align: "center" },
     ],
@@ -936,7 +934,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Wereldkaart in stippen met vluchtroutes die zich intekenen en kloppende bestemmingen.",
     category: "Data",
     files: ["dot-map.tsx", "dot-map.css"],
-    isNew: true,
     demos: [
       { key: "dotmap-route", title: "Route naar een bestemming", description: "Kies een bestemming: de boog tekent zich opnieuw in.", align: "center" },
       { key: "dotmap-region", title: "Ingezoomd op een donker paneel", description: "bounds toont alleen Europa en Azië; twee routes na elkaar.", align: "center" },
@@ -1314,7 +1311,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "De balk verschijnt pas na het monteren, zodat hij niet flitst bij iemand die allang gekozen heeft.",
       "Werkt de opslag niet (privémodus), dan geldt de keuze gewoon voor dit bezoek — het component valt niet om.",
     ],
-    isUpdated: true,
   },
   {
     slug: "signature",
@@ -1689,7 +1685,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "Pijltjes links en rechts lopen door de items; het actieve item heeft aria-current=\"page\".",
       "Voor een vaste balk over de hele breedte onderaan op gsm: BottomNav.",
     ],
-    isNew: true,
   },
   {
     slug: "page-transition",
@@ -1821,7 +1816,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "AppShell compact toont altijd de gsm-weergave, binnen de shell zelf. Handig voor een voorbeeld in een kader of een smal paneel.",
       "Op gsm sluit een klik op een SidebarItem of SidebarSubItem het menu, zodat je meteen de gekozen pagina ziet. Een item met panel opent zijn doorklikpaneel in het menu; event.preventDefault() in je eigen onClick houdt het menu open.",
     ],
-    isUpdated: true,
   },
   {
     slug: "bottom-nav",
@@ -1861,7 +1855,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "Een Fab hoort één actie te zijn; heb je er meer, gebruik dan SpeedDial.",
       "layout=\"radial\" zet de acties in een cirkel rond de knop. radius kiest de afstand, startAngle en sweep het stuk van de cirkel (bv. startAngle={-180} sweep={90} voor een kwartcirkel in een hoek rechtsonder).",
     ],
-    isUpdated: true,
   },
   {
     slug: "app-shell",
@@ -1875,7 +1868,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "mobileMode bepaalt hoe het menu op gsm binnenkomt: \"overlay\" (standaard), \"push\" of \"reveal\". Zie de Sidebar-pagina voor de drie naast elkaar.",
       "compact toont altijd de gsm-weergave binnen de shell zelf, ook op een breed scherm.",
     ],
-    isUpdated: true,
   },
   {
     slug: "aspect-ratio",
@@ -1968,7 +1960,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Aanmelden en account maken naast elkaar, met een schuin gekleurd paneel dat over de kaart schuift.",
     category: "Layout",
     files: ["auth-slider.tsx", "auth-slider.css"],
-    isNew: true,
     demos: [
       { key: "authslider-basic", title: "Schuivend paneel", description: "Klik op Account maken in het paneel. Leeg versturen toont de controle per veld; Google en GitHub tonen een demomelding.", align: "block" },
     ],
@@ -2069,7 +2060,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "resendAfter telt af tot je de code opnieuw kan laten sturen; onResend wordt dan aangeroepen en de teller begint opnieuw.",
       "Alle teksten pas je aan via texts, ook de omschrijving die de bestemming (destination) meekrijgt.",
     ],
-    isNew: true,
   },
   {
     slug: "file-drop",
@@ -2194,7 +2184,6 @@ export const COMPONENTS: ComponentEntry[] = [
       "Plaats ThemeScript in je head zodat het opgeslagen thema al vóór de eerste paint staat — geen witte flits bij het laden.",
       "De dichtheid staat in één token: --density. Elke hoogte en padding in de library is calc(Npx * var(--density)), dus compact en ruim werken meteen door in alle componenten.",
     ],
-    isUpdated: true,
   },
   {
     slug: "motion-drawer",
@@ -2291,7 +2280,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Belknop met teller: bij een nieuwe melding slingert de bel en springt het bolletje op.",
     category: "Motion",
     files: ["notification-bell.tsx", "notification-bell.css"],
-    isNew: true,
     demos: [
       { key: "bell-basic", title: "Bel die rinkelt", description: "Klik op Nieuwe melding. Een klik op de grote bel zet de teller op nul.", align: "center" },
     ],
@@ -2309,7 +2297,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Iconentabs met een bolletje dat als een druppel naar het gekozen item vloeit.",
     category: "Motion",
     files: ["liquid-tabs.tsx", "liquid-tabs.css"],
-    isNew: true,
     demos: [
       { key: "liquidtabs-basic", title: "Vloeiende druppel", description: "Klik een ander icoon of gebruik de pijltoetsen.", align: "center" },
     ],
@@ -2326,7 +2313,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Donkere pil die openklapt tot een kaartje met hoes, titel en een actie, zoals wat er nu speelt.",
     category: "Motion",
     files: ["dynamic-island.tsx", "dynamic-island.css"],
-    isNew: true,
     demos: [
       { key: "island-basic", title: "Nu aan het spelen", description: "Klik op de pil. De pijlknop gaat naar het volgende nummer; klik ernaast of Escape klapt in.", align: "center" },
     ],
@@ -2343,7 +2329,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Schuifregelaar met een wolkje dat meehelt met hoe snel je sleept en daarna terugveert.",
     category: "Motion",
     files: ["velocity-slider.tsx", "velocity-slider.css"],
-    isNew: true,
     demos: [
       { key: "velocityslider-basic", title: "Volume", description: "Sleep snel heen en weer.", align: "center" },
     ],
@@ -2360,7 +2345,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Reageer op een bericht: een lade met emoji springt open en je keuze wordt een chip met teller.",
     category: "Motion",
     files: ["reaction-picker.tsx", "reaction-picker.css"],
-    isNew: true,
     demos: [
       { key: "reactions-basic", title: "Reageren op een bericht", description: "Klik het smiley-tje en kies een reactie, of klik een chip om je reactie terug te nemen.", align: "center" },
     ],
@@ -2377,7 +2361,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Trek een lijst naar beneden: een rondje vult zich en voorbij de drempel ververst hij.",
     category: "Motion",
     files: ["pull-to-refresh.tsx", "pull-to-refresh.css"],
-    isNew: true,
     demos: [
       { key: "pulltorefresh-basic", title: "Trekken om te verversen", description: "Sleep de lijst naar beneden en laat los zodra het rondje vol is.", align: "center" },
     ],
@@ -2394,7 +2377,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Verwijderen met een aftelring: binnen enkele seconden kun je het nog ongedaan maken.",
     category: "Motion",
     files: ["undo-countdown.tsx", "undo-countdown.css"],
-    isNew: true,
     demos: [
       { key: "undo-basic", title: "Verwijderen met bedenktijd", description: "Klik op het vuilbakje en daarna eventueel op Ongedaan maken.", align: "center" },
     ],
@@ -2411,7 +2393,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Sleep rijen aan het greepje naar een nieuwe plek; de andere rijen schuiven vloeiend opzij.",
     category: "Motion",
     files: ["sortable-list.tsx", "sortable-list.css"],
-    isNew: true,
     demos: [
       { key: "sortable-basic", title: "Takenlijst ordenen", description: "Sleep aan het greepje, of focus het greepje en gebruik Spatie en de pijltoetsen.", align: "center" },
     ],
@@ -2428,7 +2409,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Ontgrendel met een patroon: veeg over de 3×3 punten, groen bij juist en rood schudden bij fout.",
     category: "Motion",
     files: ["pattern-lock.tsx", "pattern-lock.css"],
-    isNew: true,
     demos: [
       { key: "patternlock-basic", title: "Ontgrendelpatroon", description: "Het juiste patroon is een L: punt 1, 4, 7, 8, 9.", align: "center" },
     ],
@@ -2446,7 +2426,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Chatballon die eerst puntjes toont en dan vloeiend uitrekt tot het echte bericht.",
     category: "Motion",
     files: ["typing-bubble.tsx", "typing-bubble.css"],
-    isNew: true,
     demos: [
       { key: "typingbubble-basic", title: "Antwoord komt eraan", description: "Klik op Opnieuw om het gesprekje nog eens af te spelen.", align: "center" },
     ],
@@ -2463,7 +2442,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Kaart die in 3D meekantelt met de muis en daarna terugveert, zonder glans.",
     category: "Motion",
     files: ["tilt-card.tsx", "tilt-card.css"],
-    isNew: true,
     demos: [
       { key: "tiltcard-basic", title: "Betaalkaart", description: "Beweeg de muis over de kaart.", align: "center" },
     ],
@@ -2480,7 +2458,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Hou een tegel ingedrukt: een rand vult zich en een menu met acties springt open.",
     category: "Motion",
     files: ["long-press-menu.tsx", "long-press-menu.css"],
-    isNew: true,
     demos: [
       { key: "longpress-basic", title: "Foto vasthouden", description: "Hou de tegel even ingedrukt, of focus hem en druk Enter.", align: "center" },
     ],
@@ -2497,7 +2474,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Batterij die zich vult tot de waarde, met een meelopende teller en een bliksem tijdens het laden.",
     category: "Motion",
     files: ["battery-charge.tsx", "battery-charge.css"],
-    isNew: true,
     demos: [
       { key: "battery-basic", title: "Opladen", description: "Klik op Opladen of Ontladen.", align: "center" },
     ],
@@ -2514,7 +2490,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Vlammetje met het aantal dagen op rij; bij een nieuwe dag springt de vlam op en rolt het getal.",
     category: "Motion",
     files: ["streak-counter.tsx", "streak-counter.css"],
-    isNew: true,
     demos: [
       { key: "streak-basic", title: "Dagen op rij", description: "Klik op Dag voltooid.", align: "center" },
     ],
@@ -2531,7 +2506,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Hamburgerknop die in zes stijlen animeert: kruisje, draaien, pijl, samenknijpen, streep of om beurten.",
     category: "Motion",
     files: ["menu-toggle.tsx", "menu-toggle.css"],
-    isNew: true,
     demos: [
       { key: "menutoggle-basic", title: "Zes hamburgers", description: "Klik op elke knop.", align: "center" },
     ],
@@ -2548,7 +2522,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Wachtwoordveld met oogje, regels die afvinken en een sterktebalk van rood naar groen.",
     category: "Formulieren",
     files: ["password-strength.tsx", "password-strength.css"],
-    isNew: true,
     demos: [
       { key: "passwordstrength-basic", title: "Nieuw wachtwoord", description: "Typ bv. Zomer2026! en kijk hoe de regels afvinken.", align: "center" },
     ],
@@ -2565,7 +2538,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Profielkaart met banner, foto, volgknop, cijfers, info en tabjes voor ervaring of vaardigheden.",
     category: "Data",
     files: ["profile-card.tsx", "profile-card.css"],
-    isNew: true,
     demos: [
       { key: "profilecard-basic", title: "Mentorprofiel", description: "Klik op Volgen en wissel van tab.", align: "center" },
     ],
@@ -2582,7 +2554,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Raster van bolletjes waarvan de kleur de waarde toont, zoals omzet per dag; hover toont de waarde.",
     category: "Data",
     files: ["dot-matrix.tsx", "dot-matrix.css"],
-    isNew: true,
     demos: [
       { key: "dotmatrix-basic", title: "Omzet per dag", description: "Beweeg over de bolletjes of focus een raster en gebruik de pijltoetsen.", align: "center" },
     ],
@@ -2599,7 +2570,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Deel iets met je team: mensen zoeken en toevoegen, rol per persoon kiezen en een deellink kopiëren.",
     category: "Formulieren",
     files: ["share-panel.tsx", "share-panel.css"],
-    isNew: true,
     demos: [
       { key: "sharepanel-basic", title: "Delen met je team", description: "Typ bv. 'el' en druk Enter, wijzig een rol of kopieer de link.", align: "center" },
     ],
@@ -2616,7 +2586,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Reacties onder een item: tekstvak met Wissen en Reageren, en een lijst met foto, naam en tijd.",
     category: "Data",
     files: ["comment-thread.tsx", "comment-thread.css"],
-    isNew: true,
     demos: [
       { key: "comments-basic", title: "Reageren", description: "Schrijf iets en klik op Reageren, of druk Ctrl+Enter.", align: "center" },
     ],
@@ -2633,7 +2602,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Prijsplannen naast elkaar, met een uitgelicht plan, knoppen en een lijst met wat erin zit.",
     category: "Layout",
     files: ["pricing-card.tsx", "pricing-card.css"],
-    isNew: true,
     demos: [
       { key: "pricing-basic", title: "Drie plannen", description: "Maak het venster smaller: de kaarten schuiven onder elkaar.", align: "center" },
     ],
@@ -2650,7 +2618,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Verzendknop die wegspringt van de muis zolang het formulier niet klopt, en stilstaat zodra het klopt.",
     category: "Motion",
     files: ["evasive-button.tsx", "evasive-button.css"],
-    isNew: true,
     demos: [
       { key: "evasivebutton-login", title: "Vang de knop", description: "Probeer te klikken met een leeg formulier, vul dan een e-mailadres en 8 tekens in.", align: "center" },
     ],
@@ -2667,7 +2634,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Knop die zelf toont hoe ver een upload of taak is: als balk, als vullend blokje of als ring, met een vinkje op het einde.",
     category: "Motion",
     files: ["progress-button.tsx", "progress-button.css"],
-    isNew: true,
     demos: [
       { key: "progressbutton-basic", title: "Drie manieren om te zeggen: het staat erop", description: "Klik op een knop; nog eens klikken zet hem terug.", align: "center" },
     ],
@@ -2684,7 +2650,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Menu achter de pagina: de pagina krimpt en schuift opzij zodat het menu zichtbaar wordt.",
     category: "Navigatie",
     files: ["push-menu.tsx", "push-menu.css"],
-    isNew: true,
     demos: [
       { key: "pushmenu-basic", title: "Push back", description: "Klik op het menu-icoon; klik op de pagina of druk Escape om terug te gaan.", align: "center" },
     ],
@@ -2701,7 +2666,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Keuzelijst waarvan de rijen één voor één naar beneden openvouwen, als gevouwen papier.",
     category: "Navigatie",
     files: ["fold-menu.tsx", "fold-menu.css"],
-    isNew: true,
     demos: [
       { key: "foldmenu-basic", title: "Vouwmenu", description: "Klik op Categorieën en kies een rij.", align: "center" },
     ],
@@ -2718,7 +2682,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Knop die zelf uitgroeit tot een paneel met keuzes, bv. '+ Nieuw' dat opengaat naar Notitie, Foto en Afspraak.",
     category: "Overlays",
     files: ["morph-panel.tsx", "morph-panel.css"],
-    isNew: true,
     demos: [
       { key: "morphpanel-basic", title: "Van knop naar paneel", description: "Klik op Nieuw; Escape of een klik ernaast sluit het weer.", align: "center" },
     ],
@@ -2734,7 +2697,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Betaalkaart die vol- en leegloopt als een batterij: het saldo bepaalt hoe hoog de kleur staat.",
     category: "Data",
     files: ["balance-card.tsx", "balance-card.css"],
-    isNew: true,
     demos: [
       { key: "balancecard-basic", title: "Saldo als batterij", description: "Speel een maand af: loon komt binnen, de huur gaat eraf.", align: "block" },
     ],
@@ -2752,7 +2714,6 @@ export const COMPONENTS: ComponentEntry[] = [
     category: "Data",
     files: ["drop-countdown.tsx", "drop-countdown.css"],
     dependsOn: ["countdown"],
-    isNew: true,
     demos: [
       { key: "dropcountdown-basic", title: "Drop", description: "De teller loopt tien seconden af; daarna gaat het slot open.", align: "center" },
     ],
@@ -2769,7 +2730,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Hanglamp met trekkoord: trek eraan en het licht gaat aan, met de inhoud (bv. een aanmeldformulier) eronder.",
     category: "Formulieren",
     files: ["pull-cord.tsx", "pull-cord.css"],
-    isNew: true,
     demos: [
       { key: "pullcord-signup", title: "Trek voor een account", description: "Sleep het koord naar beneden of klik erop.", align: "block" },
     ],
@@ -2786,7 +2746,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Kaarten die bij het scrollen blijven plakken en op elkaar landen; de onderste krimpt een beetje.",
     category: "Layout",
     files: ["stack-cards.tsx", "stack-cards.css"],
-    isNew: true,
     demos: [
       { key: "stackcards-basic", title: "Op elkaar stapelen", description: "Scroll in het paneel: elke kaart landt op de vorige.", align: "block" },
     ],
@@ -2803,7 +2762,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Grote kop die bij het scrollen krimpt tot een smalle balk en bovenaan blijft staan.",
     category: "Layout",
     files: ["shrink-header.tsx", "shrink-header.css"],
-    isNew: true,
     demos: [
       { key: "shrinkheader-basic", title: "Krimpende kop", description: "Scroll in de lijst: de titel wordt klein en de bovenregel verdwijnt.", align: "block" },
     ],
@@ -2819,7 +2777,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Scrollend paneel dat per sectie vastklikt: één veeg is één sectie, met bolletjes die tonen waar je bent.",
     category: "Layout",
     files: ["scroll-snap.tsx", "scroll-snap.css"],
-    isNew: true,
     demos: [
       { key: "scrollsnap-basic", title: "Eén sectie per veeg", description: "Scroll of klik op een bolletje.", align: "block" },
     ],
@@ -2836,7 +2793,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Aanmeldkaart die omdraait: voorkant aanmelden, achterkant registreren, elk in een eigen kleur.",
     category: "Layout",
     files: ["auth-flip.tsx", "auth-flip.css"],
-    isNew: true,
     demos: [
       { key: "authflip-basic", title: "Draai de kaart om", description: "Kies Account maken onder de kaart, of klik op de link in het formulier.", align: "center" },
     ],
@@ -2853,7 +2809,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Aanmeldkaart met twee sferen: bij registreren veranderen het beeld en de kleur mee en vervaagt het formulier naar het andere.",
     category: "Layout",
     files: ["auth-mood.tsx", "auth-mood.css"],
-    isNew: true,
     demos: [
       { key: "authmood-basic", title: "Twee sferen", description: "Klik op Registreer: dag wordt avond.", align: "block" },
     ],
@@ -2870,7 +2825,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Cijferklavier met bolletjes om te ontgrendelen: een foute code schudt, de juiste opent het slotje.",
     category: "Formulieren",
     files: ["pin-pad.tsx", "pin-pad.css"],
-    isNew: true,
     demos: [
       { key: "pinpad-basic", title: "Ontgrendelen", description: "Tik de cijfers of typ ze. 2580 is de juiste code.", align: "center" },
     ],
@@ -2887,7 +2841,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Laadscherm met één vorm die rustig verandert: rond, vierkant, ruit en terug.",
     category: "Feedback",
     files: ["shape-loader.tsx", "shape-loader.css"],
-    isNew: true,
     demos: [
       { key: "shapeloader-basic", title: "Vormveranderend laden", description: "Drie maten; zet showLabel uit voor alleen de vorm.", align: "center" },
     ],
@@ -2903,7 +2856,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Kaartje waarop een pin valt, twee keer stuitert en dan een tekstballon toont.",
     category: "Data",
     files: ["map-pin.tsx", "map-pin.css"],
-    isNew: true,
     demos: [
       { key: "mappin-basic", title: "Vallen en stuiteren", description: "Klik op de kaart of gebruik de pijltjes; Enter laat de pin opnieuw vallen.", align: "center" },
     ],
@@ -2919,7 +2871,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Lijst waarin een verwijderd item naar de prullenbak vliegt en de rest dichtschuift.",
     category: "Motion",
     files: ["bin-list.tsx", "bin-list.css"],
-    isNew: true,
     demos: [
       { key: "binlist-basic", title: "Vliegen naar de prullenbak", description: "Het item vliegt in 400 ms naar de bak, het deksel wipt en de lijst schuift dicht.", align: "center" },
     ],
@@ -2935,7 +2886,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Maatzoeker: lengte, bouw en pasvorm bepalen de maat op een wijzerplaat.",
     category: "Formulieren",
     files: ["size-finder.tsx", "size-finder.css"],
-    isNew: true,
     demos: [
       { key: "sizefinder-basic", title: "Vind je maat", description: "De wijzer draait mee naar de maat en de grote letter wisselt zacht.", align: "center" },
     ],
@@ -2943,6 +2893,88 @@ export const COMPONENTS: ComponentEntry[] = [
     notes: [
       "sizes, min, max en unit zijn aan te passen; berekenMaat() is ook los te gebruiken.",
       "Bouw en pasvorm zijn radiogroepen: pijltjes wisselen de keuze.",
+    ],
+  },
+  {
+    slug: "swipe-deck",
+    name: "SwipeDeck",
+    description: "Stapel kaarten: sleep de bovenste weg en hij schuift achteraan, met een echte veer.",
+    category: "Motion",
+    files: ["swipe-deck.tsx", "swipe-deck.css"],
+    isNew: true,
+    demos: [
+      { key: "swipedeck-basic", title: "Catalogus", description: "Sleep de bovenste kaart opzij of gebruik de pijltjes.", align: "center" },
+      { key: "swipedeck-spring", title: "Veer instellen", description: "Stiffness en damping bepalen hoe de kaart terugveert als je te vroeg loslaat.", align: "center" },
+    ],
+    props: ["SwipeDeckProps", "SwipeDeckCard"],
+    notes: [
+      "Laat je los voor de drempel (threshold), dan veert de kaart terug met stiffness en damping; daarna vliegt hij weg en komt hij achteraan.",
+      "Pijltjes links en rechts bladeren als de stapel focus heeft. Met reduced motion wisselt de kaart meteen.",
+    ],
+  },
+  {
+    slug: "fan-carousel",
+    name: "FanCarousel",
+    description: "Kaarten in een waaier; de actieve kaart staat groot vooraan.",
+    category: "Data",
+    files: ["fan-carousel.tsx", "fan-carousel.css"],
+    isNew: true,
+    demos: [
+      { key: "fancarousel-basic", title: "Team als waaier", description: "Klik een kaart opzij, veeg, of gebruik de bolletjes en pijltjes.", align: "center" },
+    ],
+    props: ["FanCarouselProps", "FanCarouselCard"],
+    notes: [
+      "Alleen de actieve kaart is bereikbaar met Tab; de andere zijn inert tot je ze kiest.",
+      "spread is de draaihoek per kaart, visible hoeveel kaarten aan elke kant te zien zijn.",
+    ],
+  },
+  {
+    slug: "star-button",
+    name: "StarButton",
+    description: "Ster met teller: een klik vult de ster, laat een vonkje springen en rolt de teller op.",
+    category: "Formulieren",
+    files: ["star-button.tsx", "star-button.css"],
+    isNew: true,
+    demos: [
+      { key: "starbutton-basic", title: "Ster met teller", description: "Met en zonder teller, in twee maten.", align: "center" },
+    ],
+    props: ["StarButtonProps"],
+    notes: [
+      "count is het aantal zonder jouw ster; staat hij aan, dan komt er 1 bij.",
+      "aria-pressed zegt of de ster aan staat; schermlezers horen ook het totaal.",
+    ],
+  },
+  {
+    slug: "pin-list",
+    name: "PinList",
+    description: "Lijst waarin een vastgepinde rij soepel naar boven schuift.",
+    category: "Data",
+    files: ["pin-list.tsx", "pin-list.css"],
+    isNew: true,
+    demos: [
+      { key: "pinlist-basic", title: "Vastpinnen", description: "Pin een gesprek en het schuift naar boven; losmaken zet het terug.", align: "center" },
+    ],
+    props: ["PinListProps", "PinListItem"],
+    notes: [
+      "De laatst gepinde rij komt bovenaan; pinned is de lijst ids in die volgorde.",
+      "Elke rij schuift van zijn oude naar zijn nieuwe plek (FLIP). Met reduced motion springt hij meteen.",
+    ],
+  },
+  {
+    slug: "avatar-stack",
+    name: "AvatarStack",
+    description: "Overlappende avatars met +n die uitwaaieren tot een rij met namen.",
+    category: "Basis",
+    files: ["avatar-stack.tsx", "avatar-stack.css"],
+    isNew: true,
+    dependsOn: ["avatar"],
+    demos: [
+      { key: "avatarstack-basic", title: "Ontvangers tonen", description: "Klik de stapel om alle ontvangers met naam te zien.", align: "center" },
+    ],
+    props: ["AvatarStackProps", "AvatarStackPerson"],
+    notes: [
+      "Eén knop met aria-expanded; zonder klik zie je max avatars en een +n.",
+      "Voor een vaste rij zonder uitklappen: AvatarGroup.",
     ],
   },
   {

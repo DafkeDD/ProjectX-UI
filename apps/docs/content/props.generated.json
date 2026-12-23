@@ -1001,6 +1001,96 @@
       }
     ]
   },
+  "AvatarStackPerson": {
+    "extends": "",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "src",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "AvatarStackTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "more",
+        "required": true,
+        "type": "string",
+        "description": "{n} wordt ingevuld."
+      },
+      {
+        "name": "less",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "group",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "AvatarStackProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "people",
+        "required": true,
+        "type": "AvatarStackPerson[]",
+        "description": ""
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "Aantal avatars in de ingeklapte stapel.",
+        "default": "3"
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "34"
+      },
+      {
+        "name": "expanded",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultExpanded",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onExpandedChange",
+        "required": false,
+        "type": "(expanded: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<AvatarStackTexts>",
+        "description": ""
+      }
+    ]
+  },
   "AvatarUploadProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"onError\">",
     "props": [
@@ -6204,6 +6294,102 @@
       }
     ]
   },
+  "FanCarouselCard": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor de bolletjes en schermlezers."
+      },
+      {
+        "name": "content",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "FanCarouselTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "show",
+        "required": true,
+        "type": "string",
+        "description": "{label} wordt ingevuld."
+      },
+      {
+        "name": "position",
+        "required": true,
+        "type": "string",
+        "description": "{n} en {total} worden ingevuld."
+      },
+      {
+        "name": "carousel",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "FanCarouselProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "cards",
+        "required": true,
+        "type": "FanCarouselCard[]",
+        "description": ""
+      },
+      {
+        "name": "index",
+        "required": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "defaultIndex",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "0"
+      },
+      {
+        "name": "onIndexChange",
+        "required": false,
+        "type": "(index: number) => void",
+        "description": ""
+      },
+      {
+        "name": "spread",
+        "required": false,
+        "type": "number",
+        "description": "Draaihoek per kaart in graden.",
+        "default": "7"
+      },
+      {
+        "name": "visible",
+        "required": false,
+        "type": "number",
+        "description": "Hoeveel kaarten aan elke kant zichtbaar zijn.",
+        "default": "2"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<FanCarouselTexts>",
+        "description": ""
+      }
+    ]
+  },
   "FeatureTileProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
     "props": [
@@ -10029,6 +10215,101 @@
         "type": "string",
         "description": "",
         "default": "\"Geen land gevonden\""
+      }
+    ]
+  },
+  "PinListItem": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string",
+        "description": "Tekst voor de pinknop als title geen gewone tekst is.",
+        "default": "\"mapPin\""
+      },
+      {
+        "name": "leading",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Iets vooraan, bv. een Avatar."
+      },
+      {
+        "name": "meta",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Klein grijs rechts, bv. een tijd."
+      }
+    ]
+  },
+  "PinListTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "pin",
+        "required": true,
+        "type": "string",
+        "description": "{name} wordt ingevuld."
+      },
+      {
+        "name": "unpin",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "list",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "PinListProps": {
+    "extends": "React.HTMLAttributes<HTMLUListElement>",
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "PinListItem[]",
+        "description": ""
+      },
+      {
+        "name": "pinned",
+        "required": false,
+        "type": "string[]",
+        "description": ""
+      },
+      {
+        "name": "defaultPinned",
+        "required": false,
+        "type": "string[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "onPinnedChange",
+        "required": false,
+        "type": "(pinned: string[]) => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PinListTexts>",
+        "description": ""
       }
     ]
   },
@@ -14329,6 +14610,50 @@
       }
     ]
   },
+  "StarButtonProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "pressed",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultPressed",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onPressedChange",
+        "required": false,
+        "type": "(pressed: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "count",
+        "required": false,
+        "type": "number",
+        "description": "Aantal zonder jouw ster; met ster komt er 1 bij. Laat weg voor een knop zonder teller."
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Ster\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\"",
+        "description": "",
+        "default": "\"md\""
+      }
+    ]
+  },
   "StatProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -14881,6 +15206,122 @@
         "name": "renderEvent",
         "required": false,
         "type": "(event: ScheduleEvent) => React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "SwipeDeckCard": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Naam voor schermlezers en de teller."
+      },
+      {
+        "name": "content",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      }
+    ]
+  },
+  "SwipeDeckTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "previous",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "next",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "position",
+        "required": true,
+        "type": "string",
+        "description": "{n} en {total} worden ingevuld."
+      },
+      {
+        "name": "deck",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "SwipeDeckProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "cards",
+        "required": true,
+        "type": "SwipeDeckCard[]",
+        "description": ""
+      },
+      {
+        "name": "index",
+        "required": false,
+        "type": "number",
+        "description": "Index van de bovenste kaart."
+      },
+      {
+        "name": "defaultIndex",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "0"
+      },
+      {
+        "name": "onIndexChange",
+        "required": false,
+        "type": "(index: number) => void",
+        "description": ""
+      },
+      {
+        "name": "stiffness",
+        "required": false,
+        "type": "number",
+        "description": "Veerkracht van de veer: hoger = sneller terug.",
+        "default": "320"
+      },
+      {
+        "name": "damping",
+        "required": false,
+        "type": "number",
+        "description": "Demping: lager = meer na-wiebelen.",
+        "default": "24"
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Hoeveel pixels je moet slepen voor de kaart wegvliegt.",
+        "default": "90"
+      },
+      {
+        "name": "controls",
+        "required": false,
+        "type": "boolean",
+        "description": "Toont pijltjes en teller onder de stapel.",
+        "default": "true"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<SwipeDeckTexts>",
         "description": ""
       }
     ]
