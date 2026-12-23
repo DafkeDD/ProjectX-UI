@@ -76,3 +76,14 @@ describe.each([
     expect(screen.queryByText(/^\+/)).toBeNull();
   });
 });
+
+describe("Labels voor release v0.7.0", () => {
+  it("alleen de componenten van reeks 12 staan op nieuw, niets op bijgewerkt", async () => {
+    const { COMPONENTS } = await import("../../apps/docs/content/catalog");
+    expect(COMPONENTS.filter((c) => c.isNew).map((c) => c.slug).sort()).toEqual(
+      ["avatar-stack", "fan-carousel", "pin-list", "star-button", "swipe-deck"]
+    );
+    expect(COMPONENTS.filter((c) => c.isUpdated)).toEqual([]);
+    expect(COMPONENTS.flatMap((c) => c.demos).filter((d) => d.isNew || d.isUpdated)).toEqual([]);
+  });
+});
