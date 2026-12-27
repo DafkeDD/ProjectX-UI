@@ -62,7 +62,7 @@ export const ConfettiBurst = React.forwardRef<HTMLSpanElement, ConfettiBurstProp
 
         const angle = (Math.PI * 2 * index) / count + Math.random() * 0.5;
         const distance = spread * 0.6 + Math.random() * spread;
-        piece.animate(
+        piece.animate?.(
           [
             { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
             {

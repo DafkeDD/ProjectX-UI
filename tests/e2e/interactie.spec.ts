@@ -1485,6 +1485,186 @@ test.describe("Video 12", () => {
   }
 });
 
+test.describe("Video 13", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`deel A: kaart omdraaien, raster/lijst en loaders (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/card-flip");
+      await wachtOpPagina(page);
+      const kaart = page.getByRole("button", { name: "Kaart omdraaien" }).first();
+      await kaart.scrollIntoViewIfNeeded();
+      await kaart.click();
+      await expect(kaart).toHaveAttribute("aria-pressed", "true");
+      await expect(kaart.getByText("Zes: DafkeDD, Neutraal, Oceaan, Roos, Bos en Terra.")).toBeVisible();
+
+      await page.goto("/docs/componenten/view-toggle");
+      await wachtOpPagina(page);
+      const knop = page.getByRole("button", { name: "Toon als lijst" }).first();
+      await knop.scrollIntoViewIfNeeded();
+      await knop.click();
+      await expect(page.getByRole("button", { name: "Toon als raster" }).first()).toHaveAttribute("data-view", "list");
+
+      await page.goto("/docs/componenten/tiny-loader");
+      await wachtOpPagina(page);
+      await expect(page.locator(".docs-preview-stage [data-v]").first()).toBeVisible();
+      expect(await page.locator(".docs-preview-stage").first().locator("[data-v]").count()).toBe(37);
+    });
+
+    test(`deel B: wachtwoorden en uploadfiguurtje (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/password-gate");
+      await wachtOpPagina(page);
+      const veld = page.getByLabel("Wachtwoord", { exact: true }).first();
+      await veld.scrollIntoViewIfNeeded();
+      await veld.fill("welkom123");
+      await page.getByRole("button", { name: "Account maken" }).first().click();
+      await expect(veld).toHaveValue("");
+      await expect(page.locator(".docs-preview-stage").getByText(/Eruit gegooid/).first()).toBeVisible();
+      await veld.fill("paars fiets onder brug");
+      await page.getByRole("button", { name: "Account maken" }).first().click();
+      await expect(page.getByRole("button", { name: "Account gemaakt ✓" }).first()).toBeVisible();
+
+      await page.goto("/docs/componenten/password-morph");
+      await wachtOpPagina(page);
+      const pw = page.getByLabel("Wachtwoord", { exact: true }).first();
+      await pw.scrollIntoViewIfNeeded();
+      await pw.fill("geheim");
+      await page.getByRole("button", { name: "Doorgaan" }).first().click();
+      const code = page.getByLabel("Verificatiecode").first();
+      await expect(code).toBeFocused();
+      await page.keyboard.type("123456");
+      await expect(page.locator(".docs-preview-stage").getByText("Geverifieerd").first()).toBeVisible();
+
+      await page.goto("/docs/componenten/upload-buddy");
+      await wachtOpPagina(page);
+      const kies = page.locator('.docs-preview-stage input[type="file"]').first();
+      await kies.setInputFiles({ name: "Sample.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(1200) });
+      await expect(page.getByRole("progressbar").first()).toBeVisible();
+      await expect(page.locator(".docs-preview-stage").getByText("Upload voltooid").first()).toBeVisible({ timeout: 8000 });
+
+      await page.goto("/docs/componenten/jelly-slider");
+      await wachtOpPagina(page);
+      const schuif = page.getByRole("slider", { name: "Helderheid" }).first();
+      await schuif.focus();
+      await page.keyboard.press("End");
+      await expect(schuif).toHaveAttribute("aria-valuetext", "100%");
+    });
+
+    test(`deel C: verlof slepen, renderring en afrekenen (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/leave-planner");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").first();
+      const van = stage.getByRole("button", { name: /^donderdag 24 september/ });
+      await van.scrollIntoViewIfNeeded();
+      await van.hover();
+      await page.mouse.down();
+      await stage.getByRole("button", { name: /^donderdag 1 oktober/ }).hover();
+      await stage.getByRole("button", { name: /^zaterdag 3 oktober/ }).hover();
+      await page.mouse.up();
+      await expect(stage.getByText("10 dagen weg", { exact: true })).toBeVisible();
+      await expect(stage.getByText(/voor 4 verlofdagen/)).toBeVisible();
+      await stage.getByRole("button", { name: "Boeken" }).click();
+      await expect(stage.getByRole("button", { name: /Geboekt/ })).toBeVisible();
+
+      await page.goto("/docs/componenten/render-ring");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage").first();
+      await kaart.scrollIntoViewIfNeeded();
+      await expect(kaart.getByRole("button", { name: /Film afspelen/ })).toBeVisible({ timeout: 15000 });
+
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const form = page.getByRole("form", { name: "Betalen met kaart" });
+      await form.scrollIntoViewIfNeeded();
+      await form.getByLabel("Kaartnummer").fill("5555555555554444");
+      await expect(form.getByLabel("Kaartnummer")).toHaveValue("5555 5555 5555 4444");
+      await form.getByLabel("Naam op kaart").fill("Zoya Rahman");
+      await form.getByLabel("Vervaldatum").fill("1129");
+      await form.getByLabel("CVC").fill("456");
+      await expect(page.locator("[data-flipped]").first()).toBeVisible();
+      await form.getByRole("button", { name: /Betaal/ }).click();
+      await expect(page.getByText("€ 198,00 betaald")).toBeVisible({ timeout: 8000 });
+    });
+
+    test(`deel D: planning slepen, werklast en deals (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/gantt-chart");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").first();
+      const logo = stage.getByRole("button", { name: /^Logo uitwerken,/ });
+      await logo.scrollIntoViewIfNeeded();
+      const huis = stage.getByRole("button", { name: /^Huisstijl,/ });
+      const voor = (await huis.boundingBox())!.x;
+      const vak = (await logo.boundingBox())!;
+      await page.mouse.move(vak.x + 20, vak.y + vak.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(vak.x + 60, vak.y + vak.height / 2, { steps: 4 });
+      await page.mouse.move(vak.x + 20 + 36 * 3, vak.y + vak.height / 2, { steps: 4 });
+      await page.mouse.up();
+      await expect.poll(async () => (await huis.boundingBox())!.x).toBeGreaterThan(voor + 36 * 2);
+
+      await page.goto("/docs/componenten/task-stack");
+      await wachtOpPagina(page);
+      await expect(page.locator(".docs-preview-stage").getByText("Storefront staat online")).toBeVisible({ timeout: 15000 });
+
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const tabs = page.getByRole("tablist", { name: "Weergave" }).last();
+      await tabs.scrollIntoViewIfNeeded();
+      await tabs.getByRole("tab", { name: "Team" }).click();
+      await page.getByRole("button", { name: /Jonas Berg, wo 6/ }).click();
+      await expect(page.getByText("overboekt", { exact: true })).toBeVisible();
+      await tabs.getByRole("tab", { name: "Instellingen" }).click();
+      await page.getByRole("radio", { name: "Lila" }).click();
+      await expect(page.getByRole("radio", { name: "Lila" })).toHaveAttribute("aria-checked", "true");
+    });
+
+    test(`deel E: eten bestellen en inbox-labels (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const login = page.getByRole("form", { name: "Inloggen" });
+      await login.scrollIntoViewIfNeeded();
+      await login.getByRole("button", { name: "Inloggen" }).click();
+      await expect(page.getByText("Wat eet je vandaag, Alex?")).toBeVisible({ timeout: 5000 });
+      await page.getByRole("button", { name: /Margherita/ }).click();
+      await page.getByRole("tab", { name: "Groot +€ 3" }).click();
+      await page.getByRole("button", { name: /In het mandje · € 15,50/ }).click();
+      const mandje = page.getByRole("list", { name: "Mandje" });
+      await expect(mandje.getByText("Margherita")).toBeVisible();
+      await page.getByRole("button", { name: "Eén Cheeseburger minder" }).click();
+      await expect(mandje.getByText("Cheeseburger")).toHaveCount(0);
+      await page.getByRole("button", { name: /Bestellen/ }).click();
+      await expect(page.getByText("Smakelijk!")).toBeVisible({ timeout: 8000 });
+
+      const labels = page.getByRole("tablist", { name: "Label" });
+      await labels.scrollIntoViewIfNeeded();
+      await labels.getByRole("tab", { name: "Ideeën" }).click();
+      await expect(page.getByText("Offerte Q3 · Ideeën")).toBeVisible();
+    });
+
+    test(`deel A: voorbeeld UI in beweging (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const play = page.getByRole("button", { name: "Afspelen", exact: true }).last();
+      await play.scrollIntoViewIfNeeded();
+      await play.click();
+      await expect(page.getByRole("button", { name: "Pauzeren", exact: true }).last()).toBeVisible();
+      const veld = page.getByLabel("Naam", { exact: true }).last();
+      await veld.fill("Dafke");
+      await expect(veld).toHaveValue("Dafke");
+    });
+  }
+});
+
 test.describe("TabDock", () => {
   for (const style of ["css", "tailwind"] as const) {
     test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {

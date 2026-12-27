@@ -219,6 +219,18 @@
     "taakbordTitle": "Aufgabenboard mit Fortschrittsring",
     "taakbordDesc": "Ein Projektboard mit drei Spalten. Ziehen Sie eine Aufgabe nach Erledigt (oder nutzen Sie die Pfeiltasten) und der Ring oben füllt sich. Neue Aufgaben fügen Sie direkt unter Zu erledigen hinzu.",
     "inboxTitle": "Posteingang: 12 Mikrointeraktionen",
-    "inboxDesc": "Kleine Bewegungen, die eine Mail-App angenehm machen: senden, wischen zum Archivieren, ein Stern mit Zähler, oben anheften, in einen Ordner ziehen, stummschalten, Labels, alles als gelesen markieren, eine Erinnerung, herunterladen, Empfänger aufklappen und gedrückt halten zum Löschen."
+    "inboxDesc": "Kleine Bewegungen, die eine Mail-App angenehm machen: senden, wischen zum Archivieren, ein Stern mit Zähler, oben anheften, in einen Ordner ziehen, stummschalten, Labels, alles als gelesen markieren, eine Erinnerung, herunterladen, Empfänger aufklappen und gedrückt halten zum Löschen.",
+    "bewegingTitle": "UI in Bewegung",
+    "bewegingDesc": "42 kleine Bewegungen in einem Raster: Schalter, Lader, Buttons, umdrehende Karten, ein schwebendes Label, ein Equalizer, Raster zu Liste und mehr.",
+    "verlofTitle": "Urlaub planen",
+    "verlofDesc": "Zieh über den Kalender: Wochenenden und Schließtage zählen nicht, so siehst du sofort, wie 4 Urlaubstage 10 freie Tage ergeben. Buchen zieht sie vom Guthaben ab.",
+    "afrekenenTitle": "Bezahlen mit Karte",
+    "afrekenenDesc": "Die Karte schreibt live mit, dreht sich beim CVC um, zieht eine Linie um den Rand, während die Bank antwortet, und endet mit einem Beleg.",
+    "dealsTitle": "Deals: CRM-Pipeline",
+    "dealsDesc": "Ein Vertriebsdashboard mit Trichter, Quotenanzeige und einem Kanban mit Deals. Zieh einen Deal nach Gewonnen und alles rechnet mit.",
+    "projectenTitle": "Projekte: Planung und Auslastung",
+    "projectenDesc": "Eine Zeitleiste, in der die nächste Aufgabe mitwandert, ein Auslastungsraster pro Person, eine Aufgabenliste und eine Farbwahl für den ganzen Bildschirm.",
+    "bezorgingTitle": "Essen bestellen: App",
+    "bezorgingDesc": "Eine komplette Liefer-App im Telefon: Startbildschirm, Anmelden, Willkommen, Gerichte suchen, eine Pizza zusammenstellen, den Warenkorb anpassen und die Bestellung bis zur Tür verfolgen."
   }
 }

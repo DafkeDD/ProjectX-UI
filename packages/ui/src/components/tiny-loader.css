@@ -1,0 +1,115 @@
+/* ============================ TinyLoader ============================ */
+.lui-tiny {
+  --lui-tiny-c: var(--accent); position: relative; display: inline-block; flex: none; width: var(--lui-tiny-s, 24px);
+  height: var(--lui-tiny-s, 24px); color: var(--lui-tiny-c); vertical-align: middle;
+}
+.lui-tiny[data-tone="current"] { --lui-tiny-c: currentColor; }
+.lui-tiny[data-tone="green"] { --lui-tiny-c: var(--green); }
+.lui-tiny[data-tone="amber"] { --lui-tiny-c: var(--amber); }
+.lui-tiny[data-tone="red"] { --lui-tiny-c: var(--red); }
+.lui-tiny[data-tone="blue"] { --lui-tiny-c: var(--blue); }
+.lui-tiny[data-tone="violet"] { --lui-tiny-c: var(--violet); }
+.lui-tiny > i { position: absolute; display: block; box-sizing: border-box; }
+
+/* --- Loaders --- */
+.lui-tiny[data-v="sweep"] > i, .lui-tiny[data-v="chase"] > i, .lui-tiny[data-v="dash"] > i, .lui-tiny[data-v="split"] > i, .lui-tiny[data-v="orbit"] > i:first-child {
+  inset: 8%; border-radius: 50%; border: 2.5px solid color-mix(in oklab, currentColor 18%, transparent);
+}
+.lui-tiny[data-v="sweep"] > i { border-top-color: currentColor; animation: lui-tiny-draai .8s linear infinite; }
+.lui-tiny[data-v="chase"] > i { border-top-color: currentColor; border-right-color: currentColor; animation: lui-tiny-draai 1.1s cubic-bezier(.6, .1, .3, .9) infinite; }
+.lui-tiny[data-v="dash"] > i { border: 2.5px dashed currentColor; animation: lui-tiny-draai 2.4s linear infinite; }
+.lui-tiny[data-v="split"] > i { border-color: transparent; border-top-color: currentColor; animation: lui-tiny-draai .9s ease-in-out infinite; }
+.lui-tiny[data-v="split"] > i + i { inset: 26%; border-top-color: transparent; border-bottom-color: currentColor; animation-direction: reverse; }
+.lui-tiny[data-v="orbit"] > i + i { inset: 0; animation: lui-tiny-draai 1s linear infinite; }
+.lui-tiny[data-v="orbit"] > i + i::before { content: ""; position: absolute; left: 50%; top: 3%; width: 22%; height: 22%; margin-left: -11%; border-radius: 50%; background: currentColor; }
+.lui-tiny[data-v="spinner"] > i, .lui-tiny[data-v="spark"] > i { left: 46%; top: 4%; width: 8%; height: 26%; border-radius: 2px; background: currentColor; transform-origin: 50% 177%; transform: rotate(calc(var(--i) * 45deg)); }
+.lui-tiny[data-v="spinner"] > i { animation: lui-tiny-vervaag .8s linear infinite; animation-delay: calc(var(--i) * .1s - .8s); }
+.lui-tiny[data-v="spark"] > i { animation: lui-tiny-vonk 1s ease-in-out infinite; animation-delay: calc(var(--i) * .125s - 1s); }
+.lui-tiny[data-v="trail"] > i { inset: 0; animation: lui-tiny-draai 1s cubic-bezier(.5, .1, .5, .9) infinite; animation-delay: calc(var(--i) * .07s); }
+.lui-tiny[data-v="trail"] > i::before { content: ""; position: absolute; left: 50%; top: 4%; width: 20%; height: 20%; margin-left: -10%; border-radius: 50%; background: currentColor; opacity: calc(1 - var(--i) * .3); }
+
+/* --- Dots --- */
+.lui-tiny[data-v="wave"] > i, .lui-tiny[data-v="fade"] > i, .lui-tiny[data-v="steps"] > i, .lui-tiny[data-v="scale"] > i, .lui-tiny[data-v="shuffle"] > i {
+  top: 40%; left: calc(6% + var(--i) * 32%); width: 22%; height: 22%; border-radius: 50%; background: currentColor;
+}
+.lui-tiny[data-v="wave"] > i { animation: lui-tiny-golf .9s ease-in-out infinite; animation-delay: calc(var(--i) * .12s); }
+.lui-tiny[data-v="fade"] > i { animation: lui-tiny-vervaag 1s ease-in-out infinite; animation-delay: calc(var(--i) * .2s - 1s); }
+.lui-tiny[data-v="steps"] > i { top: calc(62% - var(--i) * 20%); animation: lui-tiny-pop 1.2s ease-in-out infinite; animation-delay: calc(var(--i) * .2s); }
+.lui-tiny[data-v="scale"] > i { animation: lui-tiny-pop .9s ease-in-out infinite; animation-delay: calc(var(--i) * .15s); }
+.lui-tiny[data-v="shuffle"] > i { animation: lui-tiny-schuif 1.4s var(--ease) infinite; animation-delay: calc(var(--i) * -.47s); }
+.lui-tiny[data-v="merge"] > i, .lui-tiny[data-v="switch"] > i { top: 36%; left: 10%; width: 28%; height: 28%; border-radius: 50%; background: currentColor; }
+.lui-tiny[data-v="merge"] > i { animation: lui-tiny-samen 1.2s var(--ease) infinite; }
+.lui-tiny[data-v="merge"] > i + i { left: 62%; animation-name: lui-tiny-samen2; opacity: .55; }
+.lui-tiny[data-v="switch"] > i { animation: lui-tiny-wissel 1.2s var(--ease) infinite; }
+.lui-tiny[data-v="switch"] > i + i { background: var(--text); animation-delay: -.6s; }
+.lui-tiny[data-v="trio"] > i { inset: 0; animation: lui-tiny-draai 1.4s var(--ease) infinite; }
+.lui-tiny[data-v="trio"] > i::before { content: ""; position: absolute; left: 39%; top: 8%; width: 22%; height: 22%; border-radius: 50%; background: currentColor; transform: rotate(calc(var(--i) * 120deg)); transform-origin: 50% 190%; }
+
+/* --- Pulses --- */
+.lui-tiny[data-v="pulse"] > i, .lui-tiny[data-v="beat"] > i, .lui-tiny[data-v="bloom"] > i, .lui-tiny[data-v="halo"] > i, .lui-tiny[data-v="zoom"] > i { inset: 30%; border-radius: 50%; background: currentColor; }
+.lui-tiny[data-v="pulse"] > i { animation: lui-tiny-pop 1.2s ease-in-out infinite; }
+.lui-tiny[data-v="beat"] > i { animation: lui-tiny-hart 1.1s ease-in-out infinite; }
+.lui-tiny[data-v="zoom"] > i { inset: 14%; animation: lui-tiny-zoom 1.2s var(--ease-out) infinite; }
+.lui-tiny[data-v="bloom"] > i:first-child, .lui-tiny[data-v="halo"] > i:first-child { inset: 6%; opacity: .25; animation: lui-tiny-zoom 1.4s var(--ease-out) infinite; }
+.lui-tiny[data-v="halo"] > i:first-child { background: transparent; border: 2px solid currentColor; opacity: 1; }
+.lui-tiny[data-v="hollow"] > i { inset: 18%; border-radius: 50%; border: 2px solid currentColor; animation: lui-tiny-hol 1.2s ease-in-out infinite; }
+.lui-tiny[data-v="ripple"] > i, .lui-tiny[data-v="echo"] > i { inset: 6%; border-radius: 50%; border: 2px solid currentColor; animation: lui-tiny-zoom 1.8s var(--ease-out) infinite; animation-delay: calc(var(--i) * -.6s); }
+.lui-tiny[data-v="echo"] > i { animation-name: lui-tiny-echo; animation-delay: calc(var(--i) * -.9s); }
+
+/* --- Bounce --- */
+.lui-tiny[data-v="bounce"] > i:first-child, .lui-tiny[data-v="drop"] > i:first-child, .lui-tiny[data-v="squash"] > i:first-child, .lui-tiny[data-v="float"] > i:first-child {
+  left: 30%; right: 30%; bottom: 6%; height: 6%; border-radius: 50%; background: currentColor; opacity: .2; animation: lui-tiny-schaduw .7s ease-in-out infinite alternate;
+}
+.lui-tiny[data-v="bounce"] > i + i, .lui-tiny[data-v="drop"] > i + i, .lui-tiny[data-v="squash"] > i + i, .lui-tiny[data-v="float"] > i + i, .lui-tiny[data-v="hop"] > i, .lui-tiny[data-v="twin"] > i, .lui-tiny[data-v="flip"] > i, .lui-tiny[data-v="roll"] > i {
+  left: 36%; top: 56%; width: 28%; height: 28%; border-radius: 50%; background: currentColor; transform-origin: 50% 100%;
+}
+.lui-tiny[data-v="bounce"] > i + i { animation: lui-tiny-stuiter .7s cubic-bezier(.5, 0, .5, 1) infinite alternate; }
+.lui-tiny[data-v="drop"] > i + i { animation: lui-tiny-val 1s cubic-bezier(.55, 0, 1, .45) infinite; }
+.lui-tiny[data-v="squash"] > i + i { animation: lui-tiny-plet .7s ease-in-out infinite alternate; }
+.lui-tiny[data-v="float"] > i + i { top: 40%; animation: lui-tiny-zweef 1.6s ease-in-out infinite alternate; }
+.lui-tiny[data-v="float"] > i:first-child { animation-duration: 1.6s; }
+.lui-tiny[data-v="hop"] > i { animation: lui-tiny-hop 1.2s ease-in-out infinite; }
+.lui-tiny[data-v="twin"] > i { left: 14%; animation: lui-tiny-stuiter .6s cubic-bezier(.5, 0, .5, 1) infinite alternate; }
+.lui-tiny[data-v="twin"] > i + i { left: 58%; animation-delay: -.6s; }
+.lui-tiny[data-v="flip"] > i { top: 30%; left: 30%; width: 40%; height: 40%; border-radius: 22%; animation: lui-tiny-omdraai 1.2s var(--ease) infinite; }
+.lui-tiny[data-v="roll"] > i { top: 34%; left: 6%; width: 32%; height: 32%; background: linear-gradient(90deg, currentColor 50%, color-mix(in oklab, currentColor 35%, transparent) 50%); animation: lui-tiny-rol 1.6s ease-in-out infinite alternate; }
+
+/* --- Signals --- */
+.lui-tiny[data-v="wifi"] > i { left: 50%; bottom: 12%; border-radius: 50%; border: 2.5px solid transparent; border-top-color: currentColor; transform: translateX(-50%); animation: lui-tiny-vervaag 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .25s - 1.6s); }
+.lui-tiny[data-v="wifi"] > i:nth-child(1) { width: 14%; height: 14%; border: 0; background: currentColor; bottom: 14%; }
+.lui-tiny[data-v="wifi"] > i:nth-child(2) { width: 40%; height: 40%; bottom: -6%; }
+.lui-tiny[data-v="wifi"] > i:nth-child(3) { width: 68%; height: 68%; bottom: -20%; }
+.lui-tiny[data-v="wifi"] > i:nth-child(4) { width: 96%; height: 96%; bottom: -34%; }
+.lui-tiny[data-v="battery"] > i:first-child { left: 6%; right: 14%; top: 28%; bottom: 28%; border: 2px solid currentColor; border-radius: 3px; }
+.lui-tiny[data-v="battery"] > i:first-child::after { content: ""; position: absolute; right: -5px; top: 30%; bottom: 30%; width: 2px; border-radius: 0 1px 1px 0; background: currentColor; }
+.lui-tiny[data-v="battery"] > i + i { left: calc(6% + 4px); top: calc(28% + 4px); bottom: calc(28% + 4px); width: calc(80% - 8px); border-radius: 1px; background: currentColor; transform-origin: left; animation: lui-tiny-laad 1.8s steps(4, end) infinite; }
+.lui-tiny[data-v="signal"] > i { bottom: 12%; left: calc(10% + var(--i) * 21%); width: 14%; height: calc(20% + var(--i) * 20%); border-radius: 2px; background: currentColor; animation: lui-tiny-vervaag 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * .2s - 1.4s); }
+.lui-tiny[data-v="radar"] > i:first-child { inset: 6%; border-radius: 50%; border: 2px solid color-mix(in oklab, currentColor 35%, transparent); }
+.lui-tiny[data-v="radar"] > i + i { left: 50%; top: 10%; width: 2px; height: 40%; margin-left: -1px; border-radius: 2px; background: currentColor; transform-origin: 50% 100%; animation: lui-tiny-draai 1.6s linear infinite; }
+.lui-tiny[data-v="radar"] > i + i::after { content: ""; position: absolute; left: -2px; bottom: -3px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.lui-tiny[data-v="broadcast"] > i:first-child { inset: 40%; border-radius: 50%; background: currentColor; }
+.lui-tiny[data-v="broadcast"] > i + i { inset: calc(32% - var(--i) * 12%); border-radius: 50%; border: 2px solid transparent; border-left-color: currentColor; border-right-color: currentColor; animation: lui-tiny-vervaag 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * .25s - 1.4s); }
+
+@keyframes lui-tiny-draai { to { transform: rotate(360deg); } }
+@keyframes lui-tiny-vervaag { 0%, 100% { opacity: .18; } 40% { opacity: 1; } }
+@keyframes lui-tiny-vonk { 0%, 100% { opacity: .2; scale: 1 .5; } 40% { opacity: 1; scale: 1 1; } }
+@keyframes lui-tiny-golf { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-70%); } }
+@keyframes lui-tiny-pop { 0%, 100% { transform: scale(.55); opacity: .5; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes lui-tiny-schuif { 0%, 100% { translate: 0 0; } 33% { translate: 145% 0; } 66% { translate: -145% 0; } }
+@keyframes lui-tiny-samen { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(92%); } }
+@keyframes lui-tiny-samen2 { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-92%); } }
+@keyframes lui-tiny-wissel { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(185%); } }
+@keyframes lui-tiny-hart { 0%, 50%, 100% { transform: scale(.8); } 15% { transform: scale(1.15); } 30% { transform: scale(.9); } 40% { transform: scale(1.05); } }
+@keyframes lui-tiny-zoom { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes lui-tiny-echo { 0% { transform: scale(.5); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
+@keyframes lui-tiny-hol { 0%, 100% { transform: scale(.7); border-width: 5px; } 50% { transform: scale(1); border-width: 1.5px; } }
+@keyframes lui-tiny-stuiter { from { transform: translateY(0) scale(1.1, .9); } 25% { transform: translateY(-20%) scale(1); } to { transform: translateY(-150%); } }
+@keyframes lui-tiny-schaduw { from { transform: scaleX(1); opacity: .25; } to { transform: scaleX(.5); opacity: .08; } }
+@keyframes lui-tiny-val { 0% { transform: translateY(-190%); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(0) scale(1); } 90% { transform: translateY(0) scale(1.3, .7); } 100% { transform: translateY(0) scale(1); } }
+@keyframes lui-tiny-plet { from { transform: translateY(0) scale(1.35, .65); } to { transform: translateY(-120%) scale(.85, 1.15); } }
+@keyframes lui-tiny-zweef { from { transform: translateY(20%); } to { transform: translateY(-40%); } }
+@keyframes lui-tiny-hop { 0%, 100% { transform: translate(-80%, 0); } 25% { transform: translate(0, -110%); } 50% { transform: translate(80%, 0); } 75% { transform: translate(0, -110%); } }
+@keyframes lui-tiny-omdraai { 0% { transform: perspective(60px) rotateY(0); } 50% { transform: perspective(60px) rotateY(180deg); } 100% { transform: perspective(60px) rotateY(180deg) rotateX(180deg); } }
+@keyframes lui-tiny-rol { from { transform: translateX(0) rotate(0); } to { transform: translateX(170%) rotate(360deg); } }
+@keyframes lui-tiny-laad { from { transform: scaleX(.25); } to { transform: scaleX(1.25); } }
+@media (prefers-reduced-motion: reduce) { .lui-tiny > i, .lui-tiny > i::before { animation-duration: 3s !important; } }

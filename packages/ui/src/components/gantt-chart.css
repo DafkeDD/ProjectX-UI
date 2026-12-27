@@ -1,0 +1,42 @@
+/* ============================ GanttChart ============================ */
+.lui-gantt { position: relative; width: 100%; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+.lui-gantt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+.lui-gantt-scroll { overflow-x: auto; }
+.lui-gantt-head, .lui-gantt-row { display: flex; min-width: max-content; }
+.lui-gantt-head { border-bottom: 1px solid var(--border); }
+.lui-gantt-labelcol {
+  position: sticky; left: 0; z-index: 2; display: grid; align-content: center; width: 150px; flex: none; padding: 0 12px; background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+.lui-gantt-labelcol strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lui-gantt-labelcol small { font-size: 11px; color: var(--text-3); }
+.lui-gantt-days { display: flex; }
+.lui-gantt-day {
+  display: grid; justify-items: center; width: var(--lui-gantt-d); padding: 6px 0; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.lui-gantt-day small { font-size: 10px; font-weight: 500; color: var(--text-3); text-transform: uppercase; }
+.lui-gantt-day[data-weekend] { color: var(--text-3); }
+.lui-gantt-day[data-today] { color: var(--accent); }
+.lui-gantt-rows { margin: 0; padding: 0; list-style: none; }
+.lui-gantt-row { min-height: 44px; border-bottom: 1px solid var(--border); }
+.lui-gantt-row:last-child { border-bottom: 0; }
+.lui-gantt-lane { position: relative; width: calc(var(--n) * var(--lui-gantt-d)); flex: none; }
+.lui-gantt-we { position: absolute; top: 0; bottom: 0; width: var(--lui-gantt-d); background: var(--surface-2); }
+.lui-gantt-now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); z-index: 1; }
+.lui-gantt-bar {
+  --lui-gb: var(--accent); position: absolute; top: 8px; bottom: 8px; display: flex; align-items: center; overflow: hidden; padding: 0 8px; border: 0;
+  border-radius: var(--r-sm); background: color-mix(in oklab, var(--lui-gb) 22%, var(--surface)); color: var(--text); font: inherit; font-size: 12px;
+  font-weight: 600; cursor: grab; touch-action: none; z-index: 1;
+  transition: left var(--dur) var(--ease-out), width var(--dur) var(--ease-out), box-shadow var(--dur);
+}
+.lui-gantt-bar[data-tone="green"] { --lui-gb: var(--green); }
+.lui-gantt-bar[data-tone="amber"] { --lui-gb: var(--amber); }
+.lui-gantt-bar[data-tone="red"] { --lui-gb: var(--red); }
+.lui-gantt-bar[data-tone="blue"] { --lui-gb: var(--blue); }
+.lui-gantt-bar[data-tone="violet"] { --lui-gb: var(--violet); }
+.lui-gantt-bar:disabled { cursor: default; }
+.lui-gantt-bar:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-gantt-bar[data-dragging] { cursor: grabbing; box-shadow: var(--sh-md); transition: width var(--dur); }
+.lui-gantt-progress { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p) * 100%); background: color-mix(in oklab, var(--lui-gb) 50%, var(--surface)); }
+.lui-gantt-text { position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) { .lui-gantt-bar { transition: none; } }

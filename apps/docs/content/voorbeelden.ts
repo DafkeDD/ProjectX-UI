@@ -2,7 +2,7 @@
 export interface Voorbeeld {
   key: string;
   /** Vertaalsleutel onder "examples". */
-  id: "agents" | "studio" | "knoppen" | "reizen" | "micro" | "team" | "assistent" | "taakbord" | "inbox";
+  id: "agents" | "studio" | "knoppen" | "reizen" | "micro" | "team" | "assistent" | "taakbord" | "inbox" | "beweging" | "verlof" | "afrekenen" | "deals" | "projecten" | "bezorging";
   /** Gebruikte componenten (slugs), voor de links onder het voorbeeld. */
   components: string[];
 }
@@ -55,6 +55,36 @@ export const VOORBEELDEN: Voorbeeld[] = [
   {
     key: "voorbeeld-inbox",
     id: "inbox",
-    components: ["send-button", "swipe-actions", "star-button", "pin-list", "switch", "select", "time-field", "download-button", "avatar-stack", "hold-to-delete"],
+    components: ["send-button", "swipe-actions", "star-button", "pin-list", "switch", "segmented", "time-field", "download-button", "avatar-stack", "hold-to-delete"],
+  },
+  {
+    key: "voorbeeld-beweging",
+    id: "beweging",
+    components: ["equalizer", "card-flip", "float-field", "play-pause", "view-toggle", "tiny-loader", "switch", "star-button", "progress", "download-button", "send-button", "menu-toggle", "slide-to-confirm", "theme-switch"],
+  },
+  {
+    key: "voorbeeld-verlof",
+    id: "verlof",
+    components: ["leave-planner", "confetti", "avatar", "badge"],
+  },
+  {
+    key: "voorbeeld-afrekenen",
+    id: "afrekenen",
+    components: ["pay-card", "field", "input", "button"],
+  },
+  {
+    key: "voorbeeld-deals",
+    id: "deals",
+    components: ["funnel-chart", "gauge", "kanban", "badge", "avatar"],
+  },
+  {
+    key: "voorbeeld-projecten",
+    id: "projecten",
+    components: ["gantt-chart", "workload-grid", "segmented", "checkbox", "badge"],
+  },
+  {
+    key: "voorbeeld-bezorging",
+    id: "bezorging",
+    components: ["float-field", "password-gate", "segmented", "checkbox", "radio-group", "step-tracker", "tiny-loader", "badge"],
   },
 ];

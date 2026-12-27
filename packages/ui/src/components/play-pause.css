@@ -1,0 +1,26 @@
+/* ============================ PlayPause ============================ */
+.lui-playpause {
+  --lui-pp: 48px; display: inline-grid; place-items: center; width: var(--lui-pp); height: var(--lui-pp); border-radius: var(--r-full);
+  border: 0; padding: 0; background: var(--accent); color: var(--accent-fg); cursor: pointer;
+  transition: background var(--dur), transform var(--dur-fast) var(--ease-out);
+}
+.lui-playpause[data-size="sm"] { --lui-pp: 34px; }
+.lui-playpause[data-size="lg"] { --lui-pp: 64px; }
+.lui-playpause:hover { background: var(--accent-hover); }
+.lui-playpause:active { transform: scale(.94); }
+.lui-playpause:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-playpause[data-variant="soft"] { background: var(--accent-tint); color: var(--accent); }
+.lui-playpause[data-variant="soft"]:hover { background: var(--accent-tint-2); }
+.lui-playpause[data-variant="ghost"] { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.lui-playpause[data-variant="ghost"]:hover { background: var(--surface-2); }
+.lui-playpause-icon { position: relative; width: 38%; height: 38%; transform: translateX(8%); transition: transform var(--dur) var(--ease-out); }
+.lui-playpause-icon > i {
+  position: absolute; top: 0; bottom: 0; width: 51%; background: currentColor;
+  transition: clip-path var(--dur) var(--ease-out);
+}
+.lui-playpause-icon > i:first-child { left: 0; clip-path: polygon(0 0, 100% 25%, 100% 75%, 0 100%); }
+.lui-playpause-icon > i:last-child { right: 0; clip-path: polygon(0 25%, 100% 50%, 100% 50%, 0 75%); }
+.lui-playpause[data-playing] .lui-playpause-icon { transform: none; }
+.lui-playpause[data-playing] .lui-playpause-icon > i:first-child { clip-path: polygon(8% 0, 70% 0, 70% 100%, 8% 100%); }
+.lui-playpause[data-playing] .lui-playpause-icon > i:last-child { clip-path: polygon(30% 0, 92% 0, 92% 100%, 30% 100%); }
+@media (prefers-reduced-motion: reduce) { .lui-playpause-icon, .lui-playpause-icon > i { transition: none; } }

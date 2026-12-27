@@ -2901,7 +2901,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Stapel kaarten: sleep de bovenste weg en hij schuift achteraan, met een echte veer.",
     category: "Motion",
     files: ["swipe-deck.tsx", "swipe-deck.css"],
-    isNew: true,
     demos: [
       { key: "swipedeck-basic", title: "Catalogus", description: "Sleep de bovenste kaart opzij of gebruik de pijltjes.", align: "center" },
       { key: "swipedeck-spring", title: "Veer instellen", description: "Stiffness en damping bepalen hoe de kaart terugveert als je te vroeg loslaat.", align: "center" },
@@ -2918,7 +2917,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Kaarten in een waaier; de actieve kaart staat groot vooraan.",
     category: "Data",
     files: ["fan-carousel.tsx", "fan-carousel.css"],
-    isNew: true,
     demos: [
       { key: "fancarousel-basic", title: "Team als waaier", description: "Klik een kaart opzij, veeg, of gebruik de bolletjes en pijltjes.", align: "center" },
     ],
@@ -2934,7 +2932,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Ster met teller: een klik vult de ster, laat een vonkje springen en rolt de teller op.",
     category: "Formulieren",
     files: ["star-button.tsx", "star-button.css"],
-    isNew: true,
     demos: [
       { key: "starbutton-basic", title: "Ster met teller", description: "Met en zonder teller, in twee maten.", align: "center" },
     ],
@@ -2950,7 +2947,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Lijst waarin een vastgepinde rij soepel naar boven schuift.",
     category: "Data",
     files: ["pin-list.tsx", "pin-list.css"],
-    isNew: true,
     demos: [
       { key: "pinlist-basic", title: "Vastpinnen", description: "Pin een gesprek en het schuift naar boven; losmaken zet het terug.", align: "center" },
     ],
@@ -2966,8 +2962,7 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Overlappende avatars met +n die uitwaaieren tot een rij met namen.",
     category: "Basis",
     files: ["avatar-stack.tsx", "avatar-stack.css"],
-    isNew: true,
-    dependsOn: ["avatar"],
+        dependsOn: ["avatar"],
     demos: [
       { key: "avatarstack-basic", title: "Ontvangers tonen", description: "Klik de stapel om alle ontvangers met naam te zien.", align: "center" },
     ],
@@ -2975,6 +2970,280 @@ export const COMPONENTS: ComponentEntry[] = [
     notes: [
       "Eén knop met aria-expanded; zonder klik zie je max avatars en een +n.",
       "Voor een vaste rij zonder uitklappen: AvatarGroup.",
+    ],
+  },
+  {
+    slug: "equalizer",
+    name: "Equalizer",
+    description: "Dansende balkjes die tonen dat er geluid speelt; uit zakken ze rustig weg.",
+    category: "Feedback",
+    files: ["equalizer.tsx", "equalizer.css"],
+    isNew: true,
+    demos: [
+      { key: "equalizer-basic", title: "Muziek speelt", description: "Drie maten en een knop om te pauzeren.", align: "center" },
+    ],
+    props: ["EqualizerProps"],
+    notes: [
+      "role=\"img\" met een label dat meewisselt (\"Geluid speelt\" / \"Gepauzeerd\").",
+      "bars kiest 3 tot 9 balkjes; de kleur volgt currentColor (standaard het accent).",
+    ],
+  },
+  {
+    slug: "card-flip",
+    name: "CardFlip",
+    description: "Kaart met voor- en achterkant die in 3D omdraait bij klik of hover.",
+    category: "Motion",
+    files: ["card-flip.tsx", "card-flip.css"],
+    isNew: true,
+    demos: [
+      { key: "cardflip-basic", title: "Omdraaien", description: "Klik de kaart; de tweede draait bij hover en de derde om de x-as.", align: "center" },
+    ],
+    props: ["CardFlipProps"],
+    notes: [
+      "trigger=\"click\" maakt er een knop van met aria-pressed; Enter en spatie draaien ook.",
+      "De kant die je niet ziet, krijgt aria-hidden.",
+    ],
+  },
+  {
+    slug: "float-field",
+    name: "FloatField",
+    description: "Tekstveld met een label dat naar boven zweeft zodra je typt of klikt.",
+    category: "Formulieren",
+    files: ["float-field.tsx", "float-field.css"],
+    isNew: true,
+    demos: [
+      { key: "floatfield-basic", title: "Zwevend label", description: "Met uitleg, met een fout en uitgeschakeld.", align: "center" },
+    ],
+    props: ["FloatFieldProps"],
+    notes: [
+      "Werkt met CSS alleen (:placeholder-shown), dus ook gecontroleerd en ongecontroleerd.",
+      "hint en error worden aan het veld gekoppeld met aria-describedby.",
+    ],
+  },
+  {
+    slug: "play-pause",
+    name: "PlayPause",
+    description: "Afspeelknop waarvan het driehoekje vloeiend in pauzestreepjes verandert.",
+    category: "Formulieren",
+    files: ["play-pause.tsx", "play-pause.css"],
+    isNew: true,
+    demos: [
+      { key: "playpause-basic", title: "Afspelen en pauzeren", description: "Drie stijlen en drie maten.", align: "center" },
+    ],
+    props: ["PlayPauseProps"],
+    notes: [
+      "Het label wisselt tussen \"Afspelen\" en \"Pauzeren\"; pas aan met labels.",
+      "Combineer met Equalizer om te tonen dat er iets speelt.",
+    ],
+  },
+  {
+    slug: "view-toggle",
+    name: "ViewToggle",
+    description: "Eén knop die wisselt tussen raster en lijst; de blokjes schuiven ineen tot streepjes.",
+    category: "Formulieren",
+    files: ["view-toggle.tsx", "view-toggle.css"],
+    isNew: true,
+    demos: [
+      { key: "viewtoggle-basic", title: "Raster of lijst", description: "De knop wisselt de weergave van de kaartjes ernaast.", align: "center" },
+    ],
+    props: ["ViewToggleProps"],
+    notes: [
+      "value is \"grid\" of \"list\"; het label zegt naar welke weergave de knop gaat.",
+      "Wil je beide keuzes tegelijk zien? Gebruik Segmented.",
+    ],
+  },
+  {
+    slug: "tiny-loader",
+    name: "TinyLoader",
+    description: "37 kleine laad- en signaalanimaties: spinners, puntjes, pulsen, stuiterballen en signalen.",
+    category: "Feedback",
+    files: ["tiny-loader.tsx", "tiny-loader.css"],
+    isNew: true,
+    demos: [
+      { key: "tinyloader-basic", title: "Alle varianten", description: "Per groep, zoals in de \"Tiny details\"-set.", align: "center" },
+    ],
+    props: ["TinyLoaderProps"],
+    notes: [
+      "role=\"status\" met label \"Laden\"; geef een eigen label voor signalen (bv. \"Verbinden\").",
+      "TINY_LOADER_GROUPS en TINY_LOADER_VARIANTS geven alle namen.",
+    ],
+  },
+  {
+    slug: "jelly-slider",
+    name: "JellySlider",
+    description: "Schuifregelaar in een gleuf waarvan de vulling als gelei doorbuigt en naveert.",
+    category: "Formulieren",
+    files: ["jelly-slider.tsx", "jelly-slider.css"],
+    isNew: true,
+    demos: [
+      { key: "jellyslider-basic", title: "Gelei-schuif", description: "Sleep snel heen en weer; de vulling buigt mee en veert terug.", align: "center" },
+    ],
+    props: ["JellySliderProps"],
+    notes: [
+      "Onder de motorkap een gewone range-input: pijltjes, Home/End en schermlezers werken.",
+      "wobble regelt hoe sterk de vulling doorbuigt; met reduced motion buigt hij niet.",
+    ],
+  },
+  {
+    slug: "password-gate",
+    name: "PasswordGate",
+    description: "Wachtwoordveld dat zwakke wachtwoorden er bij het versturen letterlijk uitgooit.",
+    category: "Formulieren",
+    files: ["password-gate.tsx", "password-gate.css"],
+    isNew: true,
+    demos: [
+      { key: "passwordgate-basic", title: "Account maken", description: "Probeer \"welkom123\" en daarna drie woorden.", align: "center" },
+    ],
+    props: ["PasswordGateProps", "PasswordGateTexts"],
+    notes: [
+      "Luistert naar submit van het omringende formulier; een zwak wachtwoord houdt het versturen tegen.",
+      "evaluatePassword(pw, minLength) geeft empty, short, common, weak of strong. Lengte wint van tekens.",
+    ],
+  },
+  {
+    slug: "password-morph",
+    name: "PasswordMorph",
+    description: "Tweestapsaanmelding: de wachtwoordbolletjes vallen uiteen in vakjes voor de code.",
+    category: "Formulieren",
+    files: ["password-morph.tsx", "password-morph.css"],
+    isNew: true,
+    demos: [
+      { key: "passwordmorph-basic", title: "Twee stappen", description: "Elk wachtwoord werkt; de code is 123456.", align: "center" },
+    ],
+    props: ["PasswordMorphProps", "PasswordMorphTexts"],
+    notes: [
+      "onPasswordSubmit en onVerify mogen een Promise geven; false betekent fout.",
+      "De vakjes zijn één verborgen invoerveld met autocomplete=\"one-time-code\", dus plakken en sms-codes werken.",
+    ],
+  },
+  {
+    slug: "upload-buddy",
+    name: "UploadBuddy",
+    description: "Uploadzone met een figuurtje dat het bestand opeet en meerent met de voortgang.",
+    category: "Formulieren",
+    files: ["upload-buddy.tsx", "upload-buddy.css"],
+    isNew: true,
+    demos: [
+      { key: "uploadbuddy-basic", title: "Voer het figuurtje", description: "Sleep een bestand of klik op het figuurtje; zonder onUpload loopt een demo.", align: "center" },
+    ],
+    props: ["UploadBuddyProps", "UploadBuddyTexts"],
+    notes: [
+      "Sleep je een bestand erover, dan opent het zijn mond (state hungry).",
+      "De voortgang is een progressbar met aria-valuenow; Annuleren zet alles terug.",
+    ],
+  },
+  {
+    slug: "leave-planner",
+    name: "LeavePlanner",
+    description: "Verlofplanner: sleep over de kalender en zie hoeveel verlofdagen het kost; weekends en feestdagen tellen niet.",
+    category: "Data",
+    files: ["leave-planner.tsx", "leave-planner.css"],
+    isNew: true,
+    demos: [
+      { key: "leaveplanner-basic", title: "Verlof plannen", description: "Sleep van 24 september tot 3 oktober: 10 dagen weg voor 4 verlofdagen.", align: "center" },
+    ],
+    props: ["LeavePlannerProps", "LeaveHoliday", "LeaveRange", "LeavePlannerTexts"],
+    dependsOn: ["confetti"],
+    notes: [
+      "countLeave(range, holidays, offDays) geeft { away, leave }; gebruik het ook op de server.",
+      "Elke dag is een knop: met het toetsenbord kies je begin en einde met Enter.",
+      "Met onBook verschijnt een knop; na het boeken springt er confetti en kleurt hij groen.",
+    ],
+  },
+  {
+    slug: "render-ring",
+    name: "RenderRing",
+    description: "Kaart voor een lange taak: een ring met percentage, fps en resterende tijd, die eindigt in een vinkje.",
+    category: "Feedback",
+    files: ["render-ring.tsx", "render-ring.css"],
+    isNew: true,
+    demos: [
+      { key: "renderring-basic", title: "Film renderen", description: "Loopt vanzelf; pauzeer en ga verder met de knop rechtsboven.", align: "center" },
+    ],
+    props: ["RenderRingProps", "RenderRingTexts"],
+    notes: [
+      "value en total zijn frames (of eender welke eenheid); het percentage rekent de kaart zelf uit.",
+      "Gepauzeerd kleurt de ring oranje, klaar groen met een knop voor onPlay.",
+    ],
+  },
+  {
+    slug: "pay-card",
+    name: "PayCard",
+    description: "Betaalkaart die live meeschrijft, omdraait bij de CVC en tijdens het betalen een lijn rond de rand trekt.",
+    category: "Formulieren",
+    files: ["pay-card.tsx", "pay-card.css"],
+    isNew: true,
+    demos: [
+      { key: "paycard-basic", title: "Kaart in alle staten", description: "Gewoon, achterkant, bezig, goedgekeurd en geweigerd.", align: "center" },
+    ],
+    props: ["PayCardProps", "PayCardTexts"],
+    notes: [
+      "detectCardBrand en formatCardNumber zijn mee geëxporteerd voor je formulier.",
+      "De kaart is role=\"img\" met een label (merk, laatste 4 cijfers, naam, status); het hele nummer wordt nooit voorgelezen.",
+    ],
+  },
+  {
+    slug: "task-stack",
+    name: "TaskStack",
+    description: "Voortgang van een AI- of deploytaak als stapel kaartjes die openklapt tot een lijst als alles klaar is.",
+    category: "Feedback",
+    files: ["task-stack.tsx", "task-stack.css"],
+    isNew: true,
+    demos: [
+      { key: "taskstack-basic", title: "Storefront deployen", description: "Loopt vanzelf door zes stappen; daarna zie je de duur per stap.", align: "center" },
+    ],
+    props: ["TaskStackProps", "TaskStackStep", "TaskStackTexts"],
+    notes: [
+      "active is de index van de lopende stap; steps.length betekent alles klaar.",
+      "De lopende stap heeft aria-current=\"step\"; zet error voor een mislukte stap.",
+    ],
+  },
+  {
+    slug: "funnel-chart",
+    name: "FunnelChart",
+    description: "Trechter van stappen met per balk de waarde en tussen de balken het doorstroompercentage.",
+    category: "Data",
+    files: ["funnel-chart.tsx", "funnel-chart.css"],
+    isNew: true,
+    demos: [
+      { key: "funnelchart-basic", title: "Verkooptrechter", description: "Klik een stap om hem te selecteren.", align: "center" },
+    ],
+    props: ["FunnelChartProps", "FunnelStage"],
+    notes: [
+      "format zet waarden om, bv. naar euro.",
+      "Met onSelect worden de rijen knoppen met aria-pressed.",
+    ],
+  },
+  {
+    slug: "workload-grid",
+    name: "WorkloadGrid",
+    description: "Raster met per persoon en dag de geplande uren: rustig, vol of overboekt.",
+    category: "Data",
+    files: ["workload-grid.tsx", "workload-grid.css"],
+    isNew: true,
+    demos: [
+      { key: "workloadgrid-basic", title: "Team deze week", description: "Klik een vakje; met de pijltjes loop je door het raster.", align: "center" },
+    ],
+    props: ["WorkloadGridProps", "WorkloadPerson", "WorkloadCell"],
+    notes: [
+      "Kleur hangt af van uren ÷ capaciteit: onder 40 % licht, vanaf 75 % vol, boven 100 % rood.",
+      "Eén vakje zit in de tabvolgorde; pijltjes verplaatsen de focus (roving tabindex).",
+    ],
+  },
+  {
+    slug: "gantt-chart",
+    name: "GanttChart",
+    description: "Planning als balken op een tijdlijn; sleep een taak en de taken erna schuiven mee.",
+    category: "Data",
+    files: ["gantt-chart.tsx", "gantt-chart.css"],
+    isNew: true,
+    demos: [
+      { key: "ganttchart-basic", title: "Projectplanning", description: "Sleep Logo uitwerken naar rechts: Huisstijl en Website volgen.", align: "center" },
+    ],
+    props: ["GanttChartProps", "GanttTask", "GanttChartTexts"],
+    notes: [
+      "after koppelt taken: cascadeGantt schuift afhankelijke taken op tot niets overlapt.",
+      "Toetsenbord: pijltjes verschuiven een dag, Shift + pijltjes verandert de lengte.",
     ],
   },
   {

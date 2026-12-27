@@ -2107,6 +2107,63 @@
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": []
   },
+  "CardFlipProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "front",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "back",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "flipped",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultFlipped",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onFlippedChange",
+        "required": false,
+        "type": "(flipped: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "trigger",
+        "required": false,
+        "type": "\"click\" | \"hover\" | \"manual\"",
+        "description": "\"click\": klik of Enter draait; \"hover\": muis erover (en focus) draait; \"manual\": alleen via flipped.",
+        "default": "\"click\""
+      },
+      {
+        "name": "axis",
+        "required": false,
+        "type": "\"y\" | \"x\"",
+        "description": "Draairichting.",
+        "default": "\"y\""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers, bv. \"Kaart omdraaien\".",
+        "default": "\"Kaart omdraaien\""
+      }
+    ]
+  },
   "CardProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -6143,6 +6200,38 @@
       }
     ]
   },
+  "EqualizerProps": {
+    "extends": "React.HTMLAttributes<HTMLSpanElement>",
+    "props": [
+      {
+        "name": "playing",
+        "required": false,
+        "type": "boolean",
+        "description": "Speelt de muziek? Uit laat de balkjes zakken tot een lage rust-stand.",
+        "default": "true"
+      },
+      {
+        "name": "bars",
+        "required": false,
+        "type": "number",
+        "description": "Aantal balkjes (3 tot 9).",
+        "default": "5"
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers."
+      }
+    ]
+  },
   "EvasiveButtonProps": {
     "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
     "props": [
@@ -6815,6 +6904,29 @@
       }
     ]
   },
+  "FloatFieldProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"size\" | \"placeholder\">",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Het label staat in het veld en zweeft naar boven zodra je typt of het veld focus krijgt."
+      },
+      {
+        "name": "hint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine uitleg onder het veld."
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Foutmelding; kleurt het veld rood en zet aria-invalid."
+      }
+    ]
+  },
   "FloatingTabBarProps": {
     "extends": "Omit<React.HTMLAttributes<HTMLElement>, \"onChange\" | \"defaultValue\">",
     "props": [
@@ -7242,6 +7354,86 @@
       }
     ]
   },
+  "FunnelStage": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Trechter\""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "meta",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Extra tekst rechts, bv. \"12 deals\"."
+      }
+    ]
+  },
+  "FunnelChartProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">",
+    "props": [
+      {
+        "name": "stages",
+        "required": true,
+        "type": "FunnelStage[]",
+        "description": ""
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "(value: number) => string",
+        "description": "Zet een getal om naar tekst, bv. als bedrag."
+      },
+      {
+        "name": "showConversion",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon het omzettingspercentage tussen twee stappen.",
+        "default": "true"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"green\" | \"blue\" | \"violet\" | \"amber\"",
+        "description": "",
+        "default": "\"accent\""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "(stage: FunnelStage, index: number) => void",
+        "description": "Klik op een stap."
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Trechter\""
+      }
+    ]
+  },
   "FxButtonProps": {
     "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
     "props": [
@@ -7282,6 +7474,145 @@
         "required": false,
         "type": "boolean",
         "description": "Rendert het kind in plaats van een <button>, bv. een link."
+      }
+    ]
+  },
+  "GanttTask": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "start",
+        "required": true,
+        "type": "number",
+        "description": "Startdag, geteld vanaf startDate (0 = eerste dag)."
+      },
+      {
+        "name": "length",
+        "required": true,
+        "type": "number",
+        "description": "Aantal dagen."
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"green\" | \"amber\" | \"red\" | \"blue\" | \"violet\"",
+        "description": ""
+      },
+      {
+        "name": "after",
+        "required": false,
+        "type": "string",
+        "description": "Moet na deze taak komen: schuift mee als die opschuift."
+      },
+      {
+        "name": "progress",
+        "required": false,
+        "type": "number",
+        "description": "Voortgang 0…1."
+      },
+      {
+        "name": "group",
+        "required": false,
+        "type": "string",
+        "description": "Groep of project, links getoond."
+      }
+    ]
+  },
+  "GanttChartTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "move",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "moved",
+        "required": true,
+        "type": "(label: string, from: string, to: string) => string",
+        "description": ""
+      }
+    ]
+  },
+  "GanttChartProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "tasks",
+        "required": false,
+        "type": "GanttTask[]",
+        "description": ""
+      },
+      {
+        "name": "defaultTasks",
+        "required": false,
+        "type": "GanttTask[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "onTasksChange",
+        "required": false,
+        "type": "(tasks: GanttTask[]) => void",
+        "description": ""
+      },
+      {
+        "name": "startDate",
+        "required": true,
+        "type": "Date",
+        "description": ""
+      },
+      {
+        "name": "days",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "today",
+        "required": false,
+        "type": "number",
+        "description": "Dag-index van vandaag; laat weg om geen lijn te tonen."
+      },
+      {
+        "name": "readOnly",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "dayWidth",
+        "required": false,
+        "type": "number",
+        "description": "Breedte van één dag in pixels.",
+        "default": "36"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<GanttChartTexts>",
+        "description": ""
       }
     ]
   },
@@ -7946,6 +8277,84 @@
       }
     ]
   },
+  "JellySliderProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "48"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: number) => void",
+        "description": ""
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "0"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "100"
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "1"
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Waarde\""
+      },
+      {
+        "name": "showValue",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon de waarde rechts in de gleuf.",
+        "default": "true"
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "(value: number) => string",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "wobble",
+        "required": false,
+        "type": "number",
+        "description": "Hoe sterk de vulling doorbuigt bij snel slepen (0 = niet).",
+        "default": "1"
+      }
+    ]
+  },
   "KanbanCard": {
     "extends": "",
     "props": [
@@ -8291,6 +8700,204 @@
         "required": false,
         "type": "boolean",
         "description": "Horizontale ruimte in plaats van verticale."
+      }
+    ]
+  },
+  "LeaveHoliday": {
+    "extends": "",
+    "props": [
+      {
+        "name": "date",
+        "required": true,
+        "type": "string",
+        "description": "Datum als \"JJJJ-MM-DD\"."
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "LeaveRange": {
+    "extends": "",
+    "props": [
+      {
+        "name": "start",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "end",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "LeavePlannerTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "leaveDays",
+        "required": true,
+        "type": "(n: number) => string",
+        "description": ""
+      },
+      {
+        "name": "daysAway",
+        "required": true,
+        "type": "(n: number) => string",
+        "description": ""
+      },
+      {
+        "name": "summary",
+        "required": true,
+        "type": "(away: number, from: string, to: string, leave: number) => string",
+        "description": ""
+      },
+      {
+        "name": "empty",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "balance",
+        "required": true,
+        "type": "(left: number) => string",
+        "description": ""
+      },
+      {
+        "name": "over",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "book",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "booked",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "prev",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "next",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "clear",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "LeavePlannerProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "month",
+        "required": false,
+        "type": "Date",
+        "description": ""
+      },
+      {
+        "name": "defaultMonth",
+        "required": false,
+        "type": "Date",
+        "description": ""
+      },
+      {
+        "name": "onMonthChange",
+        "required": false,
+        "type": "(month: Date) => void",
+        "description": ""
+      },
+      {
+        "name": "range",
+        "required": false,
+        "type": "LeaveRange | null",
+        "description": ""
+      },
+      {
+        "name": "defaultRange",
+        "required": false,
+        "type": "LeaveRange | null",
+        "description": ""
+      },
+      {
+        "name": "onRangeChange",
+        "required": false,
+        "type": "(range: LeaveRange | null) => void",
+        "description": ""
+      },
+      {
+        "name": "holidays",
+        "required": false,
+        "type": "LeaveHoliday[]",
+        "description": "Feest- en sluitingsdagen: tellen niet als verlofdag.",
+        "default": "[]"
+      },
+      {
+        "name": "offDays",
+        "required": false,
+        "type": "number[]",
+        "description": "Weekdagen die niet tellen (0 = zondag). Standaard za en zo."
+      },
+      {
+        "name": "balance",
+        "required": false,
+        "type": "number",
+        "description": "Verlofdagen die je nog hebt."
+      },
+      {
+        "name": "onBook",
+        "required": false,
+        "type": "(range: LeaveRange, leaveDays: number) => void | Promise<void>",
+        "description": "Boeken; mag een Promise geven. Laat weg om geen knop te tonen."
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "weekStartsOn",
+        "required": false,
+        "type": "0 | 1",
+        "description": "",
+        "default": "1"
+      },
+      {
+        "name": "months",
+        "required": false,
+        "type": "1 | 2",
+        "description": "Aantal maanden naast elkaar (1 of 2); handig voor verlof over een maandgrens.",
+        "default": "1"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<LeavePlannerTexts>",
+        "description": ""
       }
     ]
   },
@@ -9845,6 +10452,203 @@
       }
     ]
   },
+  "PasswordGateTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "show",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hide",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "empty",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "short",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "common",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "weak",
+        "required": true,
+        "type": "(wordsLeft: number) => string",
+        "description": ""
+      },
+      {
+        "name": "strong",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "thrown",
+        "required": true,
+        "type": "(reason: string) => string",
+        "description": ""
+      }
+    ]
+  },
+  "PasswordGateProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "minLength",
+        "required": false,
+        "type": "number",
+        "description": "Vanaf hoeveel tekens het wachtwoord sterk is.",
+        "default": "15"
+      },
+      {
+        "name": "onReject",
+        "required": false,
+        "type": "(verdict: PasswordVerdict, password: string) => void",
+        "description": "Wordt opgeroepen als een zwak wachtwoord eruit gegooid wordt (bij het versturen van het formulier)."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PasswordGateTexts>",
+        "description": ""
+      }
+    ]
+  },
+  "PasswordMorphTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "password",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "submit",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "code",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "codeHint",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "wrongPassword",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "wrongCode",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "verifying",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "verified",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "back",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "PasswordMorphProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLFormElement>, \"onSubmit\">",
+    "props": [
+      {
+        "name": "length",
+        "required": false,
+        "type": "number",
+        "description": "Aantal cijfers van de code.",
+        "default": "6"
+      },
+      {
+        "name": "onPasswordSubmit",
+        "required": false,
+        "type": "(password: string) => Uitkomst",
+        "description": "Controleert het wachtwoord. false = fout. Laat weg: elk niet-leeg wachtwoord is goed."
+      },
+      {
+        "name": "onVerify",
+        "required": false,
+        "type": "(code: string) => Uitkomst",
+        "description": "Controleert de code. false = fout. Laat weg: elke volledige code is goed."
+      },
+      {
+        "name": "onStepChange",
+        "required": false,
+        "type": "(step: PasswordMorphStep) => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PasswordMorphTexts>",
+        "description": ""
+      }
+    ]
+  },
   "PasswordRule": {
     "extends": "",
     "props": [
@@ -10006,6 +10810,110 @@
         "name": "aria-label",
         "required": false,
         "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "PayCardTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "expiry",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "cvc",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "processing",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "approved",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "declined",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "PayCardProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "number",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "expiry",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "cvc",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "flipped",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon de achterkant (bv. als het CVC-veld focus heeft).",
+        "default": "false"
+      },
+      {
+        "name": "status",
+        "required": false,
+        "type": "PayCardStatus",
+        "description": "",
+        "default": "\"idle\""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"dark\" | \"red\" | \"blue\" | \"green\"",
+        "description": "",
+        "default": "\"accent\""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PayCardTexts>",
         "description": ""
       }
     ]
@@ -10583,6 +11491,50 @@
         "required": false,
         "type": "Partial<PlanCheckoutTexts>",
         "description": ""
+      }
+    ]
+  },
+  "PlayPauseProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "playing",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultPlaying",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onPlayingChange",
+        "required": false,
+        "type": "(playing: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"solid\" | \"soft\" | \"ghost\"",
+        "description": "",
+        "default": "\"solid\""
+      },
+      {
+        "name": "labels",
+        "required": false,
+        "type": "[string, string]",
+        "description": "Labels voor schermlezers: [afspelen, pauzeren]."
       }
     ]
   },
@@ -11766,6 +12718,157 @@
         "type": "string",
         "description": "Eigen tekst voor \"nu\".",
         "default": "\"net nu\""
+      }
+    ]
+  },
+  "RenderRingTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "preparing",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "rendering",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "paused",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "frames",
+        "required": true,
+        "type": "(done: string, total: string) => string",
+        "description": ""
+      },
+      {
+        "name": "fps",
+        "required": true,
+        "type": "(n: string) => string",
+        "description": ""
+      },
+      {
+        "name": "left",
+        "required": true,
+        "type": "(s: number | null) => string",
+        "description": ""
+      },
+      {
+        "name": "pause",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "resume",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ready",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "exported",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "play",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "RenderRingProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "description": "Aantal klare frames."
+      },
+      {
+        "name": "total",
+        "required": true,
+        "type": "number",
+        "description": "Totaal aantal frames."
+      },
+      {
+        "name": "stage",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Korte stap onder het percentage, bv. \"Scène 04 · Ray tracing\"."
+      },
+      {
+        "name": "fps",
+        "required": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "secondsLeft",
+        "required": false,
+        "type": "number | null",
+        "description": "Seconden te gaan; null = onbekend."
+      },
+      {
+        "name": "paused",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onPausedChange",
+        "required": false,
+        "type": "(paused: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "doneInfo",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Extra info als het klaar is, bv. \"4K HDR · 1:00\"."
+      },
+      {
+        "name": "onPlay",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<RenderRingTexts>",
+        "description": ""
       }
     ]
   },
@@ -15820,6 +16923,118 @@
       }
     ]
   },
+  "TaskStackStep": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "description": ""
+      },
+      {
+        "name": "duration",
+        "required": false,
+        "type": "number",
+        "description": "Duur in seconden, getoond als de stap klaar is."
+      }
+    ]
+  },
+  "TaskStackTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "done",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "failed",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "seconds",
+        "required": true,
+        "type": "(s: number) => string",
+        "description": ""
+      },
+      {
+        "name": "expand",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "collapse",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "TaskStackProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "steps",
+        "required": true,
+        "type": "TaskStackStep[]",
+        "description": ""
+      },
+      {
+        "name": "active",
+        "required": true,
+        "type": "number",
+        "description": "Index van de lopende stap; steps.length = alles klaar."
+      },
+      {
+        "name": "log",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Laatste logregel van de lopende stap."
+      },
+      {
+        "name": "elapsed",
+        "required": false,
+        "type": "number",
+        "description": "Seconden bezig in de lopende stap."
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "boolean",
+        "description": "De lopende stap is mislukt.",
+        "default": "false"
+      },
+      {
+        "name": "doneLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Titel boven de klare stapel, bv. \"Gedeployed\"."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<TaskStackTexts>",
+        "description": ""
+      }
+    ]
+  },
   "TextProps": {
     "extends": "React.HTMLAttributes<HTMLElement>",
     "props": [
@@ -16347,6 +17562,39 @@
         "required": false,
         "type": "boolean",
         "description": "Onderbroken lijn onder deze stip, voor wat nog moet komen."
+      }
+    ]
+  },
+  "TinyLoaderProps": {
+    "extends": "React.HTMLAttributes<HTMLSpanElement>",
+    "props": [
+      {
+        "name": "variant",
+        "required": false,
+        "type": "TinyLoaderVariant",
+        "description": "",
+        "default": "\"sweep\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number",
+        "description": "Grootte in pixels (vierkant).",
+        "default": "24"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"current\" | \"green\" | \"amber\" | \"red\" | \"blue\" | \"violet\"",
+        "description": "",
+        "default": "\"accent\""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Laden\""
       }
     ]
   },
@@ -17302,6 +18550,101 @@
       }
     ]
   },
+  "UploadBuddyTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "idle",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hungry",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hint",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "choose",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "uploading",
+        "required": true,
+        "type": "(name: string) => string",
+        "description": ""
+      },
+      {
+        "name": "done",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "error",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "again",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "cancel",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "UploadBuddyProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onError\">",
+    "props": [
+      {
+        "name": "accept",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "onUpload",
+        "required": false,
+        "type": "(file: File, voortgang: (deel: number) => void) => boolean | void | Promise<boolean | void>",
+        "description": "Doet het echte werk; roep voortgang(0…1) aan. false of een fout = mislukt. Laat weg voor een demo."
+      },
+      {
+        "name": "onUploaded",
+        "required": false,
+        "type": "(file: File) => void",
+        "description": ""
+      },
+      {
+        "name": "demoDuration",
+        "required": false,
+        "type": "number",
+        "description": "Duur van de demo-upload zonder onUpload (ms).",
+        "default": "2600"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<UploadBuddyTexts>",
+        "description": ""
+      }
+    ]
+  },
   "VelocitySliderProps": {
     "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"type\" | \"min\" | \"max\" | \"step\">",
     "props": [
@@ -17502,6 +18845,36 @@
         "required": false,
         "type": "Partial<VerifyCodeTexts>",
         "description": ""
+      }
+    ]
+  },
+  "ViewToggleProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\" | \"defaultValue\" | \"onChange\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "ViewToggleValue",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "ViewToggleValue",
+        "description": "",
+        "default": "\"grid\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: ViewToggleValue) => void",
+        "description": ""
+      },
+      {
+        "name": "labels",
+        "required": false,
+        "type": "[string, string]",
+        "description": "Labels voor schermlezers: [naar raster, naar lijst]."
       }
     ]
   },
@@ -17844,6 +19217,115 @@
         "required": false,
         "type": "(event: ScheduleEvent) => React.ReactNode",
         "description": "Eigen inhoud in een blok."
+      }
+    ]
+  },
+  "WorkloadPerson": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "role",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Rol of extra info onder de naam.",
+        "default": "\"grid\""
+      },
+      {
+        "name": "hours",
+        "required": true,
+        "type": "number[]",
+        "description": "Uren per dag, één getal per kolom."
+      },
+      {
+        "name": "capacity",
+        "required": false,
+        "type": "number",
+        "description": "Uren per dag die deze persoon aankan (standaard capacity van het raster).",
+        "default": "8"
+      }
+    ]
+  },
+  "WorkloadCell": {
+    "extends": "",
+    "props": [
+      {
+        "name": "person",
+        "required": true,
+        "type": "WorkloadPerson",
+        "description": ""
+      },
+      {
+        "name": "day",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "hours",
+        "required": true,
+        "type": "number",
+        "description": ""
+      }
+    ]
+  },
+  "WorkloadGridProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">",
+    "props": [
+      {
+        "name": "people",
+        "required": true,
+        "type": "WorkloadPerson[]",
+        "description": ""
+      },
+      {
+        "name": "days",
+        "required": true,
+        "type": "React.ReactNode[]",
+        "description": "Kolomkoppen, bv. [\"ma 12\", \"di 13\", …]."
+      },
+      {
+        "name": "capacity",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "8"
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "{ person: string; day: number } | null",
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "(cell: WorkloadCell) => void",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Werklast\""
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "(hours: number) => string",
+        "description": ""
       }
     ]
   },

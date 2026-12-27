@@ -1,0 +1,65 @@
+/* ============================ LeavePlanner ============================ */
+.lui-leave {
+  display: grid; gap: 14px; width: 100%; max-width: 380px; padding: 20px; border-radius: var(--r-xl); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); user-select: none; -webkit-user-select: none;
+}
+.lui-leave[data-months="2"] { max-width: 720px; }
+.lui-leave-months { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 24px; }
+.lui-leave-month-block { display: grid; gap: 10px; align-content: start; }
+.lui-leave-head { display: flex; align-items: center; gap: 16px; }
+.lui-leave-counter {
+  display: grid; place-items: center; align-content: center; width: 96px; height: 96px; flex: none; border-radius: 50%;
+  background: var(--accent-tint); color: var(--accent);
+}
+.lui-leave-num { font-size: 38px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; animation: lui-leave-tel .3s var(--ease-pop); }
+.lui-leave-unit { font-size: 11.5px; font-weight: 600; color: var(--text-2); }
+.lui-leave-meta { display: grid; gap: 4px; min-width: 0; }
+.lui-leave-meta strong { font-size: 18px; }
+.lui-leave-meta span { font-size: 13px; color: var(--text-3); }
+.lui-leave-meta span[data-over] { color: var(--red); font-weight: 600; }
+.lui-leave-nav { display: flex; align-items: center; justify-content: space-between; }
+.lui-leave-month { font-weight: 700; text-transform: capitalize; }
+.lui-leave-arrow {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-sm); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-2); cursor: pointer;
+}
+.lui-leave-arrow:hover { background: var(--surface-2); color: var(--text); }
+.lui-leave-arrow:focus-visible, .lui-leave-day:focus-visible, .lui-leave-book:focus-visible, .lui-leave-clear:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-leave-grid { display: grid; gap: 3px; touch-action: none; }
+.lui-leave-row { display: grid; grid-template-columns: repeat(7, 1fr); }
+.lui-leave-wd { padding: 2px 0 6px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--text-3); text-transform: uppercase; }
+.lui-leave-row > span { display: grid; }
+.lui-leave-day {
+  position: relative; height: 38px; border: 0; padding: 0; background: transparent; color: var(--text); font: inherit; font-size: 13.5px;
+  font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast);
+}
+.lui-leave-day:hover { background: var(--surface-2); border-radius: var(--r-sm); }
+.lui-leave-day[data-off] { color: var(--text-3); font-weight: 500; }
+.lui-leave-day[data-today]::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
+.lui-leave-day[data-in] { background: var(--accent-tint); color: var(--accent-active); border-radius: 0; }
+.lui-leave-day[data-in][data-off] { background: var(--accent-tint); color: var(--text-3); }
+.lui-leave-day[data-start], .lui-leave-day[data-end] { background: var(--accent); color: var(--accent-fg); }
+.lui-leave-day[data-start] { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+.lui-leave-day[data-end] { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.lui-leave-day[data-start][data-end] { border-radius: var(--r-sm); }
+.lui-leave-dot { position: absolute; right: 6px; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--amber); }
+.lui-leave-summary { margin: 0; font-size: 13px; color: var(--text-2); }
+.lui-leave-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--text-3); }
+.lui-leave-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.lui-leave-legend i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.lui-leave-actions { display: flex; gap: 8px; }
+.lui-leave-clear {
+  height: 42px; padding: 0 14px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.lui-leave-clear:hover { background: var(--surface-2); }
+.lui-leave-book {
+  position: relative; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 42px;
+  border-radius: var(--r-md); border: 0; background: var(--accent); color: var(--accent-fg); font: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: background var(--dur), opacity var(--dur);
+}
+.lui-leave-book:hover:not(:disabled) { background: var(--accent-hover); }
+.lui-leave-book:disabled { opacity: .45; cursor: default; }
+.lui-leave[data-booked] .lui-leave-book { background: var(--green); opacity: 1; }
+@keyframes lui-leave-tel { from { transform: scale(.7); opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .lui-leave-num { animation: none; } }

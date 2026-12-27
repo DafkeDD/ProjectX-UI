@@ -43,6 +43,7 @@ import CalendarMultiple from "./calendar-multiple";
 import CardBasic from "./card-basic";
 import CardcarouselDust from "./cardcarousel-dust";
 import CardcarouselFold from "./cardcarousel-fold";
+import CardflipBasic from "./cardflip-basic";
 import CarouselBasic from "./carousel-basic";
 import CartstepperBasic from "./cartstepper-basic";
 import CartstepperTones from "./cartstepper-tones";
@@ -100,6 +101,7 @@ import EidStatusCompact from "./eid-status-compact";
 import EidStatusPhases from "./eid-status-phases";
 import EmptyBasic from "./empty-basic";
 import EntityHeaderBasic from "./entity-header-basic";
+import EqualizerBasic from "./equalizer-basic";
 import EvasivebuttonLogin from "./evasivebutton-login";
 import FabBasic from "./fab-basic";
 import FabRadial from "./fab-radial";
@@ -112,12 +114,15 @@ import FieldsetBasic from "./fieldset-basic";
 import FiledropBasic from "./filedrop-basic";
 import FiledropLimits from "./filedrop-limits";
 import FilterpanelBasic from "./filterpanel-basic";
+import FloatfieldBasic from "./floatfield-basic";
 import FloatingtabbarBasic from "./floatingtabbar-basic";
 import FoldcardBasic from "./foldcard-basic";
 import FoldmenuBasic from "./foldmenu-basic";
 import FormBasic from "./form-basic";
+import FunnelchartBasic from "./funnelchart-basic";
 import FxbuttonBasic from "./fxbutton-basic";
 import FxbuttonFlat from "./fxbutton-flat";
+import GanttchartBasic from "./ganttchart-basic";
 import GaugeBasic from "./gauge-basic";
 import GaugeGradient from "./gauge-gradient";
 import GlassBasic from "./glass-basic";
@@ -135,11 +140,13 @@ import InputgroupBasic from "./inputgroup-basic";
 import InviewBasic from "./inview-basic";
 import InviewStyles from "./inview-styles";
 import IslandBasic from "./island-basic";
+import JellysliderBasic from "./jellyslider-basic";
 import KanbanBasic from "./kanban-basic";
 import KbdBasic from "./kbd-basic";
 import KeyvalueBasic from "./keyvalue-basic";
 import LabelBasic from "./label-basic";
 import LayoutBasic from "./layout-basic";
+import LeaveplannerBasic from "./leaveplanner-basic";
 import LightboxBasic from "./lightbox-basic";
 import LiquidtabsBasic from "./liquidtabs-basic";
 import LiquiduploadBasic from "./liquidupload-basic";
@@ -176,8 +183,11 @@ import OtpverificationVerify from "./otpverification-verify";
 import PagetransitionBasic from "./pagetransition-basic";
 import PaginationBasic from "./pagination-basic";
 import PaginationStyles from "./pagination-styles";
+import PasswordgateBasic from "./passwordgate-basic";
+import PasswordmorphBasic from "./passwordmorph-basic";
 import PasswordstrengthBasic from "./passwordstrength-basic";
 import PatternlockBasic from "./patternlock-basic";
+import PaycardBasic from "./paycard-basic";
 import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
 import PeriodnavBasic from "./periodnav-basic";
@@ -186,6 +196,7 @@ import PinlistBasic from "./pinlist-basic";
 import PinpadBasic from "./pinpad-basic";
 import PlancheckoutBasic from "./plancheckout-basic";
 import PlancheckoutError from "./plancheckout-error";
+import PlaypauseBasic from "./playpause-basic";
 import PopoverBasic from "./popover-basic";
 import PricingBasic from "./pricing-basic";
 import ProfilecardBasic from "./profilecard-basic";
@@ -204,6 +215,7 @@ import RadioCards from "./radio-cards";
 import RatingBasic from "./rating-basic";
 import ReactionsBasic from "./reactions-basic";
 import RelativetimeBasic from "./relativetime-basic";
+import RenderringBasic from "./renderring-basic";
 import ReorderBasic from "./reorder-basic";
 import ResizableBasic from "./resizable-basic";
 import ResourceColumnsBasic from "./resource-columns-basic";
@@ -269,6 +281,7 @@ import TableBasic from "./table-basic";
 import TabsBasic from "./tabs-basic";
 import TagsinputBasic from "./tagsinput-basic";
 import TaskBasic from "./task-basic";
+import TaskstackBasic from "./taskstack-basic";
 import TextBasic from "./text-basic";
 import TextareaBasic from "./textarea-basic";
 import TextareaCounter from "./textarea-counter";
@@ -279,6 +292,7 @@ import TiltcardBasic from "./tiltcard-basic";
 import TimefieldBasic from "./timefield-basic";
 import TimelineBasic from "./timeline-basic";
 import TimeslotBasic from "./timeslot-basic";
+import TinyloaderBasic from "./tinyloader-basic";
 import ToastBasic from "./toast-basic";
 import ToastStates from "./toast-states";
 import ToastStyles from "./toast-styles";
@@ -292,23 +306,32 @@ import TreeBasic from "./tree-basic";
 import TreeMove from "./tree-move";
 import TypingbubbleBasic from "./typingbubble-basic";
 import UndoBasic from "./undo-basic";
+import UploadbuddyBasic from "./uploadbuddy-basic";
 import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
 import VelocitysliderBasic from "./velocityslider-basic";
 import VerifycodeBasic from "./verifycode-basic";
+import ViewtoggleBasic from "./viewtoggle-basic";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
 import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
+import VoorbeeldAfrekenen from "./voorbeeld-afrekenen";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldAssistent from "./voorbeeld-assistent";
+import VoorbeeldBeweging from "./voorbeeld-beweging";
+import VoorbeeldBezorging from "./voorbeeld-bezorging";
+import VoorbeeldDeals from "./voorbeeld-deals";
 import VoorbeeldInbox from "./voorbeeld-inbox";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
 import VoorbeeldMicro from "./voorbeeld-micro";
+import VoorbeeldProjecten from "./voorbeeld-projecten";
 import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
 import VoorbeeldTaakbord from "./voorbeeld-taakbord";
 import VoorbeeldTeam from "./voorbeeld-team";
+import VoorbeeldVerlof from "./voorbeeld-verlof";
+import WorkloadgridBasic from "./workloadgrid-basic";
 import WorkspaceBasic from "./workspace-basic";
 
 export const DEMOS: Record<string, ComponentType> = {
@@ -353,6 +376,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "card-basic": CardBasic,
   "cardcarousel-dust": CardcarouselDust,
   "cardcarousel-fold": CardcarouselFold,
+  "cardflip-basic": CardflipBasic,
   "carousel-basic": CarouselBasic,
   "cartstepper-basic": CartstepperBasic,
   "cartstepper-tones": CartstepperTones,
@@ -410,6 +434,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "eid-status-phases": EidStatusPhases,
   "empty-basic": EmptyBasic,
   "entity-header-basic": EntityHeaderBasic,
+  "equalizer-basic": EqualizerBasic,
   "evasivebutton-login": EvasivebuttonLogin,
   "fab-basic": FabBasic,
   "fab-radial": FabRadial,
@@ -422,12 +447,15 @@ export const DEMOS: Record<string, ComponentType> = {
   "filedrop-basic": FiledropBasic,
   "filedrop-limits": FiledropLimits,
   "filterpanel-basic": FilterpanelBasic,
+  "floatfield-basic": FloatfieldBasic,
   "floatingtabbar-basic": FloatingtabbarBasic,
   "foldcard-basic": FoldcardBasic,
   "foldmenu-basic": FoldmenuBasic,
   "form-basic": FormBasic,
+  "funnelchart-basic": FunnelchartBasic,
   "fxbutton-basic": FxbuttonBasic,
   "fxbutton-flat": FxbuttonFlat,
+  "ganttchart-basic": GanttchartBasic,
   "gauge-basic": GaugeBasic,
   "gauge-gradient": GaugeGradient,
   "glass-basic": GlassBasic,
@@ -445,11 +473,13 @@ export const DEMOS: Record<string, ComponentType> = {
   "inview-basic": InviewBasic,
   "inview-styles": InviewStyles,
   "island-basic": IslandBasic,
+  "jellyslider-basic": JellysliderBasic,
   "kanban-basic": KanbanBasic,
   "kbd-basic": KbdBasic,
   "keyvalue-basic": KeyvalueBasic,
   "label-basic": LabelBasic,
   "layout-basic": LayoutBasic,
+  "leaveplanner-basic": LeaveplannerBasic,
   "lightbox-basic": LightboxBasic,
   "liquidtabs-basic": LiquidtabsBasic,
   "liquidupload-basic": LiquiduploadBasic,
@@ -486,8 +516,11 @@ export const DEMOS: Record<string, ComponentType> = {
   "pagetransition-basic": PagetransitionBasic,
   "pagination-basic": PaginationBasic,
   "pagination-styles": PaginationStyles,
+  "passwordgate-basic": PasswordgateBasic,
+  "passwordmorph-basic": PasswordmorphBasic,
   "passwordstrength-basic": PasswordstrengthBasic,
   "patternlock-basic": PatternlockBasic,
+  "paycard-basic": PaycardBasic,
   "paymentcheckout-basic": PaymentcheckoutBasic,
   "paymentcheckout-real": PaymentcheckoutReal,
   "periodnav-basic": PeriodnavBasic,
@@ -496,6 +529,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "pinpad-basic": PinpadBasic,
   "plancheckout-basic": PlancheckoutBasic,
   "plancheckout-error": PlancheckoutError,
+  "playpause-basic": PlaypauseBasic,
   "popover-basic": PopoverBasic,
   "pricing-basic": PricingBasic,
   "profilecard-basic": ProfilecardBasic,
@@ -514,6 +548,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "rating-basic": RatingBasic,
   "reactions-basic": ReactionsBasic,
   "relativetime-basic": RelativetimeBasic,
+  "renderring-basic": RenderringBasic,
   "reorder-basic": ReorderBasic,
   "resizable-basic": ResizableBasic,
   "resource-columns-basic": ResourceColumnsBasic,
@@ -579,6 +614,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "tabs-basic": TabsBasic,
   "tagsinput-basic": TagsinputBasic,
   "task-basic": TaskBasic,
+  "taskstack-basic": TaskstackBasic,
   "text-basic": TextBasic,
   "textarea-basic": TextareaBasic,
   "textarea-counter": TextareaCounter,
@@ -589,6 +625,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "timefield-basic": TimefieldBasic,
   "timeline-basic": TimelineBasic,
   "timeslot-basic": TimeslotBasic,
+  "tinyloader-basic": TinyloaderBasic,
   "toast-basic": ToastBasic,
   "toast-states": ToastStates,
   "toast-styles": ToastStyles,
@@ -602,22 +639,31 @@ export const DEMOS: Record<string, ComponentType> = {
   "tree-move": TreeMove,
   "typingbubble-basic": TypingbubbleBasic,
   "undo-basic": UndoBasic,
+  "uploadbuddy-basic": UploadbuddyBasic,
   "uploadbutton-basic": UploadbuttonBasic,
   "uploadbutton-real": UploadbuttonReal,
   "velocityslider-basic": VelocitysliderBasic,
   "verifycode-basic": VerifycodeBasic,
+  "viewtoggle-basic": ViewtoggleBasic,
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,
   "voicenote-basic": VoicenoteBasic,
   "volume-basic": VolumeBasic,
+  "voorbeeld-afrekenen": VoorbeeldAfrekenen,
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-assistent": VoorbeeldAssistent,
+  "voorbeeld-beweging": VoorbeeldBeweging,
+  "voorbeeld-bezorging": VoorbeeldBezorging,
+  "voorbeeld-deals": VoorbeeldDeals,
   "voorbeeld-inbox": VoorbeeldInbox,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
   "voorbeeld-micro": VoorbeeldMicro,
+  "voorbeeld-projecten": VoorbeeldProjecten,
   "voorbeeld-reizen": VoorbeeldReizen,
   "voorbeeld-studio": VoorbeeldStudio,
   "voorbeeld-taakbord": VoorbeeldTaakbord,
   "voorbeeld-team": VoorbeeldTeam,
+  "voorbeeld-verlof": VoorbeeldVerlof,
+  "workloadgrid-basic": WorkloadgridBasic,
   "workspace-basic": WorkspaceBasic,
 };

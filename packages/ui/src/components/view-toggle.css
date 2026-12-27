@@ -1,0 +1,22 @@
+/* ============================ ViewToggle ============================ */
+.lui-viewtoggle {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); padding: 0;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2); cursor: pointer;
+  transition: background var(--dur), color var(--dur);
+}
+.lui-viewtoggle:hover { background: var(--surface-2); color: var(--text); }
+.lui-viewtoggle:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-viewtoggle-icon { position: relative; width: 18px; height: 18px; }
+.lui-viewtoggle-icon > i {
+  position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 2px; background: currentColor;
+  transition: transform var(--dur) var(--ease-out), width var(--dur) var(--ease-out), height var(--dur) var(--ease-out), opacity var(--dur);
+}
+.lui-viewtoggle-icon > i:nth-child(2) { transform: translate(10px, 0); }
+.lui-viewtoggle-icon > i:nth-child(3) { transform: translate(0, 10px); }
+.lui-viewtoggle-icon > i:nth-child(4) { transform: translate(10px, 10px); }
+.lui-viewtoggle[data-view="list"] .lui-viewtoggle-icon > i { width: 18px; height: 3.5px; border-radius: 2px; }
+.lui-viewtoggle[data-view="list"] .lui-viewtoggle-icon > i:nth-child(1) { transform: translate(0, 1px); }
+.lui-viewtoggle[data-view="list"] .lui-viewtoggle-icon > i:nth-child(2) { transform: translate(0, 7px); }
+.lui-viewtoggle[data-view="list"] .lui-viewtoggle-icon > i:nth-child(3) { transform: translate(0, 13px); }
+.lui-viewtoggle[data-view="list"] .lui-viewtoggle-icon > i:nth-child(4) { transform: translate(0, 13px); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .lui-viewtoggle-icon > i { transition: none; } }

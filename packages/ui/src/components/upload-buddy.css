@@ -1,0 +1,57 @@
+/* ============================ UploadBuddy ============================ */
+.lui-upbuddy {
+  --lui-ub: var(--violet); display: grid; justify-items: center; align-content: center; gap: 14px; width: 100%; max-width: 380px; min-height: 220px;
+  padding: 24px 20px; border-radius: var(--r-xl); border: 1.5px dashed var(--border-strong); background: var(--surface);
+  transition: border-color var(--dur), background var(--dur);
+}
+.lui-upbuddy[data-state="hungry"] { border-color: var(--lui-ub); background: color-mix(in oklab, var(--lui-ub) 6%, var(--surface)); }
+.lui-upbuddy[data-state="uploading"], .lui-upbuddy[data-state="done"] { border-style: solid; border-color: var(--border); }
+.lui-upbuddy-blob {
+  position: relative; display: block; width: 84px; height: 84px; flex: none; padding: 0; border: 0; border-radius: 50%; background: var(--lui-ub);
+  cursor: pointer; transition: transform var(--dur) var(--ease-pop); animation: lui-upbuddy-adem 2.6s ease-in-out infinite;
+}
+.lui-upbuddy-blob:disabled { cursor: default; }
+.lui-upbuddy-blob:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-upbuddy-blob:hover:not(:disabled) { transform: scale(1.05); }
+.lui-upbuddy-eye { position: absolute; top: 34%; width: 9%; height: 18%; border-radius: 6px; background: #fff; transition: height var(--dur), top var(--dur); }
+.lui-upbuddy-eye:first-child { left: 36%; }
+.lui-upbuddy-eye:nth-child(2) { right: 36%; }
+.lui-upbuddy-mouth {
+  position: absolute; left: 50%; top: 60%; width: 22%; height: 6%; margin-left: -11%; border-radius: 0 0 40px 40px; background: #fff;
+  transition: height var(--dur) var(--ease-pop), width var(--dur) var(--ease-pop), margin var(--dur) var(--ease-pop);
+}
+.lui-upbuddy[data-state="hungry"] .lui-upbuddy-blob { transform: scale(1.12); animation: lui-upbuddy-wiebel .5s ease-in-out infinite alternate; }
+.lui-upbuddy[data-state="hungry"] .lui-upbuddy-mouth, .lui-upbuddy[data-state="eating"] .lui-upbuddy-mouth { width: 36%; height: 28%; margin-left: -18%; top: 56%; border-radius: 40px; background: color-mix(in oklab, #000 55%, var(--lui-ub)); }
+.lui-upbuddy[data-state="done"] .lui-upbuddy-eye { height: 6%; top: 40%; border-radius: 6px 6px 0 0; }
+.lui-upbuddy[data-state="done"] .lui-upbuddy-mouth { width: 30%; height: 12%; margin-left: -15%; }
+.lui-upbuddy[data-state="error"] { border-color: var(--red); }
+.lui-upbuddy[data-state="error"] .lui-upbuddy-blob { background: var(--red); animation: none; }
+.lui-upbuddy[data-state="error"] .lui-upbuddy-mouth { border-radius: 40px 40px 0 0; top: 64%; }
+.lui-upbuddy-doc {
+  position: absolute; left: -34px; top: 18px; width: 28px; height: 34px; border-radius: 4px; background: var(--surface); border: 1.5px solid var(--border-strong);
+  animation: lui-upbuddy-slik .45s var(--ease) forwards;
+}
+.lui-upbuddy-text { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.lui-upbuddy-text strong { font-size: 15px; color: var(--text); }
+.lui-upbuddy-text span { font-size: 12.5px; color: var(--text-3); }
+.lui-upbuddy-again {
+  margin-top: 6px; height: 30px; padding: 0 12px; border-radius: var(--r-full); border: 0; background: var(--surface-2); color: var(--text-2);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.lui-upbuddy-again:hover { background: var(--surface-3); color: var(--text); }
+.lui-upbuddy-again:focus-visible, .lui-upbuddy-x:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-upbuddy-run { display: grid; gap: 10px; width: 100%; }
+.lui-upbuddy-track { position: relative; height: 18px; border-radius: var(--r-full); background: color-mix(in oklab, var(--lui-ub) 14%, var(--surface-2)); }
+.lui-upbuddy-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: var(--lui-ub); transition: width .2s linear; }
+.lui-upbuddy-blob[data-size="sm"] { position: absolute; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; cursor: default; transition: left .2s linear; animation: lui-upbuddy-ren .32s ease-in-out infinite alternate; }
+.lui-upbuddy-meta { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-2); }
+.lui-upbuddy-meta > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lui-upbuddy-meta small { color: var(--text-3); }
+.lui-upbuddy-pct { font-weight: 700; font-variant-numeric: tabular-nums; }
+.lui-upbuddy-x { width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; color: var(--text-3); font-size: 16px; cursor: pointer; }
+.lui-upbuddy-x:hover { background: var(--surface-2); color: var(--text); }
+@keyframes lui-upbuddy-adem { 50% { transform: scale(1.03, .97); } }
+@keyframes lui-upbuddy-wiebel { from { rotate: -4deg; } to { rotate: 4deg; } }
+@keyframes lui-upbuddy-slik { to { transform: translateX(46px) scale(.2); opacity: 0; } }
+@keyframes lui-upbuddy-ren { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-4px) rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .lui-upbuddy-blob, .lui-upbuddy-blob[data-size="sm"], .lui-upbuddy[data-state="hungry"] .lui-upbuddy-blob { animation: none; } }
