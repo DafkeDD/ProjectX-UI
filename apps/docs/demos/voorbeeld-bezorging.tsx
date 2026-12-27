@@ -34,8 +34,8 @@ function Telefoon({ children, donker }: { children: React.ReactNode; donker?: bo
 
 function Scherm({ children, k }: { children: React.ReactNode; k: string }) {
   return (
-    <div key={k} style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "48px 18px 18px", display: "flex", flexDirection: "column", gap: 14, animation: "lui-bezorg-in .35s var(--ease-out)" }}>
-      <style>{"@keyframes lui-bezorg-in { from { transform: translateX(24px); opacity: 0; } } @media (prefers-reduced-motion: reduce) { @keyframes lui-bezorg-in { from { opacity: 1; } } }"}</style>
+    <div key={k} style={{ position: "absolute", inset: 0, overflowY: "auto", padding: "48px 18px 18px", display: "flex", flexDirection: "column", gap: 14, animation: "px-bezorg-in .35s var(--ease-out)" }}>
+      <style>{"@keyframes px-bezorg-in { from { transform: translateX(24px); opacity: 0; } } @media (prefers-reduced-motion: reduce) { @keyframes px-bezorg-in { from { opacity: 1; } } }"}</style>
       {children}
     </div>
   );
