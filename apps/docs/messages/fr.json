@@ -229,6 +229,8 @@
     "dealsTitle": "Deals : pipeline CRM",
     "dealsDesc": "Un tableau de bord commercial avec entonnoir, jauge d'objectif et kanban de deals. Glissez un deal vers Gagné et tout se met à jour.",
     "projectenTitle": "Projets : planning et charge",
-    "projectenDesc": "Une frise où la tâche suivante suit, une grille de charge par personne, une liste de tâches et un choix de couleur qui recolore tout l'écran."
+    "projectenDesc": "Une frise où la tâche suivante suit, une grille de charge par personne, une liste de tâches et un choix de couleur qui recolore tout l'écran.",
+    "bezorgingTitle": "Livraison de repas",
+    "bezorgingDesc": "Une appli de livraison complète dans un téléphone : écran d'accueil, connexion, bienvenue, choix des plats, composer une pizza, modifier le panier et suivre la commande jusqu'à votre porte."
   }
 }

@@ -320,6 +320,7 @@ import VoorbeeldAfrekenen from "./voorbeeld-afrekenen";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldAssistent from "./voorbeeld-assistent";
 import VoorbeeldBeweging from "./voorbeeld-beweging";
+import VoorbeeldBezorging from "./voorbeeld-bezorging";
 import VoorbeeldDeals from "./voorbeeld-deals";
 import VoorbeeldInbox from "./voorbeeld-inbox";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
@@ -652,6 +653,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-assistent": VoorbeeldAssistent,
   "voorbeeld-beweging": VoorbeeldBeweging,
+  "voorbeeld-bezorging": VoorbeeldBezorging,
   "voorbeeld-deals": VoorbeeldDeals,
   "voorbeeld-inbox": VoorbeeldInbox,
   "voorbeeld-knoppen": VoorbeeldKnoppen,

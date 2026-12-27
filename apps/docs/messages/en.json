@@ -229,6 +229,8 @@
     "dealsTitle": "Deals: CRM pipeline",
     "dealsDesc": "A sales dashboard with a funnel, a quota gauge and a kanban of deals. Drag a deal to Won and the funnel, numbers and gauge update.",
     "projectenTitle": "Projects: planning and workload",
-    "projectenDesc": "A timeline where the next task follows, a workload grid per person, a task list and a colour picker that recolours the whole screen."
+    "projectenDesc": "A timeline where the next task follows, a workload grid per person, a task list and a colour picker that recolours the whole screen.",
+    "bezorgingTitle": "Food delivery app",
+    "bezorgingDesc": "A complete delivery app in a phone: splash, login, welcome, browsing dishes, building a pizza, editing the cart and tracking your order to your door."
   }
 }

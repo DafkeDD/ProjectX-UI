@@ -1624,6 +1624,31 @@ test.describe("Video 13", () => {
       await expect(page.getByRole("radio", { name: "Lila" })).toHaveAttribute("aria-checked", "true");
     });
 
+    test(`deel E: eten bestellen en inbox-labels (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const login = page.getByRole("form", { name: "Inloggen" });
+      await login.scrollIntoViewIfNeeded();
+      await login.getByRole("button", { name: "Inloggen" }).click();
+      await expect(page.getByText("Wat eet je vandaag, Alex?")).toBeVisible({ timeout: 5000 });
+      await page.getByRole("button", { name: /Margherita/ }).click();
+      await page.getByRole("tab", { name: "Groot +€ 3" }).click();
+      await page.getByRole("button", { name: /In het mandje · € 15,50/ }).click();
+      const mandje = page.getByRole("list", { name: "Mandje" });
+      await expect(mandje.getByText("Margherita")).toBeVisible();
+      await page.getByRole("button", { name: "Eén Cheeseburger minder" }).click();
+      await expect(mandje.getByText("Cheeseburger")).toHaveCount(0);
+      await page.getByRole("button", { name: /Bestellen/ }).click();
+      await expect(page.getByText("Smakelijk!")).toBeVisible({ timeout: 8000 });
+
+      const labels = page.getByRole("tablist", { name: "Label" });
+      await labels.scrollIntoViewIfNeeded();
+      await labels.getByRole("tab", { name: "Ideeën" }).click();
+      await expect(page.getByText("Offerte Q3 · Ideeën")).toBeVisible();
+    });
+
     test(`deel A: voorbeeld UI in beweging (${style})`, async ({ page, fouten }) => {
       void fouten;
       await zetVoorkeuren(page, { variant: { framework: "react", style } });

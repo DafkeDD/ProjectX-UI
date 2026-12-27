@@ -229,6 +229,8 @@
     "dealsTitle": "Deals: CRM-Pipeline",
     "dealsDesc": "Ein Vertriebsdashboard mit Trichter, Quotenanzeige und einem Kanban mit Deals. Zieh einen Deal nach Gewonnen und alles rechnet mit.",
     "projectenTitle": "Projekte: Planung und Auslastung",
-    "projectenDesc": "Eine Zeitleiste, in der die nächste Aufgabe mitwandert, ein Auslastungsraster pro Person, eine Aufgabenliste und eine Farbwahl für den ganzen Bildschirm."
+    "projectenDesc": "Eine Zeitleiste, in der die nächste Aufgabe mitwandert, ein Auslastungsraster pro Person, eine Aufgabenliste und eine Farbwahl für den ganzen Bildschirm.",
+    "bezorgingTitle": "Essen bestellen: App",
+    "bezorgingDesc": "Eine komplette Liefer-App im Telefon: Startbildschirm, Anmelden, Willkommen, Gerichte suchen, eine Pizza zusammenstellen, den Warenkorb anpassen und die Bestellung bis zur Tür verfolgen."
   }
 }

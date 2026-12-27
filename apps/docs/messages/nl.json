@@ -229,6 +229,8 @@
     "dealsTitle": "Deals: CRM-pijplijn",
     "dealsDesc": "Een verkoopdashboard met trechter, quotummeter en een kanban met deals. Sleep een deal naar Gewonnen en trechter, cijfers en meter rekenen mee.",
     "projectenTitle": "Projecten: planning en werklast",
-    "projectenDesc": "Tijdlijn waarin de volgende taak meeschuift, een werklastraster per persoon, een takenlijst en een kleurkeuze die het hele scherm meekleurt."
+    "projectenDesc": "Tijdlijn waarin de volgende taak meeschuift, een werklastraster per persoon, een takenlijst en een kleurkeuze die het hele scherm meekleurt.",
+    "bezorgingTitle": "Eten bestellen: app",
+    "bezorgingDesc": "Een volledige bezorgapp in een telefoon: opstartscherm, inloggen, welkom, gerechten zoeken, een pizza samenstellen, het mandje aanpassen en je bestelling volgen tot aan je deur."
   }
 }

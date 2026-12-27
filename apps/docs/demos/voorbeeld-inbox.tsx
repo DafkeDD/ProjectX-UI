@@ -8,11 +8,7 @@ import {
   HoldToDelete,
   Icon,
   PinList,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+  Segmented,
   StarButton,
   Switch,
   TimeField,
@@ -129,6 +125,32 @@ function NaarMap() {
   );
 }
 
+const LABELS = [
+  { value: "werk", label: "Werk", kleur: "var(--blue)" },
+  { value: "later", label: "Later", kleur: "var(--amber)" },
+  { value: "ideeen", label: "Ideeën", kleur: "var(--violet)" },
+];
+
+function Labels() {
+  const [label, setLabel] = React.useState("werk");
+  const huidig = LABELS.find((l) => l.value === label)!;
+  return (
+    <div style={{ display: "grid", gap: 10, justifyItems: "center" }}>
+      <span
+        key={label}
+        style={{
+          display: "inline-flex", alignItems: "center", gap: 6, padding: "3px 10px", borderRadius: 99, fontSize: 12, fontWeight: 600,
+          background: `color-mix(in oklab, ${huidig.kleur} 14%, var(--surface))`, color: huidig.kleur, animation: "lui-starbtn-pop .35s var(--ease-pop)",
+        }}
+      >
+        <i style={{ width: 7, height: 7, borderRadius: 99, background: huidig.kleur }} />
+        Offerte Q3 · {huidig.label}
+      </span>
+      <Segmented size="sm" value={label} onValueChange={setLabel} aria-label="Label" options={LABELS.map(({ value, label }) => ({ value, label }))} />
+    </div>
+  );
+}
+
 function AllesGelezen() {
   const [gelezen, setGelezen] = React.useState(false);
   return (
@@ -196,16 +218,7 @@ export default function Demo() {
           </div>
         </Tegel>
         <Tegel titel="Label wijzigen">
-          <Select defaultValue="werk">
-            <SelectTrigger style={{ width: 160 }} aria-label="Label">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="werk">Werk</SelectItem>
-              <SelectItem value="reizen">Reizen</SelectItem>
-              <SelectItem value="persoonlijk">Persoonlijk</SelectItem>
-            </SelectContent>
-          </Select>
+          <Labels />
         </Tegel>
         <Tegel titel="Alles als gelezen markeren">
           <AllesGelezen />
