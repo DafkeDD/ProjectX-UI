@@ -43,6 +43,7 @@ import CalendarMultiple from "./calendar-multiple";
 import CardBasic from "./card-basic";
 import CardcarouselDust from "./cardcarousel-dust";
 import CardcarouselFold from "./cardcarousel-fold";
+import CardflipBasic from "./cardflip-basic";
 import CarouselBasic from "./carousel-basic";
 import CartstepperBasic from "./cartstepper-basic";
 import CartstepperTones from "./cartstepper-tones";
@@ -100,6 +101,7 @@ import EidStatusCompact from "./eid-status-compact";
 import EidStatusPhases from "./eid-status-phases";
 import EmptyBasic from "./empty-basic";
 import EntityHeaderBasic from "./entity-header-basic";
+import EqualizerBasic from "./equalizer-basic";
 import EvasivebuttonLogin from "./evasivebutton-login";
 import FabBasic from "./fab-basic";
 import FabRadial from "./fab-radial";
@@ -112,6 +114,7 @@ import FieldsetBasic from "./fieldset-basic";
 import FiledropBasic from "./filedrop-basic";
 import FiledropLimits from "./filedrop-limits";
 import FilterpanelBasic from "./filterpanel-basic";
+import FloatfieldBasic from "./floatfield-basic";
 import FloatingtabbarBasic from "./floatingtabbar-basic";
 import FoldcardBasic from "./foldcard-basic";
 import FoldmenuBasic from "./foldmenu-basic";
@@ -186,6 +189,7 @@ import PinlistBasic from "./pinlist-basic";
 import PinpadBasic from "./pinpad-basic";
 import PlancheckoutBasic from "./plancheckout-basic";
 import PlancheckoutError from "./plancheckout-error";
+import PlaypauseBasic from "./playpause-basic";
 import PopoverBasic from "./popover-basic";
 import PricingBasic from "./pricing-basic";
 import ProfilecardBasic from "./profilecard-basic";
@@ -279,6 +283,7 @@ import TiltcardBasic from "./tiltcard-basic";
 import TimefieldBasic from "./timefield-basic";
 import TimelineBasic from "./timeline-basic";
 import TimeslotBasic from "./timeslot-basic";
+import TinyloaderBasic from "./tinyloader-basic";
 import ToastBasic from "./toast-basic";
 import ToastStates from "./toast-states";
 import ToastStyles from "./toast-styles";
@@ -296,12 +301,14 @@ import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
 import VelocitysliderBasic from "./velocityslider-basic";
 import VerifycodeBasic from "./verifycode-basic";
+import ViewtoggleBasic from "./viewtoggle-basic";
 import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
 import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldAssistent from "./voorbeeld-assistent";
+import VoorbeeldBeweging from "./voorbeeld-beweging";
 import VoorbeeldInbox from "./voorbeeld-inbox";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
 import VoorbeeldMicro from "./voorbeeld-micro";
@@ -353,6 +360,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "card-basic": CardBasic,
   "cardcarousel-dust": CardcarouselDust,
   "cardcarousel-fold": CardcarouselFold,
+  "cardflip-basic": CardflipBasic,
   "carousel-basic": CarouselBasic,
   "cartstepper-basic": CartstepperBasic,
   "cartstepper-tones": CartstepperTones,
@@ -410,6 +418,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "eid-status-phases": EidStatusPhases,
   "empty-basic": EmptyBasic,
   "entity-header-basic": EntityHeaderBasic,
+  "equalizer-basic": EqualizerBasic,
   "evasivebutton-login": EvasivebuttonLogin,
   "fab-basic": FabBasic,
   "fab-radial": FabRadial,
@@ -422,6 +431,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "filedrop-basic": FiledropBasic,
   "filedrop-limits": FiledropLimits,
   "filterpanel-basic": FilterpanelBasic,
+  "floatfield-basic": FloatfieldBasic,
   "floatingtabbar-basic": FloatingtabbarBasic,
   "foldcard-basic": FoldcardBasic,
   "foldmenu-basic": FoldmenuBasic,
@@ -496,6 +506,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "pinpad-basic": PinpadBasic,
   "plancheckout-basic": PlancheckoutBasic,
   "plancheckout-error": PlancheckoutError,
+  "playpause-basic": PlaypauseBasic,
   "popover-basic": PopoverBasic,
   "pricing-basic": PricingBasic,
   "profilecard-basic": ProfilecardBasic,
@@ -589,6 +600,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "timefield-basic": TimefieldBasic,
   "timeline-basic": TimelineBasic,
   "timeslot-basic": TimeslotBasic,
+  "tinyloader-basic": TinyloaderBasic,
   "toast-basic": ToastBasic,
   "toast-states": ToastStates,
   "toast-styles": ToastStyles,
@@ -606,12 +618,14 @@ export const DEMOS: Record<string, ComponentType> = {
   "uploadbutton-real": UploadbuttonReal,
   "velocityslider-basic": VelocitysliderBasic,
   "verifycode-basic": VerifycodeBasic,
+  "viewtoggle-basic": ViewtoggleBasic,
   "visuallyhidden-basic": VisuallyhiddenBasic,
   "voice-basic": VoiceBasic,
   "voicenote-basic": VoicenoteBasic,
   "volume-basic": VolumeBasic,
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-assistent": VoorbeeldAssistent,
+  "voorbeeld-beweging": VoorbeeldBeweging,
   "voorbeeld-inbox": VoorbeeldInbox,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
   "voorbeeld-micro": VoorbeeldMicro,

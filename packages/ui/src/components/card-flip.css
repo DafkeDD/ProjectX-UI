@@ -1,0 +1,14 @@
+/* ============================ CardFlip ============================ */
+.lui-cardflip { position: relative; display: block; perspective: 900px; border-radius: var(--r-lg); outline: none; }
+.lui-cardflip[role="button"] { cursor: pointer; }
+.lui-cardflip:focus-visible { box-shadow: var(--ring); }
+.lui-cardflip-inner { position: relative; display: grid; border-radius: inherit; transform-style: preserve-3d; transition: transform .6s var(--ease-out); }
+.lui-cardflip[data-flipped] .lui-cardflip-inner { transform: rotateY(180deg); }
+.lui-cardflip[data-axis="x"][data-flipped] .lui-cardflip-inner { transform: rotateX(180deg); }
+.lui-cardflip-face {
+  grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: inherit;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 18px; box-shadow: var(--sh-sm);
+}
+.lui-cardflip-face[data-side="back"] { transform: rotateY(180deg); background: var(--surface-2); }
+.lui-cardflip[data-axis="x"] .lui-cardflip-face[data-side="back"] { transform: rotateX(180deg); }
+@media (prefers-reduced-motion: reduce) { .lui-cardflip-inner { transition: none; } }

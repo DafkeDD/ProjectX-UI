@@ -219,6 +219,8 @@
     "taakbordTitle": "Taakbord met voortgangsring",
     "taakbordDesc": "Een projectbord met drie kolommen. Sleep een taak naar Klaar (of gebruik de pijltjes) en de ring bovenaan loopt mee vol. Onder Te doen voeg je meteen een nieuwe taak toe.",
     "inboxTitle": "Inbox: 12 micro-interacties",
-    "inboxDesc": "Kleine bewegingen die een mailapp prettig maken: versturen, vegen om te archiveren, een ster met teller, vastpinnen, naar een map slepen, dempen, labels, alles gelezen, een herinnering, downloaden, ontvangers uitklappen en ingedrukt houden om te wissen."
+    "inboxDesc": "Kleine bewegingen die een mailapp prettig maken: versturen, vegen om te archiveren, een ster met teller, vastpinnen, naar een map slepen, dempen, labels, alles gelezen, een herinnering, downloaden, ontvangers uitklappen en ingedrukt houden om te wissen.",
+    "bewegingTitle": "UI in beweging",
+    "bewegingDesc": "42 kleine bewegingen in één raster: schakelaars, laders, knoppen, kaarten die omdraaien, een zwevend label, een equalizer, raster naar lijst en meer."
   }
 }

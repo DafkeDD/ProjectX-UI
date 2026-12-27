@@ -2,7 +2,7 @@
 export interface Voorbeeld {
   key: string;
   /** Vertaalsleutel onder "examples". */
-  id: "agents" | "studio" | "knoppen" | "reizen" | "micro" | "team" | "assistent" | "taakbord" | "inbox";
+  id: "agents" | "studio" | "knoppen" | "reizen" | "micro" | "team" | "assistent" | "taakbord" | "inbox" | "beweging";
   /** Gebruikte componenten (slugs), voor de links onder het voorbeeld. */
   components: string[];
 }
@@ -56,5 +56,10 @@ export const VOORBEELDEN: Voorbeeld[] = [
     key: "voorbeeld-inbox",
     id: "inbox",
     components: ["send-button", "swipe-actions", "star-button", "pin-list", "switch", "select", "time-field", "download-button", "avatar-stack", "hold-to-delete"],
+  },
+  {
+    key: "voorbeeld-beweging",
+    id: "beweging",
+    components: ["equalizer", "card-flip", "float-field", "play-pause", "view-toggle", "tiny-loader", "switch", "star-button", "progress", "download-button", "send-button", "menu-toggle", "slide-to-confirm", "theme-switch"],
   },
 ];

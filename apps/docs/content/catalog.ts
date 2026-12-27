@@ -2901,7 +2901,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Stapel kaarten: sleep de bovenste weg en hij schuift achteraan, met een echte veer.",
     category: "Motion",
     files: ["swipe-deck.tsx", "swipe-deck.css"],
-    isNew: true,
     demos: [
       { key: "swipedeck-basic", title: "Catalogus", description: "Sleep de bovenste kaart opzij of gebruik de pijltjes.", align: "center" },
       { key: "swipedeck-spring", title: "Veer instellen", description: "Stiffness en damping bepalen hoe de kaart terugveert als je te vroeg loslaat.", align: "center" },
@@ -2918,7 +2917,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Kaarten in een waaier; de actieve kaart staat groot vooraan.",
     category: "Data",
     files: ["fan-carousel.tsx", "fan-carousel.css"],
-    isNew: true,
     demos: [
       { key: "fancarousel-basic", title: "Team als waaier", description: "Klik een kaart opzij, veeg, of gebruik de bolletjes en pijltjes.", align: "center" },
     ],
@@ -2934,7 +2932,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Ster met teller: een klik vult de ster, laat een vonkje springen en rolt de teller op.",
     category: "Formulieren",
     files: ["star-button.tsx", "star-button.css"],
-    isNew: true,
     demos: [
       { key: "starbutton-basic", title: "Ster met teller", description: "Met en zonder teller, in twee maten.", align: "center" },
     ],
@@ -2950,7 +2947,6 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Lijst waarin een vastgepinde rij soepel naar boven schuift.",
     category: "Data",
     files: ["pin-list.tsx", "pin-list.css"],
-    isNew: true,
     demos: [
       { key: "pinlist-basic", title: "Vastpinnen", description: "Pin een gesprek en het schuift naar boven; losmaken zet het terug.", align: "center" },
     ],
@@ -2966,8 +2962,7 @@ export const COMPONENTS: ComponentEntry[] = [
     description: "Overlappende avatars met +n die uitwaaieren tot een rij met namen.",
     category: "Basis",
     files: ["avatar-stack.tsx", "avatar-stack.css"],
-    isNew: true,
-    dependsOn: ["avatar"],
+        dependsOn: ["avatar"],
     demos: [
       { key: "avatarstack-basic", title: "Ontvangers tonen", description: "Klik de stapel om alle ontvangers met naam te zien.", align: "center" },
     ],
@@ -2975,6 +2970,102 @@ export const COMPONENTS: ComponentEntry[] = [
     notes: [
       "Eén knop met aria-expanded; zonder klik zie je max avatars en een +n.",
       "Voor een vaste rij zonder uitklappen: AvatarGroup.",
+    ],
+  },
+  {
+    slug: "equalizer",
+    name: "Equalizer",
+    description: "Dansende balkjes die tonen dat er geluid speelt; uit zakken ze rustig weg.",
+    category: "Feedback",
+    files: ["equalizer.tsx", "equalizer.css"],
+    isNew: true,
+    demos: [
+      { key: "equalizer-basic", title: "Muziek speelt", description: "Drie maten en een knop om te pauzeren.", align: "center" },
+    ],
+    props: ["EqualizerProps"],
+    notes: [
+      "role=\"img\" met een label dat meewisselt (\"Geluid speelt\" / \"Gepauzeerd\").",
+      "bars kiest 3 tot 9 balkjes; de kleur volgt currentColor (standaard het accent).",
+    ],
+  },
+  {
+    slug: "card-flip",
+    name: "CardFlip",
+    description: "Kaart met voor- en achterkant die in 3D omdraait bij klik of hover.",
+    category: "Motion",
+    files: ["card-flip.tsx", "card-flip.css"],
+    isNew: true,
+    demos: [
+      { key: "cardflip-basic", title: "Omdraaien", description: "Klik de kaart; de tweede draait bij hover en de derde om de x-as.", align: "center" },
+    ],
+    props: ["CardFlipProps"],
+    notes: [
+      "trigger=\"click\" maakt er een knop van met aria-pressed; Enter en spatie draaien ook.",
+      "De kant die je niet ziet, krijgt aria-hidden.",
+    ],
+  },
+  {
+    slug: "float-field",
+    name: "FloatField",
+    description: "Tekstveld met een label dat naar boven zweeft zodra je typt of klikt.",
+    category: "Formulieren",
+    files: ["float-field.tsx", "float-field.css"],
+    isNew: true,
+    demos: [
+      { key: "floatfield-basic", title: "Zwevend label", description: "Met uitleg, met een fout en uitgeschakeld.", align: "center" },
+    ],
+    props: ["FloatFieldProps"],
+    notes: [
+      "Werkt met CSS alleen (:placeholder-shown), dus ook gecontroleerd en ongecontroleerd.",
+      "hint en error worden aan het veld gekoppeld met aria-describedby.",
+    ],
+  },
+  {
+    slug: "play-pause",
+    name: "PlayPause",
+    description: "Afspeelknop waarvan het driehoekje vloeiend in pauzestreepjes verandert.",
+    category: "Formulieren",
+    files: ["play-pause.tsx", "play-pause.css"],
+    isNew: true,
+    demos: [
+      { key: "playpause-basic", title: "Afspelen en pauzeren", description: "Drie stijlen en drie maten.", align: "center" },
+    ],
+    props: ["PlayPauseProps"],
+    notes: [
+      "Het label wisselt tussen \"Afspelen\" en \"Pauzeren\"; pas aan met labels.",
+      "Combineer met Equalizer om te tonen dat er iets speelt.",
+    ],
+  },
+  {
+    slug: "view-toggle",
+    name: "ViewToggle",
+    description: "Eén knop die wisselt tussen raster en lijst; de blokjes schuiven ineen tot streepjes.",
+    category: "Formulieren",
+    files: ["view-toggle.tsx", "view-toggle.css"],
+    isNew: true,
+    demos: [
+      { key: "viewtoggle-basic", title: "Raster of lijst", description: "De knop wisselt de weergave van de kaartjes ernaast.", align: "center" },
+    ],
+    props: ["ViewToggleProps"],
+    notes: [
+      "value is \"grid\" of \"list\"; het label zegt naar welke weergave de knop gaat.",
+      "Wil je beide keuzes tegelijk zien? Gebruik Segmented.",
+    ],
+  },
+  {
+    slug: "tiny-loader",
+    name: "TinyLoader",
+    description: "37 kleine laad- en signaalanimaties: spinners, puntjes, pulsen, stuiterballen en signalen.",
+    category: "Feedback",
+    files: ["tiny-loader.tsx", "tiny-loader.css"],
+    isNew: true,
+    demos: [
+      { key: "tinyloader-basic", title: "Alle varianten", description: "Per groep, zoals in de \"Tiny details\"-set.", align: "center" },
+    ],
+    props: ["TinyLoaderProps"],
+    notes: [
+      "role=\"status\" met label \"Laden\"; geef een eigen label voor signalen (bv. \"Verbinden\").",
+      "TINY_LOADER_GROUPS en TINY_LOADER_VARIANTS geven alle namen.",
     ],
   },
   {

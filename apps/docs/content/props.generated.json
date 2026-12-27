@@ -2107,6 +2107,63 @@
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": []
   },
+  "CardFlipProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "front",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "back",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "flipped",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultFlipped",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onFlippedChange",
+        "required": false,
+        "type": "(flipped: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "trigger",
+        "required": false,
+        "type": "\"click\" | \"hover\" | \"manual\"",
+        "description": "\"click\": klik of Enter draait; \"hover\": muis erover (en focus) draait; \"manual\": alleen via flipped.",
+        "default": "\"click\""
+      },
+      {
+        "name": "axis",
+        "required": false,
+        "type": "\"y\" | \"x\"",
+        "description": "Draairichting.",
+        "default": "\"y\""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers, bv. \"Kaart omdraaien\".",
+        "default": "\"Kaart omdraaien\""
+      }
+    ]
+  },
   "CardProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -6143,6 +6200,38 @@
       }
     ]
   },
+  "EqualizerProps": {
+    "extends": "React.HTMLAttributes<HTMLSpanElement>",
+    "props": [
+      {
+        "name": "playing",
+        "required": false,
+        "type": "boolean",
+        "description": "Speelt de muziek? Uit laat de balkjes zakken tot een lage rust-stand.",
+        "default": "true"
+      },
+      {
+        "name": "bars",
+        "required": false,
+        "type": "number",
+        "description": "Aantal balkjes (3 tot 9).",
+        "default": "5"
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers."
+      }
+    ]
+  },
   "EvasiveButtonProps": {
     "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
     "props": [
@@ -6812,6 +6901,29 @@
         "required": false,
         "type": "React.ReactNode",
         "description": "Avatar of icoontje voor het label."
+      }
+    ]
+  },
+  "FloatFieldProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"size\" | \"placeholder\">",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "Het label staat in het veld en zweeft naar boven zodra je typt of het veld focus krijgt."
+      },
+      {
+        "name": "hint",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Kleine uitleg onder het veld."
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Foutmelding; kleurt het veld rood en zet aria-invalid."
       }
     ]
   },
@@ -10583,6 +10695,50 @@
         "required": false,
         "type": "Partial<PlanCheckoutTexts>",
         "description": ""
+      }
+    ]
+  },
+  "PlayPauseProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "playing",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "defaultPlaying",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onPlayingChange",
+        "required": false,
+        "type": "(playing: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "description": "",
+        "default": "\"md\""
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"solid\" | \"soft\" | \"ghost\"",
+        "description": "",
+        "default": "\"solid\""
+      },
+      {
+        "name": "labels",
+        "required": false,
+        "type": "[string, string]",
+        "description": "Labels voor schermlezers: [afspelen, pauzeren]."
       }
     ]
   },
@@ -16350,6 +16506,39 @@
       }
     ]
   },
+  "TinyLoaderProps": {
+    "extends": "React.HTMLAttributes<HTMLSpanElement>",
+    "props": [
+      {
+        "name": "variant",
+        "required": false,
+        "type": "TinyLoaderVariant",
+        "description": "",
+        "default": "\"sweep\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number",
+        "description": "Grootte in pixels (vierkant).",
+        "default": "24"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"current\" | \"green\" | \"amber\" | \"red\" | \"blue\" | \"violet\"",
+        "description": "",
+        "default": "\"accent\""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Laden\""
+      }
+    ]
+  },
   "ToastOptions": {
     "extends": "",
     "props": [
@@ -17502,6 +17691,36 @@
         "required": false,
         "type": "Partial<VerifyCodeTexts>",
         "description": ""
+      }
+    ]
+  },
+  "ViewToggleProps": {
+    "extends": "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\" | \"defaultValue\" | \"onChange\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "ViewToggleValue",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "ViewToggleValue",
+        "description": "",
+        "default": "\"grid\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: ViewToggleValue) => void",
+        "description": ""
+      },
+      {
+        "name": "labels",
+        "required": false,
+        "type": "[string, string]",
+        "description": "Labels voor schermlezers: [naar raster, naar lijst]."
       }
     ]
   },

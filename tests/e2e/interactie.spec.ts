@@ -1485,6 +1485,48 @@ test.describe("Video 12", () => {
   }
 });
 
+test.describe("Video 13", () => {
+  for (const style of ["css", "tailwind"] as const) {
+    test(`deel A: kaart omdraaien, raster/lijst en loaders (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/card-flip");
+      await wachtOpPagina(page);
+      const kaart = page.getByRole("button", { name: "Kaart omdraaien" }).first();
+      await kaart.scrollIntoViewIfNeeded();
+      await kaart.click();
+      await expect(kaart).toHaveAttribute("aria-pressed", "true");
+      await expect(kaart.getByText("Zes: DafkeDD, Neutraal, Oceaan, Roos, Bos en Terra.")).toBeVisible();
+
+      await page.goto("/docs/componenten/view-toggle");
+      await wachtOpPagina(page);
+      const knop = page.getByRole("button", { name: "Toon als lijst" }).first();
+      await knop.scrollIntoViewIfNeeded();
+      await knop.click();
+      await expect(page.getByRole("button", { name: "Toon als raster" }).first()).toHaveAttribute("data-view", "list");
+
+      await page.goto("/docs/componenten/tiny-loader");
+      await wachtOpPagina(page);
+      await expect(page.locator(".docs-preview-stage [data-v]").first()).toBeVisible();
+      expect(await page.locator(".docs-preview-stage").first().locator("[data-v]").count()).toBe(37);
+    });
+
+    test(`deel A: voorbeeld UI in beweging (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const play = page.getByRole("button", { name: "Afspelen", exact: true }).last();
+      await play.scrollIntoViewIfNeeded();
+      await play.click();
+      await expect(page.getByRole("button", { name: "Pauzeren", exact: true }).last()).toBeVisible();
+      const veld = page.getByLabel("Naam", { exact: true }).last();
+      await veld.fill("Dafke");
+      await expect(veld).toHaveValue("Dafke");
+    });
+  }
+});
+
 test.describe("TabDock", () => {
   for (const style of ["css", "tailwind"] as const) {
     test(`de aanduiding schuift naar het gekozen item (${style})`, async ({ page, fouten }) => {
