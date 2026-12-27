@@ -1,0 +1,46 @@
+/* ============================ PayCard ============================ */
+.lui-paycard {
+  --lui-pc: var(--accent); position: relative; width: 100%; max-width: 340px; aspect-ratio: 340 / 214; perspective: 1000px;
+  margin-bottom: 26px; color: #fff;
+}
+.lui-paycard[data-tone="dark"] { --lui-pc: color-mix(in oklab, var(--text) 92%, var(--surface)); }
+.lui-paycard[data-tone="red"] { --lui-pc: color-mix(in oklab, var(--red) 75%, #000); }
+.lui-paycard[data-tone="blue"] { --lui-pc: var(--blue); }
+.lui-paycard[data-tone="green"] { --lui-pc: color-mix(in oklab, var(--green) 80%, #000); }
+.lui-paycard-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s var(--ease-out); }
+.lui-paycard[data-flipped] .lui-paycard-inner { transform: rotateY(180deg); }
+.lui-paycard-face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7% 7.5%; border-radius: 16px;
+  background: var(--lui-pc); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--sh-md); overflow: hidden;
+}
+.lui-paycard-face::before {
+  content: ""; position: absolute; right: -30%; top: -60%; width: 90%; height: 160%; border-radius: 50%;
+  background: color-mix(in oklab, #fff 8%, transparent); pointer-events: none;
+}
+.lui-paycard-face[data-side="back"] { transform: rotateY(180deg); padding: 9% 0 0; justify-content: flex-start; gap: 9%; }
+.lui-paycard-top { display: flex; align-items: center; justify-content: space-between; }
+.lui-paycard-chip { width: 15%; aspect-ratio: 4 / 3; border-radius: 5px; background: color-mix(in oklab, var(--amber) 70%, #fff); }
+.lui-paycard-brand { font-size: 15px; font-weight: 800; letter-spacing: .04em; font-style: italic; }
+.lui-paycard-number { display: flex; font-size: 21px; font-weight: 600; letter-spacing: .06em; font-variant-numeric: tabular-nums; white-space: pre; }
+.lui-paycard-number > span { display: inline-block; min-width: .62em; text-align: center; animation: lui-paycard-cijfer .25s var(--ease-out); }
+.lui-paycard-number > span[data-empty] { opacity: .45; animation: none; }
+.lui-paycard-bottom { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.lui-paycard-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lui-paycard-exp { font-variant-numeric: tabular-nums; }
+.lui-paycard-stripe { display: block; height: 20%; background: color-mix(in oklab, #000 75%, var(--lui-pc)); }
+.lui-paycard-sign { display: flex; align-items: center; margin: 0 7.5%; height: 18%; border-radius: 4px; background: #fff; overflow: hidden; }
+.lui-paycard-sign span { flex: 1; height: 100%; background: repeating-linear-gradient(-45deg, #fff 0 6px, color-mix(in oklab, #000 8%, #fff) 6px 12px); }
+.lui-paycard-sign b { padding: 0 12px; color: #000; font-size: 15px; font-style: italic; letter-spacing: .1em; }
+.lui-paycard-trace { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); pointer-events: none; overflow: visible; }
+.lui-paycard-trace rect { fill: none; stroke: transparent; stroke-width: 2.5; stroke-dasharray: 22 78; transition: stroke var(--dur); }
+.lui-paycard[data-status="processing"] .lui-paycard-trace rect { stroke: var(--text); animation: lui-paycard-spoor 1.4s linear infinite; }
+.lui-paycard[data-status="approved"] .lui-paycard-trace rect { stroke: var(--green); stroke-dasharray: 100 0; }
+.lui-paycard[data-status="declined"] .lui-paycard-trace rect { stroke: var(--red); stroke-dasharray: 100 0; }
+.lui-paycard[data-status="declined"] .lui-paycard-inner { animation: lui-paycard-schud .4s var(--ease-out); }
+.lui-paycard-status { position: absolute; left: 0; right: 0; bottom: -26px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.lui-paycard[data-status="approved"] .lui-paycard-status { color: var(--green); }
+.lui-paycard[data-status="declined"] .lui-paycard-status { color: var(--red); }
+@keyframes lui-paycard-spoor { to { stroke-dashoffset: -100; } }
+@keyframes lui-paycard-cijfer { from { transform: translateY(-40%); opacity: 0; } }
+@keyframes lui-paycard-schud { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .lui-paycard-inner { transition: none; } .lui-paycard-number > span { animation: none; } .lui-paycard[data-status="processing"] .lui-paycard-trace rect { animation-duration: 4s; } }

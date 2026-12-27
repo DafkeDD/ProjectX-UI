@@ -221,6 +221,10 @@
     "inboxTitle": "Inbox: 12 micro-interactions",
     "inboxDesc": "Small touches that make a mail app pleasant: send, swipe to archive, a star with a counter, pin to top, drag to a folder, mute, labels, mark all read, a reminder, download, expand recipients and hold to delete.",
     "bewegingTitle": "UI in motion",
-    "bewegingDesc": "42 small motions in one grid: toggles, loaders, buttons, flipping cards, a floating label, an equalizer, grid to list and more."
+    "bewegingDesc": "42 small motions in one grid: toggles, loaders, buttons, flipping cards, a floating label, an equalizer, grid to list and more.",
+    "verlofTitle": "Plan your leave",
+    "verlofDesc": "Drag across the calendar: weekends and closing days don't count, so you instantly see how 4 leave days get you 10 days away. Booking takes them off your balance.",
+    "afrekenenTitle": "Card checkout",
+    "afrekenenDesc": "The card follows the form live, flips at the CVC, traces its border while the bank answers and ends in a receipt."
   }
 }

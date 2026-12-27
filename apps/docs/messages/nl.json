@@ -221,6 +221,10 @@
     "inboxTitle": "Inbox: 12 micro-interacties",
     "inboxDesc": "Kleine bewegingen die een mailapp prettig maken: versturen, vegen om te archiveren, een ster met teller, vastpinnen, naar een map slepen, dempen, labels, alles gelezen, een herinnering, downloaden, ontvangers uitklappen en ingedrukt houden om te wissen.",
     "bewegingTitle": "UI in beweging",
-    "bewegingDesc": "42 kleine bewegingen in één raster: schakelaars, laders, knoppen, kaarten die omdraaien, een zwevend label, een equalizer, raster naar lijst en meer."
+    "bewegingDesc": "42 kleine bewegingen in één raster: schakelaars, laders, knoppen, kaarten die omdraaien, een zwevend label, een equalizer, raster naar lijst en meer.",
+    "verlofTitle": "Verlof plannen",
+    "verlofDesc": "Sleep over de kalender: weekends en sluitingsdagen tellen niet, dus zie je meteen hoe je met 4 verlofdagen 10 dagen weg kunt. Boeken trekt het van je saldo af.",
+    "afrekenenTitle": "Afrekenen met kaart",
+    "afrekenenDesc": "De kaart schrijft live mee met het formulier, draait om bij de CVC, trekt een lijn rond de rand terwijl de bank antwoordt en eindigt in een betaalbewijs."
   }
 }

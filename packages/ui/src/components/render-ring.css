@@ -1,0 +1,42 @@
+/* ============================ RenderRing ============================ */
+.lui-renderring {
+  --lui-rr: var(--accent); display: grid; gap: 14px; width: 100%; max-width: 300px; padding: 16px; border-radius: var(--r-xl);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.lui-renderring-head { display: flex; align-items: center; gap: 10px; }
+.lui-renderring-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-2); }
+.lui-renderring-title { display: grid; flex: 1; min-width: 0; }
+.lui-renderring-title strong { font-size: 14px; }
+.lui-renderring-title span { font-size: 11.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.lui-renderring-pause {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: none; border: 0; border-radius: 50%; background: var(--surface-2);
+  color: var(--text-2); cursor: pointer;
+}
+.lui-renderring-pause:hover { background: var(--surface-3); color: var(--text); }
+.lui-renderring-pause:focus-visible, .lui-renderring-play:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-renderring-ring { position: relative; justify-self: center; width: 150px; height: 150px; }
+.lui-renderring-ring svg { width: 100%; height: 100%; transform: rotate(0deg); }
+.lui-renderring-track { fill: none; stroke: var(--surface-3); stroke-width: 7; }
+.lui-renderring-bar {
+  fill: none; stroke: var(--lui-rr); stroke-width: 7; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 60px 60px;
+  transition: stroke-dashoffset .4s var(--ease-out), stroke var(--dur);
+}
+.lui-renderring-head-dot { fill: var(--surface); stroke: var(--lui-rr); stroke-width: 3; transition: cx .4s var(--ease-out), cy .4s var(--ease-out); }
+.lui-renderring[data-state="paused"] { --lui-rr: var(--amber); }
+.lui-renderring[data-state="done"] { --lui-rr: var(--green); }
+.lui-renderring-center { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 2px; text-align: center; }
+.lui-renderring-pct { font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.lui-renderring-pct small { font-size: 14px; font-weight: 600; color: var(--text-3); margin-left: 1px; }
+.lui-renderring-stage { max-width: 110px; font-size: 11px; color: var(--text-3); }
+.lui-renderring-check {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #fff;
+  animation: lui-renderring-pop .45s var(--ease-pop);
+}
+.lui-renderring-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.lui-renderring-play {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: var(--r-full); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.lui-renderring-play:hover { background: var(--surface-2); }
+@keyframes lui-renderring-pop { from { transform: scale(.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lui-renderring-bar, .lui-renderring-head-dot { transition: none; } .lui-renderring-check { animation: none; } }

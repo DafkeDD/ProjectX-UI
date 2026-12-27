@@ -2,7 +2,7 @@
 export interface Voorbeeld {
   key: string;
   /** Vertaalsleutel onder "examples". */
-  id: "agents" | "studio" | "knoppen" | "reizen" | "micro" | "team" | "assistent" | "taakbord" | "inbox" | "beweging";
+  id: "agents" | "studio" | "knoppen" | "reizen" | "micro" | "team" | "assistent" | "taakbord" | "inbox" | "beweging" | "verlof" | "afrekenen";
   /** Gebruikte componenten (slugs), voor de links onder het voorbeeld. */
   components: string[];
 }
@@ -61,5 +61,15 @@ export const VOORBEELDEN: Voorbeeld[] = [
     key: "voorbeeld-beweging",
     id: "beweging",
     components: ["equalizer", "card-flip", "float-field", "play-pause", "view-toggle", "tiny-loader", "switch", "star-button", "progress", "download-button", "send-button", "menu-toggle", "slide-to-confirm", "theme-switch"],
+  },
+  {
+    key: "voorbeeld-verlof",
+    id: "verlof",
+    components: ["leave-planner", "confetti", "avatar", "badge"],
+  },
+  {
+    key: "voorbeeld-afrekenen",
+    id: "afrekenen",
+    components: ["pay-card", "field", "input", "button"],
   },
 ];

@@ -313,6 +313,7 @@
 @keyframes lui-indicator-in { from { scale: 0; } to { scale: 1; } }
 @keyframes lui-indicator-count { from { transform: translateY(-60%) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-indicator-ping { from { transform: scale(1); opacity: .6; } 80%, to { transform: scale(2.1); opacity: 0; } }
+@keyframes lui-leave-tel { from { transform: scale(.7); opacity: .3; } }
 @keyframes lui-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lui-livesearch-open { from { width: 46px; opacity: .6; } }
 @keyframes lui-livesearch-chip { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
@@ -383,6 +384,9 @@
 @keyframes lui-pwmorph-in { from { transform: scale(.8); opacity: 0; } }
 @keyframes lui-pattern-schud { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 @keyframes lui-pattern-pop { 50% { transform: scale(1.2); } }
+@keyframes lui-paycard-spoor { to { stroke-dashoffset: -100; } }
+@keyframes lui-paycard-cijfer { from { transform: translateY(-40%); opacity: 0; } }
+@keyframes lui-paycard-schud { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 @keyframes lui-pinpad-schud { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 @keyframes lui-plancheck-spin { to { transform: rotate(360deg); } }
 @keyframes lui-plancheck-drift {
@@ -421,6 +425,7 @@
 @keyframes lui-radar-grow { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-reactions-tray { from { opacity: 0; transform: scale(.6) translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes lui-reactions-pop { 0% { opacity: 0; transform: scale(.3); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: none; } }
+@keyframes lui-renderring-pop { from { transform: scale(.4); opacity: 0; } }
 @keyframes lui-sf-float {
   0% { opacity: 0; transform: translateY(6px) scale(.6); }
   25% { opacity: .55; }

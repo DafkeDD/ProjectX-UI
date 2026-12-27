@@ -144,6 +144,7 @@ import KbdBasic from "./kbd-basic";
 import KeyvalueBasic from "./keyvalue-basic";
 import LabelBasic from "./label-basic";
 import LayoutBasic from "./layout-basic";
+import LeaveplannerBasic from "./leaveplanner-basic";
 import LightboxBasic from "./lightbox-basic";
 import LiquidtabsBasic from "./liquidtabs-basic";
 import LiquiduploadBasic from "./liquidupload-basic";
@@ -184,6 +185,7 @@ import PasswordgateBasic from "./passwordgate-basic";
 import PasswordmorphBasic from "./passwordmorph-basic";
 import PasswordstrengthBasic from "./passwordstrength-basic";
 import PatternlockBasic from "./patternlock-basic";
+import PaycardBasic from "./paycard-basic";
 import PaymentcheckoutBasic from "./paymentcheckout-basic";
 import PaymentcheckoutReal from "./paymentcheckout-real";
 import PeriodnavBasic from "./periodnav-basic";
@@ -211,6 +213,7 @@ import RadioCards from "./radio-cards";
 import RatingBasic from "./rating-basic";
 import ReactionsBasic from "./reactions-basic";
 import RelativetimeBasic from "./relativetime-basic";
+import RenderringBasic from "./renderring-basic";
 import ReorderBasic from "./reorder-basic";
 import ResizableBasic from "./resizable-basic";
 import ResourceColumnsBasic from "./resource-columns-basic";
@@ -310,6 +313,7 @@ import VisuallyhiddenBasic from "./visuallyhidden-basic";
 import VoiceBasic from "./voice-basic";
 import VoicenoteBasic from "./voicenote-basic";
 import VolumeBasic from "./volume-basic";
+import VoorbeeldAfrekenen from "./voorbeeld-afrekenen";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldAssistent from "./voorbeeld-assistent";
 import VoorbeeldBeweging from "./voorbeeld-beweging";
@@ -320,6 +324,7 @@ import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
 import VoorbeeldTaakbord from "./voorbeeld-taakbord";
 import VoorbeeldTeam from "./voorbeeld-team";
+import VoorbeeldVerlof from "./voorbeeld-verlof";
 import WorkspaceBasic from "./workspace-basic";
 
 export const DEMOS: Record<string, ComponentType> = {
@@ -465,6 +470,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "keyvalue-basic": KeyvalueBasic,
   "label-basic": LabelBasic,
   "layout-basic": LayoutBasic,
+  "leaveplanner-basic": LeaveplannerBasic,
   "lightbox-basic": LightboxBasic,
   "liquidtabs-basic": LiquidtabsBasic,
   "liquidupload-basic": LiquiduploadBasic,
@@ -505,6 +511,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "passwordmorph-basic": PasswordmorphBasic,
   "passwordstrength-basic": PasswordstrengthBasic,
   "patternlock-basic": PatternlockBasic,
+  "paycard-basic": PaycardBasic,
   "paymentcheckout-basic": PaymentcheckoutBasic,
   "paymentcheckout-real": PaymentcheckoutReal,
   "periodnav-basic": PeriodnavBasic,
@@ -532,6 +539,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "rating-basic": RatingBasic,
   "reactions-basic": ReactionsBasic,
   "relativetime-basic": RelativetimeBasic,
+  "renderring-basic": RenderringBasic,
   "reorder-basic": ReorderBasic,
   "resizable-basic": ResizableBasic,
   "resource-columns-basic": ResourceColumnsBasic,
@@ -631,6 +639,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "voice-basic": VoiceBasic,
   "voicenote-basic": VoicenoteBasic,
   "volume-basic": VolumeBasic,
+  "voorbeeld-afrekenen": VoorbeeldAfrekenen,
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-assistent": VoorbeeldAssistent,
   "voorbeeld-beweging": VoorbeeldBeweging,
@@ -641,5 +650,6 @@ export const DEMOS: Record<string, ComponentType> = {
   "voorbeeld-studio": VoorbeeldStudio,
   "voorbeeld-taakbord": VoorbeeldTaakbord,
   "voorbeeld-team": VoorbeeldTeam,
+  "voorbeeld-verlof": VoorbeeldVerlof,
   "workspace-basic": WorkspaceBasic,
 };

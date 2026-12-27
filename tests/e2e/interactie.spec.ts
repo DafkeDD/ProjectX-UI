@@ -1552,6 +1552,44 @@ test.describe("Video 13", () => {
       await expect(schuif).toHaveAttribute("aria-valuetext", "100%");
     });
 
+    test(`deel C: verlof slepen, renderring en afrekenen (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/leave-planner");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").first();
+      const van = stage.getByRole("button", { name: /^donderdag 24 september/ });
+      await van.scrollIntoViewIfNeeded();
+      await van.hover();
+      await page.mouse.down();
+      await stage.getByRole("button", { name: /^donderdag 1 oktober/ }).hover();
+      await stage.getByRole("button", { name: /^zaterdag 3 oktober/ }).hover();
+      await page.mouse.up();
+      await expect(stage.getByText("10 dagen weg", { exact: true })).toBeVisible();
+      await expect(stage.getByText(/voor 4 verlofdagen/)).toBeVisible();
+      await stage.getByRole("button", { name: "Boeken" }).click();
+      await expect(stage.getByRole("button", { name: /Geboekt/ })).toBeVisible();
+
+      await page.goto("/docs/componenten/render-ring");
+      await wachtOpPagina(page);
+      const kaart = page.locator(".docs-preview-stage").first();
+      await kaart.scrollIntoViewIfNeeded();
+      await expect(kaart.getByRole("button", { name: /Film afspelen/ })).toBeVisible({ timeout: 15000 });
+
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const form = page.getByRole("form", { name: "Betalen met kaart" });
+      await form.scrollIntoViewIfNeeded();
+      await form.getByLabel("Kaartnummer").fill("5555555555554444");
+      await expect(form.getByLabel("Kaartnummer")).toHaveValue("5555 5555 5555 4444");
+      await form.getByLabel("Naam op kaart").fill("Zoya Rahman");
+      await form.getByLabel("Vervaldatum").fill("1129");
+      await form.getByLabel("CVC").fill("456");
+      await expect(page.locator("[data-flipped]").first()).toBeVisible();
+      await form.getByRole("button", { name: /Betaal/ }).click();
+      await expect(page.getByText("€ 198,00 betaald")).toBeVisible({ timeout: 8000 });
+    });
+
     test(`deel A: voorbeeld UI in beweging (${style})`, async ({ page, fouten }) => {
       void fouten;
       await zetVoorkeuren(page, { variant: { framework: "react", style } });

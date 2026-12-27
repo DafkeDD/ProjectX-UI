@@ -8484,6 +8484,204 @@
       }
     ]
   },
+  "LeaveHoliday": {
+    "extends": "",
+    "props": [
+      {
+        "name": "date",
+        "required": true,
+        "type": "string",
+        "description": "Datum als \"JJJJ-MM-DD\"."
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "LeaveRange": {
+    "extends": "",
+    "props": [
+      {
+        "name": "start",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "end",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "LeavePlannerTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "leaveDays",
+        "required": true,
+        "type": "(n: number) => string",
+        "description": ""
+      },
+      {
+        "name": "daysAway",
+        "required": true,
+        "type": "(n: number) => string",
+        "description": ""
+      },
+      {
+        "name": "summary",
+        "required": true,
+        "type": "(away: number, from: string, to: string, leave: number) => string",
+        "description": ""
+      },
+      {
+        "name": "empty",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "balance",
+        "required": true,
+        "type": "(left: number) => string",
+        "description": ""
+      },
+      {
+        "name": "over",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "book",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "booked",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "prev",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "next",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "clear",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "LeavePlannerProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
+    "props": [
+      {
+        "name": "month",
+        "required": false,
+        "type": "Date",
+        "description": ""
+      },
+      {
+        "name": "defaultMonth",
+        "required": false,
+        "type": "Date",
+        "description": ""
+      },
+      {
+        "name": "onMonthChange",
+        "required": false,
+        "type": "(month: Date) => void",
+        "description": ""
+      },
+      {
+        "name": "range",
+        "required": false,
+        "type": "LeaveRange | null",
+        "description": ""
+      },
+      {
+        "name": "defaultRange",
+        "required": false,
+        "type": "LeaveRange | null",
+        "description": ""
+      },
+      {
+        "name": "onRangeChange",
+        "required": false,
+        "type": "(range: LeaveRange | null) => void",
+        "description": ""
+      },
+      {
+        "name": "holidays",
+        "required": false,
+        "type": "LeaveHoliday[]",
+        "description": "Feest- en sluitingsdagen: tellen niet als verlofdag.",
+        "default": "[]"
+      },
+      {
+        "name": "offDays",
+        "required": false,
+        "type": "number[]",
+        "description": "Weekdagen die niet tellen (0 = zondag). Standaard za en zo."
+      },
+      {
+        "name": "balance",
+        "required": false,
+        "type": "number",
+        "description": "Verlofdagen die je nog hebt."
+      },
+      {
+        "name": "onBook",
+        "required": false,
+        "type": "(range: LeaveRange, leaveDays: number) => void | Promise<void>",
+        "description": "Boeken; mag een Promise geven. Laat weg om geen knop te tonen."
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "weekStartsOn",
+        "required": false,
+        "type": "0 | 1",
+        "description": "",
+        "default": "1"
+      },
+      {
+        "name": "months",
+        "required": false,
+        "type": "1 | 2",
+        "description": "Aantal maanden naast elkaar (1 of 2); handig voor verlof over een maandgrens.",
+        "default": "1"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<LeavePlannerTexts>",
+        "description": ""
+      }
+    ]
+  },
   "LightboxItem": {
     "extends": "",
     "props": [
@@ -10397,6 +10595,110 @@
       }
     ]
   },
+  "PayCardTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "expiry",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "cvc",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "processing",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "approved",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "declined",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "PayCardProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "number",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "expiry",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "cvc",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "flipped",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon de achterkant (bv. als het CVC-veld focus heeft).",
+        "default": "false"
+      },
+      {
+        "name": "status",
+        "required": false,
+        "type": "PayCardStatus",
+        "description": "",
+        "default": "\"idle\""
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"dark\" | \"red\" | \"blue\" | \"green\"",
+        "description": "",
+        "default": "\"accent\""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PayCardTexts>",
+        "description": ""
+      }
+    ]
+  },
   "PeriodNavProps": {
     "extends": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -12197,6 +12499,157 @@
         "type": "string",
         "description": "Eigen tekst voor \"nu\".",
         "default": "\"net nu\""
+      }
+    ]
+  },
+  "RenderRingTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "preparing",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "rendering",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "paused",
+        "required": true,
+        "type": "string",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "frames",
+        "required": true,
+        "type": "(done: string, total: string) => string",
+        "description": ""
+      },
+      {
+        "name": "fps",
+        "required": true,
+        "type": "(n: string) => string",
+        "description": ""
+      },
+      {
+        "name": "left",
+        "required": true,
+        "type": "(s: number | null) => string",
+        "description": ""
+      },
+      {
+        "name": "pause",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "resume",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ready",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "exported",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "play",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "RenderRingProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "description": "Aantal klare frames."
+      },
+      {
+        "name": "total",
+        "required": true,
+        "type": "number",
+        "description": "Totaal aantal frames."
+      },
+      {
+        "name": "stage",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Korte stap onder het percentage, bv. \"Scène 04 · Ray tracing\"."
+      },
+      {
+        "name": "fps",
+        "required": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "secondsLeft",
+        "required": false,
+        "type": "number | null",
+        "description": "Seconden te gaan; null = onbekend."
+      },
+      {
+        "name": "paused",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onPausedChange",
+        "required": false,
+        "type": "(paused: boolean) => void",
+        "description": ""
+      },
+      {
+        "name": "doneInfo",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Extra info als het klaar is, bv. \"4K HDR · 1:00\"."
+      },
+      {
+        "name": "onPlay",
+        "required": false,
+        "type": "() => void",
+        "description": ""
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<RenderRingTexts>",
+        "description": ""
       }
     ]
   },

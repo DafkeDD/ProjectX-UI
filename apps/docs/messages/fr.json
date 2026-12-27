@@ -221,6 +221,10 @@
     "inboxTitle": "Boîte de réception : 12 micro-interactions",
     "inboxDesc": "De petites animations qui rendent une messagerie agréable : envoyer, glisser pour archiver, une étoile avec compteur, épingler, glisser vers un dossier, couper le son, libellés, tout marquer comme lu, un rappel, télécharger, afficher les destinataires et maintenir pour supprimer.",
     "bewegingTitle": "UI en mouvement",
-    "bewegingDesc": "42 petites animations dans une grille : interrupteurs, chargeurs, boutons, cartes qui se retournent, un libellé flottant, un égaliseur, grille vers liste et plus."
+    "bewegingDesc": "42 petites animations dans une grille : interrupteurs, chargeurs, boutons, cartes qui se retournent, un libellé flottant, un égaliseur, grille vers liste et plus.",
+    "verlofTitle": "Planifier ses congés",
+    "verlofDesc": "Glissez sur le calendrier : les week-ends et jours de fermeture ne comptent pas, vous voyez donc tout de suite comment 4 jours de congé donnent 10 jours d'absence. Réserver les déduit de votre solde.",
+    "afrekenenTitle": "Paiement par carte",
+    "afrekenenDesc": "La carte suit le formulaire en direct, se retourne au CVC, trace son contour pendant que la banque répond et se termine par un reçu."
   }
 }

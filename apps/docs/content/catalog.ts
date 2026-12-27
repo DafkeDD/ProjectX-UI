@@ -3133,6 +3133,56 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "leave-planner",
+    name: "LeavePlanner",
+    description: "Verlofplanner: sleep over de kalender en zie hoeveel verlofdagen het kost; weekends en feestdagen tellen niet.",
+    category: "Data",
+    files: ["leave-planner.tsx", "leave-planner.css"],
+    isNew: true,
+    demos: [
+      { key: "leaveplanner-basic", title: "Verlof plannen", description: "Sleep van 24 september tot 3 oktober: 10 dagen weg voor 4 verlofdagen.", align: "center" },
+    ],
+    props: ["LeavePlannerProps", "LeaveHoliday", "LeaveRange", "LeavePlannerTexts"],
+    dependsOn: ["confetti"],
+    notes: [
+      "countLeave(range, holidays, offDays) geeft { away, leave }; gebruik het ook op de server.",
+      "Elke dag is een knop: met het toetsenbord kies je begin en einde met Enter.",
+      "Met onBook verschijnt een knop; na het boeken springt er confetti en kleurt hij groen.",
+    ],
+  },
+  {
+    slug: "render-ring",
+    name: "RenderRing",
+    description: "Kaart voor een lange taak: een ring met percentage, fps en resterende tijd, die eindigt in een vinkje.",
+    category: "Feedback",
+    files: ["render-ring.tsx", "render-ring.css"],
+    isNew: true,
+    demos: [
+      { key: "renderring-basic", title: "Film renderen", description: "Loopt vanzelf; pauzeer en ga verder met de knop rechtsboven.", align: "center" },
+    ],
+    props: ["RenderRingProps", "RenderRingTexts"],
+    notes: [
+      "value en total zijn frames (of eender welke eenheid); het percentage rekent de kaart zelf uit.",
+      "Gepauzeerd kleurt de ring oranje, klaar groen met een knop voor onPlay.",
+    ],
+  },
+  {
+    slug: "pay-card",
+    name: "PayCard",
+    description: "Betaalkaart die live meeschrijft, omdraait bij de CVC en tijdens het betalen een lijn rond de rand trekt.",
+    category: "Formulieren",
+    files: ["pay-card.tsx", "pay-card.css"],
+    isNew: true,
+    demos: [
+      { key: "paycard-basic", title: "Kaart in alle staten", description: "Gewoon, achterkant, bezig, goedgekeurd en geweigerd.", align: "center" },
+    ],
+    props: ["PayCardProps", "PayCardTexts"],
+    notes: [
+      "detectCardBrand en formatCardNumber zijn mee geëxporteerd voor je formulier.",
+      "De kaart is role=\"img\" met een label (merk, laatste 4 cijfers, naam, status); het hele nummer wordt nooit voorgelezen.",
+    ],
+  },
+  {
     slug: "copy-pill",
     name: "CopyPill",
     description: "Link of code als pil: klik en hij kopieert, er stijgt een wolkje met de waarde op en de pil wordt \"Gekopieerd\".",

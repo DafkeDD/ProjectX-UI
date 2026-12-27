@@ -2,7 +2,8 @@
 import { describe, expect, it } from "vitest";
 
 export const REEKS_13 = ["card-flip", "equalizer", "float-field", "play-pause", "tiny-loader", "view-toggle",
-  "jelly-slider", "password-gate", "password-morph", "upload-buddy"];
+  "jelly-slider", "password-gate", "password-morph", "upload-buddy",
+  "leave-planner", "render-ring", "pay-card"];
 
 describe("Labels voor reeks 13", () => {
   it("alleen de componenten van reeks 13 staan op nieuw, niets op bijgewerkt", async () => {
