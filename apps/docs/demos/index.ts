@@ -138,6 +138,7 @@ import InputgroupBasic from "./inputgroup-basic";
 import InviewBasic from "./inview-basic";
 import InviewStyles from "./inview-styles";
 import IslandBasic from "./island-basic";
+import JellysliderBasic from "./jellyslider-basic";
 import KanbanBasic from "./kanban-basic";
 import KbdBasic from "./kbd-basic";
 import KeyvalueBasic from "./keyvalue-basic";
@@ -179,6 +180,8 @@ import OtpverificationVerify from "./otpverification-verify";
 import PagetransitionBasic from "./pagetransition-basic";
 import PaginationBasic from "./pagination-basic";
 import PaginationStyles from "./pagination-styles";
+import PasswordgateBasic from "./passwordgate-basic";
+import PasswordmorphBasic from "./passwordmorph-basic";
 import PasswordstrengthBasic from "./passwordstrength-basic";
 import PatternlockBasic from "./patternlock-basic";
 import PaymentcheckoutBasic from "./paymentcheckout-basic";
@@ -297,6 +300,7 @@ import TreeBasic from "./tree-basic";
 import TreeMove from "./tree-move";
 import TypingbubbleBasic from "./typingbubble-basic";
 import UndoBasic from "./undo-basic";
+import UploadbuddyBasic from "./uploadbuddy-basic";
 import UploadbuttonBasic from "./uploadbutton-basic";
 import UploadbuttonReal from "./uploadbutton-real";
 import VelocitysliderBasic from "./velocityslider-basic";
@@ -455,6 +459,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "inview-basic": InviewBasic,
   "inview-styles": InviewStyles,
   "island-basic": IslandBasic,
+  "jellyslider-basic": JellysliderBasic,
   "kanban-basic": KanbanBasic,
   "kbd-basic": KbdBasic,
   "keyvalue-basic": KeyvalueBasic,
@@ -496,6 +501,8 @@ export const DEMOS: Record<string, ComponentType> = {
   "pagetransition-basic": PagetransitionBasic,
   "pagination-basic": PaginationBasic,
   "pagination-styles": PaginationStyles,
+  "passwordgate-basic": PasswordgateBasic,
+  "passwordmorph-basic": PasswordmorphBasic,
   "passwordstrength-basic": PasswordstrengthBasic,
   "patternlock-basic": PatternlockBasic,
   "paymentcheckout-basic": PaymentcheckoutBasic,
@@ -614,6 +621,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "tree-move": TreeMove,
   "typingbubble-basic": TypingbubbleBasic,
   "undo-basic": UndoBasic,
+  "uploadbuddy-basic": UploadbuddyBasic,
   "uploadbutton-basic": UploadbuttonBasic,
   "uploadbutton-real": UploadbuttonReal,
   "velocityslider-basic": VelocitysliderBasic,

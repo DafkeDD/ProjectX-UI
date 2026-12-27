@@ -370,6 +370,17 @@
 }
 @keyframes lui-pagetr-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lui-pagetr-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes lui-pwgate-gooi {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  35% { transform: translate(calc(var(--x) * .5), -28px) rotate(calc(var(--r) * .5)); opacity: 1; }
+  100% { transform: translate(var(--x), 70px) rotate(var(--r)); opacity: 0; }
+}
+@keyframes lui-pwgate-schud { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes lui-pwmorph-splits { from { transform: translateX(calc(var(--off) * 100%)) scale(.3, .2); border-radius: var(--r-full); opacity: 0; } 40% { opacity: 1; } }
+@keyframes lui-pwmorph-tik { 50% { transform: scale(1.08); } }
+@keyframes lui-pwmorph-golf { 50% { transform: translateY(-4px); } }
+@keyframes lui-pwmorph-schud { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes lui-pwmorph-in { from { transform: scale(.8); opacity: 0; } }
 @keyframes lui-pattern-schud { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 @keyframes lui-pattern-pop { 50% { transform: scale(1.2); } }
 @keyframes lui-pinpad-schud { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
@@ -519,6 +530,10 @@
 @keyframes lui-typing-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lui-undo-tel { to { stroke-dashoffset: 1; } }
 @keyframes lui-undo-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes lui-upbuddy-adem { 50% { transform: scale(1.03, .97); } }
+@keyframes lui-upbuddy-wiebel { from { rotate: -4deg; } to { rotate: 4deg; } }
+@keyframes lui-upbuddy-slik { to { transform: translateX(46px) scale(.2); opacity: 0; } }
+@keyframes lui-upbuddy-ren { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-4px) rotate(5deg); } }
 @keyframes lui-verify-spin { to { transform: rotate(360deg); } }
 @keyframes lui-verify-pop { 0% { transform: scale(.6); } 70% { transform: scale(1.1); } 100% { transform: none; } }
 @keyframes lui-verify-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

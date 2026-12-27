@@ -7,13 +7,13 @@ Werkt zoals shadcn/ui — dezelfde compositie, dezelfde copy-paste-aanpak — ma
 code van shadcn, Radix, Headless UI, cva of clsx**. Alles staat in `packages/ui/src`.
 
 ```
-241 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
+245 componenten · 4 talen · 6 thema's · 3 dichtheden · 0 UI-dependencies in de kern
 ```
 
 | Categorie | Aantal | Waarvoor |
 | --- | --- | --- |
 | Basis | 16 | Button, Badge, Card, Avatar, Icon, Text, Kbd, Skeleton … |
-| Formulieren | 42 | Input, Select, Combobox, LiveSearch, VerifyCode, Toggle, Rating, Fieldset, RichEditor … |
+| Formulieren | 46 | Input, Select, Combobox, LiveSearch, VerifyCode, Toggle, Rating, Fieldset, RichEditor … |
 | Overlays | 15 | Dialog, AlertDialog, Drawer, Popover, ContextMenu, HoverCard … |
 | Data | 43 | Table, Chart, DotMap, SleepChart, ActivityRings, Stat, Timeline, MessageThread, Chat, Carousel, Countdown … |
 | Navigatie | 20 | Tabs, Sidebar, BottomNav, TabDock, Menubar, Fab, Collapsible, FilterPanel … |
@@ -54,7 +54,7 @@ projectx-ui/
 ├─ packages/
 │  ├─ ui/                 De library
 │  │  └─ src/
-│  │     ├─ components/   218 componenten (.tsx + .css per component)
+│  │     ├─ components/   222 componenten (.tsx + .css per component)
 │  │     ├─ motion/       23 componenten achter @projectx/ui/motion (optioneel)
 │  │     ├─ lib/          cn, variants, Slot, Portal, hooks, positionering, datums
 │  │     ├─ icons/        eigen icon set (één path per glyph)
@@ -267,7 +267,7 @@ Elke componentpagina op de docs-site heeft twee schakelaars: **React / HTML** en
 ## Componenten
 
 **Basis** — Button, Badge, Chip, Avatar, Card, Text, Separator, Kbd, Skeleton, Spinner, CopyButton, Icon, AvatarStack
-**Formulieren** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, VerifyCode, FileDrop, RichEditor, Composer, VoiceButton, VolumeControl, AvatarUpload, SwatchPicker, VelocitySlider, PasswordStrength, SharePanel, PullCord, PinPad, SizeFinder, StarButton, FloatField, PlayPause, ViewToggle
+**Formulieren** — Input, Textarea, Field, Fieldset, Label, Checkbox, RadioGroup, Switch, Toggle, Select, Combobox, Slider, Rating, OtpInput, VerifyCode, FileDrop, RichEditor, Composer, VoiceButton, VolumeControl, AvatarUpload, SwatchPicker, VelocitySlider, PasswordStrength, SharePanel, PullCord, PinPad, SizeFinder, StarButton, FloatField, PlayPause, ViewToggle, JellySlider, PasswordGate, PasswordMorph, UploadBuddy
 **Overlays** — Dialog, AlertDialog (+ useConfirm), Drawer, Popover, HoverCard, DropdownMenu, ContextMenu, Tooltip, Command, Toast, ModalProvider (imperatief), MorphPanel
 **Navigatie** — Tabs, Accordion, Collapsible, Breadcrumb, Pagination, Segmented, Stepper, Toolbar, Menubar, Sidebar, BottomNav, TabDock, Fab (+ SpeedDial), FilterPanel, LiquidTabs, PushMenu, FoldMenu
 **Datum & planning** — Calendar, DatePicker, DateRangePicker, TimeField, TimeRangeField, PeriodNav, DatePriceStrip

@@ -48,12 +48,15 @@
 @import "../components/feature-tile.css";
 @import "../components/chat.css";
 @import "../components/floating-tab-bar.css";
+@import "../components/jelly-slider.css";
 @import "../components/liquid-tabs.css";
 @import "../components/long-press-menu.css";
 @import "../components/map-pin.css";
 @import "../components/menu-toggle.css";
 @import "../components/morph-panel.css";
 @import "../components/notification-bell.css";
+@import "../components/password-gate.css";
+@import "../components/password-morph.css";
 @import "../components/password-strength.css";
 @import "../components/pattern-lock.css";
 @import "../components/pin-list.css";
@@ -153,6 +156,7 @@
 @import "../components/tiny-loader.css";
 @import "../components/typing-bubble.css";
 @import "../components/undo-countdown.css";
+@import "../components/upload-buddy.css";
 @import "../components/velocity-slider.css";
 @import "../components/verify-code.css";
 @import "../components/pagination.css";

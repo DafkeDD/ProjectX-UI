@@ -3069,6 +3069,70 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "jelly-slider",
+    name: "JellySlider",
+    description: "Schuifregelaar in een gleuf waarvan de vulling als gelei doorbuigt en naveert.",
+    category: "Formulieren",
+    files: ["jelly-slider.tsx", "jelly-slider.css"],
+    isNew: true,
+    demos: [
+      { key: "jellyslider-basic", title: "Gelei-schuif", description: "Sleep snel heen en weer; de vulling buigt mee en veert terug.", align: "center" },
+    ],
+    props: ["JellySliderProps"],
+    notes: [
+      "Onder de motorkap een gewone range-input: pijltjes, Home/End en schermlezers werken.",
+      "wobble regelt hoe sterk de vulling doorbuigt; met reduced motion buigt hij niet.",
+    ],
+  },
+  {
+    slug: "password-gate",
+    name: "PasswordGate",
+    description: "Wachtwoordveld dat zwakke wachtwoorden er bij het versturen letterlijk uitgooit.",
+    category: "Formulieren",
+    files: ["password-gate.tsx", "password-gate.css"],
+    isNew: true,
+    demos: [
+      { key: "passwordgate-basic", title: "Account maken", description: "Probeer \"welkom123\" en daarna drie woorden.", align: "center" },
+    ],
+    props: ["PasswordGateProps", "PasswordGateTexts"],
+    notes: [
+      "Luistert naar submit van het omringende formulier; een zwak wachtwoord houdt het versturen tegen.",
+      "evaluatePassword(pw, minLength) geeft empty, short, common, weak of strong. Lengte wint van tekens.",
+    ],
+  },
+  {
+    slug: "password-morph",
+    name: "PasswordMorph",
+    description: "Tweestapsaanmelding: de wachtwoordbolletjes vallen uiteen in vakjes voor de code.",
+    category: "Formulieren",
+    files: ["password-morph.tsx", "password-morph.css"],
+    isNew: true,
+    demos: [
+      { key: "passwordmorph-basic", title: "Twee stappen", description: "Elk wachtwoord werkt; de code is 123456.", align: "center" },
+    ],
+    props: ["PasswordMorphProps", "PasswordMorphTexts"],
+    notes: [
+      "onPasswordSubmit en onVerify mogen een Promise geven; false betekent fout.",
+      "De vakjes zijn één verborgen invoerveld met autocomplete=\"one-time-code\", dus plakken en sms-codes werken.",
+    ],
+  },
+  {
+    slug: "upload-buddy",
+    name: "UploadBuddy",
+    description: "Uploadzone met een figuurtje dat het bestand opeet en meerent met de voortgang.",
+    category: "Formulieren",
+    files: ["upload-buddy.tsx", "upload-buddy.css"],
+    isNew: true,
+    demos: [
+      { key: "uploadbuddy-basic", title: "Voer het figuurtje", description: "Sleep een bestand of klik op het figuurtje; zonder onUpload loopt een demo.", align: "center" },
+    ],
+    props: ["UploadBuddyProps", "UploadBuddyTexts"],
+    notes: [
+      "Sleep je een bestand erover, dan opent het zijn mond (state hungry).",
+      "De voortgang is een progressbar met aria-valuenow; Annuleren zet alles terug.",
+    ],
+  },
+  {
     slug: "copy-pill",
     name: "CopyPill",
     description: "Link of code als pil: klik en hij kopieert, er stijgt een wolkje met de waarde op en de pil wordt \"Gekopieerd\".",

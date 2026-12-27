@@ -1511,6 +1511,47 @@ test.describe("Video 13", () => {
       expect(await page.locator(".docs-preview-stage").first().locator("[data-v]").count()).toBe(37);
     });
 
+    test(`deel B: wachtwoorden en uploadfiguurtje (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/password-gate");
+      await wachtOpPagina(page);
+      const veld = page.getByLabel("Wachtwoord", { exact: true }).first();
+      await veld.scrollIntoViewIfNeeded();
+      await veld.fill("welkom123");
+      await page.getByRole("button", { name: "Account maken" }).first().click();
+      await expect(veld).toHaveValue("");
+      await expect(page.locator(".docs-preview-stage").getByText(/Eruit gegooid/).first()).toBeVisible();
+      await veld.fill("paars fiets onder brug");
+      await page.getByRole("button", { name: "Account maken" }).first().click();
+      await expect(page.getByRole("button", { name: "Account gemaakt ✓" }).first()).toBeVisible();
+
+      await page.goto("/docs/componenten/password-morph");
+      await wachtOpPagina(page);
+      const pw = page.getByLabel("Wachtwoord", { exact: true }).first();
+      await pw.scrollIntoViewIfNeeded();
+      await pw.fill("geheim");
+      await page.getByRole("button", { name: "Doorgaan" }).first().click();
+      const code = page.getByLabel("Verificatiecode").first();
+      await expect(code).toBeFocused();
+      await page.keyboard.type("123456");
+      await expect(page.locator(".docs-preview-stage").getByText("Geverifieerd").first()).toBeVisible();
+
+      await page.goto("/docs/componenten/upload-buddy");
+      await wachtOpPagina(page);
+      const kies = page.locator('.docs-preview-stage input[type="file"]').first();
+      await kies.setInputFiles({ name: "Sample.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(1200) });
+      await expect(page.getByRole("progressbar").first()).toBeVisible();
+      await expect(page.locator(".docs-preview-stage").getByText("Upload voltooid").first()).toBeVisible({ timeout: 8000 });
+
+      await page.goto("/docs/componenten/jelly-slider");
+      await wachtOpPagina(page);
+      const schuif = page.getByRole("slider", { name: "Helderheid" }).first();
+      await schuif.focus();
+      await page.keyboard.press("End");
+      await expect(schuif).toHaveAttribute("aria-valuetext", "100%");
+    });
+
     test(`deel A: voorbeeld UI in beweging (${style})`, async ({ page, fouten }) => {
       void fouten;
       await zetVoorkeuren(page, { variant: { framework: "react", style } });

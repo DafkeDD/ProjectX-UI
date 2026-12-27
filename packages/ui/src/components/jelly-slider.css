@@ -1,0 +1,22 @@
+/* ============================ JellySlider ============================ */
+.lui-jelly {
+  position: relative; width: 100%; max-width: 320px; height: 40px; border-radius: var(--r-full); background: var(--surface-3);
+  box-shadow: inset 0 1px 3px color-mix(in oklab, var(--text) 14%, transparent); overflow: hidden;
+}
+.lui-jelly-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lui-jelly-fill { fill: var(--accent); }
+.lui-jelly-knob {
+  position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--accent-fg);
+  border: 2px solid var(--accent); pointer-events: none; transition: transform var(--dur-fast) var(--ease-out);
+}
+.lui-jelly:active .lui-jelly-knob { transform: scale(1.12); }
+.lui-jelly-value {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 12.5px; font-weight: 700; color: var(--text-2);
+  font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.lui-jelly-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; }
+.lui-jelly-input:active { cursor: grabbing; }
+.lui-jelly:has(.lui-jelly-input:focus-visible) { box-shadow: var(--ring); }
+.lui-jelly[data-disabled] { opacity: .55; }
+.lui-jelly[data-disabled] .lui-jelly-input { cursor: not-allowed; }
+.lui-jelly[data-end] .lui-jelly-value { right: auto; left: 14px; color: var(--accent-fg); }

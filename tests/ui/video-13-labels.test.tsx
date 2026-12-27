@@ -1,7 +1,8 @@
 /** Labels voor de volgende release: alleen de componenten van video-reeks 13 staan op nieuw. */
 import { describe, expect, it } from "vitest";
 
-export const REEKS_13 = ["card-flip", "equalizer", "float-field", "play-pause", "tiny-loader", "view-toggle"];
+export const REEKS_13 = ["card-flip", "equalizer", "float-field", "play-pause", "tiny-loader", "view-toggle",
+  "jelly-slider", "password-gate", "password-morph", "upload-buddy"];
 
 describe("Labels voor reeks 13", () => {
   it("alleen de componenten van reeks 13 staan op nieuw, niets op bijgewerkt", async () => {

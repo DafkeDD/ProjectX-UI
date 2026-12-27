@@ -8058,6 +8058,84 @@
       }
     ]
   },
+  "JellySliderProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "48"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: number) => void",
+        "description": ""
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "0"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "100"
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "1"
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Waarde\""
+      },
+      {
+        "name": "showValue",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon de waarde rechts in de gleuf.",
+        "default": "true"
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "(value: number) => string",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "wobble",
+        "required": false,
+        "type": "number",
+        "description": "Hoe sterk de vulling doorbuigt bij snel slepen (0 = niet).",
+        "default": "1"
+      }
+    ]
+  },
   "KanbanCard": {
     "extends": "",
     "props": [
@@ -9954,6 +10032,203 @@
         "type": "PaginationVariant",
         "description": "Stijl: classic (standaard), pills, bordered, track (streepje onder), segmented (één balk), dots (bolletjes), progress (balk met 3 / 5) of steps (genummerde stappen met lijnen).",
         "default": "\"classic\""
+      }
+    ]
+  },
+  "PasswordGateTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "show",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hide",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "empty",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "short",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "common",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "weak",
+        "required": true,
+        "type": "(wordsLeft: number) => string",
+        "description": ""
+      },
+      {
+        "name": "strong",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "thrown",
+        "required": true,
+        "type": "(reason: string) => string",
+        "description": ""
+      }
+    ]
+  },
+  "PasswordGateProps": {
+    "extends": "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"type\" | \"size\">",
+    "props": [
+      {
+        "name": "value",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"\""
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "(value: string) => void",
+        "description": ""
+      },
+      {
+        "name": "minLength",
+        "required": false,
+        "type": "number",
+        "description": "Vanaf hoeveel tekens het wachtwoord sterk is.",
+        "default": "15"
+      },
+      {
+        "name": "onReject",
+        "required": false,
+        "type": "(verdict: PasswordVerdict, password: string) => void",
+        "description": "Wordt opgeroepen als een zwak wachtwoord eruit gegooid wordt (bij het versturen van het formulier)."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PasswordGateTexts>",
+        "description": ""
+      }
+    ]
+  },
+  "PasswordMorphTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "password",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "submit",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "code",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "codeHint",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "wrongPassword",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "wrongCode",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "verifying",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "verified",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "back",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "PasswordMorphProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLFormElement>, \"onSubmit\">",
+    "props": [
+      {
+        "name": "length",
+        "required": false,
+        "type": "number",
+        "description": "Aantal cijfers van de code.",
+        "default": "6"
+      },
+      {
+        "name": "onPasswordSubmit",
+        "required": false,
+        "type": "(password: string) => Uitkomst",
+        "description": "Controleert het wachtwoord. false = fout. Laat weg: elk niet-leeg wachtwoord is goed."
+      },
+      {
+        "name": "onVerify",
+        "required": false,
+        "type": "(code: string) => Uitkomst",
+        "description": "Controleert de code. false = fout. Laat weg: elke volledige code is goed."
+      },
+      {
+        "name": "onStepChange",
+        "required": false,
+        "type": "(step: PasswordMorphStep) => void",
+        "description": ""
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<PasswordMorphTexts>",
+        "description": ""
       }
     ]
   },
@@ -17488,6 +17763,101 @@
         "type": "string",
         "description": "",
         "default": "\"Ongedaan maken\""
+      }
+    ]
+  },
+  "UploadBuddyTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "idle",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hungry",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hint",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "choose",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "uploading",
+        "required": true,
+        "type": "(name: string) => string",
+        "description": ""
+      },
+      {
+        "name": "done",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "error",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "again",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "cancel",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "UploadBuddyProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onError\">",
+    "props": [
+      {
+        "name": "accept",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "onUpload",
+        "required": false,
+        "type": "(file: File, voortgang: (deel: number) => void) => boolean | void | Promise<boolean | void>",
+        "description": "Doet het echte werk; roep voortgang(0…1) aan. false of een fout = mislukt. Laat weg voor een demo."
+      },
+      {
+        "name": "onUploaded",
+        "required": false,
+        "type": "(file: File) => void",
+        "description": ""
+      },
+      {
+        "name": "demoDuration",
+        "required": false,
+        "type": "number",
+        "description": "Duur van de demo-upload zonder onUpload (ms).",
+        "default": "2600"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<UploadBuddyTexts>",
+        "description": ""
       }
     ]
   },
