@@ -43,6 +43,8 @@
 @import "../components/fan-carousel.css";
 @import "../components/float-field.css";
 @import "../components/fold-menu.css";
+@import "../components/funnel-chart.css";
+@import "../components/gantt-chart.css";
 @import "../components/glass.css";
 @import "../components/icon-rail.css";
 @import "../components/feature-tile.css";
@@ -155,6 +157,7 @@
 @import "../components/navigation-menu.css";
 @import "../components/number-field.css";
 @import "../components/otp-input.css";
+@import "../components/task-stack.css";
 @import "../components/tilt-card.css";
 @import "../components/tiny-loader.css";
 @import "../components/typing-bubble.css";
@@ -228,6 +231,7 @@
 @import "../components/voice-note.css";
 @import "../components/volume-control.css";
 @import "../components/week-schedule.css";
+@import "../components/workload-grid.css";
 @import "../components/workspace.css";
 
 /* Optionele motion-laag: puur CSS, werkt ook zonder de motion-package. */

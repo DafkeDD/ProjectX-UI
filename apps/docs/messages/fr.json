@@ -225,6 +225,10 @@
     "verlofTitle": "Planifier ses congés",
     "verlofDesc": "Glissez sur le calendrier : les week-ends et jours de fermeture ne comptent pas, vous voyez donc tout de suite comment 4 jours de congé donnent 10 jours d'absence. Réserver les déduit de votre solde.",
     "afrekenenTitle": "Paiement par carte",
-    "afrekenenDesc": "La carte suit le formulaire en direct, se retourne au CVC, trace son contour pendant que la banque répond et se termine par un reçu."
+    "afrekenenDesc": "La carte suit le formulaire en direct, se retourne au CVC, trace son contour pendant que la banque répond et se termine par un reçu.",
+    "dealsTitle": "Deals : pipeline CRM",
+    "dealsDesc": "Un tableau de bord commercial avec entonnoir, jauge d'objectif et kanban de deals. Glissez un deal vers Gagné et tout se met à jour.",
+    "projectenTitle": "Projets : planning et charge",
+    "projectenDesc": "Une frise où la tâche suivante suit, une grille de charge par personne, une liste de tâches et un choix de couleur qui recolore tout l'écran."
   }
 }

@@ -225,6 +225,10 @@
     "verlofTitle": "Plan your leave",
     "verlofDesc": "Drag across the calendar: weekends and closing days don't count, so you instantly see how 4 leave days get you 10 days away. Booking takes them off your balance.",
     "afrekenenTitle": "Card checkout",
-    "afrekenenDesc": "The card follows the form live, flips at the CVC, traces its border while the bank answers and ends in a receipt."
+    "afrekenenDesc": "The card follows the form live, flips at the CVC, traces its border while the bank answers and ends in a receipt.",
+    "dealsTitle": "Deals: CRM pipeline",
+    "dealsDesc": "A sales dashboard with a funnel, a quota gauge and a kanban of deals. Drag a deal to Won and the funnel, numbers and gauge update.",
+    "projectenTitle": "Projects: planning and workload",
+    "projectenDesc": "A timeline where the next task follows, a workload grid per person, a task list and a colour picker that recolours the whole screen."
   }
 }

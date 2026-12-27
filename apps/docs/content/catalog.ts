@@ -3183,6 +3183,70 @@ export const COMPONENTS: ComponentEntry[] = [
     ],
   },
   {
+    slug: "task-stack",
+    name: "TaskStack",
+    description: "Voortgang van een AI- of deploytaak als stapel kaartjes die openklapt tot een lijst als alles klaar is.",
+    category: "Feedback",
+    files: ["task-stack.tsx", "task-stack.css"],
+    isNew: true,
+    demos: [
+      { key: "taskstack-basic", title: "Storefront deployen", description: "Loopt vanzelf door zes stappen; daarna zie je de duur per stap.", align: "center" },
+    ],
+    props: ["TaskStackProps", "TaskStackStep", "TaskStackTexts"],
+    notes: [
+      "active is de index van de lopende stap; steps.length betekent alles klaar.",
+      "De lopende stap heeft aria-current=\"step\"; zet error voor een mislukte stap.",
+    ],
+  },
+  {
+    slug: "funnel-chart",
+    name: "FunnelChart",
+    description: "Trechter van stappen met per balk de waarde en tussen de balken het doorstroompercentage.",
+    category: "Data",
+    files: ["funnel-chart.tsx", "funnel-chart.css"],
+    isNew: true,
+    demos: [
+      { key: "funnelchart-basic", title: "Verkooptrechter", description: "Klik een stap om hem te selecteren.", align: "center" },
+    ],
+    props: ["FunnelChartProps", "FunnelStage"],
+    notes: [
+      "format zet waarden om, bv. naar euro.",
+      "Met onSelect worden de rijen knoppen met aria-pressed.",
+    ],
+  },
+  {
+    slug: "workload-grid",
+    name: "WorkloadGrid",
+    description: "Raster met per persoon en dag de geplande uren: rustig, vol of overboekt.",
+    category: "Data",
+    files: ["workload-grid.tsx", "workload-grid.css"],
+    isNew: true,
+    demos: [
+      { key: "workloadgrid-basic", title: "Team deze week", description: "Klik een vakje; met de pijltjes loop je door het raster.", align: "center" },
+    ],
+    props: ["WorkloadGridProps", "WorkloadPerson", "WorkloadCell"],
+    notes: [
+      "Kleur hangt af van uren ÷ capaciteit: onder 40 % licht, vanaf 75 % vol, boven 100 % rood.",
+      "Eén vakje zit in de tabvolgorde; pijltjes verplaatsen de focus (roving tabindex).",
+    ],
+  },
+  {
+    slug: "gantt-chart",
+    name: "GanttChart",
+    description: "Planning als balken op een tijdlijn; sleep een taak en de taken erna schuiven mee.",
+    category: "Data",
+    files: ["gantt-chart.tsx", "gantt-chart.css"],
+    isNew: true,
+    demos: [
+      { key: "ganttchart-basic", title: "Projectplanning", description: "Sleep Logo uitwerken naar rechts: Huisstijl en Website volgen.", align: "center" },
+    ],
+    props: ["GanttChartProps", "GanttTask", "GanttChartTexts"],
+    notes: [
+      "after koppelt taken: cascadeGantt schuift afhankelijke taken op tot niets overlapt.",
+      "Toetsenbord: pijltjes verschuiven een dag, Shift + pijltjes verandert de lengte.",
+    ],
+  },
+  {
     slug: "copy-pill",
     name: "CopyPill",
     description: "Link of code als pil: klik en hij kopieert, er stijgt een wolkje met de waarde op en de pil wordt \"Gekopieerd\".",

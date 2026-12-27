@@ -119,8 +119,10 @@ import FloatingtabbarBasic from "./floatingtabbar-basic";
 import FoldcardBasic from "./foldcard-basic";
 import FoldmenuBasic from "./foldmenu-basic";
 import FormBasic from "./form-basic";
+import FunnelchartBasic from "./funnelchart-basic";
 import FxbuttonBasic from "./fxbutton-basic";
 import FxbuttonFlat from "./fxbutton-flat";
+import GanttchartBasic from "./ganttchart-basic";
 import GaugeBasic from "./gauge-basic";
 import GaugeGradient from "./gauge-gradient";
 import GlassBasic from "./glass-basic";
@@ -279,6 +281,7 @@ import TableBasic from "./table-basic";
 import TabsBasic from "./tabs-basic";
 import TagsinputBasic from "./tagsinput-basic";
 import TaskBasic from "./task-basic";
+import TaskstackBasic from "./taskstack-basic";
 import TextBasic from "./text-basic";
 import TextareaBasic from "./textarea-basic";
 import TextareaCounter from "./textarea-counter";
@@ -317,14 +320,17 @@ import VoorbeeldAfrekenen from "./voorbeeld-afrekenen";
 import VoorbeeldAgents from "./voorbeeld-agents";
 import VoorbeeldAssistent from "./voorbeeld-assistent";
 import VoorbeeldBeweging from "./voorbeeld-beweging";
+import VoorbeeldDeals from "./voorbeeld-deals";
 import VoorbeeldInbox from "./voorbeeld-inbox";
 import VoorbeeldKnoppen from "./voorbeeld-knoppen";
 import VoorbeeldMicro from "./voorbeeld-micro";
+import VoorbeeldProjecten from "./voorbeeld-projecten";
 import VoorbeeldReizen from "./voorbeeld-reizen";
 import VoorbeeldStudio from "./voorbeeld-studio";
 import VoorbeeldTaakbord from "./voorbeeld-taakbord";
 import VoorbeeldTeam from "./voorbeeld-team";
 import VoorbeeldVerlof from "./voorbeeld-verlof";
+import WorkloadgridBasic from "./workloadgrid-basic";
 import WorkspaceBasic from "./workspace-basic";
 
 export const DEMOS: Record<string, ComponentType> = {
@@ -445,8 +451,10 @@ export const DEMOS: Record<string, ComponentType> = {
   "foldcard-basic": FoldcardBasic,
   "foldmenu-basic": FoldmenuBasic,
   "form-basic": FormBasic,
+  "funnelchart-basic": FunnelchartBasic,
   "fxbutton-basic": FxbuttonBasic,
   "fxbutton-flat": FxbuttonFlat,
+  "ganttchart-basic": GanttchartBasic,
   "gauge-basic": GaugeBasic,
   "gauge-gradient": GaugeGradient,
   "glass-basic": GlassBasic,
@@ -605,6 +613,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "tabs-basic": TabsBasic,
   "tagsinput-basic": TagsinputBasic,
   "task-basic": TaskBasic,
+  "taskstack-basic": TaskstackBasic,
   "text-basic": TextBasic,
   "textarea-basic": TextareaBasic,
   "textarea-counter": TextareaCounter,
@@ -643,13 +652,16 @@ export const DEMOS: Record<string, ComponentType> = {
   "voorbeeld-agents": VoorbeeldAgents,
   "voorbeeld-assistent": VoorbeeldAssistent,
   "voorbeeld-beweging": VoorbeeldBeweging,
+  "voorbeeld-deals": VoorbeeldDeals,
   "voorbeeld-inbox": VoorbeeldInbox,
   "voorbeeld-knoppen": VoorbeeldKnoppen,
   "voorbeeld-micro": VoorbeeldMicro,
+  "voorbeeld-projecten": VoorbeeldProjecten,
   "voorbeeld-reizen": VoorbeeldReizen,
   "voorbeeld-studio": VoorbeeldStudio,
   "voorbeeld-taakbord": VoorbeeldTaakbord,
   "voorbeeld-team": VoorbeeldTeam,
   "voorbeeld-verlof": VoorbeeldVerlof,
+  "workloadgrid-basic": WorkloadgridBasic,
   "workspace-basic": WorkspaceBasic,
 };

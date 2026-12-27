@@ -1,0 +1,26 @@
+/* ============================ FunnelChart ============================ */
+.lui-funnel { --lui-fn: var(--accent); width: 100%; }
+.lui-funnel[data-tone="green"] { --lui-fn: var(--green); }
+.lui-funnel[data-tone="blue"] { --lui-fn: var(--blue); }
+.lui-funnel[data-tone="violet"] { --lui-fn: var(--violet); }
+.lui-funnel[data-tone="amber"] { --lui-fn: var(--amber); }
+.lui-funnel-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.lui-funnel-item { display: grid; justify-items: center; gap: 4px; }
+.lui-funnel-conv { font-size: 11px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.lui-funnel-row {
+  display: grid; grid-template-columns: minmax(80px, 140px) 1fr minmax(70px, auto); align-items: center; gap: 12px; width: 100%;
+  padding: 4px 6px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text); font: inherit; text-align: left;
+}
+button.lui-funnel-row { cursor: pointer; }
+button.lui-funnel-row:hover, .lui-funnel-row[data-selected] { background: var(--surface-2); }
+button.lui-funnel-row:focus-visible { outline: none; box-shadow: var(--ring); }
+.lui-funnel-label { font-size: 13px; font-weight: 600; color: var(--text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lui-funnel-track { display: flex; justify-content: center; height: 30px; }
+.lui-funnel-bar {
+  display: block; height: 100%; border-radius: var(--r-sm); background: var(--lui-fn); transition: width var(--dur-slow) var(--ease-out);
+  animation: lui-funnel-groei .6s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms);
+}
+.lui-funnel-value { display: grid; justify-items: end; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lui-funnel-value small { font-size: 11px; font-weight: 500; color: var(--text-3); }
+@keyframes lui-funnel-groei { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .lui-funnel-bar { animation: none; } }

@@ -1590,6 +1590,40 @@ test.describe("Video 13", () => {
       await expect(page.getByText("€ 198,00 betaald")).toBeVisible({ timeout: 8000 });
     });
 
+    test(`deel D: planning slepen, werklast en deals (${style})`, async ({ page, fouten }) => {
+      void fouten;
+      await zetVoorkeuren(page, { variant: { framework: "react", style } });
+      await page.goto("/docs/componenten/gantt-chart");
+      await wachtOpPagina(page);
+      const stage = page.locator(".docs-preview-stage").first();
+      const logo = stage.getByRole("button", { name: /^Logo uitwerken,/ });
+      await logo.scrollIntoViewIfNeeded();
+      const huis = stage.getByRole("button", { name: /^Huisstijl,/ });
+      const voor = (await huis.boundingBox())!.x;
+      const vak = (await logo.boundingBox())!;
+      await page.mouse.move(vak.x + 20, vak.y + vak.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(vak.x + 60, vak.y + vak.height / 2, { steps: 4 });
+      await page.mouse.move(vak.x + 20 + 36 * 3, vak.y + vak.height / 2, { steps: 4 });
+      await page.mouse.up();
+      await expect.poll(async () => (await huis.boundingBox())!.x).toBeGreaterThan(voor + 36 * 2);
+
+      await page.goto("/docs/componenten/task-stack");
+      await wachtOpPagina(page);
+      await expect(page.locator(".docs-preview-stage").getByText("Storefront staat online")).toBeVisible({ timeout: 15000 });
+
+      await page.goto("/docs/voorbeelden");
+      await wachtOpPagina(page);
+      const tabs = page.getByRole("tablist", { name: "Weergave" }).last();
+      await tabs.scrollIntoViewIfNeeded();
+      await tabs.getByRole("tab", { name: "Team" }).click();
+      await page.getByRole("button", { name: /Jonas Berg, wo 6/ }).click();
+      await expect(page.getByText("overboekt", { exact: true })).toBeVisible();
+      await tabs.getByRole("tab", { name: "Instellingen" }).click();
+      await page.getByRole("radio", { name: "Lila" }).click();
+      await expect(page.getByRole("radio", { name: "Lila" })).toHaveAttribute("aria-checked", "true");
+    });
+
     test(`deel A: voorbeeld UI in beweging (${style})`, async ({ page, fouten }) => {
       void fouten;
       await zetVoorkeuren(page, { variant: { framework: "react", style } });

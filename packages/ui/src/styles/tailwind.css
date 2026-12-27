@@ -303,6 +303,7 @@
   from { opacity: 0; transform: rotateX(-88deg); }
   to { opacity: 1; transform: none; }
 }
+@keyframes lui-funnel-groei { from { transform: scaleX(0); } }
 @property --lui-fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --lui-fx-hoek { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 @keyframes lui-holddel-pop { from { transform: scale(.9); } to { transform: none; } }
@@ -485,6 +486,8 @@
 @keyframes lui-streak-rol { from { transform: translateY(45%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lui-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes lui-thinking-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes lui-taskstack-stroom { to { background-position: 54px 0; } }
+@keyframes lui-taskstack-draai { to { transform: rotate(360deg); } }
 @keyframes lui-timeline-line { from { transform: scaleY(0); } }
 @keyframes lui-tiny-draai { to { transform: rotate(360deg); } }
 @keyframes lui-tiny-vervaag { 0%, 100% { opacity: .18; } 40% { opacity: 1; } }

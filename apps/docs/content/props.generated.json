@@ -7354,6 +7354,86 @@
       }
     ]
   },
+  "FunnelStage": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": "",
+        "default": "\"Trechter\""
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "meta",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Extra tekst rechts, bv. \"12 deals\"."
+      }
+    ]
+  },
+  "FunnelChartProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">",
+    "props": [
+      {
+        "name": "stages",
+        "required": true,
+        "type": "FunnelStage[]",
+        "description": ""
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "(value: number) => string",
+        "description": "Zet een getal om naar tekst, bv. als bedrag."
+      },
+      {
+        "name": "showConversion",
+        "required": false,
+        "type": "boolean",
+        "description": "Toon het omzettingspercentage tussen twee stappen.",
+        "default": "true"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"green\" | \"blue\" | \"violet\" | \"amber\"",
+        "description": "",
+        "default": "\"accent\""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "(stage: FunnelStage, index: number) => void",
+        "description": "Klik op een stap."
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"Trechter\""
+      }
+    ]
+  },
   "FxButtonProps": {
     "extends": "React.ButtonHTMLAttributes<HTMLButtonElement>",
     "props": [
@@ -7394,6 +7474,145 @@
         "required": false,
         "type": "boolean",
         "description": "Rendert het kind in plaats van een <button>, bv. een link."
+      }
+    ]
+  },
+  "GanttTask": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "start",
+        "required": true,
+        "type": "number",
+        "description": "Startdag, geteld vanaf startDate (0 = eerste dag)."
+      },
+      {
+        "name": "length",
+        "required": true,
+        "type": "number",
+        "description": "Aantal dagen."
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "\"accent\" | \"green\" | \"amber\" | \"red\" | \"blue\" | \"violet\"",
+        "description": ""
+      },
+      {
+        "name": "after",
+        "required": false,
+        "type": "string",
+        "description": "Moet na deze taak komen: schuift mee als die opschuift."
+      },
+      {
+        "name": "progress",
+        "required": false,
+        "type": "number",
+        "description": "Voortgang 0…1."
+      },
+      {
+        "name": "group",
+        "required": false,
+        "type": "string",
+        "description": "Groep of project, links getoond."
+      }
+    ]
+  },
+  "GanttChartTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "move",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "moved",
+        "required": true,
+        "type": "(label: string, from: string, to: string) => string",
+        "description": ""
+      }
+    ]
+  },
+  "GanttChartProps": {
+    "extends": "React.HTMLAttributes<HTMLDivElement>",
+    "props": [
+      {
+        "name": "tasks",
+        "required": false,
+        "type": "GanttTask[]",
+        "description": ""
+      },
+      {
+        "name": "defaultTasks",
+        "required": false,
+        "type": "GanttTask[]",
+        "description": "",
+        "default": "[]"
+      },
+      {
+        "name": "onTasksChange",
+        "required": false,
+        "type": "(tasks: GanttTask[]) => void",
+        "description": ""
+      },
+      {
+        "name": "startDate",
+        "required": true,
+        "type": "Date",
+        "description": ""
+      },
+      {
+        "name": "days",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "today",
+        "required": false,
+        "type": "number",
+        "description": "Dag-index van vandaag; laat weg om geen lijn te tonen."
+      },
+      {
+        "name": "readOnly",
+        "required": false,
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "locale",
+        "required": false,
+        "type": "string",
+        "description": "",
+        "default": "\"nl-BE\""
+      },
+      {
+        "name": "dayWidth",
+        "required": false,
+        "type": "number",
+        "description": "Breedte van één dag in pixels.",
+        "default": "36"
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<GanttChartTexts>",
+        "description": ""
       }
     ]
   },
@@ -16704,6 +16923,118 @@
       }
     ]
   },
+  "TaskStackStep": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "React.ReactNode",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "required": false,
+        "type": "IconName",
+        "description": ""
+      },
+      {
+        "name": "duration",
+        "required": false,
+        "type": "number",
+        "description": "Duur in seconden, getoond als de stap klaar is."
+      }
+    ]
+  },
+  "TaskStackTexts": {
+    "extends": "",
+    "props": [
+      {
+        "name": "done",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "failed",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "seconds",
+        "required": true,
+        "type": "(s: number) => string",
+        "description": ""
+      },
+      {
+        "name": "expand",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "collapse",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ]
+  },
+  "TaskStackProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+    "props": [
+      {
+        "name": "steps",
+        "required": true,
+        "type": "TaskStackStep[]",
+        "description": ""
+      },
+      {
+        "name": "active",
+        "required": true,
+        "type": "number",
+        "description": "Index van de lopende stap; steps.length = alles klaar."
+      },
+      {
+        "name": "log",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Laatste logregel van de lopende stap."
+      },
+      {
+        "name": "elapsed",
+        "required": false,
+        "type": "number",
+        "description": "Seconden bezig in de lopende stap."
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "boolean",
+        "description": "De lopende stap is mislukt.",
+        "default": "false"
+      },
+      {
+        "name": "doneLabel",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Titel boven de klare stapel, bv. \"Gedeployed\"."
+      },
+      {
+        "name": "texts",
+        "required": false,
+        "type": "Partial<TaskStackTexts>",
+        "description": ""
+      }
+    ]
+  },
   "TextProps": {
     "extends": "React.HTMLAttributes<HTMLElement>",
     "props": [
@@ -18886,6 +19217,115 @@
         "required": false,
         "type": "(event: ScheduleEvent) => React.ReactNode",
         "description": "Eigen inhoud in een blok."
+      }
+    ]
+  },
+  "WorkloadPerson": {
+    "extends": "",
+    "props": [
+      {
+        "name": "id",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "role",
+        "required": false,
+        "type": "React.ReactNode",
+        "description": "Rol of extra info onder de naam.",
+        "default": "\"grid\""
+      },
+      {
+        "name": "hours",
+        "required": true,
+        "type": "number[]",
+        "description": "Uren per dag, één getal per kolom."
+      },
+      {
+        "name": "capacity",
+        "required": false,
+        "type": "number",
+        "description": "Uren per dag die deze persoon aankan (standaard capacity van het raster).",
+        "default": "8"
+      }
+    ]
+  },
+  "WorkloadCell": {
+    "extends": "",
+    "props": [
+      {
+        "name": "person",
+        "required": true,
+        "type": "WorkloadPerson",
+        "description": ""
+      },
+      {
+        "name": "day",
+        "required": true,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "hours",
+        "required": true,
+        "type": "number",
+        "description": ""
+      }
+    ]
+  },
+  "WorkloadGridProps": {
+    "extends": "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">",
+    "props": [
+      {
+        "name": "people",
+        "required": true,
+        "type": "WorkloadPerson[]",
+        "description": ""
+      },
+      {
+        "name": "days",
+        "required": true,
+        "type": "React.ReactNode[]",
+        "description": "Kolomkoppen, bv. [\"ma 12\", \"di 13\", …]."
+      },
+      {
+        "name": "capacity",
+        "required": false,
+        "type": "number",
+        "description": "",
+        "default": "8"
+      },
+      {
+        "name": "selected",
+        "required": false,
+        "type": "{ person: string; day: number } | null",
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "required": false,
+        "type": "(cell: WorkloadCell) => void",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string",
+        "description": "Naam voor schermlezers.",
+        "default": "\"Werklast\""
+      },
+      {
+        "name": "format",
+        "required": false,
+        "type": "(hours: number) => string",
+        "description": ""
       }
     ]
   },

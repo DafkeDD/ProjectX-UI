@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 
 export const REEKS_13 = ["card-flip", "equalizer", "float-field", "play-pause", "tiny-loader", "view-toggle",
   "jelly-slider", "password-gate", "password-morph", "upload-buddy",
-  "leave-planner", "render-ring", "pay-card"];
+  "leave-planner", "render-ring", "pay-card",
+  "task-stack", "funnel-chart", "workload-grid", "gantt-chart"];
 
 describe("Labels voor reeks 13", () => {
   it("alleen de componenten van reeks 13 staan op nieuw, niets op bijgewerkt", async () => {

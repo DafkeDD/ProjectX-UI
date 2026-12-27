@@ -225,6 +225,10 @@
     "verlofTitle": "Verlof plannen",
     "verlofDesc": "Sleep over de kalender: weekends en sluitingsdagen tellen niet, dus zie je meteen hoe je met 4 verlofdagen 10 dagen weg kunt. Boeken trekt het van je saldo af.",
     "afrekenenTitle": "Afrekenen met kaart",
-    "afrekenenDesc": "De kaart schrijft live mee met het formulier, draait om bij de CVC, trekt een lijn rond de rand terwijl de bank antwoordt en eindigt in een betaalbewijs."
+    "afrekenenDesc": "De kaart schrijft live mee met het formulier, draait om bij de CVC, trekt een lijn rond de rand terwijl de bank antwoordt en eindigt in een betaalbewijs.",
+    "dealsTitle": "Deals: CRM-pijplijn",
+    "dealsDesc": "Een verkoopdashboard met trechter, quotummeter en een kanban met deals. Sleep een deal naar Gewonnen en trechter, cijfers en meter rekenen mee.",
+    "projectenTitle": "Projecten: planning en werklast",
+    "projectenDesc": "Tijdlijn waarin de volgende taak meeschuift, een werklastraster per persoon, een takenlijst en een kleurkeuze die het hele scherm meekleurt."
   }
 }
