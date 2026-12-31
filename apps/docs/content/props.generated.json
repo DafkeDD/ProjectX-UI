@@ -1127,6 +1127,12 @@
         "description": ""
       },
       {
+        "name": "prepareFile",
+        "required": false,
+        "type": "(file: File) => File | Promise<File>",
+        "description": "Zet het gekozen bestand eerst om, bv. een HEIC (iPhone) naar JPEG: Chrome, Edge en Firefox kunnen geen HEIC openen. Lukt het niet, gooi dan een fout: die komt bij onError."
+      },
+      {
         "name": "outputSize",
         "required": false,
         "type": "number",

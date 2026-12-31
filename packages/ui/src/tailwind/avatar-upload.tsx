@@ -14,6 +14,11 @@ export interface AvatarUploadProps extends Omit<React.HTMLAttributes<HTMLDivElem
   /** Krijgt de nieuwe data-URL, of null bij verwijderen. */
   onChange?: (dataUrl: string | null) => void;
   onError?: (message: string) => void;
+  /**
+   * Zet het gekozen bestand eerst om, bv. een HEIC (iPhone) naar JPEG: Chrome, Edge en Firefox
+   * kunnen geen HEIC openen. Lukt het niet, gooi dan een fout: die komt bij onError.
+   */
+  prepareFile?: (file: File) => File | Promise<File>;
   /** Zijde van de bewaarde afbeelding in pixels. */
   outputSize?: number;
   disabled?: boolean;
@@ -36,6 +41,7 @@ export const AvatarUpload = React.forwardRef<HTMLDivElement, AvatarUploadProps>(
       size = 64,
       onChange,
       onError,
+      prepareFile,
       outputSize = 160,
       disabled,
       showActions = true,
@@ -48,6 +54,9 @@ export const AvatarUpload = React.forwardRef<HTMLDivElement, AvatarUploadProps>(
     ref
   ) {
     const input = React.useRef<HTMLInputElement>(null);
+    const [busy, setBusy] = React.useState(false);
+    // Nummer van de laatste keuze: een tragere, eerdere omzetting mag die niet overschrijven.
+    const latest = React.useRef(0);
 
     const pick = () => {
       if (!disabled) input.current?.click();
@@ -55,15 +64,27 @@ export const AvatarUpload = React.forwardRef<HTMLDivElement, AvatarUploadProps>(
 
     const handle = async (file?: File | null) => {
       if (!file) return;
+      const turn = ++latest.current;
+      setBusy(true);
       try {
-        onChange?.(await toSquareDataUrl(file, { size: outputSize }));
+        const readable = prepareFile ? await prepareFile(file) : file;
+        const dataUrl = await toSquareDataUrl(readable, { size: outputSize });
+        if (turn === latest.current) onChange?.(dataUrl);
       } catch (error) {
-        onError?.(error instanceof Error ? error.message : "Uploaden mislukt");
+        if (turn === latest.current) onError?.(error instanceof Error ? error.message : "Uploaden mislukt");
+      } finally {
+        if (turn === latest.current) setBusy(false);
       }
     };
 
+    const remove = () => {
+      latest.current++;
+      setBusy(false);
+      onChange?.(null);
+    };
+
     return (
-      <div ref={ref} className={cn("flex items-center gap-[16px] flex-wrap", className)} {...rest}>
+      <div ref={ref} className={cn("flex items-center gap-[16px] flex-wrap", className)} aria-busy={busy || undefined} {...rest}>
         <button
           type="button"
           className="ui-avatar-upload-btn relative inline-flex p-0 border-0 bg-transparent cursor-pointer rounded-full focus-visible:outline-none focus-visible:shadow-ring disabled:cursor-not-allowed disabled:opacity-[.6]"
@@ -101,7 +122,7 @@ export const AvatarUpload = React.forwardRef<HTMLDivElement, AvatarUploadProps>(
               <button
                 type="button"
                 className="inline-flex items-center gap-[7px] h-[calc(32px_*_var(--density))] py-0 px-[12px] border border-solid border-border rounded-sm bg-surface text-[12.5px] font-semibold cursor-pointer [transition:background_var(--dur-fast),_color_var(--dur-fast),_border-color_var(--dur-fast)] focus-visible:outline-none focus-visible:shadow-ring disabled:opacity-[.5] disabled:cursor-not-allowed text-red border-red-border [&:hover:not(:disabled)]:bg-red-tint [&:hover:not(:disabled)]:text-red"
-                onClick={() => onChange?.(null)}
+                onClick={remove}
                 disabled={disabled}
               >
                 <Icon name="trash" size={14} />
