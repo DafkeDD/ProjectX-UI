@@ -18273,6 +18273,13 @@
         "default": "\"Overslaan\""
       },
       {
+        "name": "closeLabel",
+        "required": false,
+        "type": "string",
+        "description": "Naam van het kruisje voor schermlezers.",
+        "default": "\"Sluiten\""
+      },
+      {
         "name": "showProgress",
         "required": false,
         "type": "boolean",

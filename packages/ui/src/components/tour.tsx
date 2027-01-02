@@ -3,7 +3,7 @@ import * as React from "react";
 import { cn } from "../lib/cn";
 import { Icon } from "../icons/icon";
 import { Portal } from "../lib/portal";
-import { useControllableState, useEscapeKey } from "../lib/hooks";
+import { useControllableState, useEscapeKey, useIsoLayoutEffect } from "../lib/hooks";
 
 export interface TourStep {
   /** CSS-selector van het element dat uitgelicht wordt; leeg voor een kaartje in het midden. */
@@ -33,6 +33,8 @@ export interface TourProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
   prevLabel?: string;
   finishLabel?: string;
   skipLabel?: string;
+  /** Naam van het kruisje voor schermlezers. */
+  closeLabel?: string;
   /** Bolletjes met de voortgang onderaan het kaartje. */
   showProgress?: boolean;
   /** Klikken op de achtergrond sluit de rondleiding. */
@@ -46,7 +48,51 @@ interface Kader {
   height: number;
 }
 
+/** Afstand tot het element en tot de rand van het scherm. */
 const RAND = 12;
+const KAART_BREEDTE = 320;
+
+/** Eerst de voorkeurskant, dan de overkant, dan de andere twee. */
+const KANTEN = {
+  bottom: ["bottom", "top", "right", "left"],
+  top: ["top", "bottom", "right", "left"],
+  right: ["right", "left", "bottom", "top"],
+  left: ["left", "right", "bottom", "top"],
+} as const;
+
+/** Binnen het scherm houden; past het niet, dan telt het begin. */
+const binnen = (waarde: number, maat: number, scherm: number) =>
+  Math.max(Math.min(waarde, scherm - maat - RAND), RAND);
+
+/**
+ * Plaats van het kaartje: aan de eerste kant waar het past. Past het nergens (een element dat heel het scherm
+ * vult), dan komt het over het element, onderaan het scherm.
+ */
+function plaats(
+  kader: Kader,
+  voorkeur: NonNullable<TourStep["side"]>,
+  kaart: { width: number; height: number },
+  venster: { width: number; height: number }
+) {
+  const onder = kader.top + kader.height + RAND;
+  const boven = kader.top - RAND - kaart.height;
+  const rechts = kader.left + kader.width + RAND;
+  const links = kader.left - RAND - kaart.width;
+  const past = {
+    bottom: onder >= RAND && onder + kaart.height + RAND <= venster.height,
+    top: boven >= RAND && boven + kaart.height + RAND <= venster.height,
+    right: rechts >= RAND && rechts + kaart.width + RAND <= venster.width,
+    left: links >= RAND && links + kaart.width + RAND <= venster.width,
+  };
+  const kant = KANTEN[voorkeur].find((k) => past[k]);
+  const middenX = binnen(kader.left + kader.width / 2 - kaart.width / 2, kaart.width, venster.width);
+  const middenY = binnen(kader.top + kader.height / 2 - kaart.height / 2, kaart.height, venster.height);
+
+  if (kant === "right") return { top: middenY, left: rechts };
+  if (kant === "left") return { top: middenY, left: links };
+  if (kant === "top") return { top: boven, left: middenX };
+  return { top: binnen(onder, kaart.height, venster.height), left: middenX };
+}
 
 /**
  * Tour — rondleiding die stap voor stap een element uitlicht met een kaartje
@@ -66,6 +112,7 @@ export const Tour = React.forwardRef<HTMLDivElement, TourProps>(function Tour(
     prevLabel = "Vorige",
     finishLabel = "Klaar",
     skipLabel = "Overslaan",
+    closeLabel = "Sluiten",
     showProgress = true,
     closeOnBackdrop,
     className,
@@ -82,6 +129,7 @@ export const Tour = React.forwardRef<HTMLDivElement, TourProps>(function Tour(
   const [kader, setKader] = React.useState<Kader | null>(null);
   const [venster, setVenster] = React.useState({ width: 1024, height: 768 });
   const kaart = React.useRef<HTMLDivElement>(null);
+  const [kaartHoogte, setKaartHoogte] = React.useState(180);
 
   const stap = steps[Math.min(Math.max(huidig, 0), Math.max(steps.length - 1, 0))];
 
@@ -140,6 +188,11 @@ export const Tour = React.forwardRef<HTMLDivElement, TourProps>(function Tour(
     if (open) kaart.current?.focus({ preventScroll: true });
   }, [open, huidig]);
 
+  /* De hoogte hangt af van de tekst: na elke render opnieuw meten (dezelfde waarde tekent niets opnieuw). */
+  useIsoLayoutEffect(() => {
+    if (kaart.current) setKaartHoogte(kaart.current.offsetHeight);
+  });
+
   if (!open || !stap) return null;
 
   const laatste = huidig >= steps.length - 1;
@@ -152,23 +205,15 @@ export const Tour = React.forwardRef<HTMLDivElement, TourProps>(function Tour(
     }
   };
 
-  /* Kaartje plaatsen: onder het gat, of erboven als het daar niet past. */
-  const kaartBreedte = 320;
-  let kaartStijl: React.CSSProperties;
-  if (!kader) {
-    kaartStijl = { top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: kaartBreedte };
-  } else {
-    const voorkeur = stap.side ?? "bottom";
-    const ruimteOnder = venster.height - (kader.top + kader.height);
-    const onder = voorkeur === "top" ? ruimteOnder > 260 : ruimteOnder > 180;
-    const links = Math.min(
-      Math.max(kader.left + kader.width / 2 - kaartBreedte / 2, RAND),
-      Math.max(venster.width - kaartBreedte - RAND, RAND)
-    );
-    kaartStijl = onder
-      ? { top: kader.top + kader.height + RAND, left: links, width: kaartBreedte }
-      : { top: Math.max(kader.top - RAND, RAND), left: links, width: kaartBreedte, transform: "translateY(-100%)" };
-  }
+  const breedte = Math.min(KAART_BREEDTE, venster.width - 2 * RAND);
+  const kaartStijl: React.CSSProperties = {
+    width: breedte,
+    /* Een lange tekst op een laag scherm: scrollen in het kaartje. */
+    maxHeight: venster.height - 2 * RAND,
+    ...(kader
+      ? plaats(kader, stap.side ?? "bottom", { width: breedte, height: kaartHoogte }, venster)
+      : { top: "50%", left: "50%", transform: "translate(-50%, -50%)" }),
+  };
 
   return (
     <Portal>
@@ -209,7 +254,7 @@ export const Tour = React.forwardRef<HTMLDivElement, TourProps>(function Tour(
           aria-label={typeof stap.title === "string" ? stap.title : "Rondleiding"}
           tabIndex={-1}
         >
-          <button type="button" className="lui-tour-close" onClick={stoppen} aria-label="Sluiten">
+          <button type="button" className="lui-tour-close" onClick={stoppen} aria-label={closeLabel}>
             <Icon name="x" size={15} />
           </button>
 
