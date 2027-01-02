@@ -1735,3 +1735,32 @@ test.describe("VerifyCode", () => {
     });
   }
 });
+
+test.describe("Tour", () => {
+  for (const style of ["css", "tailwind"] as const)
+    for (const scherm of [
+      { width: 1280, height: 720 },
+      { width: 390, height: 700 },
+    ])
+      test(`het kaartje staat volledig in beeld, ook bij een schermhoog element (${style}, ${scherm.width}px)`, async ({ page, fouten }) => {
+        void fouten;
+        await page.setViewportSize(scherm);
+        await zetVoorkeuren(page, { variant: { framework: "react", style } });
+        await page.goto("/docs/componenten/tour");
+        await wachtOpPagina(page);
+        await page.addStyleTag({ content: "#tour-status { height: 98vh !important; }" });
+        await page.getByRole("button", { name: "Rondleiding starten" }).first().click();
+        const kaartje = page.getByRole("dialog");
+        for (const titel of ["Zoeken", "Status", "Nieuw item"]) {
+          await expect(kaartje).toContainText(titel);
+          await page.waitForTimeout(700); // scrollen en verschuiven
+          const vak = (await kaartje.boundingBox())!;
+          expect(vak.y, titel).toBeGreaterThanOrEqual(0);
+          expect(vak.x, titel).toBeGreaterThanOrEqual(0);
+          expect(vak.y + vak.height, titel).toBeLessThanOrEqual(scherm.height);
+          expect(vak.x + vak.width, titel).toBeLessThanOrEqual(scherm.width);
+          await kaartje.getByRole("button", { name: /^(Volgende|Klaar)$/ }).click();
+        }
+        await expect(kaartje).toHaveCount(0);
+      });
+});

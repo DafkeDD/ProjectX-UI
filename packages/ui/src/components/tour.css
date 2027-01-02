@@ -15,7 +15,7 @@
 }
 
 .lui-tour-card {
-  position: absolute; z-index: 1; outline: none;
+  position: absolute; z-index: 1; overflow-y: auto; outline: none;
   display: flex; flex-direction: column; gap: 8px;
   padding: 16px; border: 1px solid var(--border); border-radius: var(--r-md);
   background: var(--surface); box-shadow: var(--sh-lg);
