@@ -2100,6 +2100,7 @@ export const COMPONENTS: ComponentEntry[] = [
     props: ["AvatarUploadProps"],
     notes: [
       "De foto wordt vierkant bijgesneden en naar outputSize verkleind op een canvas. Je krijgt een compacte data-URL terug, klaar om te bewaren.",
+      "Chrome, Edge en Firefox openen geen HEIC (iPhone). Geef met prepareFile een functie mee die het bestand eerst omzet, bijvoorbeeld naar JPEG. De library brengt zelf geen omzetter mee.",
     ],
   },
   {

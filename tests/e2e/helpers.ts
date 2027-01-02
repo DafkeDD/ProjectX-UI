@@ -43,8 +43,20 @@ export async function zetVoorkeuren(
   );
 }
 
-/** Wacht tot de pagina gehydrateerd is en de previews er staan. */
+/**
+ * Wacht tot de pagina gehydrateerd is en de previews er staan. De server stuurt altijd React + plain CSS; pas na het
+ * hydrateren wisselt de pagina naar de bewaarde variant en komen er nieuwe previews. Op een trage computer is dat na
+ * "networkidle", dus wachten we ook tot die variant gekozen staat.
+ */
 export async function wachtOpPagina(page: Page) {
   await page.waitForLoadState("networkidle");
   await expect(page.locator("h1").first()).toBeVisible();
+  const keuze = page.locator(".docs-variant-switch [role=tab][aria-selected=true]");
+  if ((await keuze.count()) === 0) return;
+  const variant = await page.evaluate(() => JSON.parse(localStorage.getItem("docs-variant") ?? "null"));
+  if (!variant) return;
+  await expect(keuze).toHaveText([
+    variant.framework === "html" ? "HTML" : "React / Next.js",
+    variant.style === "tailwind" ? "Tailwind CSS" : /css/i,
+  ], { timeout: 30_000 });
 }

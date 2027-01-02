@@ -1,6 +1,6 @@
 /** De vaste pagina's, elke link in de navigatie, de vier talen en het zoeken naar componenten. */
 import { version } from "../../apps/docs/package.json";
-import { COMPONENTS, expect, test, wachtOpPagina } from "./helpers";
+import { COMPONENTS, expect, test, wachtOpPagina, zetVoorkeuren } from "./helpers";
 
 const PAGINAS = ["/", "/docs", "/docs/installatie", "/docs/theming", "/docs/voorbeelden"];
 
@@ -101,4 +101,14 @@ test("de themapagina toont de uitleg over data-palette, niet de sleutel", async 
   await expect(page.getByText("themesDesc")).toHaveCount(0);
   // Ook elders op de pagina geen letterlijke &lt;html&gt;.
   await expect(page.locator("body")).not.toContainText("&lt;");
+});
+
+test("op een trage computer wacht wachtOpPagina tot de bewaarde variant er staat", async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
+  await zetVoorkeuren(page, { variant: { framework: "react", style: "tailwind" } });
+  await page.goto("/docs/voorbeelden");
+  await wachtOpPagina(page);
+  // Geen enkele knop komt nog uit de plain-CSS-versie.
+  expect(await page.locator(".docs-preview-stage .lui-btn").count()).toBe(0);
 });
